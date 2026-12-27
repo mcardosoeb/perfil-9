@@ -1,68 +1,39 @@
-// O tabuleiro: a descida das Sete Quedas em sete patamares, do alto do rio até a base, no espaço que houver.
+// O tabuleiro: o redemoinho do Rio Paraná. O caminho entra pela margem e gira até a base, numa ilha no centro.
 import { animal } from './animais.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
 function sorteador(semente) { return () => (semente = (semente * 16807) % 2147483647) / 2147483647; }
 
-// Tudo em fração da largura e da altura. Cada patamar tem sua forma, e a queda é a única ligação com o seguinte.
-const PATAMARES = [
-  [[.13, .085], [.058, .15], [.06, .25], [.14, .305], [.235, .285], [.275, .205]],
-  [[.415, .315], [.425, .225], [.5, .165], [.585, .205], [.605, .305]],
-  [[.735, .3], [.765, .195], [.86, .15], [.94, .22], [.945, .345], [.88, .435], [.765, .465]],
-  [[.6, .515], [.535, .465], [.485, .53], [.45, .605], [.385, .56]],
-  [[.25, .545], [.165, .475], [.07, .515], [.05, .63], [.075, .75], [.165, .8], [.255, .765]],
-  [[.415, .84], [.455, .76], [.52, .81], [.565, .87], [.61, .8]],
-  [[.735, .93], [.85, .945], [.94, .88], [.935, .765], [.85, .7], [.765, .775]],
-];
-// Queda que chega em cada patamar (x, topo, fundo) e, no meio, por onde a água segue até a próxima.
-const QUEDAS = [[.2, -.03, .055], [.345, .225, .335], [.665, .36, .44], [.668, .53, .605], [.325, .625, .7], [.338, .83, .9], [.672, .87, .95]];
-const LEITOS = [[.29, .1], [.5, .375], [.69, .5], [.5, .68], [.32, .77], [.5, .93], [.69, 1]];
-
-function curva(pontos) {
-  const r = [];
-  const em = (i) => pontos[Math.min(Math.max(i, 0), pontos.length - 1)];
-  for (let i = 0; i < pontos.length - 1; i++) {
-    const [a, b, c, d] = [em(i - 1), em(i), em(i + 1), em(i + 2)];
-    for (let k = 0; k < 16; k++) {
-      const t = k / 16;
-      r.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3)));
-    }
-  }
-  return [...r, pontos.at(-1)];
-}
+// Contornos entre a elipse e o retângulo: a margem é mais redonda, para sobrar canto; a trilha, mais quadrada.
+const FORMA = 2.7, FORMA_MARGEM = 2.5;
+const contorno = (g, n = FORMA) => 1 / (Math.abs(Math.cos(g)) ** n + Math.abs(Math.sin(g)) ** n) ** (1 / n);
 const riscar = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+const VOLTAS = 1.9, PAREDE = 46, AGUA = 25; // altura do paredão e água livre até a margem
 
-// Reparte as casas entre os patamares conforme o comprimento de cada um.
-function tracar(L, H, casas) {
-  const real = ([x, y]) => [x * L, y * H];
-  const trilhas = PATAMARES.map((p) => curva(p.map(real)));
-  const quedas = QUEDAS.map(([x, a, b]) => ({ x: x * L, topo: a * H, fundo: b * H }));
-  const leitos = quedas.map((q, i) => {
-    const s = quedas[i + 1];
-    return curva([[q.x, q.fundo], real(LEITOS[i]), s ? [s.x, s.topo] : [L * 0.69, H + 60]]);
-  });
-  const medidas = trilhas.map((t) => {
-    const soma = [0];
-    for (let i = 1; i < t.length; i++) soma.push(soma[i - 1] + Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]));
-    return soma;
-  });
-  const quantas = trilhas.map(() => 2);
-  for (let falta = casas + 1 - 14; falta > 0; falta--) {
-    let maior = 0;
-    medidas.forEach((m, i) => { if (m.at(-1) / quantas[i] > medidas[maior].at(-1) / quantas[maior]) maior = i; });
-    quantas[maior] += 1;
+// meio: metade do lado da ilha central. Dela sai o quanto cada volta pode ocupar.
+function tracar(L, H, casas, meio) {
+  const mx = L / 2, my = (H + PAREDE) / 2 - 2; // meio do rio
+  const passada = Math.min(88, (L / 2 - 26 - AGUA + 11 - meio) / 2.65, ((H - PAREDE) / 2 - 22 - AGUA + 11 - meio * 0.94) / 2.3);
+  const faixa = passada - 11, precisa = passada * 2.65 + AGUA - 11 + meio;
+  const A = Math.max(precisa, L / 2 - 62), B = Math.max(passada * 2.3 + AGUA - 11 + meio * 0.94, (H - PAREDE) / 2 - 36);
+  // A espiral encolhe enquanto gira; estes desvios a deixam centrada dentro da margem.
+  const cx = mx + passada * 0.25, cy = my + passada * 0.25, a = A - AGUA - faixa / 2 + passada * 0.25, b = B - AGUA - faixa / 2 + passada * 0.5;
+  const espiral = (volta, fora = 0) => {
+    const g = Math.PI + volta * 2 * Math.PI, r = contorno(g), menos = volta * passada - fora;
+    return [cx + (a - menos) * r * Math.cos(g), cy + (b - menos) * r * Math.sin(g)];
+  };
+  const N = 900, pts = Array.from({ length: N + 1 }, (_, i) => espiral((VOLTAS * i) / N));
+  const soma = [0];
+  for (let i = 1; i <= N; i++) soma.push(soma[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const passo = soma[N] / (casas + 1);
+  function em(d, lado = 0) {
+    d = Math.min(Math.max(d, 0), soma[N]);
+    let i = 0, j = N;
+    while (j - i > 1) { const m = (i + j) >> 1; soma[m] <= d ? (i = m) : (j = m); }
+    const t = (d - soma[i]) / (soma[j] - soma[i]), [p, q] = [pts[i], pts[j]], ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
+    return [p[0] + (q[0] - p[0]) * t - Math.sin(ang) * lado, p[1] + (q[1] - p[1]) * t + Math.cos(ang) * lado];
   }
-  let passo = Infinity;
-  const pontos = trilhas.flatMap((t, i) => {
-    const soma = medidas[i], cada = soma.at(-1) / (quantas[i] - 1);
-    passo = Math.min(passo, cada);
-    return Array.from({ length: quantas[i] }, (_, n) => {
-      const d = cada * n, a = Math.min(Math.max(soma.findIndex((s) => s >= d - 0.01), 1), t.length - 1);
-      const f = (d - soma[a - 1]) / (soma[a] - soma[a - 1]);
-      return { x: t[a - 1][0] + (t[a][0] - t[a - 1][0]) * f, y: t[a - 1][1] + (t[a][1] - t[a - 1][1]) * f, patamar: i };
-    });
-  });
-  return { trilhas, quedas, leitos, pontos, raio: Math.min(39, passo * 0.46) };
+  return { mx, my, A, B, cx, cy, meio, faixa, passada, passo, espiral, em, casa: (n) => em((n + 0.5) * passo) };
 }
 
 // Peças do cenário, com a base em 0,0. O tamanho vem de quem coloca.
@@ -86,18 +57,57 @@ const TONS = `<defs>
   <linearGradient id="pinho" x1="0" x2="1"><stop offset="0" stop-color="#5c9a55"/><stop offset="1" stop-color="#245b40"/></linearGradient>
   <linearGradient id="rocha" x1="0" x2=".5" y2="1"><stop offset="0" stop-color="#a37a62"/><stop offset="1" stop-color="#5e4238"/></linearGradient>
   <linearGradient id="queda" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed2dc"/><stop offset=".35" stop-color="#e2f6f8"/><stop offset="1" stop-color="#fff"/></linearGradient>
-  <radialGradient id="clareira"><stop offset="0" class="clara"/><stop offset="1" class="clara" stop-opacity="0"/></radialGradient></defs>`;
+  <radialGradient id="clareira"><stop offset="0" class="clara"/><stop offset="1" class="clara" stop-opacity="0"/></radialGradient>
+  <linearGradient id="poente" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#f49a6c"/><stop offset=".6" stop-color="#fbd9a0"/></linearGradient>
+  <clipPath id="cartao"><rect x="-88" y="-106" width="176" height="106" rx="11"/></clipPath>
+  <radialGradient id="fundo-rio"><stop offset="0" stop-color="var(--fundo-rio)"/><stop offset=".45" stop-color="var(--fundo-rio)" stop-opacity=".75"/><stop offset="1" stop-color="var(--fundo-rio)" stop-opacity="0"/></radialGradient></defs>`;
 
-// Patamar de pedra com topo de mata, visto do alto: o mesmo contorno repetido para baixo faz o paredão.
-const PAREDAO = [[1, '#40302a'], [0.82, '#5e4438'], [0.62, '#7a5a49'], [0.42, '#694c3f'], [0.24, '#8f6c56']];
-function patamar(i, trilha, leito, fundura, r) {
-  let ondas = '';
-  for (let k = 2; k < leito.length - 2; k += 2) ondas += `M${(leito[k][0] - 6 + (r() * 2 - 1) * 14).toFixed(1)} ${(leito[k][1] + (r() * 2 - 1) * 15).toFixed(1)}q4 -4 8 0t8 0`;
-  const contorno = `<g id="patamar-${i}"><path fill="none" d="${riscar(trilha)}" stroke-width="112"/><path d="${riscar([...trilha, ...[...leito].reverse()])}Z" stroke-width="20"/><path fill="none" d="${riscar(leito)}" stroke-width="96"/></g>`;
-  return `<defs>${contorno}</defs><g class="patamar"><g class="sombra"><use href="#patamar-${i}" x="10" y="${(fundura + 14).toFixed()}"/></g>
-    <g class="paredao">${PAREDAO.map(([f, cor]) => `<g fill="${cor}" stroke="${cor}"><use href="#patamar-${i}" y="${(fundura * f).toFixed(1)}"/></g>`).join('')}</g>
-    <g class="beira"><use href="#patamar-${i}"/></g><g class="topo t${i % 3}"><use href="#patamar-${i}" transform="translate(0 -5)"/></g>
-    <path class="leito-margem" d="${riscar(leito)}"/><path class="leito" d="${riscar(leito)}"/><path class="correnteza" d="${ondas}"/></g>`;
+// Lugares de Guaíra e região, desenhados a partir de como são de verdade. Base no meio de baixo; larg x alt.
+const repetir = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const MARCOS = [
+  // Barragem de concreto com os condutos brancos em fila e o vertedouro ao lado.
+  { nome: 'Itaipu', larg: 176, alt: 106, canto: [1, 0], arte: `<path fill="#4b86a0" d="M-88 -66H88V-40H-88Z"/><path fill="#b9b6ab" d="M-88 -76H88V-10H-34L-40 -4H-88Z"/><path fill="#d9d6ca" d="M-88 -80H88V-72H-88Z"/>
+    <g fill="#98958a">${repetir(12, (i) => `<path d="M${-28 + i * 9.7} -72h4.500v60h-4.500Z"/>`)}</g><g fill="#f4f3ec" stroke="#8b887d" stroke-width=".8">${repetir(11, (i) => `<path d="M${-23.5 + i * 9.7} -60h5.200l1.5 48h-8.200Z"/>`)}</g>
+    <path fill="#efede4" d="M-32 -16H88V0H-32Z"/><path fill="#8d8a7f" d="M-32 -4H88V0H-32Z"/><path fill="#4aa3b5" d="M-88 -6H-32V0H-88Z"/><g fill="#5c7f8c">${repetir(15, (i) => `<path d="M${-28 + i * 7.7} -12h4v5h-4Z"/>`)}</g>
+    <g fill="#fff">${repetir(3, (i) => `<path d="M${-84 + i * 16} -70h12l-1 66h-14Z"/>`)}<circle cx="-82" cy="-3" r="7"/><circle cx="-70" cy="-1" r="8"/><circle cx="-57" cy="-3" r="8"/><circle cx="-45" cy="-1" r="7"/></g><g stroke="#a9d5de" stroke-width="1.5">${repetir(6, (i) => `<path d="M${-80 + i * 8} -62v50"/>`)}</g>
+    <g fill="none" stroke="#c2452f" stroke-width="2.5">${repetir(3, (i) => `<path d="M${-10 + i * 36} -80v-8h10"/>`)}</g>` },
+  // Dois degraus de água em ferradura, a mata no alto, a passarela e o arco-íris.
+  { nome: 'Cataratas do Iguaçu', larg: 176, alt: 106, canto: [0, 0], arte: `<path fill="#3c7443" d="M-88 -58Q-80 -84 -60 -78 -44 -92 -22 -80 0 -92 22 -80 44 -92 62 -78 82 -84 88 -58Z"/><path fill="url(#rocha)" d="M-88 -62Q-40 -70 0 -56 40 -70 88 -62V0H-88Z"/>
+    <g fill="#fff">${[[-84, 20, -62], [-58, 24, -64], [-28, 20, -60], [-5, 13, -56], [11, 20, -60], [36, 24, -64], [66, 20, -62]].map(([x, w, y]) => `<path d="M${x} ${y}h${w}l1 27h-${w + 2}Z"/>`).join('')}</g><path fill="#4d8a4a" d="M-88 -36Q-44 -42 0 -30 44 -42 88 -36V-30Q44 -34 0 -23 -44 -34 -88 -30Z"/>
+    <g fill="#eefafc">${[[-78, 26, -30], [-44, 28, -28], [-9, 18, -23], [17, 28, -28], [53, 26, -30]].map(([x, w, y]) => `<path d="M${x} ${y}h${w}l2 24h-${w + 4}Z"/>`).join('')}</g><g stroke="#9fd3de" stroke-width="1.4">${repetir(20, (i) => `<path d="M${-80 + i * 8.3} ${-56 + (i % 3) * 2}v14m1 12v14"/>`)}</g>
+    <path fill="#63b3c2" d="M-88 -5Q0 -14 88 -5V0H-88Z"/><g fill="#fff" opacity=".9">${repetir(13, (i) => `<circle cx="${-80 + i * 13.3}" cy="${-5 - (i % 2) * 3}" r="${7 + (i % 3)}"/>`)}</g>
+    <g fill="none" stroke-width="3" opacity=".75"><path stroke="#f0645a" d="M-46 -6A48 48 0 0 1 50 -6"/><path stroke="#ffd34d" d="M-43 -6A45 45 0 0 1 47 -6"/><path stroke="#5ec27a" d="M-40 -6A42 42 0 0 1 44 -6"/><path stroke="#4a86d8" d="M-37 -6A39 39 0 0 1 41 -6"/></g>
+    <path fill="none" stroke="#7a5236" stroke-width="3" d="M88 -13H50M54 -13v11M66 -13v11M78 -13v11"/><path fill="none" stroke="#7a5236" stroke-width="1.5" d="M88 -21H50v8M60 -21v8M70 -21v8M80 -21v8"/>` },
+  // Os saltos entre ilhotas de pedra, com a ponte pênsil de tábuas por cima.
+  { nome: 'Sete Quedas', larg: 176, alt: 106, canto: [0, 1], arte: `<path fill="#5fb0c0" d="M-88 -58Q0 -70 88 -58V-40H-88Z"/><path fill="#5a3b33" d="M-88 -50L-70 -56 -52 -48 -30 -55 -6 -47 18 -55 42 -48 66 -56 88 -50V0H-88Z"/>
+    <g fill="#fff">${[[-84, 13, 0], [-61, 15, 6], [-36, 13, 2], [-13, 18, 8], [15, 13, 2], [38, 15, 6], [64, 14, 0]].map(([x, w, d]) => `<path d="M${x} ${-50 + d}q${w / 2} -4 ${w} 0l2 ${40 - d}h-${w + 4}Z"/>`).join('')}</g><g stroke="#8fcbd8" stroke-width="1.5">${[-80, -75, -56, -51, -32, -27, -7, -2, 19, 24, 43, 48, 69, 74].map((x) => `<path d="M${x} -40v28"/>`).join('')}</g>
+    <g fill="url(#rocha)"><path d="M-72 0L-68 -34 -62 -38 -58 0ZM-46 0L-44 -30 -38 -35 -34 0ZM-24 0L-21 -36 -15 -32 -12 0ZM6 0L8 -34 13 -37 18 0ZM29 0L31 -30 37 -35 40 0ZM54 0L57 -36 62 -32 66 0Z"/></g><path fill="#4aa3b5" d="M-88 -9Q-40 -14 0 -8 40 -14 88 -9V0H-88Z"/><g fill="#fff" opacity=".9">${repetir(14, (i) => `<circle cx="${-82 + i * 12.6}" cy="${-8 + (i % 2) * 3}" r="${6 + (i % 3)}"/>`)}</g>
+    <g fill="none" stroke="#6b4228"><path stroke-width="3" d="M-82 -66Q0 -44 82 -66"/><path stroke-width="1.5" d="M-82 -78Q0 -56 82 -78${repetir(15, (i) => { const t = -0.93 + i * 0.133; return `M${(82 * t).toFixed(1)} ${(-55 - 11 * t * t).toFixed(1)}v-12`; })}"/><path stroke-width="5" d="M-83 -52V-82M83 -52V-82"/></g>` },
+  // Baixa e muito comprida, com muitos pilares e a subida no meio, o "tobogã".
+  { nome: 'Ponte Ayrton Senna', larg: 176, alt: 106, canto: [1, 1], arte: `<path fill="#4aa3b5" d="M-92 -30Q-40 -36 0 -32 50 -36 92 -30V0H-92Z"/><path fill="#5e9a55" d="M-92 -42Q-80 -50 -66 -42L-58 -31H-92ZM92 -42Q80 -50 68 -42L60 -31H92Z"/><path fill="none" stroke="#fff" stroke-width="1.5" opacity=".6" d="M-70 -14q6 -4 12 0t12 0M-20 -7q6 -4 12 0t12 0M30 -16q6 -4 12 0t12 0M56 -5q6 -4 12 0t12 0"/>
+    <g stroke="#a9a598" stroke-width="4">${repetir(17, (i) => { const x = -84 + i * 10.5, y = -40 - 22 * Math.exp(-((x / 30) ** 2)); return `<path d="M${x} ${y.toFixed(1)}V${-20 + Math.abs(x) / 14}"/>`; })}</g>
+    <path fill="none" stroke="#7f7b70" stroke-width="10" d="M-92 -39H-58C-34 -39 -26 -61 0 -61S34 -39 58 -39H92"/><path fill="none" stroke="#e9e6da" stroke-width="7" d="M-92 -42H-58C-34 -42 -26 -64 0 -64S34 -42 58 -42H92"/><path fill="none" stroke="#d99a1c" stroke-width="1.3" stroke-dasharray="5 4" d="M-92 -42H-58C-34 -42 -26 -64 0 -64S34 -42 58 -42H92"/>
+    <g transform="translate(62 -45)"><path fill="#c2452f" d="M-17 -12H1V0H-17Z"/><path fill="#f1efe6" d="M2 -9H8L11 -4V0H2Z"/><circle cx="-12" cy="0" r="2.5" fill="#22261b"/><circle cx="6" cy="0" r="2.5" fill="#22261b"/></g><g transform="translate(-52 -45)"><path fill="#f5b81f" d="M-9 -4L-5 -9H4L8 -4V0H-9Z"/><circle cx="-5" cy="0" r="2.2" fill="#22261b"/><circle cx="4" cy="0" r="2.2" fill="#22261b"/></g>` },
+  { nome: 'Três Fronteiras', larg: 62, alt: 78, lado: [1, .65], arte: `<ellipse class="chao" cx="3" cy="0" rx="27" ry="6"/><path fill="#d8d3c2" d="M-22 -7H22V1H-22ZM-15 -13H15V-7H-15Z"/><path fill="#1f8a45" d="M-10 -13L-6 -68H6L10 -13Z"/><path fill="#f7cf2e" d="M-8.8 -30L-7.4 -50H7.400L8.8 -30Z"/><path fill="#176d36" d="M-6 -68L0 -78 6 -68Z"/><path fill="#000" opacity=".14" d="M2 -68H6L10 -13H3Z"/>` },
+  { nome: 'Igrejinha de Pedra', larg: 66, alt: 76, lado: [0, .65], arte: `<ellipse class="chao" cx="3" cy="0" rx="32" ry="6"/><path fill="#9b8a76" d="M-28 0V-32L0 -54 28 -32V0Z"/><g fill="#7f6f5e">${[[-24, -8], [-12, -16], [14, -10], [-22, -24], [16, -26], [-8, -38], [20, -16], [4, -44], [-20, -32]].map(([x, y]) => `<path d="M${x} ${y}h8v5h-8Z"/>`).join('')}</g><g fill="#b9a893">${[[-16, -7], [18, -4], [-14, -27], [8, -36], [12, -20]].map(([x, y]) => `<path d="M${x} ${y}h7v4h-7Z"/>`).join('')}</g><path fill="#8a3f2c" d="M-33 -29L0 -57 33 -29 30 -25 0 -50 -30 -25Z"/><path fill="#4a2f20" d="M-7 0V-14A7 7 0 0 1 7 -14V0Z"/><circle cy="-31" r="5" fill="#f5cf6a"/><path stroke="#f3efe2" stroke-width="3" d="M0 -57V-76M-6 -69H6"/>` },
+];
+// Nome do lugar numa plaquinha, sempre do mesmo tamanho para dar para ler.
+const placa = ({ nome, x, y }, L) => { const w = nome.length * 8.3 + 16; return `<g class="placa" transform="translate(${Math.min(Math.max(x, w / 2 + 3), L - w / 2 - 3).toFixed(1)} ${(y + 11).toFixed(1)})"><rect x="${-w / 2}" y="-10" width="${w}" height="20" rx="6"/><text y="5">${nome}</text></g>`; };
+
+// Contorno da margem, com o recorte irregular das pedras.
+function margem({ mx, my, A, B }, dy = 0) {
+  return `${riscar(Array.from({ length: 120 }, (_, i) => {
+    const g = (i / 120) * 2 * Math.PI, r = contorno(g, FORMA_MARGEM), onda = Math.sin(g * 9) * 4 + Math.sin(g * 23) * 2;
+    return [mx + (A + onda) * r * Math.cos(g), my + (B + onda) * r * Math.sin(g) + dy];
+  }))}Z`;
+}
+const PAREDAO = [[1, '#c98f6a'], [0.86, '#96614c'], [0.62, '#7d4e40'], [0.42, '#8b5846'], [0.2, '#613b34']];
+
+// Laje de pedra: um trecho da faixa com os cantos levemente tortos.
+function laje(via, n, r) {
+  const { passo, faixa, em } = via, d0 = n * passo + 2.5, d1 = (n + 1) * passo - 2.5, torto = () => (r() - 0.5) * 5;
+  const lado = (meia, de, ate) => Array.from({ length: 7 }, (_, i) => em(de + ((ate - de) * i) / 6, meia));
+  return `${riscar([...lado(-faixa / 2 + torto(), d0, d1), ...lado(faixa / 2 + torto(), d1, d0)])}Z`;
 }
 
 function queda({ x, topo, fundo }, larga, r) {
@@ -108,49 +118,77 @@ function queda({ x, topo, fundo }, larga, r) {
   return `<g class="salto"><path fill="url(#queda)" d="M${a.toFixed(1)} ${topo.toFixed(1)}q${larga / 2} -9 ${larga} 0l4 ${alto.toFixed(1)}h-${larga + 8}Z"/><path class="fios" d="${fios}"/><g class="espuma">${espuma}</g></g>`;
 }
 
-// Sete patamares na mata do oeste do Paraná, com a base militar no último.
-function cenario(L, H, { trilhas, quedas, leitos }) {
-  const r = sorteador(4177), escala = Math.min(1.1, Math.max(0.62, H / 1000));
-  let gramado = '', capim = '';
+// O rio no meio da mata: cinco cascatas despejam no redemoinho, e em volta ficam os lugares da região.
+function cenario(L, H, via, comQuadro) {
+  const r = sorteador(4177), { mx, my, A, B, cx, cy, meio, espiral } = via;
+  let gramado = '', capim = '', giros = '';
   for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
   for (let i = 0; i < 150; i++) capim += `M${(r() * L).toFixed()} ${(r() * H).toFixed()}l-3 -7m3 7v-9m0 9l3 -7`;
-  const ocupado = [...trilhas.flat().map((p) => [p, 44]), ...leitos.flat().map((p) => [p, 30]),
-    ...quedas.flatMap((q) => [0, 0.5, 1].map((t) => [[q.x, q.topo + (q.fundo - q.topo) * t], 40]))];
-  const postas = [];
-  // Procura lugar livre perto de um ponto (toques militares) ou em qualquer parte (mata).
-  const tentar = (nome, vezes, esc, perto) => {
+  // Correnteza: riscos que acompanham a espiral entre uma volta e outra.
+  for (const fora of [0.5, 0.42, 0.62]) for (let v = -0.02; v < VOLTAS + 0.5;) {
+    const ate = v + 0.02 + r() * 0.07;
+    giros += riscar(Array.from({ length: 9 }, (_, i) => espiral(v + ((ate - v) * i) / 8, via.passada * fora)));
+    v = ate + 0.015 + r() * 0.05;
+  }
+  const quedas = [-0.52, -0.27, 0, 0.27, 0.52].map((f) => {
+    const x = mx + A * f, y = my - B * (1 - Math.abs(f) ** FORMA_MARGEM) ** (1 / FORMA_MARGEM);
+    return { x, topo: y - PAREDE - 3, fundo: y + 9 };
+  });
+  const naAgua = (x, y, folga) => Math.abs((x - mx) / (A + folga)) ** FORMA_MARGEM + Math.abs((y - my) / (B + folga)) ** FORMA_MARGEM < 1;
+  // Marcos nos cantos; os dois pequenos, nas laterais. O tamanho é o maior que cabe fora da água.
+  const marcos = [], postas = [];
+  for (const { nome, arte, larg, alt, canto, lado } of MARCOS) {
+    for (let esc = 1.5; esc > 0.45; esc -= 0.04) {
+      const w = larg * esc, h = alt * esc, x = canto ? (canto[0] ? L - w / 2 - 8 : w / 2 + 8) : lado[0] ? L - w / 2 - 4 : w / 2 + 4;
+      const base = canto ? (canto[1] ? H - 26 : h + 9) : my + B * lado[1];
+      const dentro = x > L / 2 ? x - w / 2 : x + w / 2;
+      if ([base + 20, base - h].some((y) => [0, -PAREDE].some((d) => naAgua(dentro, y - d, 0))) || marcos.some((m) => Math.abs(m.x - x) < (m.w + w) / 2 + 6 && base + 24 > m.y - m.h && base - h < m.y + 24)) continue;
+      marcos.push({ nome, arte, moldura: !!canto, x, y: base, esc, w, h });
+      break;
+    }
+  }
+  // Procura lugar livre na terra, perto de um canto (toques militares) ou em qualquer parte (mata).
+  const tentar = (nome, vezes, esc, canto) => {
     const alto = ALTURAS[nome] * esc, largo = (LARGURAS[nome] ?? 13) * esc;
     for (let i = 0; i < vezes; i++) {
-      const x = perto ? perto[0] * L + (r() * 2 - 1) * 90 : r() * L, y = perto ? perto[1] * H + (r() * 2 - 1) * 80 * escala : r() * (H + 40);
-      if (perto && (x < largo + 6 || x > L - largo - 6 || y < alto + 8 || y > H - 6)) continue; // militares sempre inteiros
-      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 4)) continue;
-      if (ocupado.some(([[a, b], folga]) => Math.hypot(Math.max(0, Math.abs(a - x) - largo), Math.max(0, b - y, y - alto - b)) < folga)) continue;
+      const x = canto ? canto[0] * L + (1 - 2 * canto[0]) * r() * L * 0.45 : r() * L, y = canto ? canto[1] * H + (1 - 2 * canto[1]) * r() * H * 0.45 : r() * (H + 40);
+      if (canto && (x < largo + 5 || x > L - largo - 5 || y < alto + 5 || y > H - 5)) continue; // militares sempre inteiros
+      if ([-largo, 0, largo].some((dx) => naAgua(x + dx, y, 8) || naAgua(x + dx, y + PAREDE, 8) || naAgua(x + dx, y - alto, 0))) continue;
+      if (marcos.some((m) => Math.abs(m.x - x) < m.w / 2 + largo && y > m.y - m.h - 2 && y - alto < m.y + 24)) continue;
+      if (quedas.some((q) => Math.abs(q.x - x) < 34 + largo && y > q.topo - 8 && y - alto < q.fundo)) continue;
+      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 3)) continue;
       postas.push({ nome, x, y, esc, largo });
       return true;
     }
     return false;
   };
-  for (const [nome, ...perto] of [['mastro', .86, .86], ['barraca', .85, .84], ['torre', .84, .33], ['jipe', .85, .32], ['barraca', .15, .66], ['sacos', .15, .7], ['jipe', .15, .62], ['sacos', .17, .22], ['mastro', .75, .09], ['sacos', .52, .3]]) {
-    [1, 0.85, 0.7, 0.56].some((esc) => tentar(nome, 160, esc, perto));
+  for (const [nome, ...canto] of [['mastro', 0, 0], ['torre', 1, 0], ['barraca', 0, 1], ['jipe', 1, 1], ['sacos', 1, 1], ['sacos', 0, 0]]) {
+    [1, 0.8, 0.64, 0.5].some((esc) => tentar(nome, 160, esc, canto));
   }
-  for (let i = 0; i < 90; i++) tentar(MATA[i % MATA.length], 40, 0.6 + r() * 0.34);
-  postas.sort((a, b) => a.y - b.y);
+  for (let i = 0; i < 90; i++) tentar(MATA[i % MATA.length], 40, 0.55 + r() * 0.34);
+  if (!comQuadro) for (const [nome, x, y] of [['mastro', -0.45, -0.05], ['torre', 0.5, 0.1], ['barraca', -0.1, 0.62], ['araucaria', 0.05, -0.12], ['sacos', 0.62, 0.68]]) postas.push({ nome, x: cx + x * meio, y: cy + y * meio, esc: meio / 118 });
+  postas.sort((p, q) => p.y - q.y);
+  const ilha = (dy, folga) => `x="${(cx - meio - folga).toFixed(1)}" y="${(cy - meio * 0.94 - folga + dy).toFixed(1)}" width="${((meio + folga) * 2).toFixed(1)}" height="${((meio * 0.94 + folga) * 2).toFixed(1)}" rx="${(meio * 0.3).toFixed()}"`;
   return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
-    ${trilhas.map((t, i) => patamar(i, t, leitos[i], 46 * escala, r)).join('')}${quedas.map((q) => queda(q, 58, r)).join('')}
-    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}`;
+    <g class="paredao">${PAREDAO.map(([f, cor]) => `<path fill="${cor}" d="${margem(via, -PAREDE * f)}"/>`).join('')}</g>
+    <path class="praia" d="${margem(via, 5)}"/><path class="agua" d="${margem(via)}"/><path class="fundo-rio" d="${margem(via)}"/><clipPath id="recorte-rio"><path d="${margem(via)}"/></clipPath><path class="giros" clip-path="url(#recorte-rio)" d="${giros}"/>
+    ${quedas.map((q) => queda(q, Math.min(62, A * 0.17), r)).join('')}
+    <rect class="ilha-pedra" ${ilha(8, 3)}/><rect class="ilha" ${ilha(0, 3)}/>
+    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}
+    ${marcos.map((m) => `<g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}</g>` : m.arte}</g>${placa(m, L)}`).join('')}`;
 }
 
 export function criarMapa(caixa) {
-  caixa.innerHTML = '<svg class="mapa" role="img" aria-label="Tabuleiro"></svg>';
+  caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="img" aria-label="Tabuleiro"></svg>');
   const svg = caixa.firstChild;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const peoes = new Map(); // id -> { g, p, lat, lon, esc, alvo }
   let via, config, fila = [], quadro = 0, antes = 0, aoParar = null;
 
-  // Entre duas casas o bicho vai em linha reta; na queda, desce por ela.
+  // Entre duas casas o bicho vai em linha reta, aos pulinhos.
   function lugar(p) {
-    const a = via.pontos[Math.floor(p)], b = via.pontos[Math.ceil(p)], t = p % 1;
-    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, pulo: Math.sin(t * Math.PI) * (a.patamar === b.patamar ? 22 : 46) };
+    const [x0, y0] = via.casa(Math.floor(p)), [x1, y1] = via.casa(Math.ceil(p)), t = p % 1;
+    return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t, pulo: Math.sin(t * Math.PI) * 22 };
   }
 
   function pintar() {
@@ -160,15 +198,20 @@ export function criarMapa(caixa) {
     // Espaço muito largo: o cenário alarga em vez de sobrar borda.
     const L = Math.round(Math.max(LARGURA, (ALTURA_MINIMA * width) / height));
     const H = Math.round(Math.min(1400, (L * height) / width));
-    via = tracar(L, H, config.casas);
-    const { raio } = via;
-    const pedras = via.pontos.map(({ x, y }, n) => {
-      const ponta = n === 0 || n === config.casas, r = ponta ? Math.max(raio, 26) : raio;
-      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="lado" r="${r.toFixed(1)}" cy="5"/><circle class="casa ${n === config.casas ? 'ponta base-final' : ponta ? 'ponta' : `f${n % 5}`}" r="${r.toFixed(1)}"/>
-        ${ponta ? `<text class="ponta-texto" y="5">${n ? 'Base' : 'Início'}</text>` : `<text class="numero" y="${(raio * 0.33).toFixed(1)}" font-size="${(raio * 0.92).toFixed(1)}">${n}</text>`}</g>`;
-    }).join('');
+    // Com o quadro de números no centro, a ilha cresce até caber um toque confortável.
+    const escala = width / L, meio = config.quadro ? Math.min(Math.max(172, 138 / escala), L * 0.26, H * 0.24) : Math.min(L, H) * 0.14;
+    via = tracar(L, H, config.casas, meio);
+    for (const [nome, v] of Object.entries({ x: via.cx, y: via.cy, lado: meio * 2 })) caixa.style.setProperty(`--centro-${nome}`, `${(v * escala).toFixed(1)}px`);
+    const r = sorteador(77), letra = Math.min(via.passo * 0.46, via.faixa * 0.42, 30);
+    let sombras = '', lajes = '', marcas = '';
+    for (let n = 0; n <= config.casas; n++) {
+      const ponta = n === 0 || n === config.casas, d = laje(via, n, r), [x, y] = via.casa(n);
+      sombras += d;
+      lajes += `<path class="casa ${n === config.casas ? 'ponta base-final' : ponta ? 'ponta' : n % 10 ? `f${n % 3}` : 'dezena'}" d="${d}"/>`;
+      marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : letra).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
+    }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via)}${via.trilhas.map((t) => `<path class="passagem" d="${riscar(t)}"/>`).join('')}${pedras}<g class="peoes"></g>`;
+    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}<g class="peoes"></g>`;
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
@@ -230,7 +273,8 @@ export function criarMapa(caixa) {
 
   return {
     atualizar(e, movimentos, pronto) {
-      if (e.config.casas !== config?.casas) { config = { casas: e.config.casas }; pintar(); }
+      const comQuadro = !!caixa.querySelector('.quadro') && e.fase !== 'cadastro';
+      if (e.config.casas !== config?.casas || comQuadro !== config.quadro) { config = { casas: e.config.casas, quadro: comQuadro }; pintar(); }
       for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { c.g.remove(); peoes.delete(id); }
       let novos = false;
       for (const j of e.jogadores) {

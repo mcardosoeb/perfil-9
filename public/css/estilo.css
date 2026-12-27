@@ -1,7 +1,7 @@
 /*
   VOZ: direta, de quem explica o jogo na mesa.
   IDEIA: operação em família no Rio Paraná. O jogo é a missão; as surpresas são ordens do dia.
-  IMAGEM: as Sete Quedas de Guaíra descidas em sete patamares, com mata, base militar e os bichos da casa.
+  IMAGEM: as Sete Quedas de Guaíra despejando num redemoinho no entardecer, com mata, acampamento militar e os bichos da casa.
   CORES E FONTE: verde-oliva, areia, água do Paraná e amarelo de sinalização. Saira Stencil nos títulos, Overpass no resto.
   LAYOUT: tablet com a trilha ocupando a tela e a vez ao lado; celular com a carta e os botões no polegar.
 */
@@ -12,8 +12,8 @@
   --oliva: #2c381d; --sol: #f5b81f; --tinta-escura: #1d2512;
   --fundo: #e8ece0; --folha: #fff; --tinta: #1d2512; --fraca: #59634a; --linha: #c4ccb6; --campo: #fff;
   --principal: #4a5d2a; --acerto: #1f7a45; --erro: #b8332a;
-  --grama: #5f8c4a; --clara: #7ba557; --capim: #44703a; --rio: #4fb0c0; --margem: #c98f62; --beira: #e9d9a6; --t0: #b7cc78; --t1: #cfd08a; --t2: #a9c682; --borda: #fbf8ea;
-  --f0: #9dbb57; --f1: #f0cf6b; --f2: #e58a52; --f3: #6cc0cc; --f4: #e3d3a6;
+  --grama: #4d7a4b; --clara: #6b9456; --capim: #3a6340; --rio: #3f9fb0; --fundo-rio: #175a78; --praia: #f0c69a; --ilha: #8fae5e; --borda: #fffaf0;
+  --f0: #f3e3bd; --f1: #b5cf8e; --f2: #a5dbd6; --dezena: #f08a62;
   --pessoa: #b13a3a; --lugar: #1b7480; --coisa: #a4550f; --ano: #63489c; --digital: #2b62a8;
   --titulo: 'Saira Stencil', Overpass, sans-serif; --letra: 1;
   color-scheme: light;
@@ -21,8 +21,8 @@
 [data-tema='noite'] {
   --oliva: #1a2211; --fundo: #11160b; --folha: #212a16; --tinta: #f0f3e6; --fraca: #aab597; --linha: #414d30; --campo: #181f10;
   --principal: #647c39; --acerto: #22854d; --erro: #c23d33;
-  --grama: #2b3d25; --clara: #3b5030; --capim: #4a6238; --rio: #1f5a70; --margem: #5a4433; --beira: #8f8b5e; --t0: #566f3c; --t1: #667443; --t2: #4b6b44; --borda: #d9dcc6;
-  --f0: #86a349; --f1: #dbb954; --f2: #cf7842; --f3: #55a5b3; --f4: #c9b98c;
+  --grama: #24382b; --clara: #31492f; --capim: #45603c; --rio: #1f6076; --fundo-rio: #0c2c42; --praia: #8a6a52; --ilha: #4c6236; --borda: #d9dcc6;
+  --f0: #cdbd97; --f1: #92ac6d; --f2: #7fb3b0; --dezena: #cf7350;
   color-scheme: dark;
 }
 
@@ -53,6 +53,20 @@ h3 { font-size: 1.05rem; }
 .discreto { min-height: 44px; color: var(--fraca); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding: 0 4px; }
 .fila { display: flex; gap: 10px; }
 .pilha { display: grid; gap: 10px; }
+
+/* Quadro da carta, na ilha do centro do tabuleiro */
+.quadro { position: absolute; left: var(--centro-x); top: var(--centro-y); width: var(--centro-lado); height: calc(var(--centro-lado) * .94); transform: translate(-50%, -50%);
+  display: grid; grid-template-rows: auto 1fr; gap: calc(var(--centro-lado) * .025); padding: calc(var(--centro-lado) * .035); border-radius: calc(var(--centro-lado) * .13); background: var(--oliva); box-shadow: inset 0 0 0 3px #6f8246; }
+.tabuleiro[data-fase='cadastro'] .quadro, .quadro:empty { display: none; }
+.quadro .categoria { justify-content: center; padding: 6px 10px 4px; border-radius: calc(var(--centro-lado) * .1) calc(var(--centro-lado) * .1) 8px 8px; }
+.quadro .categoria b { font-size: calc(var(--centro-lado) * .088); }
+.quadro .categoria .icone { width: 1em; height: 1em; }
+.quadro .numeros { gap: calc(var(--centro-lado) * .018); }
+.quadro .numeros button { min-height: 0; border-radius: 9px; font-size: calc(var(--centro-lado) * .072); padding: 0; }
+.quadro .numeros button:disabled:not([data-aberta]) { opacity: .62; }
+.quadro .numeros [data-aberta] { color: #b9c59f; box-shadow: inset 0 0 0 2px #56663a; opacity: 1; text-decoration: line-through; text-decoration-thickness: 2px; }
+.quadro .numeros .atual { background: #fff; color: var(--tinta-escura); text-decoration: none; box-shadow: 0 0 0 3px var(--sol); }
+@media (orientation: portrait) { .tabuleiro:not([data-fase='cadastro']) .placar { grid-template-columns: 1fr 1fr; } }
 
 /* Início */
 .inicio { min-height: 100%; display: grid; grid-template-rows: minmax(210px, 36vh) auto; background: var(--oliva); color: #fff; }
@@ -104,12 +118,12 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .ligacao.ruim { background: #fff !important; color: #b3261e !important; }
 
 /* Tabuleiro */
-.tabuleiro { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(320px, 34vw, 440px); }
+.tabuleiro { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(280px, 28vw, 400px); }
 .tabuleiro .barra { grid-column: 1 / -1; }
 .trilha { position: relative; min-height: 0; overflow: hidden; background: var(--grama); }
 .painel { overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; background: var(--fundo); }
 @media (orientation: portrait) {
-  .tabuleiro { grid-template: auto minmax(0, 46fr) minmax(0, 54fr) / minmax(0, 1fr); }
+  .tabuleiro { grid-template: auto minmax(0, 62fr) minmax(0, 38fr) / minmax(0, 1fr); }
   .painel { padding: 14px max(14px, calc(50vw - 330px)); }
 }
 .tabuleiro[data-fase='cadastro'] { grid-template-columns: minmax(0, 1fr) clamp(380px, 46vw, 560px); }
@@ -191,7 +205,9 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .vitoria .miniatura { width: 96px; height: 130px; float: right; margin: -10px -6px -10px 0; }
 .podio { counter-reset: p; }
 .podio li::before { counter-increment: p; content: counter(p) 'º'; font-weight: 900; width: 1.6em; }
-.podio span { color: var(--fraca); font-size: .95rem; }
+.podio li { flex-wrap: wrap; row-gap: 0; }
+.podio b { min-width: 5em; }
+.podio span { color: var(--fraca); font-size: .95rem; flex-basis: 100%; padding-left: 5em; margin-top: -8px; }
 
 /* Mapa */
 .mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -202,23 +218,24 @@ stop.clara:last-child { stop-opacity: 0; }
 .fios { fill: none; stroke-linecap: round; stroke: #5fb4c4; stroke-width: 1.8; opacity: .55; }
 .espuma { fill: #fff; opacity: .9; }
 .chao { fill: #0a2a1c38; }
-[data-tema='noite'] :is(.peca, .salto, .paredao) { filter: brightness(.68) saturate(.85); }
-.patamar { stroke-linejoin: round; stroke-linecap: round; }
-.patamar .sombra { fill: #0a2a1c40; stroke: #0a2a1c40; }
-.patamar .beira { fill: var(--beira); stroke: var(--beira); }
-.t0 { fill: var(--t0); stroke: var(--t0); } .t1 { fill: var(--t1); stroke: var(--t1); } .t2 { fill: var(--t2); stroke: var(--t2); }
-.leito-margem, .leito, .correnteza, .passagem { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.leito-margem { stroke: var(--margem); stroke-width: 62; }
-.leito { stroke: var(--rio); stroke-width: 50; }
-.correnteza { stroke: #fff; stroke-width: 2; opacity: .55; }
-.passagem { stroke: var(--borda); stroke-width: 9; stroke-dasharray: 1 15; }
-.lado { fill: #1d25128c; }
-.casa { stroke: var(--borda); stroke-width: 4; }
-.casa.f0 { fill: var(--f0); } .casa.f1 { fill: var(--f1); } .casa.f2 { fill: var(--f2); } .casa.f3 { fill: var(--f3); } .casa.f4 { fill: var(--f4); }
+[data-tema='noite'] :is(.peca, .salto, .paredao, .ilha-pedra) { filter: brightness(.68) saturate(.85); }
+.praia { fill: var(--praia); }
+.agua { fill: var(--rio); }
+.fundo-rio { fill: url(#fundo-rio); }
+.giros { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: .4; }
+.cartao { fill: var(--borda); }
+.placa rect { fill: var(--oliva); }
+.placa text { fill: #fff; font: 700 14.5px Overpass, sans-serif; text-anchor: middle; }
+.ilha { fill: var(--ilha); }
+.ilha-pedra { fill: #6d4436; }
+.sombra-lajes { fill: #0b2c3a80; transform: translateY(6px); }
+.casa { stroke: var(--borda); stroke-width: 3; stroke-linejoin: round; }
+.casa.f0 { fill: var(--f0); } .casa.f1 { fill: var(--f1); } .casa.f2 { fill: var(--f2); }
+.casa.dezena { fill: var(--dezena); }
 .casa.ponta { fill: var(--oliva); }
-.casa.base-final { stroke: var(--sol); stroke-width: 6; }
+.casa.base-final { stroke: var(--sol); stroke-width: 5; }
 .numero, .ponta-texto { font-family: var(--titulo); text-anchor: middle; fill: #1d2512; }
-.ponta-texto { fill: #fff; font-size: 14px; }
+.ponta-texto { fill: #fff; }
 .peao.da-vez .base { stroke: #fff; stroke-width: 3; paint-order: stroke; }
 
 /* Cartas */

@@ -10,8 +10,8 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       ${logo('pequeno')}<span class="codigo">Mesa <b>${mesa}</b></span><span class="ligacao"></span>
       <button class="redondo" data-t="som" aria-label="Som"></button><button class="redondo" data-t="tema" aria-label="Dia ou noite">${ICONES.tema}</button>
       <button class="redondo" data-t="cheia" aria-label="Tela cheia">${ICONES.cheia}</button><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
-    <div class="trilha"></div><aside class="painel"></aside></div>`;
-  const raiz = app.firstChild, painel = raiz.querySelector('.painel'), ligacao = raiz.querySelector('.ligacao');
+    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><aside class="painel"></aside></div>`;
+  const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao');
   const mapa = criarMapa(raiz.querySelector('.trilha'));
   quandoAcabarTempo(() => tocar('tempo'));
   let e = null, anterior = null, caiu = false, andando = false;
@@ -58,9 +58,10 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     }).join('')}</ul>`;
   }
 
+  // Fica no centro do tabuleiro: a categoria da carta e os 20 números.
   function numeros() {
     const livre = e.fase === 'pistas' && !e.naVez.length;
-    return `<div class="numeros">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+    return `<div class="categoria ${e.categoria}"><b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b></div><div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
       const aberta = e.abertas.includes(n);
       return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
     }).join('')}</div>`;
@@ -68,16 +69,14 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
 
   function rodada() {
     const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
-    const placa = `<div class="categoria ${e.categoria}"><small>A carta é</small><b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b></div>`;
     if (e.fase === 'passar') {
-      return `${placa}<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
+      return `<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
         ${e.conectados.cartas ? '' : `<div class="lembrete"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><p>Nenhum celular conectado. Leia o QR code ou abra Cartas e digite <b>${mesa}</b>.</p></div>`}`;
     }
     const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
-    if (e.surpresa) return `${placa}${surpresa(e)}`;
+    if (e.surpresa) return surpresa(e);
     const lidas = e.config.mostrarPistas && e.pistasLidas.length ? `<ol class="lidas">${[...e.pistasLidas].reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
-    return `${placa}<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}
-      ${numeros()}${lidas}`;
+    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${lidas}`;
   }
 
   function fimDaRodada() {
@@ -95,6 +94,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
   function pintar() {
     raiz.dataset.fase = e.fase;
     pintarLigacao();
+    desenhar(quadro, e.fase === 'cadastro' ? '' : numeros());
     if (e.fase === 'cadastro') {
       desenhar(painel, `<section class="parear"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><div><h2>Conecte o celular</h2>
         <p>Aponte a câmera para o QR code, ou abra Cartas e digite:</p><b class="codigo-grande">${mesa}</b></div></section>${cadastro(e)}`);
