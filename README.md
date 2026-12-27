@@ -35,4 +35,4 @@ Use uma réplica só: as mesas ficam na memória do servidor.
 
 ## Cartas
 
-Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta` e 16 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `pessoa`, `lugar`, `coisa`, `ano` e `digital`. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.
+Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta | nível` e 16 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `pessoa`, `lugar`, `coisa`, `ano` e `digital`. Níveis: `fácil`, `médio` e `difícil`, conforme a resposta seja mais ou menos conhecida. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.

@@ -1,4 +1,4 @@
-# pessoa | Santos Dumont
+# pessoa | Santos Dumont | fácil
 Nasceu em Minas Gerais, numa família dona de cafezais
 Usava chapéu de aba caída, quase uma marca registrada
 Mandou construir em Petrópolis uma casa com escada de degraus recortados
@@ -16,7 +16,7 @@ Aprendeu mecânica com as máquinas da fazenda do pai
 Era baixinho e muito elegante
 Estacionava seu dirigível perto de casa, em Paris
 
-# pessoa | Cleópatra
+# pessoa | Cleópatra | médio
 Viveu antes de Cristo
 Falava vários idiomas
 Sua família tinha origem macedônia
@@ -34,7 +34,7 @@ Uma lenda conta que se escondeu num tapete
 É lembrada pelos banhos de leite
 Shakespeare escreveu uma peça sobre um de seus amores
 
-# pessoa | Albert Einstein
+# pessoa | Albert Einstein | fácil
 Nasceu na cidade alemã de Ulm
 Tocava violino
 Trabalhou num escritório de patentes
@@ -52,7 +52,7 @@ Observações de um eclipse em Sobral, no Ceará, ajudaram a confirmar sua ideia
 Demorou a começar a falar, segundo a família
 Deu aulas em Princeton
 
-# pessoa | Pelé
+# pessoa | Pelé | fácil
 Nasceu na cidade mineira de Três Corações
 Ganhou o nome de batismo em homenagem a um inventor
 Foi ministro no governo federal
@@ -70,7 +70,7 @@ Seu pai também jogava
 Marcou mais de mil vezes na carreira
 Vestiu a camisa do Cosmos
 
-# pessoa | Frida Kahlo
+# pessoa | Frida Kahlo | difícil
 Teve poliomielite na infância
 Sofreu um grave acidente de ônibus aos 18 anos
 Usava vestidos tradicionais de seu povo
@@ -88,7 +88,7 @@ Sua mãe mandou instalar um espelho sobre a cama
 Salma Hayek a interpretou no cinema
 Seu rosto aparece em bolsas e camisetas
 
-# pessoa | Leonardo da Vinci
+# pessoa | Leonardo da Vinci | médio
 Escrevia da direita para a esquerda
 Projetou máquinas de voar séculos antes do avião
 Estudou o corpo humano dissecando cadáveres
@@ -106,7 +106,7 @@ Trabalhou para o duque de Milão
 Foi contemporâneo e rival de Michelangelo
 Costuma ser citado como o maior gênio universal
 
-# pessoa | Marie Curie
+# pessoa | Marie Curie | difícil
 Nasceu em Varsóvia
 Estudou escondido, porque a universidade não aceitava mulheres
 Dirigiu carros com aparelhos de raio X na Primeira Guerra
@@ -124,7 +124,7 @@ Foi a primeira mulher a ganhar um Nobel
 Está enterrada no Panteão de Paris
 Morreu por causa do material que estudava
 
-# pessoa | Ayrton Senna
+# pessoa | Ayrton Senna | fácil
 Começou aos quatro anos num carrinho feito pelo pai
 Tinha um apelido de família: Beco
 Era conhecido pelo talento debaixo de chuva
@@ -142,7 +142,7 @@ Estreou na categoria principal pela Toleman
 Ergueu a bandeira do Brasil na volta da vitória
 Usou o número 12 numa Lotus preta
 
-# pessoa | Machado de Assis
+# pessoa | Machado de Assis | médio
 Nasceu no Morro do Livramento
 Foi aprendiz de tipógrafo
 Era neto de pessoas que foram escravizadas
@@ -160,7 +160,7 @@ Trabalhou como funcionário público
 Aprendeu francês ainda jovem
 Escreveu a história de um filósofo que deixou a herança para um amigo cuidar do cachorro
 
-# pessoa | Tarsila do Amaral
+# pessoa | Tarsila do Amaral | difícil
 Nasceu em Capivari, no interior paulista
 Cresceu em fazendas de café
 Estudou em Paris
@@ -178,7 +178,7 @@ Foi aluna de Fernand Léger
 Viajou por Minas com amigos modernistas
 Usava cores que lhe diziam ser de mau gosto
 
-# pessoa | Mozart
+# pessoa | Mozart | difícil
 Tinha uma irmã talentosa, chamada Nannerl
 Viajou pela Europa em turnê ainda criança
 Um de seus nomes era Wolfgang
@@ -196,7 +196,7 @@ Seu pai, Leopold, também era músico
 Morou em Viena nos últimos anos
 Fez uma ópera sobre as bodas de Fígaro
 
-# pessoa | Charles Darwin
+# pessoa | Charles Darwin | difícil
 Começou o curso de medicina e desistiu
 Colecionava besouros
 Casou-se com uma prima
@@ -214,7 +214,7 @@ Nasceu no mesmo dia que Abraham Lincoln
 Estudou minhocas durante décadas
 Já apareceu numa nota de dez libras
 
-# pessoa | Nelson Mandela
+# pessoa | Nelson Mandela | médio
 Formou-se em direito
 Praticou boxe na juventude
 Era chamado carinhosamente de Madiba
@@ -232,7 +232,7 @@ Morreu aos 95 anos
 Seu aniversário virou dia internacional
 Morgan Freeman o interpretou no cinema
 
-# pessoa | Carmen Miranda
+# pessoa | Carmen Miranda | médio
 Nasceu em Portugal
 Trabalhou numa loja de chapéus
 Tinha pouco mais de um metro e meio de altura
@@ -250,7 +250,7 @@ Seu nome de batismo era Maria do Carmo
 Tem uma estrela na Calçada da Fama
 Morreu na Califórnia, em 1955
 
-# pessoa | Dom Pedro II
+# pessoa | Dom Pedro II | médio
 Ficou sem a mãe com apenas um ano de idade
 Estudava línguas como hebraico e árabe
 Era apaixonado por fotografia
@@ -268,7 +268,7 @@ Fazia questão de fiscalizar escolas
 Tinha olhos azuis
 Está sepultado na catedral de Petrópolis
 
-# lugar | Egito
+# lugar | Egito | fácil
 Fica quase todo na África, com um pedaço na Ásia
 Sua capital é uma das maiores cidades do continente
 Mais de 90% do território é seco
@@ -286,7 +286,7 @@ Faz fronteira com a Líbia e o Sudão
 Banha-se no Mediterrâneo e no Mar Vermelho
 Gatos eram sagrados ali
 
-# lugar | Paris
+# lugar | Paris | fácil
 Já se chamou Lutécia
 Tem catacumbas abertas à visitação
 Seu lema fala de um barco que balança, mas não afunda
@@ -304,7 +304,7 @@ Fica a cerca de duas horas de trem de Londres
 Pertence ao país do croissant
 Disneyland tem um parque perto dela
 
-# lugar | Fernando de Noronha
+# lugar | Fernando de Noronha | médio
 Já serviu de presídio
 Tem origem vulcânica
 Cobra uma taxa por dia de permanência
@@ -322,7 +322,7 @@ Américo Vespúcio teria passado por lá
 Tem um buraco chamado do Galeão
 Fica a mais de 300 km do continente
 
-# lugar | Japão
+# lugar | Japão | fácil
 É formado por milhares de ilhas
 Recebe mais de mil terremotos por ano
 Tem uma máquina de venda em quase toda esquina
@@ -340,7 +340,7 @@ Seus trens pedem desculpas por atrasos mínimos
 Lá se come fazendo barulho com o macarrão
 Seu esporte tradicional tem lutadores enormes
 
-# lugar | Brasília
+# lugar | Brasília | fácil
 Um santo italiano teria sonhado com ela
 Foi erguida em menos de quatro anos
 Tem um lago artificial
@@ -358,7 +358,7 @@ Sua catedral parece uma coroa
 Nela ficam os três poderes
 É conhecida pelo céu e pelo clima seco
 
-# lugar | Manaus
+# lugar | Manaus | médio
 Fica perto do encontro de dois rios de cores diferentes
 Já teve bondes elétricos antes de muitas capitais
 Seu nome vem de um povo indígena
@@ -376,7 +376,7 @@ Tem um mercado inspirado no de Paris
 Faz muito calor o ano inteiro
 Serve tambaqui assado
 
-# lugar | Veneza
+# lugar | Veneza | médio
 Já foi uma república independente e poderosa
 Marco Polo nasceu ali, segundo a tradição
 Passou a cobrar entrada de visitantes de um dia
@@ -394,7 +394,7 @@ Sua praça principal vive cheia de pombos
 Fica numa lagoa
 Shakespeare criou um mercador dali
 
-# lugar | Salvador
+# lugar | Salvador | fácil
 Foi fundada por Tomé de Sousa
 Tem um elevador que liga duas partes da cidade
 Fica à beira de uma grande baía
@@ -412,7 +412,7 @@ Jorge Amado morou lá
 Seu mercado mais famoso já foi alfândega
 Tem um bairro chamado Rio Vermelho
 
-# lugar | Machu Picchu
+# lugar | Machu Picchu | difícil
 Fica a mais de 2.400 metros de altitude
 Suas pedras se encaixam sem argamassa
 Lhamas passeiam entre as construções
@@ -430,7 +430,7 @@ A neblina costuma escondê-lo de manhã
 Pode ser alcançado por uma trilha de quatro dias
 Foi escolhido uma das novas maravilhas do mundo
 
-# lugar | Islândia
+# lugar | Islândia | difícil
 Não tem exército
 Quase não tem mosquitos
 As pessoas usam o nome do pai ou da mãe como sobrenome
@@ -448,7 +448,7 @@ Tem praia de areia preta
 Tem um dos parlamentos mais antigos do mundo
 É bom lugar para ver aurora boreal
 
-# lugar | Cataratas do Iguaçu
+# lugar | Cataratas do Iguaçu | fácil
 Seu nome vem do tupi-guarani e fala de água grande
 Uma lenda conta de um casal que fugia de canoa
 Quatis pedem comida aos visitantes
@@ -466,25 +466,7 @@ Andorinhões fazem ninho atrás da água
 Passarelas levam até bem perto
 Ficam perto de uma grande usina hidrelétrica
 
-# lugar | Nova York
-Já teve no nome uma cidade holandesa
-Tem apelido de fruta
-É formada por cinco grandes distritos
-Seu metrô funciona 24 horas
-Abriga a sede da ONU
-Táxis amarelos são sua marca
-Tem um parque enorme no meio dos prédios
-Uma maratona de novembro cruza a cidade
-Uma bola desce na virada do ano
-É endereço da Broadway
-King Kong subiu num prédio dali
-Tem a Estátua da Liberdade
-É conhecida como a cidade que nunca dorme
-Tem uma ponte famosa que leva ao Brooklyn
-Wall Street fica ali
-Muitos super-heróis moram nela
-
-# lugar | Austrália
+# lugar | Austrália | médio
 Sua capital não é a cidade mais famosa
 Recebeu prisioneiros ingleses no século 18
 Tem o maior recife de corais do mundo
@@ -502,7 +484,7 @@ Usa moeda chamada dólar, mas não a americana
 O surfe é paixão nacional
 Já recebeu os Jogos Olímpicos em Sydney
 
-# lugar | Ouro Preto
+# lugar | Ouro Preto | médio
 Já se chamou Vila Rica
 Tem uma escola de minas desde o século 19
 Suas repúblicas de estudantes têm nomes engraçados
@@ -520,7 +502,7 @@ Marília de Dirceu foi inspirada numa moradora
 Seu carnaval é cheio de estudantes
 Faz frio e tem neblina no inverno
 
-# lugar | Antártida
+# lugar | Antártida | médio
 Não tem capital nem governo próprio
 Um tratado diz que ela serve à paz e à ciência
 É considerada o maior deserto do mundo

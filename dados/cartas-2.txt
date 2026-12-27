@@ -1,4 +1,4 @@
-# coisa | Guarda-chuva
+# coisa | Guarda-chuva | fácil
 Na China antiga, era coisa de gente importante
 Muita gente acha que dá azar abrir em casa
 Tem varetas
@@ -16,7 +16,7 @@ Molha o chão de quem chega
 Costuma ser preto, mas pode ter estampa
 Camelôs aparecem com ele na hora certa
 
-# coisa | Espelho
+# coisa | Espelho | fácil
 Na Antiguidade, era feito de metal polido
 Tem versão que engorda ou emagrece
 Quebrar um dá sete anos de azar, dizem
@@ -34,7 +34,7 @@ O dentista usa um pequenininho
 Deixa a sala parecendo maior
 Embaça depois do banho
 
-# coisa | Bússola
+# coisa | Bússola | difícil
 Foi usada primeiro na China
 Um ímã por perto atrapalha
 Cabe na palma da mão
@@ -52,7 +52,7 @@ Pode vir na tampa de um cantil
 Tem mostrador redondo, mas não marca hora
 Costuma acompanhar um mapa
 
-# coisa | Violão
+# coisa | Violão | fácil
 Tem parentes chamados viola e cavaquinho
 Sua barriga é oca
 Precisa de ajuste antes de usar
@@ -70,7 +70,7 @@ Serenata pede um
 Pode ser clássico ou de doze
 Encosta no peito de quem usa
 
-# coisa | Geladeira
+# coisa | Geladeira | fácil
 Antes dela, usava-se muito sal
 Costuma receber ímãs e bilhetes
 Fica ligada o ano inteiro
@@ -88,7 +88,7 @@ Pode ter dispenser de água
 Virou alvo de adesivos e fotos da família
 Tem um compartimento que vira iglu
 
-# coisa | Relógio de pulso
+# coisa | Relógio de pulso | médio
 Pode ser suíço
 Na Primeira Guerra, ajudou soldados nas trincheiras
 Alguns funcionam com o movimento do braço
@@ -106,7 +106,7 @@ Alguns aguentam mergulho
 Dizem que o do atrasado está sempre errado
 Tem vidro, mas não tem janela
 
-# coisa | Bicicleta
+# coisa | Bicicleta | fácil
 Um modelo antigo tinha a roda da frente gigante
 Na Holanda, há mais dela do que gente
 Tem quadro, mas ninguém pendura na parede
@@ -124,7 +124,7 @@ Tem selim
 Uma famosa voou diante da lua no cinema
 Precisa de cadeado na rua
 
-# coisa | Óculos
+# coisa | Óculos | fácil
 Surgiram na Itália por volta do século 13
 Benjamin Franklin costuma ser ligado a uma versão dupla
 Embaçam com máscara ou café quente
@@ -142,7 +142,7 @@ Existem versões de leitura vendidas em farmácia
 Têm hastes e armação
 Escurecem na praia
 
-# coisa | Tesoura
+# coisa | Tesoura | fácil
 Existe há mais de três mil anos
 Tem versão para canhotos
 Na escola, vem sem ponta
@@ -160,7 +160,7 @@ Um personagem do cinema tinha várias no lugar das mãos
 Existe uma só para aparar unhas
 Mora no estojo ou na caixa de costura
 
-# coisa | Rede de dormir
+# coisa | Rede de dormir | médio
 Pero Vaz de Caminha descreveu uma em sua carta
 É herança dos povos indígenas
 Viaja pendurada nos barcos da Amazônia
@@ -178,7 +178,7 @@ Bebês dormem fácil nela
 É tecida em teares no Ceará
 Casal precisa de uma maior
 
-# coisa | Escada
+# coisa | Escada | fácil
 Tem corrimão, às vezes
 Pode ser de incêndio
 Uma famosa em Roma leva à Praça de Espanha
@@ -196,7 +196,7 @@ Romeu precisou de uma
 Costuma ter treze ou mais partes por andar
 Rapunzel usou o cabelo no lugar dela
 
-# coisa | Travesseiro
+# coisa | Travesseiro | fácil
 No Egito antigo, podia ser de pedra
 Tem gente que viaja com o seu
 Pode ser de penas ou de espuma
@@ -214,7 +214,7 @@ Hotéis oferecem um cardápio dele
 Pode causar alergia por causa dos ácaros
 Tem versão para corpo inteiro
 
-# coisa | Chave
+# coisa | Chave | fácil
 Pode ser de fenda, mas essa não abre porta
 Na música, tem outro nome: clave
 Costuma andar em grupo
@@ -232,7 +232,7 @@ Pode ficar embaixo do tapete
 Tem versão chamada mestra
 Existe uma palavra dessas em todo texto
 
-# coisa | Vela
+# coisa | Vela | fácil
 Já foi feita de gordura animal
 Alguns relógios antigos se baseavam nela
 Pode ter perfume
@@ -250,7 +250,7 @@ Barcos usam uma de outro tipo
 Pinga quando está em uso
 Castiçal é a casa dela
 
-# coisa | Lápis
+# coisa | Lápis | médio
 Não tem chumbo, apesar da fama
 Escreve de cabeça para baixo e até no espaço
 Pode ser 2B ou HB
@@ -268,7 +268,7 @@ Pode ser mordido em dia de prova
 O que ele faz dá para desfazer
 Já foi amarelo na maioria das escolas
 
-# coisa | Polvo
+# coisa | Polvo | médio
 Seu sangue é azul
 Tem três corações
 Consegue abrir potes
@@ -286,7 +286,7 @@ Inspirou lendas de monstros gigantes
 É considerado muito inteligente
 Costuma morar em tocas entre pedras
 
-# coisa | Girassol
+# coisa | Girassol | fácil
 Veio das Américas
 Sua cabeça reúne centenas de florezinhas
 Suas sementes formam espirais matemáticas
@@ -304,7 +304,7 @@ Enfeita festas de criança e formaturas
 Precisa de muita luz
 Plantações inteiras viram ponto de fotos
 
-# coisa | Vulcão
+# coisa | Vulcão | médio
 Seu nome vem de um deus romano do fogo
 Pode ficar séculos dormindo
 A maior parte deles está no fundo do mar
@@ -322,7 +322,7 @@ Solta cinzas e gases
 Sirenes avisam moradores vizinhos
 Júlio Verne usou um como entrada para o centro da Terra
 
-# coisa | Arco-íris
+# coisa | Arco-íris | fácil
 Visto do avião, pode ser um círculo completo
 Às vezes aparece em dobro, com a ordem trocada
 Ninguém consegue chegar perto dele
@@ -340,7 +340,7 @@ Aparece em desenho de criança junto com nuvens
 Judy Garland cantou sobre ele
 Forma uma curva
 
-# coisa | Lua
+# coisa | Lua | fácil
 Afasta-se de nós quase quatro centímetros por ano
 Tem mares sem água
 Sempre nos mostra a mesma face
@@ -358,7 +358,7 @@ Influencia os pescadores
 Tem crateras
 Astronautas trouxeram pedras dela
 
-# coisa | Morcego
+# coisa | Morcego | médio
 Existem mais de mil espécies
 Muitos ajudam a plantar florestas espalhando sementes
 Vive em cavernas, mas também em forros de casas
@@ -376,7 +376,7 @@ Faz muita gente gritar em casa
 Vive em colônias
 Come insetos, frutas ou néctar
 
-# coisa | Camaleão
+# coisa | Camaleão | difícil
 Metade das espécies vive em Madagascar
 Seus pés parecem pinças
 Anda balançando, bem devagar
@@ -394,7 +394,7 @@ Tem olhos salientes
 Alguns têm chifres
 É vendido como bicho exótico
 
-# coisa | Cacto
+# coisa | Cacto | difícil
 Alguns vivem mais de cem anos
 Quase todas as espécies são das Américas
 Vai bem em apartamento de gente esquecida
@@ -412,7 +412,7 @@ Pode ser redondinho ou bem alto
 Precisa de pouca água
 Tem espinhos
 
-# coisa | Abelha
+# coisa | Abelha | fácil
 Tem cinco olhos
 Conta às colegas onde há comida dançando
 Vive em sociedade organizada
@@ -430,7 +430,7 @@ Uma famosa dos desenhos se chamava Maya
 Criá-las é uma profissão
 Usa listras amarelas e pretas
 
-# coisa | Tatu
+# coisa | Tatu | médio
 Um deles costuma ter quatro filhotes idênticos
 Nada e até caminha no fundo de riachos
 Dorme mais de dez horas por dia
@@ -448,7 +448,7 @@ Enxerga mal
 Vive nas Américas
 Seu casco protege as costas
 
-# coisa | Pinguim
+# coisa | Pinguim | médio
 Bebe água salgada sem problema
 Alguns presenteiam a parceira com pedrinhas
 Uma espécie vive perto da linha do Equador
@@ -466,7 +466,7 @@ Tem versão imperador
 O macho e a fêmea se revezam nos filhotes
 É preto e branco
 
-# coisa | Raio
+# coisa | Raio | difícil
 O Brasil é campeão mundial em quantidade
 Pode ser mais quente que a superfície do Sol
 Dura menos de um segundo
@@ -484,7 +484,7 @@ Pode queimar aparelhos ligados na tomada
 Corta o céu em zigue-zague
 Thor manda nele
 
-# coisa | Vitória-régia
+# coisa | Vitória-régia | difícil
 Ganhou nome em homenagem a uma rainha inglesa
 Tem espinhos por baixo
 Sua flor muda de branca para rosa
@@ -502,7 +502,7 @@ Só dura uns dois dias sua flor
 Tem folha redonda
 É fotografada em passeios de barco
 
-# coisa | Baleia-azul
+# coisa | Baleia-azul | difícil
 Seu coração pesa mais de cem quilos
 Come toneladas de bichinhos por dia
 Não tem dentes
@@ -520,7 +520,7 @@ Sopra um jato de até nove metros
 É mamífero
 Um filhote nasce com uns sete metros
 
-# coisa | Ipê
+# coisa | Ipê | difícil
 Sua madeira é dura e muito procurada
 Seu nome vem do tupi e fala de casca
 Perde as folhas antes do espetáculo
@@ -538,7 +538,7 @@ Muita gente para o carro para fotografar
 É comum no cerrado e na mata
 Está em muitas praças
 
-# coisa | Café
+# coisa | Café | fácil
 Uma lenda fala de cabras agitadas na Etiópia
 Chegou ao Brasil no século 18
 Já estampou o brasão do Império
@@ -556,7 +556,7 @@ Já deu nome a um ciclo da economia
 Fica amargo quando requentado
 Seu cheiro acorda a casa
 
-# coisa | Chocolate
+# coisa | Chocolate | fácil
 Seu ingrediente já serviu de moeda
 Os astecas tomavam amargo
 É perigoso para cachorros
@@ -574,7 +574,7 @@ A fábrica mais famosa dele fica num livro infantil
 Vira bebida quente no inverno
 Tem versão ao leite e meio amarga
 
-# coisa | Feijoada
+# coisa | Feijoada | fácil
 Tem parentes em Portugal e na França
 Costuma ter dia certo no cardápio
 Precisa ser planejada na véspera
@@ -592,7 +592,7 @@ Rende para muita gente
 Demora horas no fogo
 Costuma vir com torresmo
 
-# coisa | Pizza
+# coisa | Pizza | fácil
 Uma versão teria homenageado uma rainha italiana
 Nápoles se orgulha dela
 São Paulo é uma das cidades que mais consomem
@@ -610,7 +610,7 @@ Domingo à noite é seu horário nobre
 Tem versão metade e metade
 As tartarugas ninja adoram
 
-# coisa | Mandioca
+# coisa | Mandioca | médio
 Uma lenda conta que nasceu do túmulo de uma menina
 Era base da alimentação indígena
 Uma variedade crua é venenosa
@@ -628,7 +628,7 @@ Cresce debaixo da terra
 Pode ser cozida com manteiga
 Serve de base para o pirão
 
-# coisa | Pão de queijo
+# coisa | Pão de queijo | fácil
 Surgiu em fazendas, provavelmente no século 18
 Não leva fermento
 Quem não come trigo pode comer
@@ -646,7 +646,7 @@ Pode ser recheado
 A receita da avó é sempre melhor
 Some rápido da mesa do lanche
 
-# coisa | Açaí
+# coisa | Açaí | médio
 Vem de uma palmeira
 Dela também se tira palmito
 Quem colhe sobe no tronco com uma peçonha nos pés
@@ -664,7 +664,7 @@ Cresce em cachos
 Fica escuro quando maduro
 É muito vendido congelado
 
-# coisa | Sushi
+# coisa | Sushi | médio
 Nasceu como jeito de conservar peixe
 Quem prepara estuda anos
 Pode ser comido com a mão, sem falta de educação
@@ -682,7 +682,7 @@ Muita gente come em rodízio
 O salmão é um dos mais pedidos
 Custa caro nos melhores restaurantes
 
-# coisa | Brigadeiro
+# coisa | Brigadeiro | fácil
 Tem nome de patente militar
 Ficou popular numa campanha para presidente em 1945
 No Sul, já foi chamado de negrinho
@@ -700,7 +700,7 @@ Pode queimar no fundo
 É enrolado em bolinhas
 Criança rouba um antes da hora
 
-# coisa | Pipoca
+# coisa | Pipoca | fácil
 Arqueólogos acharam restos com milhares de anos no Peru
 Precisa de um tipo certo de grão
 A água de dentro faz a mágica
@@ -718,7 +718,7 @@ Fica pronta com muito barulho
 Usa óleo ou só ar quente
 É feita de milho
 
-# coisa | Caju
+# coisa | Caju | médio
 Os indígenas contavam os anos por ele
 O maior pé do mundo fica perto de Natal
 Foi levado pelos portugueses à Índia
@@ -736,7 +736,7 @@ Tem uma parte que fica pendurada para fora
 Pode virar doce em calda
 O nome lembra o fim de uma capital do Nordeste
 
-# coisa | Banana
+# coisa | Banana | fácil
 Nasce de uma planta que não é árvore
 As que comemos quase não têm semente
 Andy Warhol pintou uma
@@ -754,7 +754,7 @@ Escurece na geladeira
 Vai na vitamina
 Vira doce, bala e torta
 
-# coisa | Sal
+# coisa | Sal | médio
 A palavra salário tem ligação com ele
 Gandhi marchou por causa dele
 O Rio Grande do Norte é o maior produtor do Brasil
@@ -772,7 +772,7 @@ Todo saleiro guarda um pouco
 É feito de sódio e cloro
 Vai na borda do copo de alguns drinques
 
-# coisa | Abacaxi
+# coisa | Abacaxi | fácil
 Já foi símbolo de luxo na Europa
 Tem uma enzima que amacia carne
 Demora mais de um ano para dar fruto
@@ -790,7 +790,7 @@ Vira pizza polêmica
 Deixa o suco bem azedinho
 É comum na Paraíba
 
-# coisa | Acarajé
+# coisa | Acarajé | médio
 Seu nome tem origem iorubá
 Quem vende tem ofício reconhecido como patrimônio
 É ligado a Iansã

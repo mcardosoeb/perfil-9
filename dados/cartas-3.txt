@@ -1,4 +1,4 @@
-# ano | 1500
+# ano | 1500 | fácil
 Juan de la Cosa desenhou um mapa que já mostrava as Américas
 Nasceu Carlos V, futuro imperador do Sacro Império
 Bartolomeu Dias morreu num naufrágio
@@ -16,7 +16,7 @@ Portugal e Espanha disputavam os mares
 O tratado de Tordesilhas já existia
 Pero Vaz de Caminha estava a bordo
 
-# ano | 1808
+# ano | 1808 | difícil
 Beethoven estreou sua Quinta Sinfonia
 Os Estados Unidos proibiram a entrada de novos africanos escravizados
 Madri se revoltou contra as tropas de Napoleão
@@ -34,7 +34,7 @@ Dom João era príncipe regente
 A viagem começou fugindo de Napoleão
 O Rio ganhou milhares de moradores de repente
 
-# ano | 1822
+# ano | 1822 | fácil
 Champollion anunciou como ler os hieróglifos
 Nasceu o cientista Louis Pasteur
 Nasceu Gregor Mendel, o monge das ervilhas
@@ -52,7 +52,7 @@ Dom Pedro tinha 23 anos no grande dia
 Terminou com o Brasil sendo um império
 Uma pintura famosa retrata um momento dele, a cavalo
 
-# ano | 1888
+# ano | 1888 | médio
 Nasceu o poeta Fernando Pessoa
 A primeira câmera Kodak chegou às lojas
 Foi fundada a National Geographic Society
@@ -70,7 +70,7 @@ Machado de Assis já era famoso
 Dom Pedro II ainda reinava
 A princesa Isabel governava como regente
 
-# ano | 1889
+# ano | 1889 | médio
 Nasceu Charles Chaplin
 Nasceu a poeta Cora Coralina
 Uma fábrica japonesa de baralhos, a futura Nintendo, foi fundada
@@ -88,7 +88,7 @@ Paris recebeu uma Exposição Universal
 O marechal da vez estava doente
 Novembro foi o mês decisivo
 
-# ano | 1912
+# ano | 1912 | difícil
 Nasceu o matemático Alan Turing
 A China virou república
 Estocolmo recebeu os Jogos Olímpicos
@@ -106,7 +106,7 @@ Um navio enorme fez sua primeira viagem
 O Brasil era presidido por Hermes da Fonseca
 Faltavam dois anos para a Primeira Guerra
 
-# ano | 1922
+# ano | 1922 | difícil
 Nasceu o escritor José Saramago
 James Joyce publicou Ulisses
 Um paciente recebeu insulina pela primeira vez
@@ -124,7 +124,7 @@ O Rio recebeu uma grande exposição internacional
 Howard Carter fez a descoberta de sua vida
 Mário de Andrade foi vaiado
 
-# ano | 1945
+# ano | 1945 | médio
 Nasceu Bob Marley
 Nasceu Elis Regina
 Nasceu Raul Seixas
@@ -142,7 +142,7 @@ Roosevelt morreu
 Os pracinhas voltaram para casa
 Eurico Gaspar Dutra foi eleito presidente
 
-# ano | 1958
+# ano | 1958 | médio
 Nasceu Madonna
 Nasceu Michael Jackson
 Nasceu Cazuza
@@ -160,7 +160,7 @@ Bellini ergueu a taça com as duas mãos
 O jogo final foi em Estocolmo
 A bossa nova começava a aparecer
 
-# ano | 1960
+# ano | 1960 | médio
 Nasceu Maradona
 Nasceu Ayrton Senna
 Nasceu Renato Russo
@@ -178,7 +178,7 @@ Roma recebeu os Jogos Olímpicos
 Candangos fizeram festa em abril
 O Rio virou estado da Guanabara
 
-# ano | 1969
+# ano | 1969 | médio
 Nasceu Michael Schumacher
 O Concorde voou pela primeira vez
 Dois computadores trocaram mensagem pela ARPANET
@@ -196,7 +196,7 @@ Neil Armstrong ficou famoso
 Milhões viram uma transmissão de muito longe
 Jimi Hendrix tocou num festival de fazenda
 
-# ano | 1970
+# ano | 1970 | médio
 Salvador Allende foi eleito no Chile
 O Dia da Terra foi celebrado pela primeira vez
 A represa de Assuã ficou pronta, no Egito
@@ -214,7 +214,7 @@ Jairzinho marcou em todos os jogos do torneio
 A seleção era treinada por Zagallo
 A taça Jules Rimet ficou com o Brasil de vez
 
-# ano | 1985
+# ano | 1985 | difícil
 Nasceu Cristiano Ronaldo
 A Microsoft lançou o primeiro Windows
 Gorbachev assumiu o comando da União Soviética
@@ -232,7 +232,7 @@ A ditadura militar brasileira terminou
 Freddie Mercury brilhou em Wembley
 Um DeLorean ficou famoso
 
-# ano | 1994
+# ano | 1994 | fácil
 Nasceu Justin Bieber
 Uma livraria virtual chamada Amazon foi fundada
 O túnel sob o Canal da Mancha foi inaugurado
@@ -250,7 +250,7 @@ Uma curva em Ímola parou o Brasil
 Fernando Henrique foi eleito presidente
 Uma final foi decidida nos pênaltis
 
-# ano | 2002
+# ano | 2002 | fácil
 O Timor-Leste se tornou independente
 Salt Lake City recebeu os Jogos de Inverno
 As notas de euro começaram a circular

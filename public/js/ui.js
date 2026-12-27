@@ -150,6 +150,7 @@ export function cadastro(e) {
     ${e.jogadores.length < 2 ? '<p class="fraco">Cadastre de 2 a 7 jogadores, na ordem em que estão sentados.</p>' : ''}
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
+    <h3>Nível das cartas</h3>${segmentos('nivel', e.config.nivel, [['fácil', 'Fácil', 'bem conhecidas'], ['médio', 'Médio', 'precisa pensar'], ['difícil', 'Difícil', 'para quem sabe'], ['todos', 'Misturado', 'os três níveis']])}
     <h3>Categorias no baralho</h3><div class="filtros">${Object.entries(CATEGORIAS).map(([c, n]) => `<button class="${c}" data-a="configurar" data-categoria="${c}" aria-pressed="${e.config.categorias.includes(c)}">${iconeCategoria(c)}${n}</button>`).join('')}</div>
     <div class="comecar"><button class="botao grande" data-a="iniciar" ${e.jogadores.length < 2 ? 'disabled' : ''}>Começar partida</button></div></section>`;
 }
@@ -157,8 +158,8 @@ const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map
 
 // Junta os data-* de um botão numa ação do jogo.
 export function acaoDoBotao(b) {
-  const { a, id, casas: c, tempo, categoria } = b.dataset;
-  return [a, { ...(id && { id: Number(id) }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }) }];
+  const { a, id, casas: c, tempo, categoria, nivel } = b.dataset;
+  return [a, { ...(id && { id: Number(id) }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }) }];
 }
 
 export const vitorias = (e, j) => (e.vitorias[j.nome] ? `<em class="vitorias">${e.vitorias[j.nome]} ${e.vitorias[j.nome] === 1 ? 'vitória' : 'vitórias'}</em>` : '');

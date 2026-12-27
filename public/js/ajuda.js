@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.3.0', 'Mais 55 cartas, com muita coisa do Brasil, do Paraná e de Santa Catarina. Agora dá para escolher o nível: fácil, médio, difícil ou misturado.'],
   ['1.2.0', 'Tabuleiro novo: um caminho contínuo que gira no redemoinho do Rio Paraná até a base, com a categoria e os 20 números no centro. Em volta, Itaipu, Cataratas do Iguaçu, Sete Quedas, Ponte Ayrton Senna, Igrejinha de Pedra e Marco das Três Fronteiras.'],
   ['1.1.0', 'O jogo agora se chama CARDOSO 9. Tabuleiro que desce as Sete Quedas do Rio Paraná em sete patamares, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
   ['1.0.0', 'Primeira versão: tabuleiro e cartas em aparelhos diferentes, 75 cartas, faróis, casas especiais e três tamanhos de estrada.'],

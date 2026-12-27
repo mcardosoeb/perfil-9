@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { carregarCartas } from '../lib/cartas.js';
+import { carregarCartas, CATEGORIAS, NIVEIS } from '../lib/cartas.js';
 import { aplicar, completar, novaSala, visao } from '../lib/jogo.js';
 
 const cartas = carregarCartas(new URL('../dados', import.meta.url).pathname);
@@ -141,6 +141,32 @@ test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recome�
     const antes = e.carta;
     e = fazer(e, 'trocarCarta');
     assert.notEqual(e.carta, antes);
+  }
+});
+
+test('nível escolhido vale para o sorteio, e todo nível tem cartas em todas as categorias', () => {
+  for (const nivel of NIVEIS) {
+    for (const c of CATEGORIAS) assert.ok(cartas.filter((x) => x.nivel === nivel && x.categoria === c).length >= 6, `${nivel} ${c}`);
+    let e = fazer(novaSala('ABCD'), { tipo: 'configurar', nivel }, { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar');
+    for (let i = 0; i < 60; i++) {
+      assert.equal(cartas.find((x) => x.id === e.carta).nivel, nivel);
+      e = fazer(e, 'trocarCarta');
+    }
+    assert.throws(() => fazer(e, { tipo: 'configurar', nivel: 'todos' }));
+  }
+  assert.throws(() => fazer(novaSala('ABCD'), { tipo: 'configurar', nivel: 'impossível' }));
+});
+
+test('mesa sem nível gravado continua, e carta que saiu do baralho é trocada', () => {
+  const e = mesa();
+  delete e.config.nivel;
+  assert.equal(completar(e, ctx).config.nivel, 'todos');
+  assert.equal(e.fase, 'pistas');
+  for (const fase of ['passar', 'pistas', 'resultado', 'fim']) {
+    const velha = { ...structuredClone(e), fase, carta: 'lugar:Atlântida' };
+    const nova = completar(velha, ctx);
+    assert.ok(nova.carta === null || cartas.some((c) => c.id === nova.carta));
+    assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Ana', 'Beto', 'Caio']);
   }
 });
 

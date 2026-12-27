@@ -28,7 +28,7 @@ class ErroHttp extends Error {
 
 export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40 } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
-  const armazem = abrirArmazem(pastaDados);
+  const armazem = abrirArmazem(pastaDados, cartas);
   const { salas } = armazem;
   const ouvintes = new Map(); // código -> Set de { res, papel }
   const usos = new Map(); // limite de pedidos por IP

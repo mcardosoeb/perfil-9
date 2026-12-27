@@ -17,6 +17,7 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - 2026-12-27, pedido do dono: jogar como o clássico de pistas que a família conhece. Só a mecânica: 20 números por carta (16 pistas próprias e 4 surpresas), um número por vez, ficha de palpite. Textos e cartas são nossos.
 - 2026-12-27, pedido do dono: sete bichos (`animais.js`), cenário do Rio Paraná com as Sete Quedas, toques militares, nome moderno sem bandeirinhas (`logo()`).
 - 2026-12-27, pedido do dono: tabuleiro de caminho contínuo, com a categoria e os 20 números no próprio tabuleiro, e lugares de Guaíra e região em volta. `mapa.js`: espiral no redemoinho do Rio Paraná, cinco cascatas, `MARCOS` nos cantos. Já recusou a trilha em cobrinha. Não usar trilha em 8 ou 9, casas de quebra-cabeça nem faixas de cor, que são do jogo comercial.
+- 2026-12-27, pedido do dono: cartas para brasileiros do Paraná e de Santa Catarina, sem coisa absurda nem muita cultura americana; nível fácil, médio ou difícil escolhido no cadastro. Conferir os fatos das pistas em fonte antes de incluir.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com nomes e vitórias.
 - O nome aparece em `index.html`, no manifesto, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

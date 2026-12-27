@@ -1,4 +1,4 @@
-# digital | WhatsApp
+# digital | WhatsApp | fácil
 Um de seus criadores nasceu na Ucrânia
 Já foi bloqueado no Brasil por ordem de juiz
 Foi vendido por bilhões de dólares em 2014
@@ -16,7 +16,7 @@ Tem status que some em 24 horas
 O grupo do condomínio vive nele
 Mostra quando a pessoa está digitando
 
-# digital | Emoji
+# digital | Emoji | fácil
 Nasceu no Japão, no fim dos anos 1990
 O conjunto original está num museu de Nova York
 Já foi escolhido como palavra do ano por um dicionário inglês
@@ -34,7 +34,7 @@ O coração vermelho é dos mais usados
 A berinjela ganhou segundo sentido
 Gerações diferentes entendem de modo diferente
 
-# digital | QR code
+# digital | QR code | médio
 Foi criado para controlar peças de carros
 Nasceu no Japão em 1994
 Seu inventor se inspirou num jogo de tabuleiro com pedras
@@ -52,7 +52,7 @@ Pode levar a um site
 Serve para conectar aparelhos a uma conta
 Fica difícil de ler se a tela estiver escura
 
-# digital | Wi-Fi
+# digital | Wi-Fi | fácil
 Uma atriz de Hollywood ajudou a criar uma ideia parente dele
 Atravessa paredes, mas se cansa
 Micro-ondas podem atrapalhar
@@ -70,7 +70,7 @@ Vizinho esperto tenta usar o seu
 Tem senha colada na parede do bar
 Alcança poucos metros
 
-# digital | Selfie
+# digital | Selfie | fácil
 Um fotógrafo da Filadélfia fez uma em 1839
 Foi palavra do ano em 2013
 Um macaco fez uma e virou caso de justiça
@@ -88,7 +88,7 @@ Astronauta já fez no espaço
 Precisa caber todo mundo
 Ficou fácil com uma segunda câmera
 
-# digital | Senha
+# digital | Senha | fácil
 Os soldados romanos já usavam uma
 A mais comum do mundo é uma sequência de números
 Não deve ser o nome do cachorro
@@ -106,7 +106,7 @@ O caixa eletrônico pede
 Ali Babá precisava de uma para entrar na caverna
 Tem botão de esqueci
 
-# digital | YouTube
+# digital | YouTube | fácil
 Foi criado por ex-funcionários do PayPal
 Seu domínio foi registrado num Dia dos Namorados americano
 A primeira ideia era ser um site de encontros
@@ -124,7 +124,7 @@ Tem vídeos curtos na vertical
 Muita criança pede para assistir
 Paga a quem tem muitas visualizações
 
-# digital | Pix
+# digital | Pix | fácil
 Estreou em novembro de 2020
 Foi criado por um órgão do governo
 Funciona de madrugada e no feriado
@@ -142,7 +142,7 @@ Pode ser agendado
 É de graça para pessoas físicas, em geral
 Usa CPF, celular ou outro dado como endereço
 
-# digital | Podcast
+# digital | Podcast | difícil
 Seu nome mistura um aparelho da Apple com uma palavra inglesa
 Foi palavra do ano nos Estados Unidos em 2005
 Crimes reais são um tema de sucesso
@@ -160,7 +160,7 @@ Muitos famosos resolveram ter um
 Dá para ouvir enquanto se corre
 Fala de um tema por vez
 
-# digital | GPS
+# digital | GPS | médio
 Nasceu para uso militar
 Precisa levar em conta a teoria da relatividade
 Usa pelo menos 24 satélites
@@ -178,7 +178,7 @@ Entregadores dependem dele
 Acha você por meio do espaço
 Manda virar à direita em 200 metros
 
-# digital | Hashtag
+# digital | Hashtag | médio
 Foi proposta no Twitter em 2007
 Seu símbolo já existia no telefone
 No Brasil, o desenho lembra um jogo infantil
@@ -196,7 +196,7 @@ Em inglês, seu símbolo também significa número
 Junta torcidas inteiras
 É feita de quatro risquinhos
 
-# digital | Inteligência artificial
+# digital | Inteligência artificial | médio
 O nome surgiu numa conferência em 1956
 Venceu um campeão mundial de xadrez em 1997
 Alan Turing propôs um teste para ela
@@ -214,7 +214,7 @@ Precisa de computadores potentes
 Traduz textos em segundos
 Pode imitar vozes
 
-# digital | Captcha
+# digital | Captcha | difícil
 Seu nome é uma sigla que homenageia Alan Turing
 Ajudou a digitalizar livros antigos
 Aparece antes de comprar ingresso
@@ -232,7 +232,7 @@ Já teve versão de resolver conta
 É comum em formulários
 Pode dar erro mesmo quando você acerta
 
-# digital | Meme
+# digital | Meme | médio
 A palavra foi criada por um biólogo em 1976
 Compara ideias com genes
 Pode nascer de uma novela
@@ -250,7 +250,7 @@ Políticos também viram
 Pode nascer de uma cara engraçada na TV
 Reaproveita uma imagem com outro texto
 
-# digital | E-mail
+# digital | E-mail | fácil
 O primeiro foi enviado em 1971
 É mais velho que a internet como conhecemos
 Pode levar cópia oculta

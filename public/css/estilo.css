@@ -152,6 +152,8 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .lista-jogadores li, .placar li, .resumo li, .podio li { display: flex; align-items: center; gap: 10px; background: var(--folha); border-radius: 10px; padding: 4px 10px; min-height: 48px; }
 .lista-jogadores b, .placar b, .podio b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
 .segmentos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.segmentos:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 480px) { .segmentos:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; } }
 .segmentos button { min-height: 58px; border-radius: 10px; background: var(--folha); font-weight: 700; display: grid; align-content: center; box-shadow: inset 0 0 0 2px var(--linha); }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
 .filtros button { min-height: 44px; padding: 6px 16px 4px 12px; border-radius: 22px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; box-shadow: inset 0 0 0 2px var(--linha); color: var(--fraca); }
