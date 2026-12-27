@@ -32,6 +32,7 @@ export const ICONES = {
   tirar: traco('M6 6l12 12M18 6L6 18'),
   desfazer: traco('M9 6L4 11l5 5M4 11h10a5.5 5.5 0 0 1 0 8h-3'),
   voltar: traco('M14 6l-6 6 6 6'),
+  seta: traco('M10 6l6 6-6 6'),
 };
 
 export function textoSurpresa({ tipo, casas: n }, nome) {

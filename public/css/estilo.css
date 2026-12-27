@@ -130,6 +130,67 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 @media (orientation: portrait) {
   .tabuleiro[data-fase='cadastro'] { grid-template: auto minmax(0, 24fr) minmax(0, 76fr) / minmax(0, 1fr); }
 }
+/* Seta que esconde a janela lateral */
+.trilha { grid-area: 2 / 1; }
+.puxador { grid-area: 2 / 1; place-self: center end; z-index: 2; width: 36px; height: 76px; display: grid; place-items: center; border-radius: 14px 0 0 14px; background: var(--oliva); color: #fff; box-shadow: 0 0 0 2px #6f8246; }
+.tabuleiro[data-fase='cadastro'] .puxador { display: none; }
+.solto .puxador .icone { transform: scaleX(-1); }
+@media (orientation: portrait) {
+  .puxador { place-self: end center; width: 76px; height: 36px; border-radius: 14px 14px 0 0; }
+  .puxador .icone { transform: rotate(90deg); }
+  .solto .puxador .icone { transform: rotate(-90deg); }
+}
+.agora { display: flex; flex-direction: column; gap: 14px; }
+
+/* Janela escondida: a vez, os botões e os jogadores ficam na água em volta do quadro */
+.tabuleiro.solto:not([data-fase='cadastro']) { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+.tabuleiro.solto:not([data-fase='cadastro']) {
+  .painel { grid-area: 2 / 1; position: relative; z-index: 1; padding: 0; overflow: hidden; display: block; background: none; pointer-events: none; }
+  .agora, .placar { position: absolute; margin: 0; }
+  .agora > *, .placar li { pointer-events: auto; }
+  .agora:not(.aviso) { color: #fff; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+  .agora:not(.aviso) .chamada { display: block; }
+  .agora:not(.aviso) .chamada .miniatura { width: 74px; height: 100px; }
+  .agora:not(.aviso) p { color: #dcebee; font-size: .95rem; line-height: 1.25; }
+  .agora:not(.aviso) .tempo { width: 100%; }
+  .agora:not(.aviso) .pular { color: #fff; background: #0b2c3a99; box-shadow: inset 0 0 0 2px #ffffff80; padding-inline: 14px; }
+  /* Com as pistas lidas à mostra, o resto encolhe para caber na água. */
+  .agora .lidas { width: 100%; max-height: 62px; overflow-y: auto; padding: 8px 8px 8px 1.9em; border-radius: 12px; background: #0b2c3a99; text-align: left; font-size: .88rem; line-height: 1.25; }
+  .agora:not(.aviso):has(.lidas) { gap: 8px; }
+  .agora:not(.aviso):has(.lidas) .chamada p { display: none; }
+  .agora:not(.aviso):has(.lidas) .chamada .miniatura { width: 48px; height: 65px; }
+  /* Avisos, surpresas e resultados: um cartão no lugar do quadro. */
+  .agora.aviso { left: var(--centro-x); top: var(--centro-y); translate: -50% -50%; width: calc(var(--centro-lado) + 20px); max-height: calc(100% - 24px); overflow-y: auto; padding: 16px; border-radius: 20px; background: var(--fundo); box-shadow: 0 0 0 4px #6f8246, 0 12px 30px #0006; pointer-events: auto; }
+  .aviso .pilha { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .aviso .pilha .botao { padding-inline: 10px; }
+  .placar { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px 6px; }
+  .placar li { position: relative; width: 60px; min-height: 0; padding: 6px 2px 4px; flex-direction: column; gap: 0; border-radius: 14px; line-height: 1.15; }
+  .placar .miniatura { width: 36px; height: 49px; margin: 0; }
+  .placar b { flex: none; max-width: 100%; font-size: .8rem; }
+  .placar strong { min-width: 0; text-align: center; min-height: 1.15em; }
+  .placar i { position: absolute; top: -6px; right: -4px; padding: 3px 7px 1px; border-radius: 9px; background: var(--oliva); color: #fff; font-size: .74rem; font-weight: 700; }
+  .placar .fichas { position: absolute; top: 6px; left: 6px; flex-direction: column; }
+}
+.tabuleiro.solto.muitos .placar { gap: 10px 4px;
+  li { width: 39px; }
+  .miniatura { width: 33px; height: 45px; }
+  b { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  i { right: -6px; }
+}
+.tabuleiro.solto[data-agua='lados'] {
+  .agora:not(.aviso), .placar { top: var(--centro-y); translate: 0 -50%; }
+  .agora:not(.aviso) { left: calc(var(--lago-e) + 8px); width: calc(var(--centro-x) - var(--centro-lado) / 2 - var(--lago-e) - 24px); }
+  .placar { left: calc(var(--centro-x) + var(--centro-lado) / 2 + 12px); width: calc(var(--lago-d) - var(--centro-x) - var(--centro-lado) / 2 - 12px); }
+}
+.tabuleiro.solto[data-agua='faixas'] {
+  .agora:not(.aviso), .placar { left: var(--centro-x); translate: -50% 0; width: var(--centro-lado); }
+  .agora:not(.aviso) { top: var(--lago-c); height: calc(var(--centro-y) - var(--centro-lado) * .47 - var(--lago-c)); }
+  .agora:not(.aviso) .chamada { display: grid; text-align: left; }
+  .agora:not(.aviso) .chamada .miniatura { width: 52px; height: 70px; }
+  .agora.aviso { --base: calc(var(--centro-y) + var(--centro-lado) * .47 + 10px); top: var(--base); translate: -50% -100%; width: calc(var(--centro-lado) + 60px); max-height: calc(var(--base) - 12px); }
+  .agora .lidas { max-height: 58px; }
+  .placar { top: calc(var(--centro-y) + var(--centro-lado) * .47 + 24px); }
+}
 @media (max-width: 600px) { .tabuleiro .codigo, .tabuleiro .ligacao span { display: none; } }
 
 .parear { display: flex; align-items: center; gap: 16px; background: var(--folha); border-radius: 14px; padding: 14px; }

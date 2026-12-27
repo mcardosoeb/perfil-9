@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.6.0', 'A seta ao lado do tabuleiro esconde a janela lateral. O tabuleiro ocupa a tela inteira, e a vez, o relógio, os botões e os jogadores ficam na água em volta dos números. E mais 50 cartas do Brasil, do Paraná e de Santa Catarina.'],
   ['1.5.0', 'Agora cada um escolhe o seu personagem, sem digitar nome: Arara, Luke, Lua, Flora, Bob, Billy, Estela, Sapo e Jacaré. Luke é o pitbull marrom, Lua a pitbull branca, Bob o vira-lata marrom-escuro e Billy o peludo preto e branco. Agora jogam até 9.'],
   ['1.4.0', 'Botão Pular carta, no celular e no tabuleiro: quando a carta for difícil demais, sai outra no lugar.'],
   ['1.3.0', 'Mais 55 cartas, com muita coisa do Brasil, do Paraná e de Santa Catarina. Agora dá para escolher o nível: fácil, médio, difícil ou misturado.'],
@@ -21,5 +22,6 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>A <b>ficha de palpite</b> vale fora da vez: avise o leitor e arrisque. Se errar, perde só a ficha.</li>
     <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
     <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
+    <li>No tablet, a <b>seta</b> ao lado do tabuleiro esconde a janela lateral e deixa o tabuleiro na tela inteira. Toque de novo para ela voltar.</li>
     <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>
   </ol>`);

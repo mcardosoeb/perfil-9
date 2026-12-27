@@ -1,5 +1,5 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
-import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, ICONES, jogador, iconeCategoria, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comoJogar } from './ajuda.js';
@@ -10,8 +10,21 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       ${logo('pequeno')}<span class="codigo">Mesa <b>${mesa}</b></span><span class="ligacao"></span>
       <button class="redondo" data-t="som" aria-label="Som"></button><button class="redondo" data-t="tema" aria-label="Dia ou noite">${ICONES.tema}</button>
       <button class="redondo" data-t="cheia" aria-label="Tela cheia">${ICONES.cheia}</button><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
-    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><aside class="painel"></aside></div>`;
+    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><button class="puxador" data-t="painel">${ICONES.seta}</button><aside class="painel"></aside></div>`;
   const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao');
+  const puxador = raiz.querySelector('.puxador');
+  // Janela lateral escondida: o tabuleiro ocupa a tela, e a vez, os botões e os jogadores ficam na água em volta do quadro.
+  function mostrarPainel(aberto) {
+    raiz.classList.toggle('solto', !aberto);
+    puxador.setAttribute('aria-expanded', aberto);
+    puxador.setAttribute('aria-label', aberto ? 'Esconder a janela lateral' : 'Mostrar a janela lateral');
+  }
+  mostrarPainel(ler('painel') !== 'escondido');
+  function alternarPainel() {
+    const abrir = raiz.classList.contains('solto');
+    guardar('painel', abrir ? null : 'escondido');
+    document.startViewTransition ? document.startViewTransition(() => mostrarPainel(abrir)) : mostrarPainel(abrir);
+  }
   const mapa = criarMapa(raiz.querySelector('.trilha'));
   quandoAcabarTempo(() => tocar('tempo'));
   let e = null, anterior = null, caiu = false, andando = false;
@@ -94,13 +107,16 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
 
   function pintar() {
     raiz.dataset.fase = e.fase;
+    raiz.classList.toggle('muitos', e.jogadores.length > 6);
     pintarLigacao();
     desenhar(quadro, e.fase === 'cadastro' ? '' : numeros());
     if (e.fase === 'cadastro') {
       desenhar(painel, `<section class="parear"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><div><h2>Conecte o celular</h2>
         <p>Aponte a câmera para o QR code, ou abra Cartas e digite:</p><b class="codigo-grande">${mesa}</b></div></section>${cadastro(e)}`);
-    } else if (e.fase === 'resultado' || e.fase === 'fim') desenhar(painel, fimDaRodada() + (e.fase === 'fim' && !andando ? '' : placar()));
-    else desenhar(painel, rodada() + placar());
+    } else {
+      const acabou = e.fase === 'resultado' || e.fase === 'fim', naVez = e.fase === 'pistas' && !e.surpresa;
+      desenhar(painel, `<section class="agora ${naVez ? '' : 'aviso'}">${acabou ? fimDaRodada() : rodada()}</section>${e.fase === 'fim' && !andando ? '' : placar()}`);
+    }
   }
 
   function menu() {
@@ -126,7 +142,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
     ({
-      sair, menu, tema: trocarTema,
+      sair, menu, tema: trocarTema, painel: alternarPainel,
       som: () => { alternarSom(); pintarLigacao(); },
       cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
       pular: () => pularCarta(e, conexao),

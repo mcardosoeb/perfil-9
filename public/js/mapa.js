@@ -10,8 +10,8 @@ const contorno = (g, n = FORMA) => 1 / (Math.abs(Math.cos(g)) ** n + Math.abs(Ma
 const riscar = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
 const VOLTAS = 1.9, PAREDE = 46, AGUA = 25; // altura do paredão e água livre até a margem
 
-// meio: metade do lado da ilha central. Dela sai o quanto cada volta pode ocupar.
-function tracar(L, H, casas, meio) {
+// meio: metade do espaço do centro, de onde sai o quanto cada volta pode ocupar. ilha: metade do lado da ilha, que pode ser menor.
+function tracar(L, H, casas, meio, ilha = meio) {
   const mx = L / 2, my = (H + PAREDE) / 2 - 2; // meio do rio
   const passada = Math.min(88, (L / 2 - 26 - AGUA + 11 - meio) / 2.65, ((H - PAREDE) / 2 - 22 - AGUA + 11 - meio * 0.94) / 2.3);
   const faixa = passada - 11, precisa = passada * 2.65 + AGUA - 11 + meio;
@@ -33,7 +33,14 @@ function tracar(L, H, casas, meio) {
     const t = (d - soma[i]) / (soma[j] - soma[i]), [p, q] = [pts[i], pts[j]], ang = Math.atan2(q[1] - p[1], q[0] - p[0]);
     return [p[0] + (q[0] - p[0]) * t - Math.sin(ang) * lado, p[1] + (q[1] - p[1]) * t + Math.cos(ang) * lado];
   }
-  return { mx, my, A, B, cx, cy, meio, faixa, passada, passo, espiral, em, casa: (n) => em((n + 0.5) * passo) };
+  // Água livre entre a última volta e a ilha, na altura e na largura da ilha: esquerda, direita, cima e baixo.
+  const lago = { 'lago-e': 0, 'lago-d': L, 'lago-c': 0, 'lago-b': H };
+  for (let v = VOLTAS - 1; v <= VOLTAS; v += 0.01) {
+    const [x, y] = espiral(v, -faixa / 2 - 4);
+    if (Math.abs(y - cy) < ilha * 0.45) x < cx ? (lago['lago-e'] = Math.max(lago['lago-e'], x)) : (lago['lago-d'] = Math.min(lago['lago-d'], x));
+    if (Math.abs(x - cx) < ilha * 0.45) y < cy ? (lago['lago-c'] = Math.max(lago['lago-c'], y)) : (lago['lago-b'] = Math.min(lago['lago-b'], y));
+  }
+  return { lago, mx, my, A, B, cx, cy, meio: ilha, faixa, passada, passo, espiral, em, casa: (n) => em((n + 0.5) * passo) };
 }
 
 // Peças do cenário, com a base em 0,0. O tamanho vem de quem coloca.
@@ -200,8 +207,14 @@ export function criarMapa(caixa) {
     const H = Math.round(Math.min(1400, (L * height) / width));
     // Com o quadro de números no centro, a ilha cresce até caber um toque confortável.
     const escala = width / L, meio = config.quadro ? Math.min(Math.max(172, 138 / escala), L * 0.26, H * 0.24) : Math.min(L, H) * 0.14;
-    via = tracar(L, H, config.casas, meio);
-    for (const [nome, v] of Object.entries({ x: via.cx, y: via.cy, lado: meio * 2 })) caixa.style.setProperty(`--centro-${nome}`, `${(v * escala).toFixed(1)}px`);
+    // Com a janela lateral escondida, a ilha encolhe para sobrar água para os jogadores e os botões.
+    const ilha = config.quadro && caixa.parentElement.classList.contains('solto') ? Math.min(meio, Math.max(140 / escala, meio * 0.7)) : meio;
+    via = tracar(L, H, config.casas, meio, ilha);
+    const medidas = { 'centro-x': via.cx, 'centro-y': via.cy, 'centro-lado': ilha * 2, ...via.lago };
+    for (const [nome, v] of Object.entries(medidas)) caixa.parentElement.style.setProperty(`--${nome}`, `${(v * escala).toFixed(1)}px`);
+    // Onde sobra mais água em volta do quadro: dos lados ou acima e abaixo.
+    const { lago } = via, dosLados = Math.min(via.cx - lago['lago-e'], lago['lago-d'] - via.cx), emCima = Math.min(via.cy - lago['lago-c'], lago['lago-b'] - via.cy);
+    caixa.parentElement.dataset.agua = dosLados >= emCima ? 'lados' : 'faixas';
     const r = sorteador(77), letra = Math.min(via.passo * 0.46, via.faixa * 0.42, 30);
     let sombras = '', lajes = '', marcas = '';
     for (let n = 0; n <= config.casas; n++) {
