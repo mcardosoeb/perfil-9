@@ -2,7 +2,6 @@
 import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar } from './ui.js';
 import { conectar } from './conexao.js';
 import { comoJogar } from './ajuda.js';
-import { enviarJogador } from './tabuleiro.js';
 
 export function abrirCartas(app, mesa, { sair, trocarMesa }) {
   app.innerHTML = `<div class="cartas"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -101,6 +100,5 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
       })[j]());
     }
   });
-  raiz.addEventListener('submit', (ev) => enviarJogador(ev, conexao));
   return () => conexao.fechar();
 }

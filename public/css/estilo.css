@@ -138,16 +138,11 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .parear p { color: var(--fraca); line-height: 1.3; margin: 4px 0; }
 
 .cadastro { display: grid; gap: 12px; }
-.cadastro .fila input { flex: 1; width: 0; }
-.bichos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.bichos label { position: relative; min-height: 62px; display: grid; place-items: center; border-radius: 12px; cursor: pointer; }
-.bichos input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
-.bichos .miniatura { width: 100%; max-width: 46px; height: 58px; margin: 0; }
-.bichos :checked + .miniatura { translate: 0 -2px; }
-.bichos label:has(:checked) { background: var(--folha); box-shadow: 0 0 0 3px var(--principal); }
-.bichos label:has(:focus-visible) { outline: 3px solid var(--sol); outline-offset: 4px; }
-.bichos label:has(:disabled) { opacity: .22; cursor: default; }
-@media (max-width: 480px) { .bichos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.bichos { display: grid; grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); gap: 8px; }
+.bichos button { position: relative; min-height: 104px; padding: 8px 4px 6px; display: grid; justify-items: center; align-content: end; gap: 4px; border-radius: 12px; background: var(--folha); box-shadow: inset 0 0 0 2px var(--linha); }
+.bichos .miniatura { width: 50px; height: 68px; margin: 0; }
+.bichos [aria-pressed='true'] { box-shadow: inset 0 0 0 3px var(--principal); }
+.bichos i { position: absolute; top: 6px; right: 6px; min-width: 24px; height: 24px; padding-top: 2px; border-radius: 12px; background: var(--principal); color: #fff; font-style: normal; font-weight: 800; font-size: .9rem; display: grid; place-items: center; }
 .lista-jogadores, .placar, .resumo, .podio { list-style: none; padding: 0; display: grid; gap: 4px; }
 .lista-jogadores li, .placar li, .resumo li, .podio li { display: flex; align-items: center; gap: 10px; background: var(--folha); border-radius: 10px; padding: 4px 10px; min-height: 48px; }
 .lista-jogadores b, .placar b, .podio b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }

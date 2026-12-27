@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { ANIMAIS } from '../public/js/animais.js';
 import { carregarCartas, CATEGORIAS, NIVEIS } from '../lib/cartas.js';
-import { aplicar, completar, novaSala, visao } from '../lib/jogo.js';
+import { aplicar, completar, novaSala, PERSONAGENS, visao } from '../lib/jogo.js';
 
 const cartas = carregarCartas(new URL('../dados', import.meta.url).pathname);
 const ctx = { cartas, sorteio: Math.random };
 const fazer = (e, ...acoes) => acoes.reduce((s, a) => aplicar(s, typeof a === 'string' ? { tipo: a } : a, ctx), e);
-const mesaSorteada = (nomes = ['Ana', 'Beto', 'Caio'], casas = 60) =>
-  fazer(novaSala('ABCD'), ...nomes.map((nome) => ({ tipo: 'adicionarJogador', nome })), { tipo: 'configurar', casas }, 'iniciar', 'abrirCarta');
+const mesaSorteada = (cores = ['vermelho', 'azul', 'branco'], casas = 60) =>
+  fazer(novaSala('ABCD'), ...cores.map((cor) => ({ tipo: 'adicionarJogador', cor })), { tipo: 'configurar', casas }, 'iniciar', 'abrirCarta');
 // Sem surpresas, para os testes que contam casas.
 const mesa = (...a) => ({ ...mesaSorteada(...a), ordem: [...Array(20).keys()].map((i) => i % 16) });
 const pista = (numero) => ({ tipo: 'abrirPista', numero });
@@ -106,7 +107,7 @@ test('o tabuleiro nunca recebe a resposta antes da hora', () => {
 
 test('partidas aleatórias sempre terminam com um vencedor', () => {
   for (const [n, casas] of [[2, 40], [4, 60], [7, 80]]) {
-    let e = mesaSorteada(Array.from({ length: n }, (_, i) => `J${i}`), casas);
+    let e = mesaSorteada(Object.keys(PERSONAGENS).slice(0, n), casas);
     while (e.fase !== 'fim') {
       if (e.fase === 'resultado') e = fazer(e, 'proximaRodada', 'abrirCarta');
       else if (e.surpresa) e = fazer(e, { tipo: 'seguir', id: e.jogadores[e.leitor].id });
@@ -123,7 +124,7 @@ test('partidas aleatórias sempre terminam com um vencedor', () => {
 });
 
 test('com vários celulares, só o que abriu a carta vê a resposta', () => {
-  let e = fazer(novaSala('ABCD'), { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar', { tipo: 'abrirCarta', aparelho: 'a1' });
+  let e = fazer(novaSala('ABCD'), { tipo: 'adicionarJogador', cor: 'vermelho' }, { tipo: 'adicionarJogador', cor: 'azul' }, 'iniciar', { tipo: 'abrirCarta', aparelho: 'a1' });
   assert.ok(visao(e, 'cartas', cartas, 'a1').carta);
   assert.equal(visao(e, 'cartas', cartas, 'b2').carta, null);
   assert.ok(!JSON.stringify(visao(e, 'cartas', cartas, 'b2')).includes('a1'));
@@ -135,7 +136,7 @@ test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recome�
   let e = novaSala('ABCD');
   for (const categoria of ['pessoa', 'lugar', 'ano', 'digital']) e = fazer(e, { tipo: 'configurar', categoria });
   assert.throws(() => fazer(e, { tipo: 'configurar', categoria: 'coisa' }));
-  e = fazer(e, { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar');
+  e = fazer(e, { tipo: 'adicionarJogador', cor: 'vermelho' }, { tipo: 'adicionarJogador', cor: 'azul' }, 'iniciar');
   for (let i = 0; i < 40; i++) {
     assert.ok(e.carta.startsWith('coisa:'));
     const antes = e.carta;
@@ -147,7 +148,7 @@ test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recome�
 test('nível escolhido vale para o sorteio, e todo nível tem cartas em todas as categorias', () => {
   for (const nivel of NIVEIS) {
     for (const c of CATEGORIAS) assert.ok(cartas.filter((x) => x.nivel === nivel && x.categoria === c).length >= 6, `${nivel} ${c}`);
-    let e = fazer(novaSala('ABCD'), { tipo: 'configurar', nivel }, { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar');
+    let e = fazer(novaSala('ABCD'), { tipo: 'configurar', nivel }, { tipo: 'adicionarJogador', cor: 'vermelho' }, { tipo: 'adicionarJogador', cor: 'azul' }, 'iniciar');
     for (let i = 0; i < 60; i++) {
       assert.equal(cartas.find((x) => x.id === e.carta).nivel, nivel);
       e = fazer(e, 'pularCarta');
@@ -172,6 +173,24 @@ test('pular carta traz outra fechada, sem mexer em casas, leitor ou vez, e dá p
   assert.throws(() => fazer(comSurpresa, 'pularCarta'));
 });
 
+test('só entram os sete personagens, um de cada, com o nome igual ao do desenho', () => {
+  assert.deepEqual(PERSONAGENS, Object.fromEntries(Object.entries(ANIMAIS).map(([cor, a]) => [cor, a.nome])));
+  const e = fazer(novaSala('ABCD'), ...Object.keys(PERSONAGENS).map((cor) => ({ tipo: 'adicionarJogador', cor, nome: 'Outro' })));
+  assert.deepEqual(e.jogadores.map((j) => j.nome), Object.values(PERSONAGENS));
+  for (const cor of ['vermelho', 'rosa', 'constructor', undefined]) assert.throws(() => fazer(e, { tipo: 'adicionarJogador', cor }));
+});
+
+test('partida com nomes digitados continua, com os personagens e as vitórias', () => {
+  const e = mesa();
+  e.jogadores[0].nome = 'Ana';
+  e.jogadores[0].pos = 9;
+  e.vitorias = { Ana: 2, Luke: 1 };
+  const nova = completar(e, ctx);
+  assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Arara', 'Luke', 'Lua']);
+  assert.deepEqual(nova.vitorias, { Arara: 2, Luke: 1 });
+  assert.deepEqual([nova.fase, nova.jogadores[0].pos], ['pistas', 9]);
+});
+
 test('mesa sem nível gravado continua, e carta que saiu do baralho é trocada', () => {
   const e = mesa();
   delete e.config.nivel;
@@ -181,7 +200,7 @@ test('mesa sem nível gravado continua, e carta que saiu do baralho é trocada',
     const velha = { ...structuredClone(e), fase, carta: 'lugar:Atlântida' };
     const nova = completar(velha, ctx);
     assert.ok(nova.carta === null || cartas.some((c) => c.id === nova.carta));
-    assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Ana', 'Beto', 'Caio']);
+    assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Arara', 'Luke', 'Lua']);
   }
 });
 
@@ -198,17 +217,17 @@ test('vitória entra no placar geral, continua no novo jogo e some se desfizer',
   let e = mesa();
   e.jogadores[1].pos = 50;
   e = fazer(e, pista(1), 'acertou');
-  assert.deepEqual(e.vitorias, { Beto: 1 });
-  assert.deepEqual(fazer(e, 'novoJogo').vitorias, { Beto: 1 });
+  assert.deepEqual(e.vitorias, { Luke: 1 });
+  assert.deepEqual(fazer(e, 'novoJogo').vitorias, { Luke: 1 });
   assert.deepEqual(fazer(e, 'desfazer').vitorias, {});
 });
 
 test('mesa gravada por versão com outras regras recomeça com os mesmos jogadores', () => {
   const { regras, ...velha } = mesa();
-  velha.vitorias = { Ana: 2 };
+  velha.vitorias = { Arara: 2 };
   const nova = completar(velha);
   assert.equal(nova.fase, 'cadastro');
-  assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Ana', 'Beto', 'Caio']);
-  assert.deepEqual(nova.vitorias, { Ana: 2 });
+  assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Arara', 'Luke', 'Lua']);
+  assert.deepEqual(nova.vitorias, { Arara: 2 });
   assert.equal(completar(nova), nova);
 });

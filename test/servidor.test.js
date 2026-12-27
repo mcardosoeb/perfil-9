@@ -26,9 +26,9 @@ test('cria mesa, conecta os dois aparelhos, recusa toque duplo e guarda a partid
   await esperar('"fase":"cadastro"');
 
   const rota = `/api/salas/${codigo}/acao`;
-  assert.equal((await post(rota, { tipo: 'adicionarJogador', nome: 'Ana', rev: 0 })).status, 200);
-  await esperar('"nome":"Ana"');
-  assert.equal((await post(rota, { tipo: 'adicionarJogador', nome: 'Beto', rev: 0 })).status, 409);
+  assert.equal((await post(rota, { tipo: 'adicionarJogador', cor: 'vermelho', rev: 0 })).status, 200);
+  await esperar('"nome":"Arara"');
+  assert.equal((await post(rota, { tipo: 'adicionarJogador', cor: 'azul', rev: 0 })).status, 409);
   assert.equal((await post(rota, { tipo: 'iniciar', rev: 1 })).status, 422);
   assert.equal((await post(rota, { tipo: '__proto__', rev: 1 })).status, 422);
 

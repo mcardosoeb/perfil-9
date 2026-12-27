@@ -124,34 +124,26 @@ export function tamanhoLetra(muda = 0) {
   document.documentElement.style.setProperty('--letra', t);
 }
 
-// Redesenha sem perder o que estava sendo digitado.
+// Redesenha só o que mudou, sem perder a rolagem.
 export function desenhar(el, html) {
   if (el.ultimoHtml === html) return;
-  const campo = el.querySelector('input[data-manter]');
-  const antes = campo && { valor: campo.value, foco: document.activeElement === campo, i: campo.selectionStart };
   const rolagem = el.scrollTop;
   el.innerHTML = html;
   el.ultimoHtml = html;
   el.scrollTop = rolagem;
-  const novo = el.querySelector('input[data-manter]');
-  if (antes && novo) {
-    novo.value = antes.valor;
-    if (antes.foco) { novo.focus(); novo.setSelectionRange(antes.i, antes.i); }
-  }
 }
 
 // Cadastro de jogadores: igual no tabuleiro e no celular.
 export function cadastro(e) {
-  const usadas = e.jogadores.map((j) => j.cor);
-  return `<section class="cadastro"><h2>Jogadores</h2>
-    <form data-form="jogador" class="fila"><input data-manter name="nome" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nome" aria-label="Nome do jogador" ${e.jogadores.length >= 7 ? 'disabled' : ''}>
-    <button class="botao" ${e.jogadores.length >= 7 ? 'disabled' : ''}>Adicionar</button></form>
-    <div class="bichos" role="radiogroup" aria-label="Animal">${Object.entries(ANIMAIS).map(([cor, a]) =>
-      `<label title="${a.nome}"><input type="radio" name="cor" value="${cor}" ${usadas.includes(cor) ? 'disabled' : ''}>${miniatura(cor)}<i class="so-leitor">${a.nome}</i></label>`).join('')}</div>
+  return `<section class="cadastro"><h2>Quem vai jogar?</h2>
+    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 7.</p>
+    <div class="bichos">${Object.entries(ANIMAIS).map(([cor, a]) => {
+      const i = e.jogadores.findIndex((j) => j.cor === cor);
+      return `<button data-a="${i < 0 ? `adicionarJogador" data-cor="${cor}` : `removerJogador" data-id="${e.jogadores[i].id}`}" aria-pressed="${i >= 0}">${miniatura(cor)}<b>${a.nome}</b>${i < 0 ? '' : `<i>${i + 1}</i>`}</button>`;
+    }).join('')}</div>
     <ol class="lista-jogadores">${e.jogadores.map((j, i) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}
       ${i ? `<button class="redondo" data-a="subirJogador" data-id="${j.id}" aria-label="Subir ${esc(j.nome)}">${ICONES.subir}</button>` : ''}
       <button class="redondo" data-a="removerJogador" data-id="${j.id}" aria-label="Tirar ${esc(j.nome)}">${ICONES.tirar}</button></li>`).join('')}</ol>
-    ${e.jogadores.length < 2 ? '<p class="fraco">Cadastre de 2 a 7 jogadores, na ordem em que estão sentados.</p>' : ''}
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
     <h3>Nível das cartas</h3>${segmentos('nivel', e.config.nivel, [['fácil', 'Fácil', 'bem conhecidas'], ['médio', 'Médio', 'precisa pensar'], ['difícil', 'Difícil', 'para quem sabe'], ['todos', 'Misturado', 'os três níveis']])}
@@ -162,8 +154,8 @@ const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map
 
 // Junta os data-* de um botão numa ação do jogo.
 export function acaoDoBotao(b) {
-  const { a, id, casas: c, tempo, categoria, nivel } = b.dataset;
-  return [a, { ...(id && { id: Number(id) }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }) }];
+  const { a, id, cor, casas: c, tempo, categoria, nivel } = b.dataset;
+  return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }) }];
 }
 
 export const vitorias = (e, j) => (e.vitorias[j.nome] ? `<em class="vitorias">${e.vitorias[j.nome]} ${e.vitorias[j.nome] === 1 ? 'vitória' : 'vitórias'}</em>` : '');

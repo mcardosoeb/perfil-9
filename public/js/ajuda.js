@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.5.0', 'Agora cada um escolhe o seu personagem, sem digitar nome: Arara, Luke, Lua, Flora, Estela, Sapo e Jacaré. Luke é o pitbull marrom e Lua, a pitbull branca.'],
   ['1.4.0', 'Botão Pular carta, no celular e no tabuleiro: quando a carta for difícil demais, sai outra no lugar.'],
   ['1.3.0', 'Mais 55 cartas, com muita coisa do Brasil, do Paraná e de Santa Catarina. Agora dá para escolher o nível: fácil, médio, difícil ou misturado.'],
   ['1.2.0', 'Tabuleiro novo: um caminho contínuo que gira no redemoinho do Rio Paraná até a base, com a categoria e os 20 números no centro. Em volta, Itaipu, Cataratas do Iguaçu, Sete Quedas, Ponte Ayrton Senna, Igrejinha de Pedra e Marco das Três Fronteiras.'],
@@ -12,7 +13,7 @@ export const novidades = () => abrirJanela('Novidades', NOVIDADES.map(([v, t]) =
 export const comoJogar = () => abrirJanela('Como jogar', `
   <ol class="regras">
     <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Leia o QR code ou digite o código da mesa.</li>
-    <li>Cadastre de 2 a 7 jogadores e comece. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
+    <li>Cada um escolhe o seu personagem, de 2 a 7, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
     <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>

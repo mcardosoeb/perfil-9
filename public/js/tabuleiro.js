@@ -134,17 +134,5 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();
   });
-  raiz.addEventListener('submit', (ev) => enviarJogador(ev, conexao));
   return () => { conexao.fechar(); mapa.fechar(); };
-}
-
-export async function enviarJogador(ev, conexao) {
-  if (ev.target.dataset.form !== 'jogador') return;
-  ev.preventDefault();
-  const campo = ev.target.nome, nome = campo.value;
-  const cor = ev.target.closest('.cadastro').querySelector('input[name="cor"]:checked')?.value;
-  const vivo = () => document.querySelector('[data-form="jogador"] input');
-  campo.value = '';
-  if (!(await conexao.agir('adicionarJogador', { nome, cor })) && vivo()) vivo().value = nome;
-  vivo()?.focus();
 }
