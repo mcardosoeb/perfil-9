@@ -1,8 +1,12 @@
 # CARDOSO 9
 
-Jogo de adivinhação por pistas para 2 a 8 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
+Jogo de adivinhação por pistas para 2 a 7 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
 
-É um jogo original: nome, regras, tabuleiro, visual e cartas próprios.
+É um jogo original: nome, tabuleiro, visual e cartas próprios. O cenário é o Rio Paraná com as Sete Quedas de Guaíra.
+
+## Regras em resumo
+
+Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jogador abre um número e pode dar um palpite. Quem acerta anda uma casa por número fechado (no mínimo 1) e o leitor anda uma por número aberto. Se ninguém acertar, o leitor anda 20. As regras completas estão em "Como jogar", dentro do jogo.
 
 ## Rodar no computador
 
@@ -31,4 +35,4 @@ Use uma réplica só: as mesas ficam na memória do servidor.
 
 ## Cartas
 
-Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta` e 12 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `pessoa`, `lugar`, `coisa`, `ano` e `digital`. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.
+Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta` e 16 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `pessoa`, `lugar`, `coisa`, `ano` e `digital`. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.

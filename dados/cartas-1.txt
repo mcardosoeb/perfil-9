@@ -11,6 +11,10 @@ Começou pelos balões
 Doou parte do dinheiro de um prêmio aos pobres de Paris
 Ficou famoso em 1906, no campo de Bagatelle
 É chamado de pai da aviação no Brasil
+Morreu no Guarujá, em 1932
+Aprendeu mecânica com as máquinas da fazenda do pai
+Era baixinho e muito elegante
+Estacionava seu dirigível perto de casa, em Paris
 
 # pessoa | Cleópatra
 Viveu antes de Cristo
@@ -25,6 +29,10 @@ Vivia em Alexandria
 Foi derrotada por Otaviano
 Encerrou a dinastia dos Ptolomeus
 É a rainha mais famosa do Egito
+Governou por cerca de vinte anos
+Uma lenda conta que se escondeu num tapete
+É lembrada pelos banhos de leite
+Shakespeare escreveu uma peça sobre um de seus amores
 
 # pessoa | Albert Einstein
 Nasceu na cidade alemã de Ulm
@@ -39,6 +47,10 @@ Mudou-se para os Estados Unidos fugindo do nazismo
 Seu cabelo despenteado virou símbolo de gênio
 Uniu espaço e tempo numa mesma teoria
 Sua fórmula mais conhecida relaciona energia e massa
+Não gostava de usar meias
+Observações de um eclipse em Sobral, no Ceará, ajudaram a confirmar sua ideia
+Demorou a começar a falar, segundo a família
+Deu aulas em Princeton
 
 # pessoa | Pelé
 Nasceu na cidade mineira de Três Corações
@@ -53,6 +65,10 @@ Defendeu o Santos por quase toda a carreira
 Imortalizou a camisa 10
 É o único jogador a vencer três Copas do Mundo
 Chamado de Rei do Futebol
+Gravou músicas e compôs
+Seu pai também jogava
+Marcou mais de mil vezes na carreira
+Vestiu a camisa do Cosmos
 
 # pessoa | Frida Kahlo
 Teve poliomielite na infância
@@ -67,6 +83,10 @@ Usava flores no cabelo
 Suas sobrancelhas se encontravam
 Nasceu e morreu em Coyoacán
 Pintora mexicana famosa pelos autorretratos
+Pintou muito deitada na cama
+Sua mãe mandou instalar um espelho sobre a cama
+Salma Hayek a interpretou no cinema
+Seu rosto aparece em bolsas e camisetas
 
 # pessoa | Leonardo da Vinci
 Escrevia da direita para a esquerda
@@ -81,6 +101,10 @@ Desenhou um homem dentro de um círculo e de um quadrado
 Pintou uma ceia numa parede de Milão
 É um dos maiores nomes do Renascimento
 Criou o sorriso mais misterioso do Louvre
+Deixou milhares de páginas de anotações
+Trabalhou para o duque de Milão
+Foi contemporâneo e rival de Michelangelo
+Costuma ser citado como o maior gênio universal
 
 # pessoa | Marie Curie
 Nasceu em Varsóvia
@@ -95,6 +119,10 @@ Esteve no Brasil em 1926
 Descobriu o polônio e o rádio
 Recebeu prêmios Nobel em duas ciências diferentes
 Pioneira no estudo da radioatividade
+Seu sobrenome de solteira era Sklodowska
+Foi a primeira mulher a ganhar um Nobel
+Está enterrada no Panteão de Paris
+Morreu por causa do material que estudava
 
 # pessoa | Ayrton Senna
 Começou aos quatro anos num carrinho feito pelo pai
@@ -109,6 +137,10 @@ Sua última corrida foi em Ímola
 Suas vitórias eram embaladas por um tema musical na TV
 Foi três vezes campeão com a McLaren
 Ídolo brasileiro da Fórmula 1
+Nasceu em São Paulo
+Estreou na categoria principal pela Toleman
+Ergueu a bandeira do Brasil na volta da vitória
+Usou o número 12 numa Lotus preta
 
 # pessoa | Machado de Assis
 Nasceu no Morro do Livramento
@@ -123,6 +155,10 @@ Escreveu sobre um médico que internava uma cidade inteira
 Criou um narrador que conta a história depois de morto
 Foi o primeiro presidente da Academia Brasileira de Letras
 Deixou no ar se Capitu traiu ou não
+Seu primeiro nome era Joaquim
+Trabalhou como funcionário público
+Aprendeu francês ainda jovem
+Escreveu a história de um filósofo que deixou a herança para um amigo cuidar do cachorro
 
 # pessoa | Tarsila do Amaral
 Nasceu em Capivari, no interior paulista
@@ -137,6 +173,10 @@ Formou um grupo de cinco artistas
 Ganhou uma cratera com seu nome em Mercúrio
 Sua obra inspirou o Movimento Antropofágico
 Pintou o Abaporu
+Viveu até os 86 anos
+Foi aluna de Fernand Léger
+Viajou por Minas com amigos modernistas
+Usava cores que lhe diziam ser de mau gosto
 
 # pessoa | Mozart
 Tinha uma irmã talentosa, chamada Nannerl
@@ -151,6 +191,10 @@ Um filme de 1984 mostra sua suposta rivalidade com Salieri
 Compunha desde os cinco anos
 Escreveu mais de 600 obras
 Compôs a ópera A Flauta Mágica
+Escrevia cartas cheias de piadas
+Seu pai, Leopold, também era músico
+Morou em Viena nos últimos anos
+Fez uma ópera sobre as bodas de Fígaro
 
 # pessoa | Charles Darwin
 Começou o curso de medicina e desistiu
@@ -165,6 +209,10 @@ Tinha uma barba branca enorme
 Observou bicos de tentilhões
 Estudou os animais de Galápagos
 Explicou a evolução pela seleção natural
+Quase virou pastor da igreja
+Nasceu no mesmo dia que Abraham Lincoln
+Estudou minhocas durante décadas
+Já apareceu numa nota de dez libras
 
 # pessoa | Nelson Mandela
 Formou-se em direito
@@ -179,6 +227,10 @@ Ficou 27 anos preso
 Passou boa parte da pena numa ilha
 Lutou contra o apartheid
 Foi o primeiro presidente negro da África do Sul
+Seu nome de nascimento era Rolihlahla
+Morreu aos 95 anos
+Seu aniversário virou dia internacional
+Morgan Freeman o interpretou no cinema
 
 # pessoa | Carmen Miranda
 Nasceu em Portugal
@@ -193,6 +245,10 @@ Tinha o apelido de Pequena Notável
 Usava muitos colares e pulseiras
 Lançou Dorival Caymmi para o grande público
 Dançava com frutas na cabeça
+Chegou ao Brasil ainda bebê
+Seu nome de batismo era Maria do Carmo
+Tem uma estrela na Calçada da Fama
+Morreu na Califórnia, em 1955
 
 # pessoa | Dom Pedro II
 Ficou sem a mãe com apenas um ano de idade
@@ -207,6 +263,10 @@ Morreu num hotel em Paris
 Era pai da princesa Isabel
 Deixou o país quando veio a República
 Foi o último imperador do Brasil
+Seu nome completo tinha mais de dez nomes
+Fazia questão de fiscalizar escolas
+Tinha olhos azuis
+Está sepultado na catedral de Petrópolis
 
 # lugar | Egito
 Fica quase todo na África, com um pedaço na Ásia
@@ -221,6 +281,10 @@ Sua escrita antiga era feita de desenhos
 Um grande rio corta o país de sul a norte
 É guardado por uma esfinge
 Terra dos faraós
+Seu café e seus chás são servidos bem doces
+Faz fronteira com a Líbia e o Sudão
+Banha-se no Mediterrâneo e no Mar Vermelho
+Gatos eram sagrados ali
 
 # lugar | Paris
 Já se chamou Lutécia
@@ -235,6 +299,10 @@ Uma pirâmide de vidro marca a entrada de um museu
 Uma catedral de lá pegou fogo em 2019
 Tem um famoso Arco do Triunfo
 Lá fica a Torre Eiffel
+Seu metrô tem estações em estilo art nouveau
+Fica a cerca de duas horas de trem de Londres
+Pertence ao país do croissant
+Disneyland tem um parque perto dela
 
 # lugar | Fernando de Noronha
 Já serviu de presídio
@@ -249,6 +317,10 @@ Tem uma das menores rodovias federais do país
 Dois Irmãos, lá, são morros
 A Baía do Sancho é sua praia mais premiada
 Arquipélago brasileiro disputado por mergulhadores
+Limita o número de turistas
+Américo Vespúcio teria passado por lá
+Tem um buraco chamado do Galeão
+Fica a mais de 300 km do continente
 
 # lugar | Japão
 É formado por milhares de ilhas
@@ -263,6 +335,10 @@ A floração das cerejeiras é uma festa
 Recebeu a Copa de 2002 junto com um vizinho
 Enviou muitos imigrantes ao Brasil a partir de 1908
 País do sol nascente
+Inventou o karaokê
+Seus trens pedem desculpas por atrasos mínimos
+Lá se come fazendo barulho com o macarrão
+Seu esporte tradicional tem lutadores enormes
 
 # lugar | Brasília
 Um santo italiano teria sonhado com ela
@@ -277,6 +353,10 @@ Tem poucas esquinas
 Vista de cima, lembra um avião
 Juscelino Kubitschek a inaugurou em 1960
 É a capital do Brasil
+Tem uma ponte com três arcos
+Sua catedral parece uma coroa
+Nela ficam os três poderes
+É conhecida pelo céu e pelo clima seco
 
 # lugar | Manaus
 Fica perto do encontro de dois rios de cores diferentes
@@ -291,6 +371,10 @@ Fabrica boa parte das motos brasileiras
 Seu teatro tem uma cúpula com as cores da bandeira
 Fica às margens do Rio Negro
 É a capital do Amazonas
+Seu porto flutua conforme o nível da água
+Tem um mercado inspirado no de Paris
+Faz muito calor o ano inteiro
+Serve tambaqui assado
 
 # lugar | Veneza
 Já foi uma república independente e poderosa
@@ -305,6 +389,10 @@ Sofre com a maré alta
 No carnaval, usa-se máscara de porcelana
 Suas ambulâncias são barcos
 Cidade italiana das gôndolas
+Não tem carros no centro
+Sua praça principal vive cheia de pombos
+Fica numa lagoa
+Shakespeare criou um mercador dali
 
 # lugar | Salvador
 Foi fundada por Tomé de Sousa
@@ -319,6 +407,10 @@ Seu bairro histórico tem ladeiras de pedra
 É a terra do Olodum
 Foi a primeira capital do Brasil
 Capital da Bahia
+Tem um dos maiores carnavais de rua do mundo
+Jorge Amado morou lá
+Seu mercado mais famoso já foi alfândega
+Tem um bairro chamado Rio Vermelho
 
 # lugar | Machu Picchu
 Fica a mais de 2.400 metros de altitude
@@ -333,6 +425,10 @@ Fica perto de Cusco
 Seu nome quer dizer montanha velha, em quéchua
 Foi erguido pelos incas
 Cidade de pedra no Peru
+É patrimônio da Unesco
+A neblina costuma escondê-lo de manhã
+Pode ser alcançado por uma trilha de quatro dias
+Foi escolhido uma das novas maravilhas do mundo
 
 # lugar | Islândia
 Não tem exército
@@ -347,6 +443,10 @@ A Lagoa Azul é sua atração mais visitada
 No verão, quase não escurece
 Seu nome fala de gelo
 Ilha europeia no Atlântico Norte
+Usa o calor do chão para aquecer as casas
+Tem praia de areia preta
+Tem um dos parlamentos mais antigos do mundo
+É bom lugar para ver aurora boreal
 
 # lugar | Cataratas do Iguaçu
 Seu nome vem do tupi-guarani e fala de água grande
@@ -361,6 +461,10 @@ Quem visita sai ensopado
 Arco-íris aparecem quase todo dia de sol
 Seu ponto mais famoso é a Garganta do Diabo
 Conjunto de quedas-d'água no Paraná
+Turistas usam capa de chuva
+Andorinhões fazem ninho atrás da água
+Passarelas levam até bem perto
+Ficam perto de uma grande usina hidrelétrica
 
 # lugar | Nova York
 Já teve no nome uma cidade holandesa
@@ -375,6 +479,10 @@ Uma bola desce na virada do ano
 É endereço da Broadway
 King Kong subiu num prédio dali
 Tem a Estátua da Liberdade
+É conhecida como a cidade que nunca dorme
+Tem uma ponte famosa que leva ao Brooklyn
+Wall Street fica ali
+Muitos super-heróis moram nela
 
 # lugar | Austrália
 Sua capital não é a cidade mais famosa
@@ -389,6 +497,10 @@ O bumerangue é tradicional ali
 Os coalas vivem lá
 É um país e quase um continente inteiro
 Terra dos cangurus
+Tem mais de dez mil praias
+Usa moeda chamada dólar, mas não a americana
+O surfe é paixão nacional
+Já recebeu os Jogos Olímpicos em Sydney
 
 # lugar | Ouro Preto
 Já se chamou Vila Rica
@@ -403,6 +515,10 @@ Foi palco da Inconfidência
 A cabeça de Tiradentes foi exposta ali
 Fica perto de Mariana
 Cidade histórica de Minas que leva nome de metal
+Suas casas têm janelas coloridas
+Marília de Dirceu foi inspirada numa moradora
+Seu carnaval é cheio de estudantes
+Faz frio e tem neblina no inverno
 
 # lugar | Antártida
 Não tem capital nem governo próprio
@@ -417,3 +533,7 @@ Tem meses inteiros sem sol
 Seus moradores são quase todos cientistas
 Pinguins-imperadores vivem nela
 Continente gelado do Polo Sul
+Quase não chove ali
+Não tem cidades
+Sua camada branca tem quilômetros de espessura
+Navios chegam lá pela Passagem de Drake

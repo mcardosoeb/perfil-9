@@ -1,5 +1,5 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
-import { acaoDoBotao, abrirJanela, avisar, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, ESPECIAIS, ICONES, jogador, iconeCategoria, logo, quandoAcabarTempo, relogio, resumo, trocarTema, vitorias } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, ICONES, jogador, fichas, iconeCategoria, logo, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comoJogar } from './ajuda.js';
@@ -54,13 +54,13 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     return `<ul class="placar">${e.jogadores.map((j, i) => {
       const papel = e.fase === 'fim' ? '' : i === e.leitor ? 'lê' : i === e.vez && e.fase === 'pistas' ? 'vez' : '';
       return `<li class="${papel === 'vez' ? 'da-vez' : ''}">${miniatura(j.cor)}<b>${esc(j.nome)}</b>${papel === 'lê' ? '<i>lendo</i>' : ''}
-        <span class="farois" aria-label="${j.farois} lanternas">${'<u></u>'.repeat(Math.min(j.farois, 5))}</span><strong>${andando ? '' : j.pos}</strong></li>`;
+        ${fichas(j)}<strong>${andando ? '' : j.pos}</strong></li>`;
     }).join('')}</ul>`;
   }
 
   function numeros() {
-    const livre = e.fase === 'pistas' && !e.podePalpitar;
-    return `<div class="numeros">${Array.from({ length: 12 }, (_, i) => i + 1).map((n) => {
+    const livre = e.fase === 'pistas' && !e.naVez.length;
+    return `<div class="numeros">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
       const aberta = e.abertas.includes(n);
       return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
     }).join('')}</div>`;
@@ -73,22 +73,18 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       return `${placa}<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
         ${e.conectados.cartas ? '' : `<div class="lembrete"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><p>Nenhum celular conectado. Leia o QR code ou abra Cartas e digite <b>${mesa}</b>.</p></div>`}`;
     }
-    if (e.fase === 'ultima') {
-      return `${placa}<div class="chamada"><h2>Última chance</h2><p>As 12 pistas já saíram. Cada um dá um palpite final, e ${esc(leitor.nome)} marca no celular.</p></div>${numeros()}`;
-    }
-    const vale = 13 - Math.max(e.abertas.length, e.podePalpitar ? 0 : e.abertas.length + 1);
-    const texto = e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : e.farolLigado ? 'Lanterna acesa. Escolha mais uma pista.' : 'Escolha um número.';
-    const farol = e.naVez.length === 1 && !e.farolLigado && vez.farois > 0 && e.abertas.length < 12;
+    const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
+    if (e.surpresa) return `${placa}${surpresa(e)}`;
     const lidas = e.config.mostrarPistas && e.pistasLidas.length ? `<ol class="lidas">${[...e.pistasLidas].reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
-    return `${placa}<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${texto} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}
-      ${numeros()}${farol ? `<button class="botao farol" data-t="farol">Usar lanterna e abrir mais uma</button>` : ''}${lidas}`;
+    return `${placa}<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}
+      ${numeros()}${lidas}`;
   }
 
   function fimDaRodada() {
     if (andando) return `<div class="resposta"><small>Era</small><h2>${esc(e.carta.resposta)}</h2></div>${resumo(e)}`;
     if (e.fase === 'fim') {
       const v = jogador(e, e.vencedor);
-      return `<div class="vitoria">${miniatura(v.cor)}<h2>${esc(v.nome)} venceu</h2><p>A última resposta era ${esc(e.carta.resposta)}.</p></div>
+      return `<div class="vitoria">${miniatura(v.cor)}<small>Missão cumprida</small><h2>${esc(v.nome)} venceu</h2><p>A última resposta era ${esc(e.carta.resposta)}.</p></div>
         <ol class="podio">${[...e.jogadores].sort((a, b) => (b.id === v.id) - (a.id === v.id) || b.pos - a.pos).map((j) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}<span>${casas(j.pos)}, ${j.acertos} ${j.acertos === 1 ? 'acerto' : 'acertos'}</span></li>`).join('')}</ol>
         <button class="botao grande" data-t="novo-ja">Novo jogo</button>`;
     }
@@ -113,8 +109,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       ${e.fase === 'cadastro' ? '' : `<button class="botao vazado" data-j="tempo">Relógio do palpite: ${e.config.tempo ? `${e.config.tempo} s` : 'desligado'}</button>`}
-      <button class="botao vazado" data-j="outra">Abrir outra mesa</button></div>
-      <h3>Casas especiais</h3><ul class="regras">${Object.values(ESPECIAIS).map((x) => `<li><b>${x.nome}:</b> ${x.regra}.</li>`).join('')}</ul>`, (j) => ({
+      <button class="botao vazado" data-j="outra">Abrir outra mesa</button></div>`, (j) => ({
       pistas: () => conexao.agir('configurar', { mostrarPistas: !e.config.mostrarPistas }),
       desfazer: () => conexao.agir('desfazer'),
       tempo: () => conexao.agir('configurar', { tempo: { 0: 30, 30: 60, 60: 0 }[e.config.tempo] }),
@@ -133,7 +128,6 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       sair, menu, tema: trocarTema,
       som: () => { alternarSom(); pintarLigacao(); },
       cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
-      farol: () => conexao.agir('usarFarol'),
       proxima: () => conexao.agir('proximaRodada'),
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();

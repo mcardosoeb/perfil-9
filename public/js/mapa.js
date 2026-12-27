@@ -1,5 +1,5 @@
-// O tabuleiro: uma trilha colorida por dentro da floresta, desenhada para caber no espaço que houver.
-import { animal, DESENHOS } from './ui.js';
+// O tabuleiro: uma trilha que cruza o Rio Paraná nas Sete Quedas, desenhada para caber no espaço que houver.
+import { animal } from './animais.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
 function sorteador(semente) { return () => (semente = (semente * 16807) % 2147483647) / 2147483647; }
@@ -38,59 +38,99 @@ function tracar(L, H) {
     for (let i = 0; i <= 12; i++) { const p = em(d0 + ((d1 - d0) * i) / 12); s += `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }
     return s;
   };
-  return { pts, total, em, trecho, inteiro: pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') };
+  const vaos = Array.from({ length: linhas - 1 }, (_, l) => H - 64 - (l + 0.5) * vao).reverse();
+  return { pts, total, em, trecho, vaos, inteiro: pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') };
 }
 
 // Peças do cenário, com a base em 0,0. O tamanho vem de quem coloca.
 const PECAS = {
-  arvore: '<ellipse class="chao" cx="5" cy="1" rx="22" ry="7"/><path fill="#8a5a36" d="M-4 1L-3 -20H3L5 1Z"/><circle cx="0" cy="-34" r="20" fill="url(#copa)"/><circle cx="-13" cy="-25" r="12" fill="url(#copa)"/><circle cx="13" cy="-26" r="13" fill="url(#copa)"/><circle cx="-6" cy="-41" r="7" fill="#fff" opacity=".16"/>',
-  pinheiro: '<ellipse class="chao" cx="5" cy="1" rx="18" ry="6"/><path fill="#7a4d2e" d="M-3 1V-10H3V1Z"/><path fill="url(#pinho)" d="M0 -62L13 -40H7L18 -24H9L21 -7Q0 -1 -21 -7L-9 -24H-18L-7 -40H-13Z"/><path fill="#fff" opacity=".13" d="M0 -62L-13 -40H-7L-18 -24H-9L-21 -7Q-14 -4 -6 -4Z"/>',
-  palmeira: '<ellipse class="chao" cx="7" cy="1" rx="20" ry="6"/><path fill="none" stroke="#a9774a" stroke-width="6" stroke-linecap="round" d="M0 0Q-5 -22 4 -44"/><g fill="url(#pinho)"><path d="M4 -46Q-14 -62 -26 -42 -12 -50 4 -46Z"/><path d="M4 -46Q22 -64 34 -44 19 -51 4 -46Z"/><path d="M4 -46Q-10 -44 -16 -24 -5 -36 4 -46Z"/><path d="M4 -46Q19 -44 24 -25 14 -37 4 -46Z"/><path d="M4 -46Q0 -66 16 -70 12 -56 4 -46Z"/></g><circle cx="2" cy="-43" r="3.5" fill="#7c4a26"/><circle cx="8" cy="-42" r="3.5" fill="#8f5a30"/>',
-  pedra: '<ellipse class="chao" cx="4" cy="1" rx="19" ry="5"/><path fill="url(#rocha)" d="M-17 0Q-19 -13 -7 -17 4 -22 12 -13 19 -8 16 0Z"/><path fill="#fff" opacity=".28" d="M-10 -11Q-4 -17 5 -15 -2 -12 -6 -7Z"/>',
-  moita: '<ellipse class="chao" cx="3" cy="1" rx="21" ry="5"/><path fill="url(#copa)" d="M-20 0Q-24 -12 -13 -14 -9 -24 2 -20 12 -24 16 -13 24 -10 19 0Z"/><g fill="#ff8fa8"><circle cx="-10" cy="-8" r="2.4"/><circle cx="2" cy="-13" r="2.4"/><circle cx="11" cy="-6" r="2.4"/></g>',
-  cogumelo: '<ellipse class="chao" cx="3" cy="1" rx="13" ry="4"/><path fill="#fff1dc" d="M-4 0Q-3 -8 -4 -13H4Q3 -8 5 0Z"/><path fill="#e0483c" d="M-14 -11Q-12 -26 0 -26 12 -26 14 -11 0 -7 -14 -11Z"/><g fill="#fff"><circle cx="-6" cy="-16" r="2.3"/><circle cx="2" cy="-21" r="2.5"/><circle cx="8" cy="-14" r="2"/></g>',
-  flores: '<g stroke="#3f8a45" stroke-width="1.8"><path d="M-9 0V-9M0 0V-13M9 0V-8"/></g><g fill="#ffd34d"><circle cx="-9" cy="-10" r="4"/></g><circle cx="0" cy="-14" r="4.5" fill="#ff7fae"/><circle cx="9" cy="-9" r="4" fill="#fff"/><g fill="#d98a18"><circle cx="-9" cy="-10" r="1.5"/><circle cx="0" cy="-14" r="1.7"/><circle cx="9" cy="-9" r="1.5"/></g>',
-  barraca: '<ellipse class="chao" cx="4" cy="2" rx="36" ry="8"/><path fill="#f3a93a" d="M-32 0L-4 -40 32 0Z"/><path fill="#d97f22" d="M-4 -40L32 0H14Z"/><path fill="#5a3320" d="M-14 0L-4 -26 6 0Z"/><path fill="#ffd88a" d="M-14 0L-4 -26 -6 0Z"/>',
-  fogueira: '<ellipse class="chao" cy="1" rx="17" ry="5"/><path stroke="#7a4d2e" stroke-width="5" stroke-linecap="round" d="M-11 -1L11 -6M11 -1L-11 -6"/><path fill="#ff8a2b" d="M-9 -6Q-11 -17 0 -28 11 -17 9 -6Z"/><path fill="#ffd84a" d="M-4.5 -6Q-6 -13 0 -19 6 -13 4.5 -6Z"/>',
-  tronco: '<ellipse class="chao" cx="2" cy="2" rx="25" ry="5"/><path fill="#96653c" d="M-20 -13H16V1H-20Z"/><ellipse cx="17" cy="-6" rx="5" ry="7" fill="#e2bd8b"/><ellipse cx="17" cy="-6" rx="2.5" ry="3.8" fill="none" stroke="#a8783f" stroke-width="1.3"/><ellipse cx="-20" cy="-6" rx="5" ry="7" fill="#7f5330"/><path fill="#6fb04f" d="M-14 -14Q-5 -19 4 -13V-10H-14Z"/>',
+  araucaria: '<ellipse class="chao" cx="5" cy="1" rx="20" ry="6"/><path fill="#6d4a30" d="M-3 1L-2 -50H2L4 1Z"/><g fill="url(#pinho)"><path d="M0 -44Q-26 -40 -30 -58 -20 -52 0 -52 20 -52 30 -58 26 -40 0 -44Z"/><path d="M0 -54Q-20 -51 -23 -66 -14 -61 0 -61 14 -61 23 -66 20 -51 0 -54Z"/></g><g fill="#2c6b44"><circle cx="-29" cy="-58" r="6"/><circle cx="29" cy="-58" r="6"/><circle cx="-22" cy="-67" r="5"/><circle cx="22" cy="-67" r="5"/><ellipse cy="-66" rx="9" ry="5"/></g>',
+  arvore: '<ellipse class="chao" cx="5" cy="1" rx="22" ry="7"/><path fill="#7d5636" d="M-4 1L-3 -20H3L5 1Z"/><circle cx="0" cy="-34" r="20" fill="url(#copa)"/><circle cx="-13" cy="-25" r="12" fill="url(#copa)"/><circle cx="13" cy="-26" r="13" fill="url(#copa)"/><circle cx="-6" cy="-41" r="7" fill="#fff" opacity=".13"/>',
+  palmeira: '<ellipse class="chao" cx="7" cy="1" rx="20" ry="6"/><path fill="none" stroke="#9a714a" stroke-width="6" stroke-linecap="round" d="M0 0Q-5 -22 4 -44"/><g fill="url(#pinho)"><path d="M4 -46Q-14 -62 -26 -42 -12 -50 4 -46Z"/><path d="M4 -46Q22 -64 34 -44 19 -51 4 -46Z"/><path d="M4 -46Q-10 -44 -16 -24 -5 -36 4 -46Z"/><path d="M4 -46Q19 -44 24 -25 14 -37 4 -46Z"/><path d="M4 -46Q0 -66 16 -70 12 -56 4 -46Z"/></g>',
+  pedra: '<ellipse class="chao" cx="4" cy="1" rx="19" ry="5"/><path fill="url(#rocha)" d="M-17 0Q-19 -13 -7 -17 4 -22 12 -13 19 -8 16 0Z"/><path fill="#fff" opacity=".18" d="M-10 -11Q-4 -17 5 -15 -2 -12 -6 -7Z"/>',
+  moita: '<ellipse class="chao" cx="3" cy="1" rx="21" ry="5"/><path fill="url(#copa)" d="M-20 0Q-24 -12 -13 -14 -9 -24 2 -20 12 -24 16 -13 24 -10 19 0Z"/>',
+  barraca: '<ellipse class="chao" cx="4" cy="2" rx="42" ry="8"/><path fill="#6d7f3f" d="M-36 0L-24 -30H20L36 0Z"/><path fill="#55652f" d="M-36 0L-24 -30 -10 0Z"/><path fill="#3a4620" d="M-29 0L-24 -19 -17 0Z"/><g fill="#8b9b52"><path d="M-8 -26q8 -4 13 2t-6 7-11-3ZM12 -13q8 -3 11 3t-8 5-9-4Z"/></g><g fill="#4a5829"><path d="M-3 -10q7 -4 10 1t-6 5-7-3ZM11 -26q6 -2 8 2t-6 3-5-3Z"/></g><circle cx="7" cy="-15" r="5.5" fill="#fff"/><path fill="#c0322a" d="M5.5 -19h3v2.500H11v3H8.500V-11h-3v-2.500H3v-3h2.500Z"/>',
+  jipe: '<ellipse class="chao" cx="2" cy="2" rx="38" ry="7"/><path fill="#5f7136" d="M-33 -6V-20H-10L-4 -33H16V-20H30Q34 -19 34 -14V-6Z"/><path fill="#a9d3d8" d="M-1 -30L-6 -20H6V-30Z"/><path fill="#495829" d="M-33 -12H34V-6H-33Z"/><path fill="none" stroke="#495829" stroke-width="2.5" d="M16 -33V-20M-30 -20V-29H-12"/><g fill="#22261b"><circle cx="-20" cy="-4" r="8.5"/><circle cx="21" cy="-4" r="8.5"/></g><g fill="#a5ad8e"><circle cx="-20" cy="-4" r="3.5"/><circle cx="21" cy="-4" r="3.5"/></g><path fill="#fff" d="M11 -18l1.5 3.2 3.5.4-2.6 2.3.7 3.5-3.1-1.7-3.1 1.7.7-3.5-2.6-2.3 3.5-.4Z"/><circle cx="32" cy="-15" r="2.2" fill="#ffe28a"/>',
+  torre: '<ellipse class="chao" cx="5" cy="1" rx="24" ry="6"/><path fill="none" stroke="#7b5a38" stroke-width="3.5" d="M-15 0L-10 -42M15 0L10 -42M-14 -8L11 -34M14 -8L-11 -34M-13 -21H13"/><path fill="#8d6a43" d="M-17 -46H17V-40H-17Z"/><path fill="#a98253" d="M-15 -56H15V-46H-15Z"/><path stroke="#7b5a38" stroke-width="2.5" d="M-14 -56V-68M14 -56V-68"/><path fill="#5f7136" d="M-21 -66L0 -80 21 -66Z"/><path fill="#495829" d="M0 -80L21 -66H6Z"/>',
+  mastro: '<ellipse class="chao" cx="3" cy="1" rx="13" ry="4"/><path fill="#c9ccc0" d="M-1.5 0V-72H1.500V0Z"/><circle cy="-73" r="2.8" fill="#f5b81f"/><path fill="#1f8a45" d="M2 -70Q15 -74 24 -69T44 -69V-43Q33 -40 24 -44T2 -44Z"/><path fill="#f7cf2e" d="M23 -67L40 -57 23 -47 6 -57Z"/><circle cx="23" cy="-57" r="6.5" fill="#21468b"/><path fill="none" stroke="#fff" stroke-width="1.5" d="M17 -58Q23 -60 29 -55"/><path fill="#8d8f80" d="M-7 0h14v-5h-14Z"/>',
+  sacos: '<ellipse class="chao" cx="2" cy="2" rx="30" ry="5"/><g fill="#c7ab74" stroke="#8f7645" stroke-width="1.3"><rect x="-28" y="-9" width="19" height="10" rx="5"/><rect x="-9" y="-9" width="19" height="10" rx="5"/><rect x="10" y="-9" width="19" height="10" rx="5"/><rect x="-19" y="-18" width="19" height="10" rx="5"/><rect x="0" y="-18" width="19" height="10" rx="5"/></g>',
 };
-const MATA = ['arvore', 'pinheiro', 'arvore', 'moita', 'palmeira', 'pinheiro', 'pedra', 'arvore', 'cogumelo', 'flores', 'moita', 'tronco'];
+const ALTURAS = { araucaria: 66, arvore: 46, palmeira: 58, pedra: 14, moita: 18, barraca: 28, jipe: 30, torre: 74, mastro: 70, sacos: 14 };
+const LARGURAS = { araucaria: 20, barraca: 34, jipe: 33, sacos: 27, torre: 16, mastro: 22 };
+const MATA = ['arvore', 'araucaria', 'moita', 'arvore', 'palmeira', 'araucaria', 'pedra', 'arvore', 'moita'];
 const TONS = `<defs>
-  <radialGradient id="copa" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#8fd062"/><stop offset=".55" stop-color="#4fa14a"/><stop offset="1" stop-color="#2c7440"/></radialGradient>
-  <linearGradient id="pinho" x1="0" x2="1"><stop offset="0" stop-color="#57ab5f"/><stop offset="1" stop-color="#1f6b4a"/></linearGradient>
-  <linearGradient id="rocha" x1="0" x2=".6" y2="1"><stop offset="0" stop-color="#d3d6dc"/><stop offset="1" stop-color="#868c9c"/></linearGradient>
-  <linearGradient id="agua" x1="0" x2="1"><stop offset="0" class="agua-1"/><stop offset="1" class="agua-2"/></linearGradient>
+  <radialGradient id="copa" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#93bb55"/><stop offset=".55" stop-color="#5a8a3e"/><stop offset="1" stop-color="#335f34"/></radialGradient>
+  <linearGradient id="pinho" x1="0" x2="1"><stop offset="0" stop-color="#5c9a55"/><stop offset="1" stop-color="#245b40"/></linearGradient>
+  <linearGradient id="rocha" x1="0" x2=".5" y2="1"><stop offset="0" stop-color="#a37a62"/><stop offset="1" stop-color="#5e4238"/></linearGradient>
+  <linearGradient id="queda" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed2dc"/><stop offset=".35" stop-color="#e2f6f8"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <radialGradient id="clareira"><stop offset="0" class="clara"/><stop offset="1" class="clara" stop-opacity="0"/></radialGradient></defs>`;
 
-// Gramado, rio (a trilha passa por cima, como ponte) e a mata nos vãos.
-function cenario(L, H, pts) {
-  const r = sorteador(90817);
-  const rio = (y) => L * 0.63 + Math.sin(y / 105) * 46 + Math.sin(y / 47) * 10;
-  let curso = '', ondas = '', gramado = '';
-  for (let y = -20; y <= H + 20; y += 14) curso += `${curso ? 'L' : 'M'}${rio(y).toFixed(1)} ${y}`;
-  for (let y = 12; y < H; y += 34) ondas += `M${(rio(y) - 12 + r() * 14).toFixed(1)} ${y}q6 -5 12 0`;
-  for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
-  let capim = '';
-  for (let i = 0; i < 150; i++) capim += `M${(r() * L).toFixed()} ${(r() * H).toFixed()}l-3 -7m3 7v-9m0 9l3 -7`;
+// O Rio Paraná desce pelo meio e cai em sete saltos, repartidos entre os degraus de pedra.
+function rioParana(L, H, vaos, r) {
+  const meio = (y) => L * 0.5 + Math.sin(y / 150) * L * 0.035, meia = L * 0.2;
+  const margens = (folga) => {
+    let a = '', b = '';
+    for (let y = -20; y <= H + 20; y += 20) {
+      const w = meia + folga + Math.sin(y / 38) * 9;
+      a += `${a ? 'L' : 'M'}${(meio(y) - w).toFixed(1)} ${y}`;
+      b = `L${(meio(y) + w).toFixed(1)} ${y}${b}`;
+    }
+    return `${a}${b}Z`;
+  };
+  let correnteza = '', degraus = '';
+  for (let i = 0; i < H / 9; i++) {
+    const y = r() * H, x = meio(y) + (r() * 2 - 1) * meia * 0.86;
+    correnteza += `M${x.toFixed()} ${y.toFixed()}q8 -5 16 0t16 0`;
+  }
+  const porVao = vaos.map((_, i) => Math.floor(7 / vaos.length) + (i < 7 % vaos.length ? 1 : 0));
+  vaos.forEach((y, i) => {
+    const n = porVao[i], a = meio(y) - meia - 16, b = meio(y) + meia + 16, alto = y - 29, base = y + 25;
+    let topo = '', fundo = '';
+    for (let k = 0; k <= 16; k++) {
+      const x = a + ((b - a) * k) / 16;
+      topo += `${k ? 'L' : 'M'}${x.toFixed(1)} ${(alto + r() * 7).toFixed(1)}`;
+      fundo = `L${x.toFixed(1)} ${(base + r() * 9).toFixed(1)}${fundo}`;
+    }
+    degraus += `<path fill="url(#rocha)" d="${topo}${fundo}Z"/>`;
+    for (let k = 0; k < 9; k++) degraus += `<path fill="#00000026" d="M${(a + r() * (b - a)).toFixed()} ${(alto + 8 + r() * 28).toFixed()}h${(12 + r() * 20).toFixed()}l-4 6h-10Z"/>`;
+    const passo = (b - a - 24) / n;
+    for (let k = 0; k < n; k++) {
+      const w = passo * (0.56 + r() * 0.16), x = a + 12 + passo * (k + 0.5) - w / 2;
+      let fios = '', espuma = '';
+      for (let t = 0.14; t < 0.95; t += 0.16) fios += `M${(x + w * t).toFixed(1)} ${alto + 6}v${(38 + r() * 12).toFixed()}`;
+      for (let t = 0; t <= 1.01; t += 11 / w) espuma += `<circle cx="${(x + w * t).toFixed(1)}" cy="${(base + 3 + r() * 5).toFixed(1)}" r="${(8 + r() * 5).toFixed(1)}"/>`;
+      degraus += `<path fill="url(#queda)" d="M${x.toFixed(1)} ${alto - 3}q${(w / 2).toFixed(1)} -5 ${w.toFixed(1)} 0l4 ${base - alto + 6}h-${(w + 8).toFixed(1)}Z"/><path class="fios" d="${fios}"/><g class="espuma">${espuma}</g>`;
+    }
+  });
+  return { meio, meia, arte: `<path class="margem" d="${margens(13)}"/><path class="rio" d="${margens(0)}"/><path class="ondas" d="${correnteza}"/>${degraus}` };
+}
 
-  const livre = (x, y, alto, largo) => Math.abs(rio(y) - x) > 34 + largo
-    && !pts.some(([a, b]) => Math.abs(a - x) < 46 + largo && b > y - alto - 44 && b < y + 48 && Math.hypot(a - x, Math.max(0, b - y, y - alto - b)) < 47);
+// Mata do oeste do Paraná nas margens, com um acampamento militar.
+function cenario(L, H, { pts, vaos }) {
+  const r = sorteador(4177);
+  const rio = rioParana(L, H, vaos, r);
+  let gramado = '', capim = '';
+  for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
+  for (let i = 0; i < 150; i++) capim += `M${(r() * L).toFixed()} ${(r() * H).toFixed()}l-3 -7m3 7v-9m0 9l3 -7`;
   const postas = [];
-  const tentar = (nome, vezes, esc) => {
-    const alto = { arvore: 40, pinheiro: 44, palmeira: 50, barraca: 34, pedra: 12, moita: 14, cogumelo: 18, flores: 10, fogueira: 20, tronco: 10 }[nome] * esc;
-    const largo = (nome === 'barraca' ? 30 : 12) * esc;
+  const tentar = (nome, vezes, esc, lado) => {
+    const alto = ALTURAS[nome] * esc, largo = (LARGURAS[nome] ?? 13) * esc;
     for (let i = 0; i < vezes; i++) {
-      const x = r() * L, y = r() * (H + 30);
-      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 7) || !livre(x, y, alto, largo)) continue;
+      const x = r() * L, y = r() * (H + 40);
+      if (lado && ((x < L / 2) !== (lado < 0) || x < largo + 6 || x > L - largo - 6 || y < alto + 12 || y > H - 8)) continue; // militares sempre inteiros
+      if (Math.abs(rio.meio(y) - x) < rio.meia + 24 + largo) continue;
+      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 5)) continue;
+      if (pts.some(([a, b]) => Math.hypot(Math.max(0, Math.abs(a - x) - largo), Math.max(0, b - y, y - alto - b)) < 45)) continue;
       postas.push({ nome, x, y, esc, largo });
       return;
     }
   };
-  for (const nome of ['barraca', 'fogueira', 'barraca']) tentar(nome, 400, 0.95);
-  for (let i = 0; i < 110; i++) tentar(MATA[i % MATA.length], 60, 0.72 + r() * 0.38);
+  [['mastro', -1], ['torre', 1], ['barraca', -1], ['jipe', 1], ['sacos', -1], ['barraca', 1], ['jipe', -1], ['sacos', 1]].forEach(([n, lado]) => {
+    for (const esc of [0.95, 0.8, 0.66, 0.55]) { const antes = postas.length; tentar(n, 500, esc, lado); if (postas.length > antes) break; }
+  });
+  for (let i = 0; i < 110; i++) tentar(MATA[i % MATA.length], 50, 0.66 + r() * 0.34);
   postas.sort((a, b) => a.y - b.y);
-  return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
-    <path class="margem" d="${curso}"/><path class="rio" d="${curso}"/><path class="ondas" d="${ondas}"/>
+  return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/><g>${rio.arte}</g>
     ${postas.map((o) => `<g transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}`;
 }
 
@@ -114,15 +154,14 @@ export function criarMapa(caixa) {
     passo = (via.total - 88) / config.casas;
     let chao = '', marcas = '';
     for (let n = 0; n <= config.casas; n++) {
-      const d = dist(n), p = via.em(d), tipo = config.especiais[n], ponta = n === 0 || n === config.casas;
-      chao += `<path class="casa ${tipo ? 'especial' : ponta ? 'ponta' : `f${n % 5}`}" d="${via.trecho(d - passo / 2 + 2, d + passo / 2 - 2)}"/>`;
+      const d = dist(n), p = via.em(d), ponta = n === 0 || n === config.casas;
+      chao += `<path class="casa ${ponta ? 'ponta' : `f${n % 5}`}" d="${via.trecho(d - passo / 2 + 2, d + passo / 2 - 2)}"/>`;
       const onde = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`;
-      if (tipo) marcas += `<path class="marca ${tipo}" transform="${onde} scale(${passo < 55 ? 1.4 : 1.7})" d="${DESENHOS[tipo]}"/>`;
-      else if (ponta) marcas += `<text class="ponta-texto" transform="${onde}" y="6">${n ? 'Fim' : 'Início'}</text>`;
-      else marcas += `<text class="numero" transform="${onde}" y="8">${n}</text>`;
+      if (ponta) marcas += `<text class="ponta-texto" transform="${onde}" y="6">${n ? 'Missão' : 'Base'}</text>`;
+      else marcas += `<text class="numero" transform="${onde}" y="${passo < 44 ? 6 : 8}" font-size="${passo < 44 ? 17 : 24}">${n}</text>`;
     }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via.pts)}
+    svg.innerHTML = `${cenario(L, H, via)}
       <path class="sombra-trilha" d="${via.inteiro}"/><path class="borda" d="${via.inteiro}"/>${chao}${marcas}<g class="peoes"></g>`;
     ordenar();
     for (const c of peoes.values()) posicionar(c);
@@ -186,8 +225,7 @@ export function criarMapa(caixa) {
 
   return {
     atualizar(e, movimentos, pronto) {
-      const nova = JSON.stringify([e.config.casas, e.especiais]);
-      if (nova !== config?.chave) { config = { chave: nova, casas: e.config.casas, especiais: e.especiais }; pintar(); }
+      if (e.config.casas !== config?.casas) { config = { casas: e.config.casas }; pintar(); }
       for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { c.g.remove(); peoes.delete(id); }
       let novos = false;
       for (const j of e.jogadores) {
@@ -209,7 +247,6 @@ export function criarMapa(caixa) {
       fila = [];
       if (movimentos) for (const m of movimentos) {
         fila.push({ id: m.id, ate: m.para });
-        if (m.final !== m.para) fila.push({ id: m.id, ate: m.final });
       }
       for (const j of e.jogadores) if (!fila.some((f) => f.id === j.id) && peoes.get(j.id).p !== j.pos) fila.push({ id: j.id, ate: j.pos });
       aoParar = pronto ?? null;

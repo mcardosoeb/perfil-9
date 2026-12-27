@@ -1,74 +1,86 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarCartas } from '../lib/cartas.js';
-import { aplicar, casasEspeciais, completar, novaSala, visao } from '../lib/jogo.js';
+import { aplicar, completar, novaSala, visao } from '../lib/jogo.js';
 
 const cartas = carregarCartas(new URL('../dados', import.meta.url).pathname);
 const ctx = { cartas, sorteio: Math.random };
 const fazer = (e, ...acoes) => acoes.reduce((s, a) => aplicar(s, typeof a === 'string' ? { tipo: a } : a, ctx), e);
-const mesa = (nomes = ['Ana', 'Beto', 'Caio'], casas = 45) =>
+const mesaSorteada = (nomes = ['Ana', 'Beto', 'Caio'], casas = 60) =>
   fazer(novaSala('ABCD'), ...nomes.map((nome) => ({ tipo: 'adicionarJogador', nome })), { tipo: 'configurar', casas }, 'iniciar', 'abrirCarta');
+// Sem surpresas, para os testes que contam casas.
+const mesa = (...a) => ({ ...mesaSorteada(...a), ordem: [...Array(20).keys()].map((i) => i % 16) });
 const pista = (numero) => ({ tipo: 'abrirPista', numero });
 
 test('cartas: respostas únicas, pistas únicas e sem entregar a resposta', () => {
   const nor = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   assert.equal(new Set(cartas.map((c) => c.id)).size, cartas.length);
   for (const c of cartas) {
-    assert.equal(new Set(c.pistas).size, 12, c.resposta);
+    assert.equal(new Set(c.pistas).size, 16, c.resposta);
     for (const p of nor(c.resposta).split(/[ -]/).filter((x) => x.length > 3)) {
       for (const t of c.pistas) assert.ok(!new RegExp(`\\b${p}`).test(nor(t)), `${c.resposta}: ${t}`);
     }
   }
 });
 
-test('acertar na primeira pista rende 12 casas e nada ao leitor', () => {
+test('cada carta mistura 16 pistas e 4 surpresas em 20 números', () => {
+  const { ordem } = mesaSorteada();
+  assert.equal(ordem.length, 20);
+  assert.equal(new Set(ordem.filter((x) => typeof x === 'number')).size, 16);
+});
+
+test('acertar na primeira pista rende 19 casas, e o leitor anda 1', () => {
   const e = fazer(mesa(), pista(3), 'acertou');
   assert.equal(e.fase, 'resultado');
-  assert.deepEqual(e.jogadores.map((j) => j.pos), [0, 12, 0]);
+  assert.deepEqual(e.jogadores.map((j) => j.pos), [1, 19, 0]);
 });
 
-test('errar passa a vez pulando o leitor, e o leitor ganha pelas pistas abertas', () => {
+test('errar passa a vez pulando o leitor; com 7 abertas, 13 para quem acertou e 7 para o leitor', () => {
   let e = fazer(mesa(), pista(1), 'errou');
   assert.equal(e.vez, 2);
-  e = fazer(e, pista(2), 'errou');
-  assert.equal(e.vez, 1);
-  e = fazer(e, pista(4), 'acertou'); // 3 abertas: 10 casas (buraco: volta 2) e leitor 2
-  assert.equal(e.jogadores[1].pos, 8);
-  assert.equal(e.jogadores[0].pos, 2);
+  for (const n of [2, 3, 4, 5, 6]) e = fazer(e, pista(n), 'errou');
+  e = fazer(e, pista(7), 'acertou');
+  assert.deepEqual(e.jogadores.map((j) => j.pos), [7, 13, 0]);
 });
 
-test('não abre pista repetida, nem duas na mesma vez sem farol, nem palpita sem pista', () => {
+test('não abre número repetido, nem dois na mesma vez, nem palpita sem pista', () => {
   const e = mesa();
   assert.throws(() => fazer(e, 'acertou'));
   assert.throws(() => fazer(e, pista(1), pista(2)));
   assert.throws(() => fazer(e, pista(1), 'errou', pista(1)));
-  assert.throws(() => fazer(e, pista(13)));
+  assert.throws(() => fazer(e, pista(21)));
 });
 
-test('farol abre a segunda pista na mesma vez e é gasto', () => {
-  let e = fazer(mesa(), pista(1), 'usarFarol');
-  assert.throws(() => fazer(e, 'errou'));
-  e = fazer(e, pista(2));
-  assert.equal(e.jogadores[1].farois, 1);
-  assert.throws(() => fazer(e, 'usarFarol'));
-  assert.equal(fazer(e, 'errou').vez, 2);
-});
-
-test('depois da 12ª pista vem a última chance, e sem acerto o leitor anda 6', () => {
+test('com os 20 números abertos e sem acerto, o leitor anda 20', () => {
   let e = mesa();
-  for (let n = 1; n <= 12; n++) e = fazer(e, pista(n), 'errou');
-  assert.equal(e.fase, 'ultima');
-  assert.throws(() => fazer(e, { tipo: 'acertou', id: e.jogadores[0].id }));
-  assert.equal(fazer(e, { tipo: 'acertou', id: 3 }).jogadores[2].pos, 1);
-  assert.equal(fazer(e, 'ninguem').jogadores[0].pos, 9); // 6 é posto: mais 3
+  for (let n = 1; n <= 20; n++) e = fazer(e, pista(n), 'errou');
+  assert.equal(e.fase, 'resultado');
+  assert.deepEqual(e.jogadores.map((j) => j.pos), [20, 0, 0]);
 });
 
-test('carona leva quem está mais atrás', () => {
-  const e = mesa();
-  e.jogadores[1].pos = 7;
-  const f = fazer(e, pista(1), 'acertou');
-  assert.equal(f.jogadores[1].pos, 19);
-  assert.equal(f.jogadores[0].pos, 3);
+test('surpresa não dá palpite, mexe nas casas sem passar do limite e passa a vez', () => {
+  const com = (surpresa, pos = 0) => { const e = mesa(); e.ordem[0] = surpresa; e.jogadores[1].pos = pos; return fazer(e, pista(1)); };
+  const anda = com({ tipo: 'anda', casas: 3 }, 58);
+  assert.equal(anda.jogadores[1].pos, 59);
+  assert.throws(() => fazer(anda, 'acertou'));
+  assert.equal(fazer(anda, 'seguir').vez, 2);
+  assert.equal(com({ tipo: 'volta', casas: 3 }, 1).jogadores[1].pos, 0);
+  const manda = com({ tipo: 'manda', casas: 2 });
+  assert.throws(() => fazer(manda, 'seguir'));
+  assert.throws(() => fazer(manda, { tipo: 'seguir', id: 2 }));
+  assert.equal(fazer(manda, { tipo: 'seguir', id: 3 }).jogadores[2].pos, 2);
+});
+
+test('ficha de palpite vale fora da vez e é gasta', () => {
+  let e = mesa();
+  e.ordem[0] = { tipo: 'ficha' };
+  e = fazer(e, pista(1), 'seguir', pista(2));
+  assert.equal(e.vez, 2);
+  assert.throws(() => fazer(e, { tipo: 'usarFicha', id: 3, certo: true }));
+  assert.throws(() => fazer(e, { tipo: 'usarFicha', id: 1, certo: true }));
+  const errou = fazer(e, { tipo: 'usarFicha', id: 2, certo: false });
+  assert.deepEqual([errou.fase, errou.vez, errou.jogadores[1].fichas], ['pistas', 2, 0]);
+  assert.deepEqual(fazer(e, { tipo: 'usarFicha', id: 2, certo: true }).jogadores.map((j) => j.pos), [2, 18, 0]);
 });
 
 test('desfazer volta o palpite e as casas', () => {
@@ -93,12 +105,13 @@ test('o tabuleiro nunca recebe a resposta antes da hora', () => {
 });
 
 test('partidas aleatórias sempre terminam com um vencedor', () => {
-  for (const [n, casas] of [[2, 30], [4, 45], [8, 60]]) {
-    let e = mesa(Array.from({ length: n }, (_, i) => `J${i}`), casas);
+  for (const [n, casas] of [[2, 40], [4, 60], [7, 80]]) {
+    let e = mesaSorteada(Array.from({ length: n }, (_, i) => `J${i}`), casas);
     while (e.fase !== 'fim') {
       if (e.fase === 'resultado') e = fazer(e, 'proximaRodada', 'abrirCarta');
-      else if (e.fase === 'ultima') e = fazer(e, 'ninguem');
-      else e = fazer(e, pista([...Array(12).keys()].map((i) => i + 1).find((i) => !e.abertas.includes(i))), Math.random() < 0.15 ? 'acertou' : 'errou');
+      else if (e.surpresa) e = fazer(e, { tipo: 'seguir', id: e.jogadores[e.leitor].id });
+      else e = fazer(e, pista([...Array(20).keys()].map((i) => i + 1).find((i) => !e.abertas.includes(i))));
+      if (e.fase === 'pistas' && !e.surpresa && e.naVez.length) e = fazer(e, Math.random() < 0.15 ? 'acertou' : 'errou');
       assert.ok(e.rodada < 300);
       assert.ok(e.jogadores.every((j) => j.pos >= 0 && j.pos <= casas));
     }
@@ -107,10 +120,6 @@ test('partidas aleatórias sempre terminam com um vencedor', () => {
     assert.equal(novo.fase, 'cadastro');
     assert.ok(novo.jogadores.length === n && novo.jogadores.every((j) => j.pos === 0));
   }
-});
-
-test('casas especiais não ficam coladas na chegada', () => {
-  for (const c of [30, 45, 60]) assert.ok(Object.keys(casasEspeciais(c)).every((n) => n < c - 1));
 });
 
 test('com vários celulares, só o que abriu a carta vê a resposta', () => {
@@ -146,17 +155,19 @@ test('relógio liga com a pista, desliga no palpite e volta inteiro ao desfazer'
 
 test('vitória entra no placar geral, continua no novo jogo e some se desfizer', () => {
   let e = mesa();
-  e.jogadores[1].pos = 40;
+  e.jogadores[1].pos = 50;
   e = fazer(e, pista(1), 'acertou');
   assert.deepEqual(e.vitorias, { Beto: 1 });
   assert.deepEqual(fazer(e, 'novoJogo').vitorias, { Beto: 1 });
   assert.deepEqual(fazer(e, 'desfazer').vitorias, {});
 });
 
-test('mesa gravada pela versão anterior continua jogável', () => {
-  const { vitorias, prazo, ...velha } = mesa();
-  velha.config = { casas: 45, mostrarPistas: false };
-  velha.carta = 'sabor:Café';
-  assert.equal(visao(completar(velha), 'cartas', cartas).carta.resposta, 'Café');
-  assert.equal(fazer(completar(velha), pista(1), 'acertou').jogadores[1].pos, 12);
+test('mesa gravada por versão com outras regras recomeça com os mesmos jogadores', () => {
+  const { regras, ...velha } = mesa();
+  velha.vitorias = { Ana: 2 };
+  const nova = completar(velha);
+  assert.equal(nova.fase, 'cadastro');
+  assert.deepEqual(nova.jogadores.map((j) => j.nome), ['Ana', 'Beto', 'Caio']);
+  assert.deepEqual(nova.vitorias, { Ana: 2 });
+  assert.equal(completar(nova), nova);
 });

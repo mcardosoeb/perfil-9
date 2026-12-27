@@ -1,28 +1,28 @@
 /*
   VOZ: direta, de quem explica o jogo na mesa.
-  IDEIA: noite de jogo em família com clima de festa. O nome vem pendurado num varal de bandeirinhas.
-  IMAGEM: trilha colorida numa floresta em miniatura, com rio, barracas e bichos brasileiros de brinquedo.
-  CORES E FONTE: anil, amarelo-sol e as cinco cores das bandeirinhas. Lilita One nos títulos, Overpass no resto.
+  IDEIA: operação em família no Rio Paraná. O jogo é a missão; as surpresas são ordens do dia.
+  IMAGEM: as Sete Quedas de Guaíra vistas de cima, com mata, acampamento militar e os bichos da casa.
+  CORES E FONTE: verde-oliva, areia, água do Paraná e amarelo de sinalização. Saira Stencil nos títulos, Overpass no resto.
   LAYOUT: tablet com a trilha ocupando a tela e a vez ao lado; celular com a carta e os botões no polegar.
 */
-@font-face { font-family: Lilita; src: url(../fontes/lilita.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Saira Stencil; src: url(../fontes/saira-stencil.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Overpass; src: url(../fontes/overpass.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --anil: #262b6e; --sol: #ffc02e; --tinta-escura: #1c2150;
-  --fundo: #eef0fa; --folha: #fff; --tinta: #1c2150; --fraca: #555b85; --linha: #c9cde6; --campo: #fff;
-  --principal: #3440a8; --acerto: #1f7d3c; --erro: #c0322a;
-  --grama: #a5d67e; --clara: #d8efa0; --capim: #6fae54; --rio-1: #7fd6ee; --rio-2: #39a3dc; --margem: #e9d9a4; --fio: #5b6296; --borda: #fff;
-  --f0: #5b90f2; --f1: #2fbdb0; --f2: #ff9550; --f3: #86c95f; --f4: #f583b5;
-  --pessoa: #c23f5e; --lugar: #0b7d75; --coisa: #b3530c; --ano: #6a45b5; --digital: #1f69c2;
-  --titulo: Lilita, Overpass, sans-serif; --letra: 1;
+  --oliva: #2c381d; --sol: #f5b81f; --tinta-escura: #1d2512;
+  --fundo: #e8ece0; --folha: #fff; --tinta: #1d2512; --fraca: #59634a; --linha: #c4ccb6; --campo: #fff;
+  --principal: #4a5d2a; --acerto: #1f7a45; --erro: #b8332a;
+  --grama: #a3bd6c; --clara: #c9d58c; --capim: #7c9a4c; --rio: #4fb0c0; --margem: #c98f62; --borda: #fbf8ea;
+  --f0: #9dbb57; --f1: #f0cf6b; --f2: #e58a52; --f3: #6cc0cc; --f4: #e3d3a6;
+  --pessoa: #b13a3a; --lugar: #1b7480; --coisa: #a4550f; --ano: #63489c; --digital: #2b62a8;
+  --titulo: 'Saira Stencil', Overpass, sans-serif; --letra: 1;
   color-scheme: light;
 }
 [data-tema='noite'] {
-  --anil: #181b4a; --fundo: #10122e; --folha: #1e2150; --tinta: #f1f2fd; --fraca: #aeb3dc; --linha: #3b4080; --campo: #15183c;
-  --principal: #4a58cf; --acerto: #23894a; --erro: #cb3d34;
-  --grama: #1f4a48; --clara: #2f6656; --capim: #3d7a66; --rio-1: #2f6fb0; --rio-2: #1f4a8c; --margem: #35605a; --fio: #8087c4; --borda: #dfe2f7;
-  --f0: #4c7fe0; --f1: #28a99d; --f2: #ee8440; --f3: #74b54f; --f4: #e271a4;
+  --oliva: #1a2211; --fundo: #11160b; --folha: #212a16; --tinta: #f0f3e6; --fraca: #aab597; --linha: #414d30; --campo: #181f10;
+  --principal: #647c39; --acerto: #22854d; --erro: #c23d33;
+  --grama: #2b3d25; --clara: #3b5030; --capim: #4a6238; --rio: #1f5a70; --margem: #5a4433; --borda: #d9dcc6;
+  --f0: #86a349; --f1: #dbb954; --f2: #cf7842; --f3: #55a5b3; --f4: #c9b98c;
   color-scheme: dark;
 }
 
@@ -35,7 +35,7 @@ button { cursor: pointer; border: 0; background: none; touch-action: manipulatio
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
 h1, h2, h3 { line-height: 1.1; text-wrap: balance; }
-h1, h2 { font-family: var(--titulo); font-weight: 400; letter-spacing: .005em; }
+h1, h2 { font-family: var(--titulo); font-weight: 400; }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.05rem; }
 .fraco { color: var(--fraca); }
@@ -48,7 +48,6 @@ h3 { font-size: 1.05rem; }
 .botao:disabled { background: var(--linha); color: var(--fraca); }
 .botao.vazado { background: none; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--linha); }
 .botao.grande { min-height: 58px; font-size: 1.2rem; width: 100%; }
-.botao.farol { background: var(--sol); color: var(--tinta-escura); width: 100%; }
 .redondo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 .redondo:active { background: #8883; }
 .discreto { min-height: 44px; color: var(--fraca); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; padding: 0 4px; }
@@ -56,35 +55,37 @@ h3 { font-size: 1.05rem; }
 .pilha { display: grid; gap: 10px; }
 
 /* Início */
-.inicio { min-height: 100%; display: grid; grid-template-rows: minmax(170px, 1fr) auto auto; }
-.cena { min-height: 170px; overflow: hidden; position: relative; }
-.cena .mapa { position: absolute; }
-.inicio main { padding: 26px 20px 20px; width: 100%; max-width: 860px; margin: 0 auto; }
-.inicio h1 { margin: 0 0 6px -4px; }
-.inicio main > p { font-size: 1.1rem; margin: 10px 0 20px; max-width: 36em; color: var(--fraca); }
-.inicio main > .andamento { margin: 16px 0 0; color: var(--tinta); font-weight: 600; }
-.escolha { display: grid; gap: 14px; }
-.porta { text-align: left; border-radius: 22px; padding: 20px 24px 18px; display: grid; gap: 4px; transition: transform .15s; color: #fff; }
+.inicio { min-height: 100%; display: grid; grid-template-rows: minmax(210px, 36vh) auto; background: var(--oliva); color: #fff; }
+.cena { grid-row: 1; position: relative; overflow: hidden; }
+.inicio main { grid-row: 2; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; }
+.inicio main > p { font-size: 1.12rem; margin: 14px 0 22px; max-width: 30em; color: #d5dcc5; }
+.inicio main > .andamento { margin: 16px 0 0; color: var(--sol); font-weight: 600; }
+.escolha { display: grid; gap: 12px; }
+.porta { text-align: left; border-radius: 16px; padding: 18px 22px 15px; display: grid; gap: 2px; transition: transform .15s; color: var(--tinta-escura); }
 .porta:active { transform: scale(.98); }
-.tabuleiro-porta { background: var(--principal); }
-.cartas-porta { background: var(--sol); color: var(--tinta-escura); }
-.porta b { font: 2.3rem/1.1 var(--titulo); }
-
-/* Nome do jogo: varal de bandeirinhas e o 9 */
-.logo { display: inline-flex; align-items: center; font: 400 var(--t, 1rem)/1 var(--titulo); vertical-align: middle; }
-.logo .varal { display: flex; border-top: .09em solid var(--fio); }
-.logo i { font-style: normal; color: #fff; width: 1.02em; height: 1.5em; padding-top: .2em; text-align: center; margin-right: .07em; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); background: var(--c); }
-.logo i:nth-child(5n + 1) { --c: #d43d30; } .logo i:nth-child(5n + 2) { --c: #2f5fd0; } .logo i:nth-child(5n + 3) { --c: #0b7d75; } .logo i:nth-child(5n + 4) { --c: #bd4e0e; } .logo i:nth-child(5n + 5) { --c: #c42f73; }
-.logo b { font-weight: 400; font-size: 1.9em; width: 1.12em; height: 1.12em; display: grid; place-items: center; border-radius: 50%; background: var(--sol); color: var(--tinta-escura); margin-left: .02em; rotate: 7deg; }
-.logo.grande { --t: clamp(1.8rem, 8.4vw, 4rem); }
-.logo.pequeno { --t: 1.05rem; }
-.logo.pequeno .varal { border-color: #ffffff80; }
-.logo.pequeno i { box-shadow: inset 0 0 0 1px #ffffff40; }
-.inicio footer { padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); text-align: center; color: var(--fraca); }
-.inicio nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
-.inicio nav > * { min-height: 44px; display: inline-flex; align-items: center; color: var(--tinta); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--linha); padding: 0; }
+.tabuleiro-porta { background: var(--sol); }
+.cartas-porta { background: #f1f3e8; }
+.porta b { font: 2.1rem/1.1 var(--titulo); }
+.inicio footer { margin-top: auto; padding-top: 22px; color: #b3bd9e; }
+.inicio nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.inicio nav > * { min-height: 44px; display: inline-flex; align-items: center; color: #fff; font-weight: 600; text-decoration: none; padding: 0; }
+.inicio nav > :hover { text-decoration: underline; text-underline-offset: 4px; }
 .inicio small { font-size: .82rem; }
-@media (min-width: 700px) { .escolha { grid-template-columns: 1fr 1fr; } .porta { padding: 28px; } .porta b { font-size: 2.8rem; } }
+@media (min-width: 900px) and (orientation: landscape) {
+  .inicio { grid-template: 100vh / minmax(430px, 44fr) 56fr; }
+  .inicio main { grid-area: 1 / 1; max-width: none; padding: clamp(28px, 5vw, 72px); padding-bottom: 24px; justify-content: center; }
+  .inicio footer { margin-top: 30px; }
+  .cena { grid-area: 1 / 2; }
+}
+@media (min-width: 640px) and (orientation: portrait) { .escolha { grid-template-columns: 1fr 1fr; } }
+
+/* Nome do jogo */
+.logo { display: inline-flex; align-items: center; gap: .1em; font: 400 var(--t, 1rem)/1 var(--titulo); color: #fff; vertical-align: middle; }
+.logo > span { padding-top: .08em; }
+.logo .nove { height: 1.95em; width: auto; }
+.logo.grande { --t: clamp(2.6rem, 13.4vw, 5.2rem); }
+.logo.pequeno { --t: 1.45rem; }
+@media (min-width: 900px) { .logo.grande { --t: clamp(3.2rem, 5.3vw, 6.6rem); } }
 
 .entrada { min-height: 100%; max-width: 420px; margin: 0 auto; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
 .entrada > .redondo { position: absolute; top: 10px; left: 10px; }
@@ -93,7 +94,7 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .entrada input { font-size: 3rem !important; font-weight: 900; letter-spacing: .25em; text-align: center; text-transform: uppercase; padding-left: .4em !important; }
 
 /* Barra do topo */
-.barra { display: flex; align-items: center; gap: 6px; background: var(--anil); color: #fff; padding: 4px 8px; padding-top: calc(4px + env(safe-area-inset-top)); }
+.barra { display: flex; align-items: center; gap: 6px; background: var(--oliva); color: #fff; padding: 4px 8px; padding-top: calc(4px + env(safe-area-inset-top)); }
 .barra strong { font-weight: 900; font-size: 1.2rem; white-space: nowrap; }
 .codigo { margin-left: 12px; white-space: nowrap; }
 .codigo b { letter-spacing: .1em; }
@@ -124,7 +125,7 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 
 .cadastro { display: grid; gap: 12px; }
 .cadastro .fila input { flex: 1; width: 0; }
-.bichos { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.bichos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
 .bichos label { position: relative; min-height: 62px; display: grid; place-items: center; border-radius: 12px; cursor: pointer; }
 .bichos input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
 .bichos .miniatura { width: 100%; max-width: 46px; height: 58px; margin: 0; }
@@ -163,8 +164,8 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .lembrete { display: flex; gap: 12px; align-items: center; background: var(--folha); padding: 12px; border-radius: 12px; }
 .lembrete img { width: 110px; height: 110px; border-radius: 6px; flex: none; }
 
-.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.numeros button { min-height: 58px; border-radius: 14px; font: 1.7rem var(--titulo); background: var(--sol); color: var(--tinta-escura); box-shadow: inset 0 -5px 0 #d8960a; transition: transform .12s; }
+.numeros { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.numeros button { min-height: 52px; border-radius: 14px; font: 1.5rem var(--titulo); background: var(--sol); color: var(--tinta-escura); box-shadow: inset 0 -5px 0 #cf920b; transition: transform .12s; }
 .numeros button:active:not(:disabled) { transform: scale(.94); }
 .numeros button:disabled { opacity: .5; }
 .numeros [data-aberta] { background: none; color: var(--fraca); box-shadow: inset 0 0 0 2px var(--linha); opacity: .7; }
@@ -176,8 +177,8 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .placar i { font-style: normal; color: var(--fraca); font-size: .9rem; }
 .placar strong { min-width: 1.8em; text-align: right; font-weight: 800; }
 .placar .da-vez { box-shadow: inset 0 0 0 3px var(--sol); }
-.farois { display: flex; gap: 3px; }
-.farois u { width: 11px; height: 11px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 1.5px var(--tinta-escura); }
+.fichas { display: flex; gap: 3px; }
+.fichas u { width: 13px; height: 13px; border-radius: 50%; background: var(--sol); box-shadow: 0 0 0 1.5px var(--tinta-escura); }
 .lidas { padding-left: 1.9em; font-size: .97rem; display: grid; gap: 4px; }
 
 .resposta { background: var(--folha); border-radius: 12px; padding: 14px 16px; }
@@ -198,23 +199,22 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .clara { stop-color: var(--clara); stop-opacity: .85; }
 stop.clara:last-child { stop-opacity: 0; }
 .capim { fill: none; stroke: var(--capim); stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
-.margem, .rio, .ondas { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.margem { stroke: var(--margem); stroke-width: 58; }
-.rio { stroke: url(#agua); stroke-width: 46; }
-.ondas { stroke: #fff; stroke-width: 2.2; opacity: .55; }
-.agua-1 { stop-color: var(--rio-1); } .agua-2 { stop-color: var(--rio-2); }
+.margem { fill: var(--margem); }
+.rio { fill: var(--rio); }
+.ondas, .fios { fill: none; stroke-linecap: round; }
+.ondas { stroke: #fff; stroke-width: 2; opacity: .42; }
+.fios { stroke: #5fb4c4; stroke-width: 1.8; opacity: .55; }
+.espuma { fill: #fff; opacity: .9; }
 .chao { fill: #0a2a1c38; }
-[data-tema='noite'] .mapa > g:not(.peoes) { filter: brightness(.62) saturate(.85); }
+[data-tema='noite'] .mapa > g:not(.peoes) { filter: brightness(.6) saturate(.85); }
 .borda, .sombra-trilha { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .borda { stroke: var(--borda); stroke-width: 84; }
-.sombra-trilha { stroke: #1c215030; stroke-width: 88; transform: translateY(5px); }
+.sombra-trilha { stroke: #1d251240; stroke-width: 88; transform: translateY(5px); }
 .casa { fill: none; stroke-width: 74; }
 .casa.f0 { stroke: var(--f0); } .casa.f1 { stroke: var(--f1); } .casa.f2 { stroke: var(--f2); } .casa.f3 { stroke: var(--f3); } .casa.f4 { stroke: var(--f4); }
-.casa.especial { stroke: #fff6d8; } .casa.ponta { stroke: #262b6e; }
-.numero, .ponta-texto { font-family: var(--titulo); text-anchor: middle; font-size: 23px; fill: #1c2150; }
-.ponta-texto { fill: #fff; font-size: 17px; }
-.marca { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.marca.posto { stroke: #2f5fd0; } .marca.buraco { stroke: #c0322a; } .marca.farol { stroke: #a86200; } .marca.carona { stroke: #0b7d75; }
+.casa.ponta { stroke: var(--oliva); }
+.numero, .ponta-texto { font-family: var(--titulo); text-anchor: middle; fill: #1d2512; }
+.ponta-texto { fill: #fff; font-size: 15px; }
 .peao.da-vez .base { stroke: #fff; stroke-width: 3; paint-order: stroke; }
 
 /* Cartas */
@@ -258,3 +258,13 @@ dialog::backdrop { background: #0009; }
 ::view-transition-old(root) { animation-duration: .14s; }
 ::view-transition-new(root) { animation-duration: .22s; }
 @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*) { animation: none !important; transition: none !important; } }
+
+/* Toques de quartel: ordem do dia, plaquinha de identificação e medalha */
+.surpresa { background: var(--oliva); color: #fff; border-radius: 14px; padding: 16px 18px 14px; border: 2px dashed var(--sol); outline: 5px solid var(--oliva); margin: 5px; }
+.surpresa small { color: var(--sol); font-weight: 700; font-size: 1rem; }
+.surpresa h2 { font-size: 1.55rem; margin-top: 4px; }
+.placar li, .lista-jogadores li { border-radius: 24px 10px 10px 24px; }
+.vitoria small { font-weight: 800; font-size: 1rem; }
+.todas em { color: var(--fraca); }
+.rodape-acoes.solto { position: static; padding: 0; border: 0; background: none; }
+.logo.pequeno .nove { margin-block: -6px; }

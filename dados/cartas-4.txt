@@ -11,6 +11,10 @@ Permite apagar para todos, mas deixa rastro
 Recebe um bom dia com flores todo dia
 Usa o número do telefone
 Seu ícone é um balão verde com um telefone
+Permite ligação de vídeo
+Tem status que some em 24 horas
+O grupo do condomínio vive nele
+Mostra quando a pessoa está digitando
 
 # digital | Emoji
 Nasceu no Japão, no fim dos anos 1990
@@ -25,6 +29,10 @@ Muda de desenho conforme o aparelho
 Substitui palavras inteiras
 Virou filme de animação
 Carinha que vai na mensagem
+É amarelo na maioria das vezes
+O coração vermelho é dos mais usados
+A berinjela ganhou segundo sentido
+Gerações diferentes entendem de modo diferente
 
 # digital | QR code
 Foi criado para controlar peças de carros
@@ -39,6 +47,10 @@ Está em ingressos e passagens
 Golpistas colam um falso por cima
 É feito de quadradinhos pretos e brancos
 Aponte a câmera para ele
+Seu nome fala de resposta rápida
+Pode levar a um site
+Serve para conectar aparelhos a uma conta
+Fica difícil de ler se a tela estiver escura
 
 # digital | Wi-Fi
 Uma atriz de Hollywood ajudou a criar uma ideia parente dele
@@ -53,6 +65,10 @@ Pode ser de 2,4 ou 5
 É a primeira pergunta de muita visita
 Seu símbolo são arcos em leque
 Leva internet sem fio pela casa
+Aviões cobram por ele
+Vizinho esperto tenta usar o seu
+Tem senha colada na parede do bar
+Alcança poucos metros
 
 # digital | Selfie
 Um fotógrafo da Filadélfia fez uma em 1839
@@ -67,6 +83,10 @@ Todo mundo tem um lado preferido nela
 Usa a câmera da frente
 Em grupo, sempre corta alguém
 Foto que a pessoa tira de si mesma
+Espelho do elevador é cenário comum
+Astronauta já fez no espaço
+Precisa caber todo mundo
+Ficou fácil com uma segunda câmera
 
 # digital | Senha
 Os soldados romanos já usavam uma
@@ -81,6 +101,10 @@ No banco, também serve para a fila
 A digital e o rosto estão tomando seu lugar
 Nunca se deve contar a ninguém
 Abre a sua conta
+Pode ser salva pelo navegador
+O caixa eletrônico pede
+Ali Babá precisava de uma para entrar na caverna
+Tem botão de esqueci
 
 # digital | YouTube
 Foi criado por ex-funcionários do PayPal
@@ -95,6 +119,10 @@ Dá para pular o anúncio depois de alguns segundos
 Tem canais, mas não é televisão
 Seu botão é um triângulo num fundo vermelho
 O maior site de vídeos do mundo
+Seu primeiro vídeo foi gravado num zoológico
+Tem vídeos curtos na vertical
+Muita criança pede para assistir
+Paga a quem tem muitas visualizações
 
 # digital | Pix
 Estreou em novembro de 2020
@@ -109,6 +137,10 @@ Golpistas pedem com muita pressa
 Aposentou boa parte dos DOCs e TEDs
 Cai na hora
 Jeito brasileiro de transferir dinheiro
+Tem versão copia e cola
+Pode ser agendado
+É de graça para pessoas físicas, em geral
+Usa CPF, celular ou outro dado como endereço
 
 # digital | Podcast
 Seu nome mistura um aparelho da Apple com uma palavra inglesa
@@ -123,6 +155,10 @@ Pode durar três horas de conversa
 Tem apresentador, mas não tem antena
 É parente do rádio
 Programa de áudio para ouvir quando quiser
+Pode ser baixado para ouvir sem internet
+Muitos famosos resolveram ter um
+Dá para ouvir enquanto se corre
+Fala de um tema por vez
 
 # digital | GPS
 Nasceu para uso militar
@@ -137,6 +173,10 @@ Acabou com o guia de ruas de papel
 Fica recalculando
 Tem uma voz paciente
 Mostra onde você está no mapa
+Avisa sobre radar em alguns aplicativos
+Entregadores dependem dele
+Acha você por meio do espaço
+Manda virar à direita em 200 metros
 
 # digital | Hashtag
 Foi proposta no Twitter em 2007
@@ -151,6 +191,10 @@ Tem quem use vinte de uma vez
 Noivos inventam uma para a festa
 Agrupa publicações sobre o mesmo assunto
 Começa com #
+Vira link quando publicada
+Em inglês, seu símbolo também significa número
+Junta torcidas inteiras
+É feita de quatro risquinhos
 
 # digital | Inteligência artificial
 O nome surgiu numa conferência em 1956
@@ -165,6 +209,10 @@ No cinema, costuma se rebelar
 Pode conversar com você
 Ajuda médicos a ler exames
 É conhecida por duas letras
+Assistentes de voz usam
+Precisa de computadores potentes
+Traduz textos em segundos
+Pode imitar vozes
 
 # digital | Captcha
 Seu nome é uma sigla que homenageia Alan Turing
@@ -179,6 +227,10 @@ Também gosta de faixas de pedestre
 Um cantinho de moto deixa todo mundo em dúvida
 Barra programas automáticos
 Prova que você não é um robô
+Mostra um monte de quadradinhos com fotos
+Já teve versão de resolver conta
+É comum em formulários
+Pode dar erro mesmo quando você acerta
 
 # digital | Meme
 A palavra foi criada por um biólogo em 1976
@@ -193,6 +245,10 @@ Anda de grupo em grupo
 Ninguém sabe quem fez
 Explicar estraga a graça
 Piada que se espalha pela internet
+Pode virar figurinha
+Políticos também viram
+Pode nascer de uma cara engraçada na TV
+Reaproveita uma imagem com outro texto
 
 # digital | E-mail
 O primeiro foi enviado em 1971
@@ -207,3 +263,7 @@ Muita gente tem milhares sem ler
 É pedido em todo cadastro
 Tem uma arroba
 Carta que chega em segundos
+Tem assunto e destinatário
+Tem botão de responder a todos
+É usado mais no trabalho do que entre amigos
+O arrependido corre para cancelar o envio

@@ -11,6 +11,10 @@ No frevo, sua versão pequena vira enfeite
 Serve também para fazer sombra
 Vira ao contrário na ventania
 Só lembramos dele quando o céu fecha
+Mary Poppins viajava com um
+Molha o chão de quem chega
+Costuma ser preto, mas pode ter estampa
+Camelôs aparecem com ele na hora certa
 
 # coisa | Espelho
 Na Antiguidade, era feito de metal polido
@@ -25,6 +29,10 @@ A rainha malvada conversava com um
 Troca a direita pela esquerda
 Precisa de luz para funcionar
 Mostra quem está na frente dele
+Branca de Neve sofreu por causa de um
+O dentista usa um pequenininho
+Deixa a sala parecendo maior
+Embaça depois do banho
 
 # coisa | Bússola
 Foi usada primeiro na China
@@ -39,6 +47,10 @@ Depende do campo magnético da Terra
 Tem as letras N, S, L e O
 Ajuda quem está perdido
 Aponta sempre para o norte
+Há uma em muitos navios antigos
+Pode vir na tampa de um cantil
+Tem mostrador redondo, mas não marca hora
+Costuma acompanhar um mapa
 
 # coisa | Violão
 Tem parentes chamados viola e cavaquinho
@@ -53,6 +65,10 @@ Machuca os dedos de quem está aprendendo
 Usa cifras
 É primo da guitarra
 Costuma ter seis cordas
+Tem capa ou estojo
+Serenata pede um
+Pode ser clássico ou de doze
+Encosta no peito de quem usa
 
 # coisa | Geladeira
 Antes dela, usava-se muito sal
@@ -67,6 +83,10 @@ Seu motor fica atrás ou embaixo
 É assaltada de madrugada
 Guarda as sobras do almoço
 Mantém a comida fria
+É uma das primeiras compras de casa nova
+Pode ter dispenser de água
+Virou alvo de adesivos e fotos da família
+Tem um compartimento que vira iglu
 
 # coisa | Relógio de pulso
 Pode ser suíço
@@ -81,6 +101,10 @@ Tem pulseira
 Pode ser digital ou de ponteiros
 Muita gente usa no braço esquerdo
 Diz as horas
+Pode ser herança de família
+Alguns aguentam mergulho
+Dizem que o do atrasado está sempre errado
+Tem vidro, mas não tem janela
 
 # coisa | Bicicleta
 Um modelo antigo tinha a roda da frente gigante
@@ -95,6 +119,10 @@ Tem corrente e coroa
 Criança começa com rodinhas
 Dizem que quem aprende nunca esquece
 Tem dois pedais
+Ganhou ciclovias nas cidades
+Tem selim
+Uma famosa voou diante da lua no cinema
+Precisa de cadeado na rua
 
 # coisa | Óculos
 Surgiram na Itália por volta do século 13
@@ -109,6 +137,10 @@ Têm versão para nadar
 Precisam de um pano macio
 Têm duas lentes
 Ajudam a enxergar melhor
+Harry Potter usa um redondo
+Existem versões de leitura vendidas em farmácia
+Têm hastes e armação
+Escurecem na praia
 
 # coisa | Tesoura
 Existe há mais de três mil anos
@@ -123,6 +155,10 @@ Ganha do papel e perde da pedra
 Alfaiates cuidam bem da sua
 Tem dois buracos para os dedos
 Serve para cortar
+Cabeleireiros têm várias
+Um personagem do cinema tinha várias no lugar das mãos
+Existe uma só para aparar unhas
+Mora no estojo ou na caixa de costura
 
 # coisa | Rede de dormir
 Pero Vaz de Caminha descreveu uma em sua carta
@@ -137,6 +173,10 @@ No Nordeste, muita casa tem uma
 É armada, mas não é perigosa
 Pede uma sesta
 Substitui a cama
+Cabe em quase qualquer mochila
+Bebês dormem fácil nela
+É tecida em teares no Ceará
+Casal precisa de uma maior
 
 # coisa | Escada
 Tem corrimão, às vezes
@@ -151,6 +191,10 @@ O pintor usa
 Pede cuidado com criança pequena
 Tem degraus
 Serve para subir e descer
+Pode ser de corda
+Romeu precisou de uma
+Costuma ter treze ou mais partes por andar
+Rapunzel usou o cabelo no lugar dela
 
 # coisa | Travesseiro
 No Egito antigo, podia ser de pedra
@@ -165,6 +209,10 @@ Muita gente vira para achar o lado frio
 A fada do dente procura embaixo dele
 Dá torcicolo quando é ruim
 Apoia a cabeça na hora de dormir
+Mora em cima da cama
+Hotéis oferecem um cardápio dele
+Pode causar alergia por causa dos ácaros
+Tem versão para corpo inteiro
 
 # coisa | Chave
 Pode ser de fenda, mas essa não abre porta
@@ -179,6 +227,10 @@ Nos hotéis, virou cartão
 Gira
 Tem dentes, mas não morde
 Abre e tranca
+O carro novo já não usa a de girar
+Pode ficar embaixo do tapete
+Tem versão chamada mestra
+Existe uma palavra dessas em todo texto
 
 # coisa | Vela
 Já foi feita de gordura animal
@@ -193,6 +245,10 @@ Seu nome também aparece em barcos
 Volta à moda quando falta luz
 Fica em cima do bolo
 Apaga com um sopro
+Marca o número de anos
+Barcos usam uma de outro tipo
+Pinga quando está em uso
+Castiçal é a casa dela
 
 # coisa | Lápis
 Não tem chumbo, apesar da fama
@@ -207,6 +263,10 @@ Pode ter uma borracha na ponta
 É feito de madeira e grafite
 Vem em caixas de 12, 24 ou 36 cores
 Precisa de apontador
+O carpinteiro e o arquiteto gostam dele
+Pode ser mordido em dia de prova
+O que ele faz dá para desfazer
+Já foi amarelo na maioria das escolas
 
 # coisa | Polvo
 Seu sangue é azul
@@ -221,6 +281,10 @@ Passa por frestas minúsculas
 Solta tinta para fugir
 Tem ventosas
 Tem oito braços
+Vive no mar
+Inspirou lendas de monstros gigantes
+É considerado muito inteligente
+Costuma morar em tocas entre pedras
 
 # coisa | Girassol
 Veio das Américas
@@ -235,6 +299,10 @@ Van Gogh o pintou várias vezes
 É amarelo com miolo escuro
 Quando jovem, acompanha o movimento do céu
 Seu nome fala do astro-rei
+Tem miolo cheio de sementes
+Enfeita festas de criança e formaturas
+Precisa de muita luz
+Plantações inteiras viram ponto de fotos
 
 # coisa | Vulcão
 Seu nome vem de um deus romano do fogo
@@ -249,6 +317,10 @@ O Havaí tem alguns bem ativos
 Tem cratera
 Feiras de ciências fazem um com bicarbonato
 Expele lava
+O monte Fuji é um
+Solta cinzas e gases
+Sirenes avisam moradores vizinhos
+Júlio Verne usou um como entrada para o centro da Terra
 
 # coisa | Arco-íris
 Visto do avião, pode ser um círculo completo
@@ -263,6 +335,10 @@ Dura pouco
 Pode surgir numa mangueira de jardim
 Precisa de sol e de chuva
 Tem sete cores
+Não tem começo nem fim que se possa tocar
+Aparece em desenho de criança junto com nuvens
+Judy Garland cantou sobre ele
+Forma uma curva
 
 # coisa | Lua
 Afasta-se de nós quase quatro centímetros por ano
@@ -277,6 +353,10 @@ Os recém-casados viajam com seu nome
 Tem quatro fases principais
 Lobos uivam para ela nas histórias
 Satélite natural da Terra
+Já foi chamada de feita de queijo
+Influencia os pescadores
+Tem crateras
+Astronautas trouxeram pedras dela
 
 # coisa | Morcego
 Existem mais de mil espécies
@@ -291,6 +371,10 @@ Sua asa é uma mão com pele esticada
 Inspirou um herói de Gotham
 Dorme de cabeça para baixo
 É o único mamífero que voa de verdade
+Sai ao anoitecer
+Faz muita gente gritar em casa
+Vive em colônias
+Come insetos, frutas ou néctar
 
 # coisa | Camaleão
 Metade das espécies vive em Madagascar
@@ -305,6 +389,10 @@ Usamos seu nome para quem muda de opinião
 Uma canção dos anos 80 em inglês fala dele e de carma
 Fica mais vistoso quando disputa território
 Famoso por mudar de cor
+Fica parado por muito tempo
+Tem olhos salientes
+Alguns têm chifres
+É vendido como bicho exótico
 
 # coisa | Cacto
 Alguns vivem mais de cem anos
@@ -319,6 +407,10 @@ Aparece nos filmes de faroeste
 Guarda água no caule
 Suas folhas viraram outra coisa
 Quem abraça se arrepende
+Pode ser redondinho ou bem alto
+É comum na caatinga
+Precisa de pouca água
+Tem espinhos
 
 # coisa | Abelha
 Tem cinco olhos
@@ -333,6 +425,10 @@ Bate as asas umas 200 vezes por segundo
 Gosta de flores
 Tem uma rainha
 Faz mel
+Suas colônias podem ter milhares de moradoras
+Uma famosa dos desenhos se chamava Maya
+Criá-las é uma profissão
+Usa listras amarelas e pretas
 
 # coisa | Tatu
 Um deles costuma ter quatro filhotes idênticos
@@ -347,6 +443,10 @@ Vive em tocas
 Máquinas que abrem metrô ganharam seu nome
 Uma espécie vira bola
 Mamífero de carapaça
+Cava muito bem
+Enxerga mal
+Vive nas Américas
+Seu casco protege as costas
 
 # coisa | Pinguim
 Bebe água salgada sem problema
@@ -361,6 +461,10 @@ Vive em colônias barulhentas
 Come peixe
 Anda como quem está de smoking
 Ave que não voa, mas nada muito bem
+Vive quase só no hemisfério Sul
+Tem versão imperador
+O macho e a fêmea se revezam nos filhotes
+É preto e branco
 
 # coisa | Raio
 O Brasil é campeão mundial em quantidade
@@ -375,6 +479,10 @@ Dentro do carro fechado, a gente fica protegido
 Os prédios têm uma haste para recebê-lo
 Chega antes do trovão
 Descarga elétrica das tempestades
+Assusta cachorros
+Pode queimar aparelhos ligados na tomada
+Corta o céu em zigue-zague
+Thor manda nele
 
 # coisa | Vitória-régia
 Ganhou nome em homenagem a uma rainha inglesa
@@ -389,6 +497,10 @@ Aguenta o peso de uma criança pequena
 Inspirou a arquitetura de estufas
 Vive em águas calmas da Amazônia
 Parece uma bandeja verde boiando
+É uma planta aquática
+Só dura uns dois dias sua flor
+Tem folha redonda
+É fotografada em passeios de barco
 
 # coisa | Baleia-azul
 Seu coração pesa mais de cem quilos
@@ -403,6 +515,10 @@ Sua língua pesa como um elefante
 Alimenta-se principalmente de krill
 Pode chegar a 30 metros
 É o maior animal que já existiu, até onde sabemos
+Nada em todos os oceanos
+Sopra um jato de até nove metros
+É mamífero
+Um filhote nasce com uns sete metros
 
 # coisa | Ipê
 Sua madeira é dura e muito procurada
@@ -417,6 +533,10 @@ Suas flores lembram trombetas
 Pode ser branco, rosa ou roxo
 A versão mais famosa é amarela
 Árvore considerada símbolo do Brasil
+Resiste bem na cidade
+Muita gente para o carro para fotografar
+É comum no cerrado e na mata
+Está em muitas praças
 
 # coisa | Café
 Uma lenda fala de cabras agitadas na Etiópia
@@ -431,6 +551,10 @@ Pode ser coado ou expresso
 Tira o sono de muita gente
 Dá nome à primeira refeição do dia
 Vai bem com leite
+É servido em xícara pequena
+Já deu nome a um ciclo da economia
+Fica amargo quando requentado
+Seu cheiro acorda a casa
 
 # coisa | Chocolate
 Seu ingrediente já serviu de moeda
@@ -445,6 +569,10 @@ Tem porcentagem escrita na embalagem
 Vira ovo na Páscoa
 Cobre bolos e bombons
 É feito de cacau
+Pode vir em barra
+A fábrica mais famosa dele fica num livro infantil
+Vira bebida quente no inverno
+Tem versão ao leite e meio amarga
 
 # coisa | Feijoada
 Tem parentes em Portugal e na França
@@ -459,6 +587,10 @@ Combina com roda de samba
 Leva orelha, pé e rabo
 É servida com arroz
 Prato de caldeirão com grão preto e carne de porco
+É comida de sábado em muitos restaurantes
+Rende para muita gente
+Demora horas no fogo
+Costuma vir com torresmo
 
 # coisa | Pizza
 Uma versão teria homenageado uma rainha italiana
@@ -473,6 +605,10 @@ Chega de moto em casa
 No dia seguinte, tem quem coma fria
 Tem borda, às vezes recheada
 É redonda e vem em fatias
+Cabe numa caixa quadrada
+Domingo à noite é seu horário nobre
+Tem versão metade e metade
+As tartarugas ninja adoram
 
 # coisa | Mandioca
 Uma lenda conta que nasceu do túmulo de uma menina
@@ -487,6 +623,10 @@ Está por trás da tapioca
 Faz a farinha do Norte e do Nordeste
 Também é chamada de aipim ou macaxeira
 Raiz brasileira de casca marrom e miolo branco
+Vira bolo e pudim
+Cresce debaixo da terra
+Pode ser cozida com manteiga
+Serve de base para o pirão
 
 # coisa | Pão de queijo
 Surgiu em fazendas, provavelmente no século 18
@@ -501,6 +641,10 @@ Pede um cafezinho
 É bom quentinho, saindo do forno
 É feito em bolinhas
 Orgulho de Minas Gerais
+Faz sucesso com brasileiros no exterior
+Pode ser recheado
+A receita da avó é sempre melhor
+Some rápido da mesa do lanche
 
 # coisa | Açaí
 Vem de uma palmeira
@@ -515,6 +659,10 @@ Longe do Norte, ganhou banana e granola
 Virou moda entre surfistas e atletas
 É servido na tigela
 Belém consome toneladas dele
+Cresce em cachos
+É pequeno e redondo
+Fica escuro quando maduro
+É muito vendido congelado
 
 # coisa | Sushi
 Nasceu como jeito de conservar peixe
@@ -529,6 +677,10 @@ Cuidado com a raiz-forte verde
 Molha-se no shoyu
 Vai bem com hashi
 Bolinho de arroz com peixe, típico do Japão
+Existe versão enrolada à mão em forma de cone
+Muita gente come em rodízio
+O salmão é um dos mais pedidos
+Custa caro nos melhores restaurantes
 
 # coisa | Brigadeiro
 Tem nome de patente militar
@@ -543,6 +695,10 @@ Leva leite condensado
 Fica em forminhas de papel
 É coberto de granulado
 Docinho de chocolate de toda festa infantil
+Tem versão gourmet
+Pode queimar no fundo
+É enrolado em bolinhas
+Criança rouba um antes da hora
 
 # coisa | Pipoca
 Arqueólogos acharam restos com milhares de anos no Peru
@@ -557,6 +713,10 @@ Gruda no dente
 Faz barulho na panela
 No micro-ondas, fica pronta em minutos
 Companheira do cinema
+Pode cair no chão da sala escura
+Fica pronta com muito barulho
+Usa óleo ou só ar quente
+É feita de milho
 
 # coisa | Caju
 Os indígenas contavam os anos por ele
@@ -571,6 +731,10 @@ O que parece fruta é, na verdade, um pedúnculo
 Dá suco e doce
 Sua parte dura precisa ser torrada
 Sua castanha é famosa
+Nasce em árvore do Nordeste
+Tem uma parte que fica pendurada para fora
+Pode virar doce em calda
+O nome lembra o fim de uma capital do Nordeste
 
 # coisa | Banana
 Nasce de uma planta que não é árvore
@@ -585,6 +749,10 @@ Vem em pencas
 Fica pintadinha quando madura
 É a preferida dos macacos, dizem
 Fruta amarela e curva que se descasca com a mão
+Cai bem com aveia
+Escurece na geladeira
+Vai na vitamina
+Vira doce, bala e torta
 
 # coisa | Sal
 A palavra salário tem ligação com ele
@@ -599,6 +767,10 @@ Em excesso, sobe a pressão
 Pode ser rosa ou grosso
 Está no mar
 Faz falta na comida sem graça
+É medido em pitadas
+Todo saleiro guarda um pouco
+É feito de sódio e cloro
+Vai na borda do copo de alguns drinques
 
 # coisa | Abacaxi
 Já foi símbolo de luxo na Europa
@@ -613,6 +785,10 @@ Combina com hortelã
 Há quem o chame de ananás
 Tem casca áspera
 Usa uma coroa
+Um personagem de desenho mora dentro de um
+Vira pizza polêmica
+Deixa o suco bem azedinho
+É comum na Paraíba
 
 # coisa | Acarajé
 Seu nome tem origem iorubá
@@ -627,3 +803,7 @@ Leva vatapá
 Leva camarão seco
 Quem prepara costuma se vestir de branco
 Bolinho típico da Bahia
+É vendido na rua
+Vem embrulhado em papel
+Tem parente na África Ocidental
+A pimenta é opcional, mas quase obrigatória
