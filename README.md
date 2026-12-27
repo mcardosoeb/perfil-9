@@ -6,7 +6,7 @@ Jogo de adivinhação por pistas para 2 a 7 pessoas. Um aparelho (tablet) mostra
 
 ## Regras em resumo
 
-Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jogador abre um número e pode dar um palpite. Quem acerta anda uma casa por número fechado (no mínimo 1) e o leitor anda uma por número aberto. Se ninguém acertar, o leitor anda 20. As regras completas estão em "Como jogar", dentro do jogo.
+Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jogador abre um número e pode dar um palpite. Quem acerta anda uma casa por número fechado (no mínimo 1) e o leitor anda uma por número aberto. Se ninguém acertar, o leitor anda 20. Uma carta difícil demais pode ser pulada. As regras completas estão em "Como jogar", dentro do jogo.
 
 ## Rodar no computador
 

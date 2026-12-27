@@ -1,5 +1,5 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
-import { acaoDoBotao, abrirJanela, avisar, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, ICONES, jogador, fichas, iconeCategoria, logo, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, ICONES, jogador, iconeCategoria, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comoJogar } from './ajuda.js';
@@ -35,6 +35,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
         if (e.fase === 'fim') tocar('fim');
         pintar();
       });
+      if (foiPulada(anterior, e)) avisar('Carta pulada. Escolha um número da nova.');
       pintar();
     },
     aoCair(v) { if (v !== caiu) { caiu = v; pintarLigacao(); } },
@@ -76,7 +77,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
     if (e.surpresa) return surpresa(e);
     const lidas = e.config.mostrarPistas && e.pistasLidas.length ? `<ol class="lidas">${[...e.pistasLidas].reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
-    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${lidas}`;
+    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${botaoPular}${lidas}`;
   }
 
   function fimDaRodada() {
@@ -128,6 +129,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       sair, menu, tema: trocarTema,
       som: () => { alternarSom(); pintarLigacao(); },
       cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
+      pular: () => pularCarta(e, conexao),
       proxima: () => conexao.agir('proximaRodada'),
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();

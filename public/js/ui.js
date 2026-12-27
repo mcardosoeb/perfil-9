@@ -94,6 +94,10 @@ export function abrirJanela(titulo, html, aoClicar) {
 export const confirmar = (titulo, texto, botao, fazer) =>
   abrirJanela(titulo, `<p>${texto}</p><div class="fila"><button class="botao vazado" data-fechar>Cancelar</button><button class="botao" data-j="sim">${botao}</button></div>`, fazer);
 
+export const botaoPular = '<button class="botao vazado pular" data-t="pular">Pular carta</button>';
+export const pularCarta = (e, conexao) => confirmar('Pular esta carta?', `Sai outra carta, com os 20 números fechados. Ninguém anda, e a vez continua com ${esc(e.jogadores[e.vez].nome)}.`, 'Pular carta', () => conexao.agir('pularCarta'));
+export const foiPulada = (antes, agora) => antes?.rodada === agora.rodada && agora.puladas > (antes.puladas ?? 0);
+
 export function guardar(chave, valor) { try { valor === null ? localStorage.removeItem(chave) : localStorage.setItem(chave, valor); } catch { /* modo privado */ } }
 export function ler(chave) { try { return localStorage.getItem(chave); } catch { return null; } }
 

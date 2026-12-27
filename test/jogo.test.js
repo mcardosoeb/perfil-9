@@ -139,7 +139,7 @@ test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recome�
   for (let i = 0; i < 40; i++) {
     assert.ok(e.carta.startsWith('coisa:'));
     const antes = e.carta;
-    e = fazer(e, 'trocarCarta');
+    e = fazer(e, 'pularCarta');
     assert.notEqual(e.carta, antes);
   }
 });
@@ -150,11 +150,26 @@ test('nível escolhido vale para o sorteio, e todo nível tem cartas em todas as
     let e = fazer(novaSala('ABCD'), { tipo: 'configurar', nivel }, { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar');
     for (let i = 0; i < 60; i++) {
       assert.equal(cartas.find((x) => x.id === e.carta).nivel, nivel);
-      e = fazer(e, 'trocarCarta');
+      e = fazer(e, 'pularCarta');
     }
     assert.throws(() => fazer(e, { tipo: 'configurar', nivel: 'todos' }));
   }
   assert.throws(() => fazer(novaSala('ABCD'), { tipo: 'configurar', nivel: 'impossível' }));
+});
+
+test('pular carta traz outra fechada, sem mexer em casas, leitor ou vez, e dá para desfazer', () => {
+  let e = mesa();
+  e.ordem = e.ordem.map((_, i) => (i < 16 ? i : { tipo: 'perde' }));
+  e = fazer(e, { tipo: 'abrirPista', numero: 1 }, 'errou', { tipo: 'abrirPista', numero: 2 });
+  const nova = fazer(e, 'pularCarta');
+  assert.notEqual(nova.carta, e.carta);
+  assert.deepEqual([nova.abertas, nova.naVez, nova.fase], [[], [], 'pistas']);
+  assert.deepEqual([nova.jogadores, nova.leitor, nova.vez, nova.rodada, nova.aparelho], [e.jogadores, e.leitor, e.vez, e.rodada, e.aparelho]);
+  assert.ok(!JSON.stringify(visao(nova, 'tabuleiro', cartas)).includes('"resposta"'));
+  const volta = fazer(nova, 'desfazer');
+  assert.deepEqual([volta.carta, volta.abertas], [e.carta, e.abertas]);
+  const comSurpresa = fazer(fazer(e, 'errou'), { tipo: 'abrirPista', numero: 17 });
+  assert.throws(() => fazer(comSurpresa, 'pularCarta'));
 });
 
 test('mesa sem nível gravado continua, e carta que saiu do baralho é trocada', () => {

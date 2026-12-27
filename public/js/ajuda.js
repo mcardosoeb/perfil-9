@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.4.0', 'Botão Pular carta, no celular e no tabuleiro: quando a carta for difícil demais, sai outra no lugar.'],
   ['1.3.0', 'Mais 55 cartas, com muita coisa do Brasil, do Paraná e de Santa Catarina. Agora dá para escolher o nível: fácil, médio, difícil ou misturado.'],
   ['1.2.0', 'Tabuleiro novo: um caminho contínuo que gira no redemoinho do Rio Paraná até a base, com a categoria e os 20 números no centro. Em volta, Itaipu, Cataratas do Iguaçu, Sete Quedas, Ponte Ayrton Senna, Igrejinha de Pedra e Marco das Três Fronteiras.'],
   ['1.1.0', 'O jogo agora se chama CARDOSO 9. Tabuleiro que desce as Sete Quedas do Rio Paraná em sete patamares, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
@@ -17,6 +18,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>
     <li>Em cada carta, 4 números são <b>ordens do dia</b>: avançar, voltar, perder a vez, mexer com outro jogador ou ganhar uma ficha. Quem abre uma não dá palpite nessa vez.</li>
     <li>A <b>ficha de palpite</b> vale fora da vez: avise o leitor e arrisque. Se errar, perde só a ficha.</li>
+    <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
     <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
     <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>
   </ol>`);

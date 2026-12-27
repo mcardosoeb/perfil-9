@@ -1,5 +1,5 @@
 // Tela do celular: a carta secreta e os botões do leitor.
-import { acaoDoBotao, abrirJanela, avisar, cadastro, miniatura, CATEGORIAS, confirmar, desenhar, esc, ICONES, jogador, iconeCategoria, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar } from './ui.js';
 import { conectar } from './conexao.js';
 import { comoJogar } from './ajuda.js';
 import { enviarJogador } from './tabuleiro.js';
@@ -17,6 +17,7 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
       const mudouFase = e?.fase !== novo.fase;
       if (e && novo.abertas.length > e.abertas.length) vibrar();
       else if (e && mudouFase) vibrar([30, 60, 30]);
+      if (foiPulada(e, novo)) avisar('Carta pulada. Esta é a nova.');
       e = novo;
       pintar();
       if (mudouFase) tela.scrollTop = 0;
@@ -47,12 +48,12 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
     if (e.podePalpitar) {
       return `${topo}<div class="meio"><p class="instrucao">Leia em voz alta para ${esc(vez.nome)}</p>
         <blockquote><b>${atual}</b>${esc(e.carta.pistas[atual - 1])}</blockquote>${relogio(e)}
-        ${comFicha(vez)}${desfazer()}${listaPistas()}</div>
+        ${comFicha(vez)}${botaoPular}${desfazer()}${listaPistas()}</div>
         <div class="rodape-acoes"><button class="botao errou" data-a="errou">Errou</button><button class="botao acertou" data-a="acertou">Acertou</button></div>`;
     }
     return `${topo}<div class="meio"><h2>${esc(vez.nome)} escolhe um número</h2><p class="fraco">O toque pode ser no tabuleiro ou aqui.</p>
       <div class="numeros">${e.carta.pistas.map((_, i) => `<button data-n="${i + 1}" ${e.abertas.includes(i + 1) ? 'disabled data-aberta' : ''}>${i + 1}</button>`).join('')}</div>
-      ${comFicha()}${e.abertas.length ? '' : '<button class="discreto" data-a="trocarCarta">Trocar esta carta</button>'}${desfazer()}${listaPistas()}</div>`;
+      ${comFicha()}${botaoPular}${desfazer()}${listaPistas()}</div>`;
   }
 
   function pintar() {
@@ -82,6 +83,7 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
     if (!e) return;
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
+    if (b.dataset.t === 'pular') return pularCarta(e, conexao);
     if (b.dataset.t === 'ficha') {
       const j = jogador(e, Number(b.dataset.id));
       return abrirJanela(`Palpite de ${esc(j.nome)}`, '<p>Se errar, perde só a ficha e a rodada continua de onde estava.</p><div class="rodape-acoes solto"><button class="botao errou" data-j="nao">Errou</button><button class="botao acertou" data-j="sim">Acertou</button></div>',
