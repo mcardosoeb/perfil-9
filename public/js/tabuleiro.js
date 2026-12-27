@@ -2,6 +2,7 @@
 import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
+import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, tocar } from './som.js';
 
@@ -151,7 +152,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
   function rodada() {
     const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
     if (e.fase === 'passar') {
-      return `<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
+      return `<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>${e.palavraDe ? 'É uma palavra cadastrada por quem lê. ' : ''}Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
         ${e.conectados.cartas ? '' : `<div class="lembrete"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><p>Nenhum celular conectado. Leia o QR code ou abra Cartas e digite <b>${mesa}</b>.</p></div>`}`;
     }
     const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
@@ -211,7 +212,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
     ({
-      sair, menu, tema: trocarTema, painel: alternarPainel,
+      sair, menu, iniciar: () => comecar(e, conexao), tema: trocarTema, painel: alternarPainel,
       som: () => { alternarSom(); pintarLigacao(); },
       cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
       pular: () => pularCarta(e, conexao),

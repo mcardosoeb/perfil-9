@@ -42,7 +42,7 @@ export function conectar(codigo, papel, { aoMudar, aoCair, aoPerder }) {
   abrir();
 
   return {
-    async agir(tipo, dados = {}) {
+    async agir(tipo, dados = {}, calado = false) {
       if (enviando || !estado) return false;
       enviando = true;
       try {
@@ -50,7 +50,7 @@ export function conectar(codigo, papel, { aoMudar, aoCair, aoPerder }) {
           method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ ...dados, tipo, aparelho, rev: estado.rev }),
         });
-        if (!r.ok) avisar((await r.json()).erro);
+        if (!r.ok) { if (!calado) avisar((await r.json()).erro); }
         else estado.rev = (await r.json()).rev;
         return r.ok;
       } catch {

@@ -487,3 +487,17 @@ dialog::backdrop { background: #0009; }
 .podio .medalha b { display: block; overflow: visible; color: var(--tinta); }
 .tabuleiro.solto .vitoria { .palco { display: grid; height: auto; clear: both; margin-top: 10px; } > .miniatura { display: none; } }
 @media (prefers-reduced-motion: reduce) { .nuvem, .mexe .reacao { opacity: 1; } }
+
+/* Palavras secretas */
+.secretas, .minhas, .conferir { list-style: none; padding: 0; display: grid; gap: 8px; }
+.secretas li > button, .secretas li:not(:has(button)), .minhas li { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 4px 12px; border-radius: 12px; background: var(--folha); text-align: left; }
+.secretas b, .minhas b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.secretas span { color: var(--fraca); font-weight: 700; }
+.pronto { color: var(--acerto) !important; font-weight: 800; }
+.palavras form { display: grid; gap: 10px; }
+.palavras label { font-weight: 700; }
+.palavras input { font-size: 1.3rem; }
+.conferir { counter-reset: c; }
+.conferir li { counter-increment: c; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--folha); line-height: 1.25; }
+.conferir span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.conferir .botao { min-height: 44px; padding: 6px 12px 4px; font-size: .92rem; flex: none; }

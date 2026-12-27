@@ -1,13 +1,14 @@
 // Tela do celular: a carta secreta e os botões do leitor.
 import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar } from './ui.js';
 import { conectar } from './conexao.js';
+import { abrirPalavras, comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 
 export function abrirCartas(app, mesa, { sair, trocarMesa }) {
   app.innerHTML = `<div class="cartas"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
     <strong>Mesa ${mesa}</strong><span class="ligacao"></span><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header><main></main></div>`;
   const raiz = app.firstChild, tela = raiz.querySelector('main'), ligacao = raiz.querySelector('.ligacao');
-  let e = null, caiu = false;
+  let e = null, caiu = false, fecharPalavras = null, donoDasPalavras = null;
   tamanhoLetra();
   quandoAcabarTempo(() => vibrar([200, 80, 200]));
 
@@ -41,7 +42,7 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
 
   function carta() {
     const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
-    const topo = `<div class="topo ${e.categoria}"><small>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</small><h1>${esc(e.carta.resposta)}</h1><p>Só você pode ver, ${esc(leitor.nome)}</p></div>`;
+    const topo = `<div class="topo ${e.categoria}"><small>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</small><h1>${esc(e.carta.resposta)}</h1><p>${e.palavraDe ? `Palavra que você cadastrou, ${esc(leitor.nome)}` : `Só você pode ver, ${esc(leitor.nome)}`}</p></div>`;
     if (e.surpresa) return `${topo}<div class="meio">${surpresa(e)}${desfazer()}</div>`;
     const atual = e.naVez.at(-1);
     if (e.podePalpitar) {
@@ -55,11 +56,17 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
       ${comFicha()}${botaoPular}${desfazer()}${listaPistas()}</div>`;
   }
 
+  function sairDasPalavras() { fecharPalavras?.(); fecharPalavras = donoDasPalavras = null; }
   function pintar() {
     pintarLigacao();
+    // Enquanto alguém escreve as palavras, a tela é dele; só sai se a partida começar ou ele deixar a mesa.
+    if (fecharPalavras) {
+      if (e.fase === 'cadastro' && jogador(e, donoDasPalavras)) return;
+      sairDasPalavras();
+    }
     const leitor = e.jogadores[e.leitor];
     let html;
-    if (e.fase === 'cadastro') html = `<div class="meio">${cadastro(e)}</div>`;
+    if (e.fase === 'cadastro') html = `<div class="meio">${cadastro(e, true)}</div>`;
     else if (e.fase === 'passar') {
       html = `<div class="passar">${miniatura(leitor.cor)}<p>Passe o celular para</p><h1>${esc(leitor.nome)}</h1>
         <button class="botao grande" data-a="abrirCarta">Sou ${esc(leitor.nome)}, abrir a carta</button></div>`;
@@ -82,6 +89,13 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
     if (!e) return;
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
+    if (b.dataset.t === 'iniciar') return comecar(e, conexao);
+    if (b.dataset.t === 'palavras') {
+      donoDasPalavras = Number(b.dataset.id);
+      fecharPalavras = abrirPalavras(tela, { mesa, jogador: jogador(e, donoDasPalavras), conexao, voltar: () => { sairDasPalavras(); pintar(); tela.scrollTop = 0; } });
+      tela.scrollTop = 0;
+      return;
+    }
     if (b.dataset.t === 'pular') return pularCarta(e, conexao);
     if (b.dataset.t === 'ficha') {
       const j = jogador(e, Number(b.dataset.id));
@@ -100,5 +114,5 @@ export function abrirCartas(app, mesa, { sair, trocarMesa }) {
       })[j]());
     }
   });
-  return () => conexao.fechar();
+  return () => { sairDasPalavras(); conexao.fechar(); };
 }

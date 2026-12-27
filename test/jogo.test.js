@@ -255,3 +255,54 @@ test('mesa gravada por versão com outras regras recomeça com os mesmos jogador
   assert.deepEqual(nova.vitorias, { Arara: 2 });
   assert.equal(completar(nova), nova);
 });
+
+const pistasDe = (n) => Array.from({ length: 16 }, (_, i) => `Pista ${n} número ${i}`);
+const guardar = (jogador, resposta, n = 1) => ({ tipo: 'guardarPalavra', jogador, resposta, categoria: 'coisa', pistas: pistasDe(n) });
+const comJogadores = (...cores) => fazer(novaSala('ABCD'), ...cores.map((cor) => ({ tipo: 'adicionarJogador', cor })));
+
+test('a palavra cadastrada só sai quando o dono dela é o leitor, e ninguém mais a recebe', () => {
+  let e = comJogadores('roxo', 'azul', 'branco');
+  const [sapo, luke] = e.jogadores.map((j) => j.id);
+  e = fazer(e, guardar(sapo, 'Zabumba', 1), guardar(sapo, 'Quindim', 2), guardar(luke, 'Berimbau', 3));
+  const dono = { Zabumba: 0, Quindim: 0, Berimbau: 1 }, vistas = [];
+  for (const papel of ['tabuleiro', 'cartas']) assert.doesNotMatch(JSON.stringify(visao(e, papel, cartas, 'x')), /Zabumba|Quindim|Berimbau|Pista \d/);
+  assert.deepEqual(visao(e, 'tabuleiro', cartas).palavras, { [sapo]: 2, [luke]: 1, 3: 0 });
+  e = fazer(e, 'iniciar');
+  for (let i = 0; i < 9; i++) {
+    e = { ...e, ordem: [...Array(20).keys()].map((k) => k % 16) };
+    e.jogadores.forEach((j) => { j.pos = 0; });
+    const antes = JSON.stringify(visao(e, 'tabuleiro', cartas));
+    e = fazer(e, 'abrirCarta', pista(1), 'acertou');
+    const { resposta } = visao(e, 'tabuleiro', cartas).carta;
+    if (resposta in dono) { assert.equal(e.leitor, dono[resposta]); assert.ok(!antes.includes(resposta)); vistas.push(resposta); }
+    e = fazer(e, 'proximaRodada');
+  }
+  assert.deepEqual(vistas.sort(), ['Berimbau', 'Quindim', 'Zabumba']);
+  assert.equal(fazer(e, 'novoJogo').palavras.length, 0);
+});
+
+test('palavras: no máximo 5 por jogador, sem repetir, e o baralho não repete a resposta', () => {
+  let e = comJogadores('roxo', 'azul');
+  const [sapo, luke] = e.jogadores.map((j) => j.id);
+  for (let i = 0; i < 5; i++) e = fazer(e, guardar(sapo, `Palavra${i}`, i));
+  assert.throws(() => fazer(e, guardar(sapo, 'Sexta', 9)), /já tem 5/);
+  assert.throws(() => fazer(e, guardar(luke, 'palavra0', 9)), /Escolha outra/);
+  assert.throws(() => fazer(e, { ...guardar(luke, 'Curta'), pistas: ['uma'] }), /completas/);
+  const alvo = cartas[0];
+  e = fazer(comJogadores('roxo', 'azul'), guardar(1, alvo.resposta.toUpperCase()));
+  for (let i = 0; i < 40; i++) {
+    const so = { cartas: cartas.filter((c) => c.categoria === alvo.categoria).slice(0, 3), sorteio: Math.random };
+    let r = aplicar({ ...e, leitor: 1, config: { ...e.config, categorias: [alvo.categoria] } }, { tipo: 'iniciar' }, so);
+    assert.match(r.carta, /^palavra:/); // o Sapo lê primeiro
+    r = aplicar({ ...r, leitor: 1 }, { tipo: 'pularCarta' }, so);
+    assert.notEqual(r.carta, alvo.id);
+  }
+});
+
+test('desfazer não perde as palavras cadastradas', () => {
+  let e = fazer(comJogadores('roxo', 'azul'), guardar(1, 'Zabumba'), 'iniciar', 'abrirCarta');
+  e = { ...e, ordem: [...Array(20).keys()].map((k) => k % 16) };
+  const volta = fazer(e, pista(1), 'desfazer');
+  assert.equal(volta.palavras.length, 1);
+  assert.equal(visao(volta, 'cartas', cartas, null).carta.resposta, 'Zabumba');
+});

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 import qrcode from 'qrcode-generator';
 import { carregarCartas } from './lib/cartas.js';
-import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
+import { aplicar, ErroJogo, novaSala, palavrasLivres, visao } from './lib/jogo.js';
 import { abrirArmazem } from './lib/armazem.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -20,7 +20,7 @@ const TIPOS = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain; charset=utf-8', '.mp3': 'audio/mpeg',
 };
-const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
+const CSP = "default-src 'self'; connect-src 'self' https://pt.wikipedia.org; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
 
 class ErroHttp extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
@@ -71,7 +71,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     let texto = '';
     for await (const parte of req) {
       texto += parte;
-      if (texto.length > 4096) throw new ErroHttp(413, 'Pedido grande demais.');
+      if (texto.length > 8192) throw new ErroHttp(413, 'Pedido grande demais.');
     }
     let corpo;
     try { corpo = JSON.parse(texto); } catch { /* tratado abaixo */ }
@@ -109,6 +109,12 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       qr.make();
       res.writeHead(200, { 'content-type': TIPOS['.svg'], 'cache-control': 'no-store' });
       return res.end(qr.createSvgTag({ cellSize: 4, margin: 8, scalable: true }));
+    }
+
+    // As palavras de um jogador, para ele conferir antes da partida. O tabuleiro nunca pede.
+    if (resto === 'palavras' && req.method === 'GET') {
+      if (sala.estado.fase !== 'cadastro') throw new ErroHttp(422, 'A partida já começou.');
+      return json(res, 200, palavrasLivres(sala.estado, Number(url.searchParams.get('jogador'))).map(({ id, resposta, pistas }) => ({ id, resposta, pistas })));
     }
 
     if (resto === 'eventos' && req.method === 'GET') {
