@@ -3,7 +3,7 @@ import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, casa
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comoJogar } from './ajuda.js';
-import { alternarSom, ligado, tocar } from './som.js';
+import { alternarSom, chorar, comemorar, destravarSom, ligado, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
   app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -26,8 +26,19 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     document.startViewTransition ? document.startViewTransition(() => mostrarPainel(abrir)) : mostrarPainel(abrir);
   }
   const mapa = criarMapa(raiz.querySelector('.trilha'));
-  quandoAcabarTempo(() => tocar('tempo'));
-  let e = null, anterior = null, caiu = false, andando = false;
+  let e = null, anterior = null, caiu = false, andando = false, jaChorou = '';
+  raiz.addEventListener('pointerdown', destravarSom, { once: true });
+  // Quem perde a vez chora, uma vez só: se o tempo acabou e depois o leitor marcou Errou, não repete.
+  function chorarNaVez(estado, espera) {
+    const vez = [estado.rodada, estado.puladas, estado.abertas.length].join();
+    if (jaChorou === vez) return;
+    jaChorou = vez;
+    chorar(estado.jogadores[estado.vez].cor, espera);
+  }
+  quandoAcabarTempo(() => {
+    tocar('tempo');
+    if (e?.podePalpitar) chorarNaVez(e, 0.65);
+  });
 
   const conexao = conectar(mesa, 'tabuleiro', {
     aoMudar(novo) {
@@ -36,16 +47,25 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       const acabou = e.fase === 'resultado' || e.fase === 'fim';
       const agora = acabou && anterior && anterior.fase !== e.fase;
       if (anterior) {
-        if (agora) tocar(e.resultado.acertou ? 'acertou' : 'errou');
-        else if (e.abertas.length > anterior.abertas.length) tocar('pista');
-        else if (e.fase === 'pistas' && e.vez !== anterior.vez && e.rodada === anterior.rodada) tocar('errou');
+        if (agora && e.resultado.acertou) {
+          const { cor, nome } = jogador(e, e.resultado.acertou);
+          tocar('acertou');
+          if (e.fase !== 'fim') comemorar(cor, `${nome} acertou!`);
+        } else if (e.abertas.length > anterior.abertas.length) {
+          tocar('pista');
+          if (e.surpresa?.tipo === 'perde') chorarNaVez(e, 0.3);
+        } else if (anterior.podePalpitar && e.rodada === anterior.rodada && e.abertas.length === anterior.abertas.length && (agora || e.vez !== anterior.vez)) chorarNaVez(anterior);
       }
       if (agora) andando = true;
       else if (!acabou) andando = false;
       mapa.atualizar(e, agora ? e.resultado.movimentos : null, () => {
         if (!andando) return;
         andando = false;
-        if (e.fase === 'fim') tocar('fim');
+        if (e.fase === 'fim') {
+          const { cor, nome } = jogador(e, e.vencedor);
+          tocar('fim');
+          comemorar(cor, `${nome} ganhou!`, 1);
+        }
         pintar();
       });
       if (foiPulada(anterior, e)) avisar('Carta pulada. Escolha um número da nova.');

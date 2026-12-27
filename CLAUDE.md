@@ -22,6 +22,7 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - 2026-12-27, pedido do dono: o jogador não digita nome, só escolhe o personagem: Arara, Luke (pitbull marrom), Lua (pitbull branca), Flora (vira-lata caramelo), Bob (vira-lata marrom bem escuro), Billy (vira-lata peludo, preto com branco), Estela (salsicha caramelo), Sapo e Jacaré (o lagarto). Só esses. Nomes em `PERSONAGENS` (`lib/jogo.js`) e em `ANIMAIS`.
 - 2026-12-27, pedido do dono: uma seta esconde a janela lateral durante a partida (classe `solto`), e o que estava nela se espalha pela água em volta do quadro. `mapa.js` mede a água livre (`--lago-*`) e diz se sobra dos lados ou em cima e embaixo (`data-agua`).
 - 2026-12-27, pedido do dono: a pista aberta aparece também no tabuleiro (`pistaAtual` em `visao`), no lugar dos números, enquanto o palpite não é marcado. A resposta continua só no celular.
+- 2026-12-27, pedido do dono: o bicho chora quando perde a vez, erra ou o tempo acaba, e comemora quando acerta ou ganha, com a fala "Fulano ganhou!". Sons feitos na hora em `vozes.js` (sem arquivos), tocados por `som.js`, só no tabuleiro.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, no manifesto, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).
