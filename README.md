@@ -1,6 +1,6 @@
 # CARDOSO 9
 
-Jogo de adivinhação por pistas para 2 a 7 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
+Jogo de adivinhação por pistas para 2 a 9 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
 
 É um jogo original: nome, tabuleiro, visual e cartas próprios. O tabuleiro é uma espiral no Rio Paraná, com lugares de Guaíra e região em volta.
 

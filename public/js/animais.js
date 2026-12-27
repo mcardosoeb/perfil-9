@@ -13,6 +13,17 @@ const pitbull = ({ pelo, sombra, pata, mancha, coleira, traco, medalha }) => `<g
   `<g stroke="${traco}" stroke-width="1.1">${p('M-16 -45Q-22 -55 -13 -55 -8 -54 -7 -49Z', sombra)}${p('M16 -45Q22 -55 13 -55 8 -54 7 -49Z', sombra)}${p('M-18 -38Q-18 -53 0 -53 18 -53 18 -38 18 -24 0 -24 -18 -24 -18 -38Z', pelo)}</g>` +
   p('M-3 -53H3L4 -40Q10 -36 10 -31 6 -24 0 -24 -6 -24 -10 -31 -10 -36 -4 -40Z', mancha) + olhos(9.5, -41, 2.7) + p('M-4.5 -38Q0 -40 4.5 -38 3 -33 0 -33 -3 -33 -4.5 -38Z', '#2b2f36') + linha('M0 -33V-31M-9 -30Q-4 -26 0 -30 4 -26 9 -30', '#4a3b34', 1.5);
 
+const viraLata = ({ pelo, rabo, orelha, dobra, pata, peito, testa, focinho, coleira }) => linha('M11 -7Q23 -9 20 -23', rabo, 5) + e(0, -15, 13, 14, pelo) + e(0, -13, 7.5, 11, peito) + e(-7, -3, 5.4, 3.7, pata) + e(7, -3, 5.4, 3.7, pata) +
+  p('M-14 -42Q-20 -56 -13 -57 -6 -55 -4 -48Z', orelha) + p('M14 -42Q20 -56 13 -57 6 -55 4 -48Z', orelha) + p('M-15 -51Q-20 -50 -19 -41 -14 -43 -11 -48Z', dobra) +
+  e(0, -38, 15, 13.5, pelo) + p('M-4 -51Q0 -46 4 -51 4 -40 8 -33 0 -24 -8 -33 -4 -40 -4 -51Z', testa) + e(0, -31, 8, 6.2, focinho) + olhos(7.5, -39, 2.8) + e(0, -34.5, 3.4, 2.4, '#2a1a12') + p('M-3 -28Q0 -20 3 -28Z', '#e8637a') + linha('M0 -32V-29M-5 -30Q-2 -27 0 -29 2 -27 5 -30', '#5a3416', 1.4) + p('M-11 -25Q0 -18 11 -25L10 -21Q0 -15 -10 -21Z', coleira) + e(0, -18.5, 2.4, 2.4, '#e9ecef');
+
+// Pelo comprido: uma elipse com a borda em cachos.
+const CONTORNO = 'stroke="#6d6f7a" stroke-width=".8"';
+const tufos = (cx, cy, rx, ry, n, cor, mais = '') => {
+  const ponto = (i, r) => `${(cx + Math.sin((Math.PI * i) / n) * rx * r).toFixed(1)} ${(cy + Math.cos((Math.PI * i) / n) * ry * r).toFixed(1)}`;
+  return p(`M${ponto(0, 0.98)}${Array.from({ length: n }, (_, i) => `Q${ponto(2 * i + 1.3, 1.32)} ${ponto(2 * i + 2, 0.98)}`).join('')}Z`, cor, mais);
+};
+
 export const ANIMAIS = {
   vermelho: { nome: 'Arara', cor: '#d8402f', arte: () =>
     p('M-5 -10L-9 2 0 -2 9 2 5 -10Z', '#2766c4') + e(0, -20, 13, 15, '#dc3527') +
@@ -25,10 +36,14 @@ export const ANIMAIS = {
     medalha: '<g fill="#e9ecef"><circle cx="-8" cy="-18" r="1.3"/><circle cx="0" cy="-15.5" r="1.3"/><circle cx="8" cy="-18" r="1.3"/></g>' }) },
   branco: { nome: 'Lua', cor: '#e07a9f', arte: () => pitbull({ pelo: '#fbf8f3', sombra: '#f0bfc4', pata: '#fff', mancha: '#f6e6e0', coleira: '#c8446f', traco: '#b9aca2',
     medalha: p('M1.5 -19A4.2 4.2 0 1 0 4 -12.5 4.8 4.8 0 0 1 1.5 -19Z', '#f5b81f', 'stroke="#a87407" stroke-width=".6"') }) },
-  amarelo: { nome: 'Flora', cor: '#f5b81f', arte: () =>
-    linha('M11 -7Q23 -9 20 -23', '#c98a42', 5) + e(0, -15, 13, 14, '#d79a50') + e(0, -13, 7.5, 11, '#fff1da') + e(-7, -3, 5.4, 3.7, '#e8b878') + e(7, -3, 5.4, 3.7, '#e8b878') +
-    p('M-14 -42Q-20 -56 -13 -57 -6 -55 -4 -48Z', '#b87432') + p('M14 -42Q20 -56 13 -57 6 -55 4 -48Z', '#b87432') + p('M-15 -51Q-20 -50 -19 -41 -14 -43 -11 -48Z', '#9c5d24') +
-    e(0, -38, 15, 13.5, '#d79a50') + p('M-4 -51Q0 -46 4 -51 4 -40 8 -33 0 -24 -8 -33 -4 -40 -4 -51Z', '#f7dcb0') + e(0, -31, 8, 6.2, '#fff1da') + olhos(7.5, -39, 2.8) + e(0, -34.5, 3.4, 2.4, '#2a1a12') + p('M-3 -28Q0 -20 3 -28Z', '#e8637a') + linha('M0 -32V-29M-5 -30Q-2 -27 0 -29 2 -27 5 -30', '#5a3416', 1.4) + p('M-11 -25Q0 -18 11 -25L10 -21Q0 -15 -10 -21Z', '#4a5d2a') + e(0, -18.5, 2.4, 2.4, '#e9ecef') },
+  amarelo: { nome: 'Flora', cor: '#f5b81f', arte: () => viraLata({ pelo: '#d79a50', rabo: '#c98a42', orelha: '#b87432', dobra: '#9c5d24', pata: '#e8b878', peito: '#fff1da', testa: '#f7dcb0', focinho: '#fff1da', coleira: '#4a5d2a' }) },
+  turquesa: { nome: 'Bob', cor: '#2fa8a0', arte: () => viraLata({ pelo: '#5e371b', rabo: '#53300f', orelha: '#40230f', dobra: '#2f190a', pata: '#7d4e2b', peito: '#83532f', testa: '#6f4322', focinho: '#94623a', coleira: '#d8402f' }) },
+  cinza: { nome: 'Billy', cor: '#dfe5e4', arte: () =>
+    linha('M12 -8Q24 -12 21 -27', '#2b2c33', 7) + tufos(20.5, -27, 5, 6, 8, '#fff') + tufos(0, -15, 15.5, 14.5, 15, '#2b2c33', CONTORNO) + tufos(0, -14, 8, 11, 10, '#fff') + tufos(-8, -3, 6, 4, 8, '#fff') + tufos(8, -3, 6, 4, 8, '#fff') +
+    p('M-9 -24Q0 -17 9 -24L8 -20Q0 -14 -8 -20Z', '#3978b8') + tufos(0, -38, 17, 14, 17, '#2b2c33', CONTORNO) +
+    tufos(-17.5, -39, 5, 10, 8, '#17181d', giro(12, -17.5, -39)) + tufos(17.5, -39, 5, 10, 8, '#17181d', giro(-12, 17.5, -39)) +
+    p('M-3 -50L0 -46 3 -50Q3 -42 7 -36L-7 -36Q-3 -42 -3 -50Z', '#fff') + tufos(0, -31, 9, 6.5, 11, '#fff') + '<g fill="#fff"><circle cx="-7.5" cy="-40" r="3.6"/><circle cx="7.5" cy="-40" r="3.6"/></g>' + olhos(7.5, -40, 2.7) +
+    tufos(0, -51.5, 6, 4, 6, '#2b2c33') + e(0, -34.5, 3.4, 2.4, '#17181d') + p('M-3 -29Q0 -21 3 -29Z', '#e8637a') + linha('M0 -32V-30M-5 -31Q-2 -28 0 -30 2 -28 5 -31', '#3b3c44', 1.4) },
   laranja: { nome: 'Estela', cor: '#e8822a', arte: () =>
     escala('translate(-2 0) scale(.9)', linha('M-19 -17Q-27 -22 -25 -31', '#b8692b', 4) + p('M-17 -9h6v9h-7ZM8 -9h6v9H7Z', '#a75d24') + p('M-21 -17Q-21 -25 -12 -25H11Q19 -25 19 -16 19 -6 11 -6H-13Q-21 -6 -21 -17Z', '#c97a35') + p('M-12 -8h6v8h-7ZM13 -8h6v8h-7Z', '#c97a35') + e(-2, -8, 13, 3, '#e3a566') +
     p('M8 -20L9 -38 21 -36 19 -16Z', '#c97a35') + p('M8 -22Q14 -17 21 -20L20 -25Q14 -22 8 -26Z', '#4a5d2a') + e(12, -43, 11, 10, '#c97a35') + p('M15 -47Q29 -45 29 -39 28 -34 16 -35Z', '#dd9a55') + e(28, -42, 2.8, 2.3, '#2a1a12') + linha('M17 -36Q23 -35 27 -37', '#7a431a', 1.3) +

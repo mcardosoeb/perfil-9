@@ -106,7 +106,7 @@ test('o tabuleiro nunca recebe a resposta antes da hora', () => {
 });
 
 test('partidas aleatórias sempre terminam com um vencedor', () => {
-  for (const [n, casas] of [[2, 40], [4, 60], [7, 80]]) {
+  for (const [n, casas] of [[2, 40], [4, 60], [9, 80]]) {
     let e = mesaSorteada(Object.keys(PERSONAGENS).slice(0, n), casas);
     while (e.fase !== 'fim') {
       if (e.fase === 'resultado') e = fazer(e, 'proximaRodada', 'abrirCarta');
@@ -173,7 +173,7 @@ test('pular carta traz outra fechada, sem mexer em casas, leitor ou vez, e dá p
   assert.throws(() => fazer(comSurpresa, 'pularCarta'));
 });
 
-test('só entram os sete personagens, um de cada, com o nome igual ao do desenho', () => {
+test('só entram os personagens da família, um de cada, com o nome igual ao do desenho', () => {
   assert.deepEqual(PERSONAGENS, Object.fromEntries(Object.entries(ANIMAIS).map(([cor, a]) => [cor, a.nome])));
   const e = fazer(novaSala('ABCD'), ...Object.keys(PERSONAGENS).map((cor) => ({ tipo: 'adicionarJogador', cor, nome: 'Outro' })));
   assert.deepEqual(e.jogadores.map((j) => j.nome), Object.values(PERSONAGENS));

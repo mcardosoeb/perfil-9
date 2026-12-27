@@ -136,7 +136,7 @@ export function desenhar(el, html) {
 // Cadastro de jogadores: igual no tabuleiro e no celular.
 export function cadastro(e) {
   return `<section class="cadastro"><h2>Quem vai jogar?</h2>
-    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 7.</p>
+    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 9.</p>
     <div class="bichos">${Object.entries(ANIMAIS).map(([cor, a]) => {
       const i = e.jogadores.findIndex((j) => j.cor === cor);
       return `<button data-a="${i < 0 ? `adicionarJogador" data-cor="${cor}` : `removerJogador" data-id="${e.jogadores[i].id}`}" aria-pressed="${i >= 0}">${miniatura(cor)}<b>${a.nome}</b>${i < 0 ? '' : `<i>${i + 1}</i>`}</button>`;
