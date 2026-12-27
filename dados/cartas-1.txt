@@ -1,4 +1,4 @@
-# gente | Santos Dumont
+# pessoa | Santos Dumont
 Nasceu em Minas Gerais, numa família dona de cafezais
 Usava chapéu de aba caída, quase uma marca registrada
 Mandou construir em Petrópolis uma casa com escada de degraus recortados
@@ -12,7 +12,7 @@ Doou parte do dinheiro de um prêmio aos pobres de Paris
 Ficou famoso em 1906, no campo de Bagatelle
 É chamado de pai da aviação no Brasil
 
-# gente | Cleópatra
+# pessoa | Cleópatra
 Viveu antes de Cristo
 Falava vários idiomas
 Sua família tinha origem macedônia
@@ -26,7 +26,7 @@ Foi derrotada por Otaviano
 Encerrou a dinastia dos Ptolomeus
 É a rainha mais famosa do Egito
 
-# gente | Albert Einstein
+# pessoa | Albert Einstein
 Nasceu na cidade alemã de Ulm
 Tocava violino
 Trabalhou num escritório de patentes
@@ -40,7 +40,7 @@ Seu cabelo despenteado virou símbolo de gênio
 Uniu espaço e tempo numa mesma teoria
 Sua fórmula mais conhecida relaciona energia e massa
 
-# gente | Pelé
+# pessoa | Pelé
 Nasceu na cidade mineira de Três Corações
 Ganhou o nome de batismo em homenagem a um inventor
 Foi ministro no governo federal
@@ -54,7 +54,7 @@ Imortalizou a camisa 10
 É o único jogador a vencer três Copas do Mundo
 Chamado de Rei do Futebol
 
-# gente | Frida Kahlo
+# pessoa | Frida Kahlo
 Teve poliomielite na infância
 Sofreu um grave acidente de ônibus aos 18 anos
 Usava vestidos tradicionais de seu povo
@@ -68,7 +68,7 @@ Suas sobrancelhas se encontravam
 Nasceu e morreu em Coyoacán
 Pintora mexicana famosa pelos autorretratos
 
-# gente | Leonardo da Vinci
+# pessoa | Leonardo da Vinci
 Escrevia da direita para a esquerda
 Projetou máquinas de voar séculos antes do avião
 Estudou o corpo humano dissecando cadáveres
@@ -82,7 +82,7 @@ Pintou uma ceia numa parede de Milão
 É um dos maiores nomes do Renascimento
 Criou o sorriso mais misterioso do Louvre
 
-# gente | Marie Curie
+# pessoa | Marie Curie
 Nasceu em Varsóvia
 Estudou escondido, porque a universidade não aceitava mulheres
 Dirigiu carros com aparelhos de raio X na Primeira Guerra
@@ -96,7 +96,7 @@ Descobriu o polônio e o rádio
 Recebeu prêmios Nobel em duas ciências diferentes
 Pioneira no estudo da radioatividade
 
-# gente | Ayrton Senna
+# pessoa | Ayrton Senna
 Começou aos quatro anos num carrinho feito pelo pai
 Tinha um apelido de família: Beco
 Era conhecido pelo talento debaixo de chuva
@@ -110,7 +110,7 @@ Suas vitórias eram embaladas por um tema musical na TV
 Foi três vezes campeão com a McLaren
 Ídolo brasileiro da Fórmula 1
 
-# gente | Machado de Assis
+# pessoa | Machado de Assis
 Nasceu no Morro do Livramento
 Foi aprendiz de tipógrafo
 Era neto de pessoas que foram escravizadas
@@ -124,7 +124,7 @@ Criou um narrador que conta a história depois de morto
 Foi o primeiro presidente da Academia Brasileira de Letras
 Deixou no ar se Capitu traiu ou não
 
-# gente | Tarsila do Amaral
+# pessoa | Tarsila do Amaral
 Nasceu em Capivari, no interior paulista
 Cresceu em fazendas de café
 Estudou em Paris
@@ -138,7 +138,7 @@ Ganhou uma cratera com seu nome em Mercúrio
 Sua obra inspirou o Movimento Antropofágico
 Pintou o Abaporu
 
-# gente | Mozart
+# pessoa | Mozart
 Tinha uma irmã talentosa, chamada Nannerl
 Viajou pela Europa em turnê ainda criança
 Um de seus nomes era Wolfgang
@@ -152,7 +152,7 @@ Compunha desde os cinco anos
 Escreveu mais de 600 obras
 Compôs a ópera A Flauta Mágica
 
-# gente | Charles Darwin
+# pessoa | Charles Darwin
 Começou o curso de medicina e desistiu
 Colecionava besouros
 Casou-se com uma prima
@@ -166,7 +166,7 @@ Observou bicos de tentilhões
 Estudou os animais de Galápagos
 Explicou a evolução pela seleção natural
 
-# gente | Nelson Mandela
+# pessoa | Nelson Mandela
 Formou-se em direito
 Praticou boxe na juventude
 Era chamado carinhosamente de Madiba
@@ -180,7 +180,7 @@ Passou boa parte da pena numa ilha
 Lutou contra o apartheid
 Foi o primeiro presidente negro da África do Sul
 
-# gente | Carmen Miranda
+# pessoa | Carmen Miranda
 Nasceu em Portugal
 Trabalhou numa loja de chapéus
 Tinha pouco mais de um metro e meio de altura
@@ -194,7 +194,7 @@ Usava muitos colares e pulseiras
 Lançou Dorival Caymmi para o grande público
 Dançava com frutas na cabeça
 
-# gente | Dom Pedro II
+# pessoa | Dom Pedro II
 Ficou sem a mãe com apenas um ano de idade
 Estudava línguas como hebraico e árabe
 Era apaixonado por fotografia

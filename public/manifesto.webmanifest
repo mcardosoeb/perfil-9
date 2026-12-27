@@ -1,6 +1,6 @@
 {
-  "name": "Na Pista", "short_name": "Na Pista", "lang": "pt-BR",
-  "start_url": "/", "display": "fullscreen", "background_color": "#0a5c3f", "theme_color": "#0a5c3f",
+  "name": "CARDOSO 9", "short_name": "CARDOSO 9", "lang": "pt-BR",
+  "start_url": "/", "display": "fullscreen", "background_color": "#262b6e", "theme_color": "#262b6e",
   "icons": [
     { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

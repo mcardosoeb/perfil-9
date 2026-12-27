@@ -1,4 +1,4 @@
-// Servidor do Na Pista: arquivos da tela, ações do jogo (POST) e atualização ao vivo (SSE).
+// Servidor do CARDOSO 9: arquivos da tela, ações do jogo (POST) e atualização ao vivo (SSE).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
@@ -53,7 +53,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     const estado = salas.get(codigo).estado;
     const conectados = conexoes(codigo);
     for (const { res, papel, aparelho } of lista) {
-      res.write(`data: ${JSON.stringify({ ...visao(estado, papel, cartas, aparelho), conectados, versao: VERSAO })}\n\n`);
+      res.write(`data: ${JSON.stringify({ ...visao(estado, papel, cartas, aparelho), conectados, versao: VERSAO, agora: Date.now() })}\n\n`);
     }
   }
 
@@ -97,7 +97,10 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     if (!codigo) throw new ErroHttp(404, 'Endereço não encontrado.');
     const sala = buscarSala(req, codigo);
 
-    if (!resto && req.method === 'GET') return json(res, 200, { codigo });
+    if (!resto && req.method === 'GET') {
+      const { fase, jogadores } = sala.estado;
+      return json(res, 200, { codigo, emJogo: fase !== 'cadastro' && fase !== 'fim', jogadores: jogadores.map((j) => j.nome) });
+    }
 
     if (resto === 'qr' && req.method === 'GET') {
       const protocolo = req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
@@ -192,6 +195,6 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const servidor = criarServidor({ pastaDados: process.env.DATA_DIR || join(RAIZ, 'data') });
   const porta = Number(process.env.PORT) || 3000;
-  servidor.listen(porta, () => console.log(`Na Pista ${VERSAO} em http://localhost:${porta}`));
+  servidor.listen(porta, () => console.log(`CARDOSO 9 ${VERSAO} em http://localhost:${porta}`));
   for (const sinal of ['SIGTERM', 'SIGINT']) process.on(sinal, () => { servidor.encerrar(); process.exit(0); });
 }

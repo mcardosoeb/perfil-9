@@ -1,8 +1,7 @@
 // Entrada do app: escolhe entre início, tabuleiro e cartas.
-import { avisar, desenhar, guardar, ICONES, ler, manterAcesa, trocarTema } from './ui.js';
+import { avisar, desenhar, guardar, ICONES, ler, manterAcesa } from './ui.js';
 import { criarMesa, mesaExiste } from './conexao.js';
-import { criarMapa } from './mapa.js';
-import { comoJogar, novidades } from './ajuda.js';
+import { abrirInicio } from './inicio.js';
 import { abrirTabuleiro } from './tabuleiro.js';
 import { abrirCartas } from './cartas.js';
 
@@ -25,7 +24,7 @@ function mostrar() {
   const url = new URL(location.href);
   if (url.pathname === '/tabuleiro') return entrarTabuleiro();
   if (url.pathname === '/cartas') return entrarCartas(url.searchParams.get('mesa'));
-  trocarTela(inicio);
+  trocarTela(() => abrirInicio(app, { versao: VERSAO, mesa: ler('mesa'), ir }));
 }
 
 async function entrarTabuleiro(nova = false) {
@@ -70,28 +69,9 @@ function pedirCodigo() {
   form.mesa.focus();
 }
 
-function inicio() {
-  desenhar(app, `<div class="inicio"><div class="cena" aria-hidden="true"></div>
-    <main><h1>Na Pista</h1><p>Um jogador lê as pistas no celular. Os outros tentam acertar e avançam pela estrada no tablet.</p>
-      <div class="escolha">
-        <button class="placa verde" data-ir="/tabuleiro"><b>Tabuleiro</b><span>Neste aparelho fica a estrada, à vista de todos</span></button>
-        <button class="placa azul" data-ir="/cartas"><b>Cartas</b><span>Neste aparelho o leitor vê a carta, em segredo</span></button>
-      </div></main>
-    <footer><nav><button data-ajuda="jogar">Como jogar</button><button data-ajuda="novidades">Novidades</button>
-      <a href="https://github.com/mcardosoeb/perfil-9/issues/new" target="_blank" rel="noopener">Reporte um erro</a><button data-ajuda="tema">Dia ou noite</button></nav>
-      <small>Desenvolvido por Cardoso · v${VERSAO} · © ${new Date().getFullYear()} Cardoso. Todos os direitos reservados.</small></footer></div>`);
-  const mapa = criarMapa(app.querySelector('.cena'));
-  const especiais = { 6: 'posto', 10: 'buraco', 14: 'farol', 19: 'carona', 23: 'buraco', 27: 'posto' };
-  const carros = [['vermelho', 4], ['amarelo', 9], ['azul', 13], ['branco', 20], ['roxo', 25]];
-  mapa.atualizar({ fase: '', config: { casas: 30 }, especiais, jogadores: carros.map(([cor, pos], id) => ({ id, cor, pos, nome: ' ' })) });
-  return () => mapa.fechar();
-}
-
 document.addEventListener('click', (ev) => {
-  const alvo = ev.target.closest('[data-ir],[data-ajuda]');
-  if (!alvo) return;
-  if (alvo.dataset.ir) return ir(alvo.dataset.ir);
-  ({ jogar: comoJogar, novidades, tema: trocarTema })[alvo.dataset.ajuda]();
+  const alvo = ev.target.closest('[data-ir]');
+  if (alvo) ir(alvo.dataset.ir);
 });
 document.addEventListener('pointerdown', () => { if (location.pathname !== '/') manterAcesa(); });
 document.addEventListener('visibilitychange', () => { if (location.pathname !== '/') manterAcesa(); });

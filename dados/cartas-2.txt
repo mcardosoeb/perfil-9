@@ -1,4 +1,4 @@
-# objeto | Guarda-chuva
+# coisa | Guarda-chuva
 Na China antiga, era coisa de gente importante
 Muita gente acha que dá azar abrir em casa
 Tem varetas
@@ -12,7 +12,7 @@ Serve também para fazer sombra
 Vira ao contrário na ventania
 Só lembramos dele quando o céu fecha
 
-# objeto | Espelho
+# coisa | Espelho
 Na Antiguidade, era feito de metal polido
 Tem versão que engorda ou emagrece
 Quebrar um dá sete anos de azar, dizem
@@ -26,7 +26,7 @@ Troca a direita pela esquerda
 Precisa de luz para funcionar
 Mostra quem está na frente dele
 
-# objeto | Bússola
+# coisa | Bússola
 Foi usada primeiro na China
 Um ímã por perto atrapalha
 Cabe na palma da mão
@@ -40,7 +40,7 @@ Tem as letras N, S, L e O
 Ajuda quem está perdido
 Aponta sempre para o norte
 
-# objeto | Violão
+# coisa | Violão
 Tem parentes chamados viola e cavaquinho
 Sua barriga é oca
 Precisa de ajuste antes de usar
@@ -54,7 +54,7 @@ Usa cifras
 É primo da guitarra
 Costuma ter seis cordas
 
-# objeto | Geladeira
+# coisa | Geladeira
 Antes dela, usava-se muito sal
 Costuma receber ímãs e bilhetes
 Fica ligada o ano inteiro
@@ -68,7 +68,7 @@ Seu motor fica atrás ou embaixo
 Guarda as sobras do almoço
 Mantém a comida fria
 
-# objeto | Relógio de pulso
+# coisa | Relógio de pulso
 Pode ser suíço
 Na Primeira Guerra, ajudou soldados nas trincheiras
 Alguns funcionam com o movimento do braço
@@ -82,7 +82,7 @@ Pode ser digital ou de ponteiros
 Muita gente usa no braço esquerdo
 Diz as horas
 
-# objeto | Bicicleta
+# coisa | Bicicleta
 Um modelo antigo tinha a roda da frente gigante
 Na Holanda, há mais dela do que gente
 Tem quadro, mas ninguém pendura na parede
@@ -96,7 +96,7 @@ Criança começa com rodinhas
 Dizem que quem aprende nunca esquece
 Tem dois pedais
 
-# objeto | Óculos
+# coisa | Óculos
 Surgiram na Itália por volta do século 13
 Benjamin Franklin costuma ser ligado a uma versão dupla
 Embaçam com máscara ou café quente
@@ -110,7 +110,7 @@ Precisam de um pano macio
 Têm duas lentes
 Ajudam a enxergar melhor
 
-# objeto | Tesoura
+# coisa | Tesoura
 Existe há mais de três mil anos
 Tem versão para canhotos
 Na escola, vem sem ponta
@@ -124,7 +124,7 @@ Alfaiates cuidam bem da sua
 Tem dois buracos para os dedos
 Serve para cortar
 
-# objeto | Rede de dormir
+# coisa | Rede de dormir
 Pero Vaz de Caminha descreveu uma em sua carta
 É herança dos povos indígenas
 Viaja pendurada nos barcos da Amazônia
@@ -138,7 +138,7 @@ No Nordeste, muita casa tem uma
 Pede uma sesta
 Substitui a cama
 
-# objeto | Escada
+# coisa | Escada
 Tem corrimão, às vezes
 Pode ser de incêndio
 Uma famosa em Roma leva à Praça de Espanha
@@ -152,7 +152,7 @@ Pede cuidado com criança pequena
 Tem degraus
 Serve para subir e descer
 
-# objeto | Travesseiro
+# coisa | Travesseiro
 No Egito antigo, podia ser de pedra
 Tem gente que viaja com o seu
 Pode ser de penas ou de espuma
@@ -166,7 +166,7 @@ A fada do dente procura embaixo dele
 Dá torcicolo quando é ruim
 Apoia a cabeça na hora de dormir
 
-# objeto | Chave
+# coisa | Chave
 Pode ser de fenda, mas essa não abre porta
 Na música, tem outro nome: clave
 Costuma andar em grupo
@@ -180,7 +180,7 @@ Gira
 Tem dentes, mas não morde
 Abre e tranca
 
-# objeto | Vela
+# coisa | Vela
 Já foi feita de gordura animal
 Alguns relógios antigos se baseavam nela
 Pode ter perfume
@@ -194,7 +194,7 @@ Volta à moda quando falta luz
 Fica em cima do bolo
 Apaga com um sopro
 
-# objeto | Lápis
+# coisa | Lápis
 Não tem chumbo, apesar da fama
 Escreve de cabeça para baixo e até no espaço
 Pode ser 2B ou HB
@@ -208,7 +208,7 @@ Pode ter uma borracha na ponta
 Vem em caixas de 12, 24 ou 36 cores
 Precisa de apontador
 
-# natureza | Polvo
+# coisa | Polvo
 Seu sangue é azul
 Tem três corações
 Consegue abrir potes
@@ -222,7 +222,7 @@ Solta tinta para fugir
 Tem ventosas
 Tem oito braços
 
-# natureza | Girassol
+# coisa | Girassol
 Veio das Américas
 Sua cabeça reúne centenas de florezinhas
 Suas sementes formam espirais matemáticas
@@ -236,7 +236,7 @@ Van Gogh o pintou várias vezes
 Quando jovem, acompanha o movimento do céu
 Seu nome fala do astro-rei
 
-# natureza | Vulcão
+# coisa | Vulcão
 Seu nome vem de um deus romano do fogo
 Pode ficar séculos dormindo
 A maior parte deles está no fundo do mar
@@ -250,7 +250,7 @@ Tem cratera
 Feiras de ciências fazem um com bicarbonato
 Expele lava
 
-# natureza | Arco-íris
+# coisa | Arco-íris
 Visto do avião, pode ser um círculo completo
 Às vezes aparece em dobro, com a ordem trocada
 Ninguém consegue chegar perto dele
@@ -264,7 +264,7 @@ Pode surgir numa mangueira de jardim
 Precisa de sol e de chuva
 Tem sete cores
 
-# natureza | Lua
+# coisa | Lua
 Afasta-se de nós quase quatro centímetros por ano
 Tem mares sem água
 Sempre nos mostra a mesma face
@@ -278,7 +278,7 @@ Tem quatro fases principais
 Lobos uivam para ela nas histórias
 Satélite natural da Terra
 
-# natureza | Morcego
+# coisa | Morcego
 Existem mais de mil espécies
 Muitos ajudam a plantar florestas espalhando sementes
 Vive em cavernas, mas também em forros de casas
@@ -292,7 +292,7 @@ Inspirou um herói de Gotham
 Dorme de cabeça para baixo
 É o único mamífero que voa de verdade
 
-# natureza | Camaleão
+# coisa | Camaleão
 Metade das espécies vive em Madagascar
 Seus pés parecem pinças
 Anda balançando, bem devagar
@@ -306,7 +306,7 @@ Uma canção dos anos 80 em inglês fala dele e de carma
 Fica mais vistoso quando disputa território
 Famoso por mudar de cor
 
-# natureza | Cacto
+# coisa | Cacto
 Alguns vivem mais de cem anos
 Quase todas as espécies são das Américas
 Vai bem em apartamento de gente esquecida
@@ -320,7 +320,7 @@ Guarda água no caule
 Suas folhas viraram outra coisa
 Quem abraça se arrepende
 
-# natureza | Abelha
+# coisa | Abelha
 Tem cinco olhos
 Conta às colegas onde há comida dançando
 Vive em sociedade organizada
@@ -334,7 +334,7 @@ Gosta de flores
 Tem uma rainha
 Faz mel
 
-# natureza | Tatu
+# coisa | Tatu
 Um deles costuma ter quatro filhotes idênticos
 Nada e até caminha no fundo de riachos
 Dorme mais de dez horas por dia
@@ -348,7 +348,7 @@ Máquinas que abrem metrô ganharam seu nome
 Uma espécie vira bola
 Mamífero de carapaça
 
-# natureza | Pinguim
+# coisa | Pinguim
 Bebe água salgada sem problema
 Alguns presenteiam a parceira com pedrinhas
 Uma espécie vive perto da linha do Equador
@@ -362,7 +362,7 @@ Come peixe
 Anda como quem está de smoking
 Ave que não voa, mas nada muito bem
 
-# natureza | Raio
+# coisa | Raio
 O Brasil é campeão mundial em quantidade
 Pode ser mais quente que a superfície do Sol
 Dura menos de um segundo
@@ -376,7 +376,7 @@ Os prédios têm uma haste para recebê-lo
 Chega antes do trovão
 Descarga elétrica das tempestades
 
-# natureza | Vitória-régia
+# coisa | Vitória-régia
 Ganhou nome em homenagem a uma rainha inglesa
 Tem espinhos por baixo
 Sua flor muda de branca para rosa
@@ -390,7 +390,7 @@ Inspirou a arquitetura de estufas
 Vive em águas calmas da Amazônia
 Parece uma bandeja verde boiando
 
-# natureza | Baleia-azul
+# coisa | Baleia-azul
 Seu coração pesa mais de cem quilos
 Come toneladas de bichinhos por dia
 Não tem dentes
@@ -404,7 +404,7 @@ Alimenta-se principalmente de krill
 Pode chegar a 30 metros
 É o maior animal que já existiu, até onde sabemos
 
-# natureza | Ipê
+# coisa | Ipê
 Sua madeira é dura e muito procurada
 Seu nome vem do tupi e fala de casca
 Perde as folhas antes do espetáculo
@@ -418,7 +418,7 @@ Pode ser branco, rosa ou roxo
 A versão mais famosa é amarela
 Árvore considerada símbolo do Brasil
 
-# sabor | Café
+# coisa | Café
 Uma lenda fala de cabras agitadas na Etiópia
 Chegou ao Brasil no século 18
 Já estampou o brasão do Império
@@ -432,7 +432,7 @@ Tira o sono de muita gente
 Dá nome à primeira refeição do dia
 Vai bem com leite
 
-# sabor | Chocolate
+# coisa | Chocolate
 Seu ingrediente já serviu de moeda
 Os astecas tomavam amargo
 É perigoso para cachorros
@@ -446,7 +446,7 @@ Vira ovo na Páscoa
 Cobre bolos e bombons
 É feito de cacau
 
-# sabor | Feijoada
+# coisa | Feijoada
 Tem parentes em Portugal e na França
 Costuma ter dia certo no cardápio
 Precisa ser planejada na véspera
@@ -460,7 +460,7 @@ Leva orelha, pé e rabo
 É servida com arroz
 Prato de caldeirão com grão preto e carne de porco
 
-# sabor | Pizza
+# coisa | Pizza
 Uma versão teria homenageado uma rainha italiana
 Nápoles se orgulha dela
 São Paulo é uma das cidades que mais consomem
@@ -474,7 +474,7 @@ No dia seguinte, tem quem coma fria
 Tem borda, às vezes recheada
 É redonda e vem em fatias
 
-# sabor | Mandioca
+# coisa | Mandioca
 Uma lenda conta que nasceu do túmulo de uma menina
 Era base da alimentação indígena
 Uma variedade crua é venenosa
@@ -488,7 +488,7 @@ Faz a farinha do Norte e do Nordeste
 Também é chamada de aipim ou macaxeira
 Raiz brasileira de casca marrom e miolo branco
 
-# sabor | Pão de queijo
+# coisa | Pão de queijo
 Surgiu em fazendas, provavelmente no século 18
 Não leva fermento
 Quem não come trigo pode comer
@@ -502,7 +502,7 @@ Pede um cafezinho
 É feito em bolinhas
 Orgulho de Minas Gerais
 
-# sabor | Açaí
+# coisa | Açaí
 Vem de uma palmeira
 Dela também se tira palmito
 Quem colhe sobe no tronco com uma peçonha nos pés
@@ -516,7 +516,7 @@ Virou moda entre surfistas e atletas
 É servido na tigela
 Belém consome toneladas dele
 
-# sabor | Sushi
+# coisa | Sushi
 Nasceu como jeito de conservar peixe
 Quem prepara estuda anos
 Pode ser comido com a mão, sem falta de educação
@@ -530,7 +530,7 @@ Molha-se no shoyu
 Vai bem com hashi
 Bolinho de arroz com peixe, típico do Japão
 
-# sabor | Brigadeiro
+# coisa | Brigadeiro
 Tem nome de patente militar
 Ficou popular numa campanha para presidente em 1945
 No Sul, já foi chamado de negrinho
@@ -544,7 +544,7 @@ Fica em forminhas de papel
 É coberto de granulado
 Docinho de chocolate de toda festa infantil
 
-# sabor | Pipoca
+# coisa | Pipoca
 Arqueólogos acharam restos com milhares de anos no Peru
 Precisa de um tipo certo de grão
 A água de dentro faz a mágica
@@ -558,7 +558,7 @@ Faz barulho na panela
 No micro-ondas, fica pronta em minutos
 Companheira do cinema
 
-# sabor | Caju
+# coisa | Caju
 Os indígenas contavam os anos por ele
 O maior pé do mundo fica perto de Natal
 Foi levado pelos portugueses à Índia
@@ -572,7 +572,7 @@ Dá suco e doce
 Sua parte dura precisa ser torrada
 Sua castanha é famosa
 
-# sabor | Banana
+# coisa | Banana
 Nasce de uma planta que não é árvore
 As que comemos quase não têm semente
 Andy Warhol pintou uma
@@ -586,7 +586,7 @@ Fica pintadinha quando madura
 É a preferida dos macacos, dizem
 Fruta amarela e curva que se descasca com a mão
 
-# sabor | Sal
+# coisa | Sal
 A palavra salário tem ligação com ele
 Gandhi marchou por causa dele
 O Rio Grande do Norte é o maior produtor do Brasil
@@ -600,7 +600,7 @@ Pode ser rosa ou grosso
 Está no mar
 Faz falta na comida sem graça
 
-# sabor | Abacaxi
+# coisa | Abacaxi
 Já foi símbolo de luxo na Europa
 Tem uma enzima que amacia carne
 Demora mais de um ano para dar fruto
@@ -614,7 +614,7 @@ Há quem o chame de ananás
 Tem casca áspera
 Usa uma coroa
 
-# sabor | Acarajé
+# coisa | Acarajé
 Seu nome tem origem iorubá
 Quem vende tem ofício reconhecido como patrimônio
 É ligado a Iansã

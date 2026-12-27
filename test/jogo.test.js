@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarCartas } from '../lib/cartas.js';
-import { aplicar, casasEspeciais, novaSala, visao } from '../lib/jogo.js';
+import { aplicar, casasEspeciais, completar, novaSala, visao } from '../lib/jogo.js';
 
 const cartas = carregarCartas(new URL('../dados', import.meta.url).pathname);
 const ctx = { cartas, sorteio: Math.random };
@@ -120,4 +120,43 @@ test('com vários celulares, só o que abriu a carta vê a resposta', () => {
   assert.ok(!JSON.stringify(visao(e, 'cartas', cartas, 'b2')).includes('a1'));
   e = fazer(e, { tipo: 'assumirCarta', aparelho: 'b2' });
   assert.ok(visao(e, 'cartas', cartas, 'b2').carta);
+});
+
+test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recomeça', () => {
+  let e = novaSala('ABCD');
+  for (const categoria of ['pessoa', 'lugar', 'ano', 'digital']) e = fazer(e, { tipo: 'configurar', categoria });
+  assert.throws(() => fazer(e, { tipo: 'configurar', categoria: 'coisa' }));
+  e = fazer(e, { tipo: 'adicionarJogador', nome: 'Ana' }, { tipo: 'adicionarJogador', nome: 'Beto' }, 'iniciar');
+  for (let i = 0; i < 40; i++) {
+    assert.ok(e.carta.startsWith('coisa:'));
+    const antes = e.carta;
+    e = fazer(e, 'trocarCarta');
+    assert.notEqual(e.carta, antes);
+  }
+});
+
+test('relógio liga com a pista, desliga no palpite e volta inteiro ao desfazer', () => {
+  const com = (agora) => (e, tipo, mais) => aplicar(e, { tipo, ...mais }, { ...ctx, agora });
+  let e = com(1000)(com(0)(mesa(), 'configurar', { tempo: 30 }), 'abrirPista', { numero: 1 });
+  assert.equal(e.prazo, 31000);
+  e = com(5000)(e, 'errou');
+  assert.equal(e.prazo, null);
+  assert.equal(com(9000)(e, 'desfazer').prazo, 39000);
+});
+
+test('vitória entra no placar geral, continua no novo jogo e some se desfizer', () => {
+  let e = mesa();
+  e.jogadores[1].pos = 40;
+  e = fazer(e, pista(1), 'acertou');
+  assert.deepEqual(e.vitorias, { Beto: 1 });
+  assert.deepEqual(fazer(e, 'novoJogo').vitorias, { Beto: 1 });
+  assert.deepEqual(fazer(e, 'desfazer').vitorias, {});
+});
+
+test('mesa gravada pela versão anterior continua jogável', () => {
+  const { vitorias, prazo, ...velha } = mesa();
+  velha.config = { casas: 45, mostrarPistas: false };
+  velha.carta = 'sabor:Café';
+  assert.equal(visao(completar(velha), 'cartas', cartas).carta.resposta, 'Café');
+  assert.equal(fazer(completar(velha), pista(1), 'acertou').jogadores[1].pos, 12);
 });

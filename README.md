@@ -1,8 +1,8 @@
-# Na Pista
+# CARDOSO 9
 
 Jogo de adivinhação por pistas para 2 a 8 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
 
-É um jogo original: nome, regras, tabuleiro, visual e cartas próprios. "Na Pista" é um nome provisório.
+É um jogo original: nome, regras, tabuleiro, visual e cartas próprios.
 
 ## Rodar no computador
 
@@ -31,4 +31,4 @@ Use uma réplica só: as mesas ficam na memória do servidor.
 
 ## Cartas
 
-Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta` e 12 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `gente`, `lugar`, `objeto`, `natureza` e `sabor`. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.
+Ficam em `dados/cartas-*.txt`: uma linha `# categoria | Resposta` e 12 pistas, uma por linha, com uma linha em branco entre as cartas. Categorias: `pessoa`, `lugar`, `coisa`, `ano` e `digital`. Escreva pistas próprias, sem copiar de outros jogos. `npm test` confere o formato e se alguma pista entrega a resposta.

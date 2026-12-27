@@ -1,15 +1,30 @@
 // Peças usadas por todas as telas.
-export const CATEGORIAS = { gente: 'Gente', lugar: 'Lugar', objeto: 'Objeto', natureza: 'Natureza', sabor: 'Sabor' };
-export const CORES = {
-  vermelho: '#d8322a', azul: '#1f74c9', amarelo: '#ffc72c', verde: '#35a853',
-  roxo: '#8447b8', laranja: '#f07818', branco: '#f4f4f0', rosa: '#ee6fa5',
-};
+import { ANIMAIS, miniatura } from './animais.js';
+export const CATEGORIAS = { pessoa: 'Pessoa', lugar: 'Lugar', coisa: 'Coisa', ano: 'Ano', digital: 'Digital' };
+// As chaves são as das regras (lib/jogo.js); os nomes são os da festa.
 export const ESPECIAIS = {
-  posto: { nome: 'Posto', regra: 'mais 3 casas' },
-  buraco: { nome: 'Buraco', regra: 'volta 2 casas' },
-  farol: { nome: 'Farol', regra: 'ganha 1 farol' },
+  posto: { nome: 'Balão', regra: 'sobe mais 3 casas' },
+  buraco: { nome: 'Escorregão', regra: 'volta 2 casas' },
+  farol: { nome: 'Lanterna', regra: 'ganha 1 lanterna' },
   carona: { nome: 'Carona', regra: 'quem está mais atrás anda 3' },
 };
+export const DESENHOS = {
+  posto: 'M0 -11a8 8 0 0 1 8 8c0 4-4 6-5 9h-6c-1-3-5-5-5-9a8 8 0 0 1 8-8ZM-3 10h6',
+  buraco: 'M9 -8C1 -11 3 0 -1 0S-5 4 -8 8M-9 0v9h9',
+  farol: 'M-6 -5h12l2 12h-16ZM-4 -5v-4h8v4M0 -1v4',
+  carona: 'M-6 -4a3 3 0 1 1 .01 0M-11 8q0-9 5-9t5 9ZM6 -6a3 3 0 1 1 .01 0M3 8q0-11 3-11 5 0 5 11Z',
+};
+const CATEGORIA_DESENHO = {
+  pessoa: 'M0 -1a4.5 4.5 0 1 1 .01 0M-9 10q0-9 9-9t9 9Z',
+  lugar: 'M0 11C-6 4-8 1-8-3a8 8 0 0 1 16 0c0 4-2 7-8 14ZM0 0a3 3 0 1 1 .01 0',
+  coisa: 'M-9 -4L0 -9 9 -4V6L0 11-9 6ZM-9 -4L0 1 9 -4M0 1V11',
+  ano: 'M-9 -7H9V10H-9ZM-9 -2H9M-5 -10v5M5 -10v5M-4 3h.01M0 3h.01M4 3h.01M-4 6.5h.01M0 6.5h.01',
+  digital: 'M-6 -11H6V11H-6ZM-2 7.5h4M-3 -4l-1.5 2 1.5 2M3 -4l1.5 2 -1.5 2',
+};
+export const iconeCategoria = (c) => `<svg class="icone" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${CATEGORIA_DESENHO[c]}"/></svg>`;
+
+const LETRAS_LOGO = [...'CARDOSO'].map((l) => `<i>${l}</i>`).join('');
+export const logo = (classe = '') => `<span class="logo ${classe}" role="img" aria-label="CARDOSO 9"><span class="varal" aria-hidden="true">${LETRAS_LOGO}</span><b aria-hidden="true">9</b></span>`;
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ESCAPES[c]);
@@ -29,16 +44,27 @@ export const ICONES = {
   voltar: traco('M14 6l-6 6 6 6'),
 };
 
-// Carro visto de cima, apontando para a direita, centrado em 0,0.
-export function carro(cor, letra = '') {
-  const c = CORES[cor];
-  const escuro = ['amarelo', 'branco'].includes(cor) ? '#23262b' : '#fff';
-  return `<g class="carro-corpo"><rect x="-21" y="-11.5" width="42" height="23" rx="7.5" fill="${c}" stroke="#16181b" stroke-width="1.6"/>
-    <path d="M9 -8.5q5 8.5 0 17l-4.5-1.5v-14Z" fill="#23303a"/><path d="M-16 -7.5q-2.5 7.5 0 15l3.5-1.5v-12Z" fill="#23303a"/>
-    <rect x="17" y="-9" width="3.5" height="4.5" rx="1.5" fill="#fff6cf"/><rect x="17" y="4.5" width="3.5" height="4.5" rx="1.5" fill="#fff6cf"/></g>
-    <text class="carro-letra" text-anchor="middle" x="-4" y="4.8" font-size="13" font-weight="900" fill="${escuro}">${esc(letra)}</text>`;
+export { ANIMAIS, animal, miniatura } from './animais.js';
+
+// Relógio do palpite: cada aparelho conta sozinho a partir do que o servidor mandou.
+let relogioAtual = {}, avisado = null, aoAcabar = null;
+export const quandoAcabarTempo = (f) => { aoAcabar = f; };
+export function relogio(e) {
+  if (!e.prazo) return '';
+  if (relogioAtual.prazo !== e.prazo) relogioAtual = { prazo: e.prazo, fim: Date.now() + e.prazo - e.agora, total: e.config.tempo * 1000 };
+  return `<div class="tempo" data-prazo="${e.prazo}" role="timer"><i></i><b></b></div>`;
 }
-export const carrinho = (j) => `<svg class="carrinho" viewBox="-23 -14 46 28" aria-hidden="true">${carro(j.cor, j.nome[0]?.toUpperCase())}</svg>`;
+setInterval(() => {
+  for (const t of document.querySelectorAll('.tempo')) {
+    const falta = Math.max(0, relogioAtual.fim - Date.now());
+    t.firstChild.style.transform = `scaleX(${falta / relogioAtual.total})`;
+    t.lastChild.textContent = falta ? `${Math.ceil(falta / 1000)} s` : 'Tempo!';
+    t.classList.toggle('pouco', falta < 10_000);
+    if (!falta && avisado !== relogioAtual.prazo) { avisado = relogioAtual.prazo; aoAcabar?.(); }
+  }
+}, 200);
+
+export const vibrar = (padrao = 25) => { try { navigator.vibrate?.(padrao); } catch { /* sem vibração */ } };
 
 let sumir;
 export function avisar(texto) {
@@ -81,6 +107,13 @@ export async function manterAcesa() {
   } catch { trava = null; }
 }
 
+// Letra da carta no celular: 1 é o normal.
+export function tamanhoLetra(muda = 0) {
+  const t = Math.min(1.6, Math.max(0.8, (Number(ler('letra')) || 1) + muda));
+  if (muda) guardar('letra', t.toFixed(1));
+  document.documentElement.style.setProperty('--letra', t);
+}
+
 // Redesenha sem perder o que estava sendo digitado.
 export function desenhar(el, html) {
   if (el.ultimoHtml === html) return;
@@ -103,17 +136,26 @@ export function cadastro(e) {
   return `<section class="cadastro"><h2>Jogadores</h2>
     <form data-form="jogador" class="fila"><input data-manter name="nome" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nome" aria-label="Nome do jogador" ${e.jogadores.length >= 8 ? 'disabled' : ''}>
     <button class="botao" ${e.jogadores.length >= 8 ? 'disabled' : ''}>Adicionar</button></form>
-    <div class="cores" role="radiogroup" aria-label="Cor do carro">${Object.entries(CORES).map(([n, c]) =>
-      `<label class="cor" style="--c:${c}"><input type="radio" name="cor" value="${n}" ${usadas.includes(n) ? 'disabled' : ''}><span></span><i class="so-leitor">${n}</i></label>`).join('')}</div>
-    <ol class="lista-jogadores">${e.jogadores.map((j, i) => `<li>${carrinho(j)}<b>${esc(j.nome)}</b>
+    <div class="bichos" role="radiogroup" aria-label="Animal">${Object.entries(ANIMAIS).map(([cor, a]) =>
+      `<label title="${a.nome}"><input type="radio" name="cor" value="${cor}" ${usadas.includes(cor) ? 'disabled' : ''}>${miniatura(cor)}<i class="so-leitor">${a.nome}</i></label>`).join('')}</div>
+    <ol class="lista-jogadores">${e.jogadores.map((j, i) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}
       ${i ? `<button class="redondo" data-a="subirJogador" data-id="${j.id}" aria-label="Subir ${esc(j.nome)}">${ICONES.subir}</button>` : ''}
       <button class="redondo" data-a="removerJogador" data-id="${j.id}" aria-label="Tirar ${esc(j.nome)}">${ICONES.tirar}</button></li>`).join('')}</ol>
     ${e.jogadores.length < 2 ? '<p class="fraco">Cadastre de 2 a 8 jogadores, na ordem em que estão sentados.</p>' : ''}
-    <h3>Tamanho da estrada</h3>
-    <div class="segmentos">${[[30, 'Curta'], [45, 'Média'], [60, 'Longa']].map(([n, t]) => `<button data-a="configurar" data-casas="${n}" aria-pressed="${e.config.casas === n}">${t}<small>${n} casas</small></button>`).join('')}</div>
-    <button class="botao grande" data-a="iniciar" ${e.jogadores.length < 2 ? 'disabled' : ''}>Começar partida</button></section>`;
+    <h3>Tamanho da trilha</h3>${segmentos('casas', e.config.casas, [[30, 'Curta', '30 casas'], [45, 'Média', '45 casas'], [60, 'Longa', '60 casas']])}
+    <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
+    <h3>Categorias no baralho</h3><div class="filtros">${Object.entries(CATEGORIAS).map(([c, n]) => `<button class="${c}" data-a="configurar" data-categoria="${c}" aria-pressed="${e.config.categorias.includes(c)}">${iconeCategoria(c)}${n}</button>`).join('')}</div>
+    <div class="comecar"><button class="botao grande" data-a="iniciar" ${e.jogadores.length < 2 ? 'disabled' : ''}>Começar partida</button></div></section>`;
+}
+const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map(([n, t, s]) => `<button data-a="configurar" data-${campo}="${n}" aria-pressed="${atual === n}">${t}<small>${s}</small></button>`).join('')}</div>`;
+
+// Junta os data-* de um botão numa ação do jogo.
+export function acaoDoBotao(b) {
+  const { a, id, casas: c, tempo, categoria } = b.dataset;
+  return [a, { ...(id && { id: Number(id) }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }) }];
 }
 
+export const vitorias = (e, j) => (e.vitorias[j.nome] ? `<em class="vitorias">${e.vitorias[j.nome]} ${e.vitorias[j.nome] === 1 ? 'vitória' : 'vitórias'}</em>` : '');
 export const jogador = (e, id) => e.jogadores.find((j) => j.id === id);
 
 export function resumo(e) {
@@ -122,7 +164,7 @@ export function resumo(e) {
     const j = jogador(e, m.id);
     const extra = m.evento ? `<small>${ESPECIAIS[m.evento].nome}: ${ESPECIAIS[m.evento].regra}</small>` : '';
     const porque = { acertou: 'acertou', leitor: 'leu a carta', ninguem: 'ninguém acertou', carona: 'pegou carona' }[m.motivo];
-    return `<li>${carrinho(j)}<span><b>${esc(j.nome)}</b> ${porque}${extra}</span><strong>+${m.passos}</strong></li>`;
+    return `<li>${miniatura(j.cor)}<span><b>${esc(j.nome)}</b> ${porque}${extra}</span><strong>+${m.passos}</strong></li>`;
   });
   return `<ul class="resumo">${linhas.join('')}</ul>`;
 }
