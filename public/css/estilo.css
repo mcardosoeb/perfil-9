@@ -66,6 +66,10 @@ h3 { font-size: 1.05rem; }
 .quadro .numeros button:disabled:not([data-aberta]) { opacity: .62; }
 .quadro .numeros [data-aberta] { color: #b9c59f; box-shadow: inset 0 0 0 2px #56663a; opacity: 1; text-decoration: line-through; text-decoration-thickness: 2px; }
 .quadro .numeros .atual { background: #fff; color: var(--tinta-escura); text-decoration: none; box-shadow: 0 0 0 3px var(--sol); }
+.quadro .pista { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: calc(var(--centro-lado) * .03); padding: calc(var(--centro-lado) * .04); border-radius: 12px 12px calc(var(--centro-lado) * .1) calc(var(--centro-lado) * .1); background: #fff; color: var(--tinta-escura); text-align: center; animation: subir .22s ease-out; }
+.quadro .pista b { flex: none; margin-top: auto; min-width: 2em; padding: .22em .4em .1em; border-radius: 9px; background: var(--sol); font: calc(var(--centro-lado) * .072) var(--titulo); }
+.quadro .pista p { margin-bottom: auto; font-size: calc(var(--centro-lado) * .092); font-weight: 800; line-height: 1.18; text-wrap: balance; }
+.quadro .pista.longa p { font-size: calc(var(--centro-lado) * .07); }
 @media (orientation: portrait) { .tabuleiro:not([data-fase='cadastro']) .placar { grid-template-columns: 1fr 1fr; } }
 
 /* Início */

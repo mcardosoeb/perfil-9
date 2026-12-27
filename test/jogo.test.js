@@ -158,6 +158,17 @@ test('nível escolhido vale para o sorteio, e todo nível tem cartas em todas as
   assert.throws(() => fazer(novaSala('ABCD'), { tipo: 'configurar', nivel: 'impossível' }));
 });
 
+test('a pista da vez aparece no tabuleiro, só ela e só até o palpite', () => {
+  const e = fazer(mesa(), pista(1), 'errou', pista(2)), carta = cartas.find((c) => c.id === e.carta);
+  const v = visao(e, 'tabuleiro', cartas);
+  assert.deepEqual(v.pistaAtual, { n: 2, texto: carta.pistas[1] });
+  assert.equal(v.carta, null);
+  assert.ok(!JSON.stringify(v).includes(JSON.stringify(carta.pistas[0])));
+  assert.equal(visao(fazer(e, 'errou'), 'tabuleiro', cartas).pistaAtual, null);
+  const surpresa = { ...mesa(), ordem: Array(20).fill({ tipo: 'perde' }) };
+  assert.equal(visao(fazer(surpresa, pista(1)), 'tabuleiro', cartas).pistaAtual, null);
+});
+
 test('pular carta traz outra fechada, sem mexer em casas, leitor ou vez, e dá para desfazer', () => {
   let e = mesa();
   e.ordem = e.ordem.map((_, i) => (i < 16 ? i : { tipo: 'perde' }));

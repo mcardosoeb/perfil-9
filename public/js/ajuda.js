@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.7.0', 'A pista aberta aparece também no tabuleiro, em letra grande, no lugar dos números, até o leitor marcar Acertou ou Errou.'],
   ['1.6.0', 'A seta ao lado do tabuleiro esconde a janela lateral. O tabuleiro ocupa a tela inteira, e a vez, o relógio, os botões e os jogadores ficam na água em volta dos números. E mais 50 cartas do Brasil, do Paraná e de Santa Catarina.'],
   ['1.5.0', 'Agora cada um escolhe o seu personagem, sem digitar nome: Arara, Luke, Lua, Flora, Bob, Billy, Estela, Sapo e Jacaré. Luke é o pitbull marrom, Lua a pitbull branca, Bob o vira-lata marrom-escuro e Billy o peludo preto e branco. Agora jogam até 9.'],
   ['1.4.0', 'Botão Pular carta, no celular e no tabuleiro: quando a carta for difícil demais, sai outra no lugar.'],
@@ -15,7 +16,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
   <ol class="regras">
     <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Leia o QR code ou digite o código da mesa.</li>
     <li>Cada um escolhe o seu personagem, de 2 a 9, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
-    <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista e o jogador pode dar um palpite.</li>
+    <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>
     <li>Em cada carta, 4 números são <b>ordens do dia</b>: avançar, voltar, perder a vez, mexer com outro jogador ou ganhar uma ficha. Quem abre uma não dá palpite nessa vez.</li>

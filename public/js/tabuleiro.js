@@ -72,10 +72,15 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     }).join('')}</ul>`;
   }
 
-  // Fica no centro do tabuleiro: a categoria da carta e os 20 números.
+  // Fica no centro do tabuleiro: a categoria da carta e os 20 números, que dão lugar à pista enquanto se pensa no palpite.
   function numeros() {
+    const topo = `<div class="categoria ${e.categoria}"><b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b></div>`;
+    if (e.pistaAtual) {
+      const { n, texto } = e.pistaAtual;
+      return `${topo}<div class="pista ${texto.length > 55 ? 'longa' : ''}" role="status"><b>${n}</b><p>${esc(texto)}</p></div>`;
+    }
     const livre = e.fase === 'pistas' && !e.naVez.length;
-    return `<div class="categoria ${e.categoria}"><b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b></div><div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+    return `${topo}<div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
       const aberta = e.abertas.includes(n);
       return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
     }).join('')}</div>`;
@@ -89,8 +94,9 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     }
     const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
     if (e.surpresa) return surpresa(e);
-    const lidas = e.config.mostrarPistas && e.pistasLidas.length ? `<ol class="lidas">${[...e.pistasLidas].reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
-    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Ouça a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${botaoPular}${lidas}`;
+    const anteriores = e.pistasLidas.filter((p) => p.n !== e.pistaAtual?.n);
+    const lidas = anteriores.length ? `<ol class="lidas">${anteriores.reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
+    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Leia a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${botaoPular}${lidas}`;
   }
 
   function fimDaRodada() {
@@ -121,7 +127,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
 
   function menu() {
     abrirJanela('Menu', `<div class="pilha">
-      <button class="botao vazado" data-j="pistas">${e.config.mostrarPistas ? 'Esconder' : 'Mostrar'} no tabuleiro as pistas já lidas</button>
+      <button class="botao vazado" data-j="pistas">${e.config.mostrarPistas ? 'Esconder' : 'Mostrar'} no tabuleiro as pistas anteriores</button>
       ${e.podeDesfazer ? '<button class="botao vazado" data-j="desfazer">Desfazer a última jogada</button>' : ''}
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
