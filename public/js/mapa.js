@@ -1,45 +1,68 @@
-// O tabuleiro: uma trilha que cruza o Rio Paraná nas Sete Quedas, desenhada para caber no espaço que houver.
+// O tabuleiro: a descida das Sete Quedas em sete patamares, do alto do rio até a base, no espaço que houver.
 import { animal } from './animais.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
 function sorteador(semente) { return () => (semente = (semente * 16807) % 2147483647) / 2147483647; }
 
-function tracar(L, H) {
-  const linhas = Math.max(3, Math.round((H - 20) / 172));
-  const vao = (H - 128) / (linhas - 1), raio = vao / 2;
-  const x0 = 56 + raio, x1 = L - 56 - raio;
-  const pts = [];
-  for (let l = 0; l < linhas; l++) {
-    const y = H - 64 - l * vao, ida = l % 2 === 0;
-    const a = l === 0 ? 62 : x0, b = l === linhas - 1 ? 62 : x0;
-    const ini = ida ? a : x1, fim = ida ? (l === linhas - 1 ? L - 62 : x1) : b;
-    for (let i = 0; i <= 160; i++) {
-      const t = i / 160;
-      pts.push([ini + (fim - ini) * t, y + Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI) * 15 * (l % 2 ? 1 : -1)]);
-    }
-    if (l < linhas - 1) for (let i = 1; i < 60; i++) {
-      const g = (i / 60) * Math.PI;
-      pts.push([(ida ? x1 : x0) + Math.sin(g) * raio * (ida ? 1 : -1), y - raio + Math.cos(g) * raio]);
+// Tudo em fração da largura e da altura. Cada patamar tem sua forma, e a queda é a única ligação com o seguinte.
+const PATAMARES = [
+  [[.13, .085], [.058, .15], [.06, .25], [.14, .305], [.235, .285], [.275, .205]],
+  [[.415, .315], [.425, .225], [.5, .165], [.585, .205], [.605, .305]],
+  [[.735, .3], [.765, .195], [.86, .15], [.94, .22], [.945, .345], [.88, .435], [.765, .465]],
+  [[.6, .515], [.535, .465], [.485, .53], [.45, .605], [.385, .56]],
+  [[.25, .545], [.165, .475], [.07, .515], [.05, .63], [.075, .75], [.165, .8], [.255, .765]],
+  [[.415, .84], [.455, .76], [.52, .81], [.565, .87], [.61, .8]],
+  [[.735, .93], [.85, .945], [.94, .88], [.935, .765], [.85, .7], [.765, .775]],
+];
+// Queda que chega em cada patamar (x, topo, fundo) e, no meio, por onde a água segue até a próxima.
+const QUEDAS = [[.2, -.03, .055], [.345, .225, .335], [.665, .36, .44], [.668, .53, .605], [.325, .625, .7], [.338, .83, .9], [.672, .87, .95]];
+const LEITOS = [[.29, .1], [.5, .375], [.69, .5], [.5, .68], [.32, .77], [.5, .93], [.69, 1]];
+
+function curva(pontos) {
+  const r = [];
+  const em = (i) => pontos[Math.min(Math.max(i, 0), pontos.length - 1)];
+  for (let i = 0; i < pontos.length - 1; i++) {
+    const [a, b, c, d] = [em(i - 1), em(i), em(i + 1), em(i + 2)];
+    for (let k = 0; k < 16; k++) {
+      const t = k / 16;
+      r.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t ** 3)));
     }
   }
-  const soma = [0];
-  for (let i = 1; i < pts.length; i++) soma.push(soma[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-  const total = soma.at(-1);
-  function em(d) {
-    d = Math.min(Math.max(d, 0), total);
-    let a = 0, b = soma.length - 1;
-    while (b - a > 1) { const m = (a + b) >> 1; soma[m] <= d ? (a = m) : (b = m); }
-    const t = (d - soma[a]) / (soma[b] - soma[a] || 1);
-    const [p, q] = [pts[a], pts[b]];
-    return { x: p[0] + (q[0] - p[0]) * t, y: p[1] + (q[1] - p[1]) * t, ang: Math.atan2(q[1] - p[1], q[0] - p[0]) };
+  return [...r, pontos.at(-1)];
+}
+const riscar = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+
+// Reparte as casas entre os patamares conforme o comprimento de cada um.
+function tracar(L, H, casas) {
+  const real = ([x, y]) => [x * L, y * H];
+  const trilhas = PATAMARES.map((p) => curva(p.map(real)));
+  const quedas = QUEDAS.map(([x, a, b]) => ({ x: x * L, topo: a * H, fundo: b * H }));
+  const leitos = quedas.map((q, i) => {
+    const s = quedas[i + 1];
+    return curva([[q.x, q.fundo], real(LEITOS[i]), s ? [s.x, s.topo] : [L * 0.69, H + 60]]);
+  });
+  const medidas = trilhas.map((t) => {
+    const soma = [0];
+    for (let i = 1; i < t.length; i++) soma.push(soma[i - 1] + Math.hypot(t[i][0] - t[i - 1][0], t[i][1] - t[i - 1][1]));
+    return soma;
+  });
+  const quantas = trilhas.map(() => 2);
+  for (let falta = casas + 1 - 14; falta > 0; falta--) {
+    let maior = 0;
+    medidas.forEach((m, i) => { if (m.at(-1) / quantas[i] > medidas[maior].at(-1) / quantas[maior]) maior = i; });
+    quantas[maior] += 1;
   }
-  const trecho = (d0, d1) => {
-    let s = '';
-    for (let i = 0; i <= 12; i++) { const p = em(d0 + ((d1 - d0) * i) / 12); s += `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }
-    return s;
-  };
-  const vaos = Array.from({ length: linhas - 1 }, (_, l) => H - 64 - (l + 0.5) * vao).reverse();
-  return { pts, total, em, trecho, vaos, inteiro: pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('') };
+  let passo = Infinity;
+  const pontos = trilhas.flatMap((t, i) => {
+    const soma = medidas[i], cada = soma.at(-1) / (quantas[i] - 1);
+    passo = Math.min(passo, cada);
+    return Array.from({ length: quantas[i] }, (_, n) => {
+      const d = cada * n, a = Math.min(Math.max(soma.findIndex((s) => s >= d - 0.01), 1), t.length - 1);
+      const f = (d - soma[a - 1]) / (soma[a] - soma[a - 1]);
+      return { x: t[a - 1][0] + (t[a][0] - t[a - 1][0]) * f, y: t[a - 1][1] + (t[a][1] - t[a - 1][1]) * f, patamar: i };
+    });
+  });
+  return { trilhas, quedas, leitos, pontos, raio: Math.min(39, passo * 0.46) };
 }
 
 // Peças do cenário, com a base em 0,0. O tamanho vem de quem coloca.
@@ -65,73 +88,56 @@ const TONS = `<defs>
   <linearGradient id="queda" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed2dc"/><stop offset=".35" stop-color="#e2f6f8"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <radialGradient id="clareira"><stop offset="0" class="clara"/><stop offset="1" class="clara" stop-opacity="0"/></radialGradient></defs>`;
 
-// O Rio Paraná desce pelo meio e cai em sete saltos, repartidos entre os degraus de pedra.
-function rioParana(L, H, vaos, r) {
-  const meio = (y) => L * 0.5 + Math.sin(y / 150) * L * 0.035, meia = L * 0.2;
-  const margens = (folga) => {
-    let a = '', b = '';
-    for (let y = -20; y <= H + 20; y += 20) {
-      const w = meia + folga + Math.sin(y / 38) * 9;
-      a += `${a ? 'L' : 'M'}${(meio(y) - w).toFixed(1)} ${y}`;
-      b = `L${(meio(y) + w).toFixed(1)} ${y}${b}`;
-    }
-    return `${a}${b}Z`;
-  };
-  let correnteza = '', degraus = '';
-  for (let i = 0; i < H / 9; i++) {
-    const y = r() * H, x = meio(y) + (r() * 2 - 1) * meia * 0.86;
-    correnteza += `M${x.toFixed()} ${y.toFixed()}q8 -5 16 0t16 0`;
-  }
-  const porVao = vaos.map((_, i) => Math.floor(7 / vaos.length) + (i < 7 % vaos.length ? 1 : 0));
-  vaos.forEach((y, i) => {
-    const n = porVao[i], a = meio(y) - meia - 16, b = meio(y) + meia + 16, alto = y - 29, base = y + 25;
-    let topo = '', fundo = '';
-    for (let k = 0; k <= 16; k++) {
-      const x = a + ((b - a) * k) / 16;
-      topo += `${k ? 'L' : 'M'}${x.toFixed(1)} ${(alto + r() * 7).toFixed(1)}`;
-      fundo = `L${x.toFixed(1)} ${(base + r() * 9).toFixed(1)}${fundo}`;
-    }
-    degraus += `<path fill="url(#rocha)" d="${topo}${fundo}Z"/>`;
-    for (let k = 0; k < 9; k++) degraus += `<path fill="#00000026" d="M${(a + r() * (b - a)).toFixed()} ${(alto + 8 + r() * 28).toFixed()}h${(12 + r() * 20).toFixed()}l-4 6h-10Z"/>`;
-    const passo = (b - a - 24) / n;
-    for (let k = 0; k < n; k++) {
-      const w = passo * (0.56 + r() * 0.16), x = a + 12 + passo * (k + 0.5) - w / 2;
-      let fios = '', espuma = '';
-      for (let t = 0.14; t < 0.95; t += 0.16) fios += `M${(x + w * t).toFixed(1)} ${alto + 6}v${(38 + r() * 12).toFixed()}`;
-      for (let t = 0; t <= 1.01; t += 11 / w) espuma += `<circle cx="${(x + w * t).toFixed(1)}" cy="${(base + 3 + r() * 5).toFixed(1)}" r="${(8 + r() * 5).toFixed(1)}"/>`;
-      degraus += `<path fill="url(#queda)" d="M${x.toFixed(1)} ${alto - 3}q${(w / 2).toFixed(1)} -5 ${w.toFixed(1)} 0l4 ${base - alto + 6}h-${(w + 8).toFixed(1)}Z"/><path class="fios" d="${fios}"/><g class="espuma">${espuma}</g>`;
-    }
-  });
-  return { meio, meia, arte: `<path class="margem" d="${margens(13)}"/><path class="rio" d="${margens(0)}"/><path class="ondas" d="${correnteza}"/>${degraus}` };
+// Patamar de pedra com topo de mata, visto do alto: o mesmo contorno repetido para baixo faz o paredão.
+const PAREDAO = [[1, '#40302a'], [0.82, '#5e4438'], [0.62, '#7a5a49'], [0.42, '#694c3f'], [0.24, '#8f6c56']];
+function patamar(i, trilha, leito, fundura, r) {
+  let ondas = '';
+  for (let k = 2; k < leito.length - 2; k += 2) ondas += `M${(leito[k][0] - 6 + (r() * 2 - 1) * 14).toFixed(1)} ${(leito[k][1] + (r() * 2 - 1) * 15).toFixed(1)}q4 -4 8 0t8 0`;
+  const contorno = `<g id="patamar-${i}"><path fill="none" d="${riscar(trilha)}" stroke-width="112"/><path d="${riscar([...trilha, ...[...leito].reverse()])}Z" stroke-width="20"/><path fill="none" d="${riscar(leito)}" stroke-width="96"/></g>`;
+  return `<defs>${contorno}</defs><g class="patamar"><g class="sombra"><use href="#patamar-${i}" x="10" y="${(fundura + 14).toFixed()}"/></g>
+    <g class="paredao">${PAREDAO.map(([f, cor]) => `<g fill="${cor}" stroke="${cor}"><use href="#patamar-${i}" y="${(fundura * f).toFixed(1)}"/></g>`).join('')}</g>
+    <g class="beira"><use href="#patamar-${i}"/></g><g class="topo t${i % 3}"><use href="#patamar-${i}" transform="translate(0 -5)"/></g>
+    <path class="leito-margem" d="${riscar(leito)}"/><path class="leito" d="${riscar(leito)}"/><path class="correnteza" d="${ondas}"/></g>`;
 }
 
-// Mata do oeste do Paraná nas margens, com um acampamento militar.
-function cenario(L, H, { pts, vaos }) {
-  const r = sorteador(4177);
-  const rio = rioParana(L, H, vaos, r);
+function queda({ x, topo, fundo }, larga, r) {
+  const a = x - larga / 2, alto = fundo - topo;
+  let fios = '', espuma = '';
+  for (let t = 0.12; t < 0.95; t += 0.15) fios += `M${(a + larga * t).toFixed(1)} ${(topo + 5).toFixed(1)}v${(alto * (0.6 + r() * 0.3)).toFixed(1)}`;
+  for (let t = -0.06; t <= 1.07; t += 0.14) espuma += `<circle cx="${(a + larga * t).toFixed(1)}" cy="${(fundo + r() * 7).toFixed(1)}" r="${(7 + r() * 6).toFixed(1)}"/>`;
+  return `<g class="salto"><path fill="url(#queda)" d="M${a.toFixed(1)} ${topo.toFixed(1)}q${larga / 2} -9 ${larga} 0l4 ${alto.toFixed(1)}h-${larga + 8}Z"/><path class="fios" d="${fios}"/><g class="espuma">${espuma}</g></g>`;
+}
+
+// Sete patamares na mata do oeste do Paraná, com a base militar no último.
+function cenario(L, H, { trilhas, quedas, leitos }) {
+  const r = sorteador(4177), escala = Math.min(1.1, Math.max(0.62, H / 1000));
   let gramado = '', capim = '';
   for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
   for (let i = 0; i < 150; i++) capim += `M${(r() * L).toFixed()} ${(r() * H).toFixed()}l-3 -7m3 7v-9m0 9l3 -7`;
+  const ocupado = [...trilhas.flat().map((p) => [p, 44]), ...leitos.flat().map((p) => [p, 30]),
+    ...quedas.flatMap((q) => [0, 0.5, 1].map((t) => [[q.x, q.topo + (q.fundo - q.topo) * t], 40]))];
   const postas = [];
-  const tentar = (nome, vezes, esc, lado) => {
+  // Procura lugar livre perto de um ponto (toques militares) ou em qualquer parte (mata).
+  const tentar = (nome, vezes, esc, perto) => {
     const alto = ALTURAS[nome] * esc, largo = (LARGURAS[nome] ?? 13) * esc;
     for (let i = 0; i < vezes; i++) {
-      const x = r() * L, y = r() * (H + 40);
-      if (lado && ((x < L / 2) !== (lado < 0) || x < largo + 6 || x > L - largo - 6 || y < alto + 12 || y > H - 8)) continue; // militares sempre inteiros
-      if (Math.abs(rio.meio(y) - x) < rio.meia + 24 + largo) continue;
-      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 5)) continue;
-      if (pts.some(([a, b]) => Math.hypot(Math.max(0, Math.abs(a - x) - largo), Math.max(0, b - y, y - alto - b)) < 45)) continue;
+      const x = perto ? perto[0] * L + (r() * 2 - 1) * 90 : r() * L, y = perto ? perto[1] * H + (r() * 2 - 1) * 80 * escala : r() * (H + 40);
+      if (perto && (x < largo + 6 || x > L - largo - 6 || y < alto + 8 || y > H - 6)) continue; // militares sempre inteiros
+      if (postas.some((o) => Math.hypot(o.x - x, (o.y - y) * 1.6) < o.largo + largo + 4)) continue;
+      if (ocupado.some(([[a, b], folga]) => Math.hypot(Math.max(0, Math.abs(a - x) - largo), Math.max(0, b - y, y - alto - b)) < folga)) continue;
       postas.push({ nome, x, y, esc, largo });
-      return;
+      return true;
     }
+    return false;
   };
-  [['mastro', -1], ['torre', 1], ['barraca', -1], ['jipe', 1], ['sacos', -1], ['barraca', 1], ['jipe', -1], ['sacos', 1]].forEach(([n, lado]) => {
-    for (const esc of [0.95, 0.8, 0.66, 0.55]) { const antes = postas.length; tentar(n, 500, esc, lado); if (postas.length > antes) break; }
-  });
-  for (let i = 0; i < 110; i++) tentar(MATA[i % MATA.length], 50, 0.66 + r() * 0.34);
+  for (const [nome, ...perto] of [['mastro', .86, .86], ['barraca', .85, .84], ['torre', .84, .33], ['jipe', .85, .32], ['barraca', .15, .66], ['sacos', .15, .7], ['jipe', .15, .62], ['sacos', .17, .22], ['mastro', .75, .09], ['sacos', .52, .3]]) {
+    [1, 0.85, 0.7, 0.56].some((esc) => tentar(nome, 160, esc, perto));
+  }
+  for (let i = 0; i < 90; i++) tentar(MATA[i % MATA.length], 40, 0.6 + r() * 0.34);
   postas.sort((a, b) => a.y - b.y);
-  return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/><g>${rio.arte}</g>
-    ${postas.map((o) => `<g transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}`;
+  return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
+    ${trilhas.map((t, i) => patamar(i, t, leitos[i], 46 * escala, r)).join('')}${quedas.map((q) => queda(q, 58, r)).join('')}
+    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}`;
 }
 
 export function criarMapa(caixa) {
@@ -139,30 +145,30 @@ export function criarMapa(caixa) {
   const svg = caixa.firstChild;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const peoes = new Map(); // id -> { g, p, lat, lon, esc, alvo }
-  let via, passo, config, fila = [], quadro = 0, antes = 0, aoParar = null;
+  let via, config, fila = [], quadro = 0, antes = 0, aoParar = null;
 
-  const dist = (p) => 44 + p * passo;
+  // Entre duas casas o bicho vai em linha reta; na queda, desce por ela.
+  function lugar(p) {
+    const a = via.pontos[Math.floor(p)], b = via.pontos[Math.ceil(p)], t = p % 1;
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, pulo: Math.sin(t * Math.PI) * (a.patamar === b.patamar ? 22 : 46) };
+  }
 
   function pintar() {
     if (!config) return;
     const { width, height } = caixa.getBoundingClientRect();
     if (!width || !height) return;
-    // Espaço muito largo: a trilha alarga em vez de sobrar borda.
+    // Espaço muito largo: o cenário alarga em vez de sobrar borda.
     const L = Math.round(Math.max(LARGURA, (ALTURA_MINIMA * width) / height));
     const H = Math.round(Math.min(1400, (L * height) / width));
-    via = tracar(L, H);
-    passo = (via.total - 88) / config.casas;
-    let chao = '', marcas = '';
-    for (let n = 0; n <= config.casas; n++) {
-      const d = dist(n), p = via.em(d), ponta = n === 0 || n === config.casas;
-      chao += `<path class="casa ${ponta ? 'ponta' : `f${n % 5}`}" d="${via.trecho(d - passo / 2 + 2, d + passo / 2 - 2)}"/>`;
-      const onde = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`;
-      if (ponta) marcas += `<text class="ponta-texto" transform="${onde}" y="6">${n ? 'Missão' : 'Base'}</text>`;
-      else marcas += `<text class="numero" transform="${onde}" y="${passo < 44 ? 6 : 8}" font-size="${passo < 44 ? 17 : 24}">${n}</text>`;
-    }
+    via = tracar(L, H, config.casas);
+    const { raio } = via;
+    const pedras = via.pontos.map(({ x, y }, n) => {
+      const ponta = n === 0 || n === config.casas, r = ponta ? Math.max(raio, 26) : raio;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="lado" r="${r.toFixed(1)}" cy="5"/><circle class="casa ${n === config.casas ? 'ponta base-final' : ponta ? 'ponta' : `f${n % 5}`}" r="${r.toFixed(1)}"/>
+        ${ponta ? `<text class="ponta-texto" y="5">${n ? 'Base' : 'Início'}</text>` : `<text class="numero" y="${(raio * 0.33).toFixed(1)}" font-size="${(raio * 0.92).toFixed(1)}">${n}</text>`}</g>`;
+    }).join('');
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via)}
-      <path class="sombra-trilha" d="${via.inteiro}"/><path class="borda" d="${via.inteiro}"/>${chao}${marcas}<g class="peoes"></g>`;
+    svg.innerHTML = `${cenario(L, H, via)}${via.trilhas.map((t) => `<path class="passagem" d="${riscar(t)}"/>`).join('')}${pedras}<g class="peoes"></g>`;
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
@@ -172,27 +178,26 @@ export function criarMapa(caixa) {
     const camada = svg.querySelector('.peoes');
     if (camada) camada.append(...[...peoes.values()].sort((a, b) => altura(a) - altura(b)).map((c) => c.g));
   }
-  const altura = (c) => { const p = via.em(dist(c.p) + c.lon); return p.y + Math.cos(p.ang) * c.lat; };
+  const altura = (c) => lugar(c.p).y + c.lat;
 
   function posicionar(c) {
     if (!via) return;
-    const p = via.em(dist(c.p) + c.lon), pulo = Math.sin((c.p % 1) * Math.PI) * 22;
-    const x = p.x - Math.sin(p.ang) * c.lat, y = p.y + Math.cos(p.ang) * c.lat + 14 * c.esc - pulo;
-    c.g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${c.esc.toFixed(3)})`);
+    const { x, y, pulo } = lugar(c.p);
+    c.g.setAttribute('transform', `translate(${(x + c.lon).toFixed(2)} ${(y + c.lat + 13 * c.esc - pulo).toFixed(2)}) scale(${c.esc.toFixed(3)})`);
   }
 
-  // Reparte a faixa entre os peões que vão parar na mesma casa.
+  // Reparte a pedra entre os bichos que vão parar na mesma casa.
   function arrumar() {
     const casas = new Map();
     for (const c of peoes.values()) casas.set(c.destino, [...(casas.get(c.destino) ?? []), c]);
     for (const grupo of casas.values()) {
-      const n = grupo.length, faixas = n === 1 ? 1 : n <= 4 ? 2 : 4;
+      const n = grupo.length, colunas = n <= 3 ? n : Math.ceil(n / 2), linhas = Math.ceil(n / colunas);
       grupo.forEach((c, i) => {
-        const colunas = Math.ceil(n / faixas);
+        const linha = Math.floor(i / colunas), nesta = linha ? n - colunas : colunas;
         c.alvo = {
-          lat: (i % faixas - (faixas - 1) / 2) * (faixas === 4 ? 17 : 32),
-          lon: (Math.floor(i / faixas) - (colunas - 1) / 2) * -Math.min(faixas === 4 ? 32 : 58, passo * (faixas === 4 ? 0.3 : 0.5)),
-          esc: faixas === 4 ? 0.52 : n > 2 ? 0.66 : n === 2 ? 0.86 : 1.05,
+          lon: (i % colunas - (nesta - 1) / 2) * (n <= 3 ? 36 : 30),
+          lat: (linha - (linhas - 1) / 2) * 32,
+          esc: n === 1 ? 0.95 : n <= 3 ? 0.72 : 0.58,
         };
       });
     }

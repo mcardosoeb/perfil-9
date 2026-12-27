@@ -1,7 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
-  ['1.1.0', 'O jogo agora se chama CARDOSO 9. Rio Paraná e Sete Quedas no tabuleiro, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
+  ['1.1.0', 'O jogo agora se chama CARDOSO 9. Tabuleiro novo, que desce as Sete Quedas do Rio Paraná em sete patamares, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
   ['1.0.0', 'Primeira versão: tabuleiro e cartas em aparelhos diferentes, 75 cartas, faróis, casas especiais e três tamanhos de estrada.'],
 ];
 export const novidades = () => abrirJanela('Novidades', NOVIDADES.map(([v, t]) => `<h3>Versão ${v}</h3><p>${t}</p>`).join(''));

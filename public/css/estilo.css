@@ -1,7 +1,7 @@
 /*
   VOZ: direta, de quem explica o jogo na mesa.
   IDEIA: operação em família no Rio Paraná. O jogo é a missão; as surpresas são ordens do dia.
-  IMAGEM: as Sete Quedas de Guaíra vistas de cima, com mata, acampamento militar e os bichos da casa.
+  IMAGEM: as Sete Quedas de Guaíra descidas em sete patamares, com mata, base militar e os bichos da casa.
   CORES E FONTE: verde-oliva, areia, água do Paraná e amarelo de sinalização. Saira Stencil nos títulos, Overpass no resto.
   LAYOUT: tablet com a trilha ocupando a tela e a vez ao lado; celular com a carta e os botões no polegar.
 */
@@ -12,7 +12,7 @@
   --oliva: #2c381d; --sol: #f5b81f; --tinta-escura: #1d2512;
   --fundo: #e8ece0; --folha: #fff; --tinta: #1d2512; --fraca: #59634a; --linha: #c4ccb6; --campo: #fff;
   --principal: #4a5d2a; --acerto: #1f7a45; --erro: #b8332a;
-  --grama: #a3bd6c; --clara: #c9d58c; --capim: #7c9a4c; --rio: #4fb0c0; --margem: #c98f62; --borda: #fbf8ea;
+  --grama: #5f8c4a; --clara: #7ba557; --capim: #44703a; --rio: #4fb0c0; --margem: #c98f62; --beira: #e9d9a6; --t0: #b7cc78; --t1: #cfd08a; --t2: #a9c682; --borda: #fbf8ea;
   --f0: #9dbb57; --f1: #f0cf6b; --f2: #e58a52; --f3: #6cc0cc; --f4: #e3d3a6;
   --pessoa: #b13a3a; --lugar: #1b7480; --coisa: #a4550f; --ano: #63489c; --digital: #2b62a8;
   --titulo: 'Saira Stencil', Overpass, sans-serif; --letra: 1;
@@ -21,7 +21,7 @@
 [data-tema='noite'] {
   --oliva: #1a2211; --fundo: #11160b; --folha: #212a16; --tinta: #f0f3e6; --fraca: #aab597; --linha: #414d30; --campo: #181f10;
   --principal: #647c39; --acerto: #22854d; --erro: #c23d33;
-  --grama: #2b3d25; --clara: #3b5030; --capim: #4a6238; --rio: #1f5a70; --margem: #5a4433; --borda: #d9dcc6;
+  --grama: #2b3d25; --clara: #3b5030; --capim: #4a6238; --rio: #1f5a70; --margem: #5a4433; --beira: #8f8b5e; --t0: #566f3c; --t1: #667443; --t2: #4b6b44; --borda: #d9dcc6;
   --f0: #86a349; --f1: #dbb954; --f2: #cf7842; --f3: #55a5b3; --f4: #c9b98c;
   color-scheme: dark;
 }
@@ -199,22 +199,26 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .clara { stop-color: var(--clara); stop-opacity: .85; }
 stop.clara:last-child { stop-opacity: 0; }
 .capim { fill: none; stroke: var(--capim); stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
-.margem { fill: var(--margem); }
-.rio { fill: var(--rio); }
-.ondas, .fios { fill: none; stroke-linecap: round; }
-.ondas { stroke: #fff; stroke-width: 2; opacity: .42; }
-.fios { stroke: #5fb4c4; stroke-width: 1.8; opacity: .55; }
+.fios { fill: none; stroke-linecap: round; stroke: #5fb4c4; stroke-width: 1.8; opacity: .55; }
 .espuma { fill: #fff; opacity: .9; }
 .chao { fill: #0a2a1c38; }
-[data-tema='noite'] .mapa > g:not(.peoes) { filter: brightness(.6) saturate(.85); }
-.borda, .sombra-trilha { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.borda { stroke: var(--borda); stroke-width: 84; }
-.sombra-trilha { stroke: #1d251240; stroke-width: 88; transform: translateY(5px); }
-.casa { fill: none; stroke-width: 74; }
-.casa.f0 { stroke: var(--f0); } .casa.f1 { stroke: var(--f1); } .casa.f2 { stroke: var(--f2); } .casa.f3 { stroke: var(--f3); } .casa.f4 { stroke: var(--f4); }
-.casa.ponta { stroke: var(--oliva); }
+[data-tema='noite'] :is(.peca, .salto, .paredao) { filter: brightness(.68) saturate(.85); }
+.patamar { stroke-linejoin: round; stroke-linecap: round; }
+.patamar .sombra { fill: #0a2a1c40; stroke: #0a2a1c40; }
+.patamar .beira { fill: var(--beira); stroke: var(--beira); }
+.t0 { fill: var(--t0); stroke: var(--t0); } .t1 { fill: var(--t1); stroke: var(--t1); } .t2 { fill: var(--t2); stroke: var(--t2); }
+.leito-margem, .leito, .correnteza, .passagem { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.leito-margem { stroke: var(--margem); stroke-width: 62; }
+.leito { stroke: var(--rio); stroke-width: 50; }
+.correnteza { stroke: #fff; stroke-width: 2; opacity: .55; }
+.passagem { stroke: var(--borda); stroke-width: 9; stroke-dasharray: 1 15; }
+.lado { fill: #1d25128c; }
+.casa { stroke: var(--borda); stroke-width: 4; }
+.casa.f0 { fill: var(--f0); } .casa.f1 { fill: var(--f1); } .casa.f2 { fill: var(--f2); } .casa.f3 { fill: var(--f3); } .casa.f4 { fill: var(--f4); }
+.casa.ponta { fill: var(--oliva); }
+.casa.base-final { stroke: var(--sol); stroke-width: 6; }
 .numero, .ponta-texto { font-family: var(--titulo); text-anchor: middle; fill: #1d2512; }
-.ponta-texto { fill: #fff; font-size: 15px; }
+.ponta-texto { fill: #fff; font-size: 14px; }
 .peao.da-vez .base { stroke: #fff; stroke-width: 3; paint-order: stroke; }
 
 /* Cartas */

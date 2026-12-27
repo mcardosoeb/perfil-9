@@ -2,7 +2,7 @@
 
 Jogo de adivinhação por pistas para 2 a 7 pessoas. Um aparelho (tablet) mostra o tabuleiro e outro (celular) mostra a carta ao leitor da vez, os dois ligados em tempo real.
 
-É um jogo original: nome, tabuleiro, visual e cartas próprios. O cenário é o Rio Paraná com as Sete Quedas de Guaíra.
+É um jogo original: nome, tabuleiro, visual e cartas próprios. O tabuleiro desce as Sete Quedas de Guaíra, no Rio Paraná, em sete patamares.
 
 ## Regras em resumo
 
