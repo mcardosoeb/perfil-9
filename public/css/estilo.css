@@ -351,3 +351,139 @@ dialog::backdrop { background: #0009; }
 .todas em { color: var(--fraca); }
 .rodape-acoes.solto { position: static; padding: 0; border: 0; background: none; }
 .logo.pequeno .nove { margin-block: -6px; }
+
+/* Bichos com vida. "corpo" é movido por mapa.js; aqui se anima só o "jeito", com os pés em 0,0. */
+.lagrimas, .bocejo { display: none; }
+.lagrimas path { fill: #6fc3ea; stroke: #fff; stroke-width: .7; }
+.bocejo { fill: #8d2f3c; }
+.rabo { transform-origin: 11px -7px; }
+.rabo.atras { transform-origin: -19px -17px; }
+.olhos { transform-box: fill-box; transform-origin: center; }
+.asa { transform-origin: -7px -29px; }
+.asa.direita { transform-origin: 7px -29px; }
+:is(.danca, .campeao, .corre, .cheira-direita, .cheira-esquerda) .rabo { animation: abanar .28s ease-in-out infinite alternate; }
+@keyframes abanar { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
+:is(.voa, .danca, .campeao) .asa { animation: bater .16s ease-in-out infinite alternate; --bate: 95deg; }
+:is(.voa, .danca, .campeao) .asa.direita { --bate: -95deg; }
+@keyframes bater { from { transform: rotate(0); } to { transform: rotate(var(--bate)); } }
+:is(.danca, .campeao) .jeito { animation: dancar .92s ease-in-out infinite; }
+@keyframes dancar {
+  0%, 50%, 100% { transform: none; }
+  12% { transform: translateY(-11px) rotate(-13deg); }
+  25% { transform: rotate(-8deg) scale(1.07, .92); }
+  62% { transform: translateY(-11px) rotate(13deg); }
+  75% { transform: rotate(8deg) scale(1.07, .92); }
+}
+.chora .jeito { animation: solucar .5s ease-in-out infinite; }
+@keyframes solucar { 0%, 100% { transform: scale(1.03, .93); } 35% { transform: translateX(-1px) scale(1, .98); } 60% { transform: translateX(1.2px) scale(1.03, .92); } }
+.chora .lagrimas { display: block; }
+.chora .lagrimas path { animation: pingar .9s ease-in infinite; }
+.chora .lagrimas path:nth-child(even) { animation-delay: -.45s; }
+@keyframes pingar { from { transform: none; opacity: 1; } 75% { opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+:is(.chora, .dorme, .boceja) .olhos { transform: scaleY(.55); }
+.dorme .olhos { transform: scaleY(.14); }
+.boceja .jeito { animation: espreguicar 1.9s ease-in-out; }
+.boceja .bocejo { display: block; animation: abrir-boca 1.9s ease-in-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes espreguicar { 45%, 65% { transform: rotate(-5deg) scale(.95, 1.12); } }
+@keyframes abrir-boca { from, to { transform: scale(0); } 40%, 65% { transform: none; } }
+.dorme .jeito { animation: deitar .8s ease-out both, respirar 2.8s ease-in-out .8s infinite; }
+@keyframes deitar { to { transform: rotate(9deg) scale(1.1, .74); } }
+@keyframes respirar { 0%, 100% { transform: rotate(9deg) scale(1.1, .74); } 50% { transform: rotate(9deg) scale(1.13, .79); } }
+.zzz text { font: 900 17px Overpass, sans-serif; fill: #fff; stroke: #1d2512; stroke-width: 3; paint-order: stroke; animation: zunir 3.3s ease-out infinite both; }
+.zzz text:nth-child(2) { animation-delay: 1.1s; }
+.zzz text:nth-child(3) { animation-delay: 2.2s; }
+@keyframes zunir { from { opacity: 0; transform: none; } 20% { opacity: 1; } to { opacity: 0; transform: translate(20px, -34px); } }
+.acorda .jeito { animation: assustar .7s ease-out; }
+@keyframes assustar { 30% { transform: translateY(-15px) scale(.94, 1.12); } 60% { transform: scale(1.09, .9); } }
+.acena-direita .jeito { --lado: 1; animation: acenar .65s ease-in-out 4; }
+.acena-esquerda .jeito { --lado: -1; animation: acenar .65s ease-in-out .3s 4; }
+@keyframes acenar { 50% { transform: translateY(-7px) rotate(calc(var(--lado) * 15deg)); } }
+.cheira-direita .jeito { --lado: 1; animation: cheirar 2.6s ease-in-out; }
+.cheira-esquerda .jeito { --lado: -1; animation: cheirar 2.6s ease-in-out; }
+@keyframes cheirar { 15%, 32%, 50%, 68%, 85% { transform: translateX(calc(var(--lado) * 5px)) rotate(calc(var(--lado) * 17deg)); } 24%, 41%, 59%, 77% { transform: translateX(calc(var(--lado) * 8px)) rotate(calc(var(--lado) * 22deg)); } }
+.suspense .peao.da-vez .jeito { animation: tremer .13s linear infinite; }
+@keyframes tremer { 25% { transform: translateX(-1.3px); } 75% { transform: translateX(1.3px); } }
+
+/* Cenas do tabuleiro */
+.correntezas, .festa, .anoitece { pointer-events: none; }
+.anoitece { fill: #071430; opacity: 0; transition: opacity 1.2s; }
+.de-festa .anoitece { opacity: .58; }
+:is(.nada, .corrente, .voragem) > .base { opacity: 0; }
+.marola-agua { fill: var(--rio); stroke: #fff; stroke-width: 2.5; opacity: .92; }
+.marola-espuma { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; animation: tremer .3s linear infinite; }
+.correnteza path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 26 34; opacity: .85; animation: correr .5s linear infinite; }
+.correnteza path:nth-child(2) { stroke: #4fc0d4; stroke-width: 9; }
+@keyframes correr { to { stroke-dashoffset: -60; } }
+.voragem-fundo { fill: var(--fundo-rio); stroke: #fff; stroke-width: 2; }
+.voragem-giro { animation: girar .7s linear infinite; }
+.voragem-giro path { fill: none; stroke: #bfeaf2; stroke-width: 4; stroke-linecap: round; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.poeira g g { fill: #fff; opacity: .75; animation: sumir-po .5s ease-out both; }
+@keyframes sumir-po { to { transform: translateY(-7px) scale(1.7); opacity: 0; } }
+.nuvem { animation: aparecer 4.2s ease both; }
+.nuvem-corpo { fill: #8b98a3; stroke: #5f6b75; stroke-width: 1.5; }
+.chuva path { stroke: #6fc3ea; stroke-width: 3; stroke-linecap: round; animation: chover .45s linear infinite; }
+@keyframes chover { from { transform: none; opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+@keyframes aparecer { from, to { opacity: 0; } 10%, 88% { opacity: 1; } }
+.moeda-cai { animation: cair 1.9s ease-in both; }
+.moeda-gira { animation: rodopiar .5s linear infinite; }
+@keyframes cair { from { transform: translateY(-60px); opacity: 0; } 25%, 60% { transform: none; opacity: 1; } to { transform: translateY(52px); opacity: 0; } }
+@keyframes rodopiar { 50% { transform: scaleX(.12); } }
+.balao rect, .balao path { fill: #fff; }
+.balao text { font: 800 15px Overpass, sans-serif; fill: #1d2512; text-anchor: middle; }
+.balao-pula { animation: brotar 2.6s ease-out both; }
+@keyframes brotar { from { transform: scale(0); } 9% { transform: scale(1.150); } 15%, 90% { transform: none; opacity: 1; } to { opacity: 0; } }
+.raios { fill: none; stroke-linecap: round; animation: faiscar 1.6s cubic-bezier(.12, .7, .3, 1) both; }
+.estouro .clarao { animation: clarear .4s ease-out both; }
+@keyframes faiscar { from { transform: scale(.08); opacity: 1; } 60% { opacity: 1; } to { transform: translateY(20px) scale(1.080); opacity: 0; } }
+@keyframes clarear { from { transform: scale(.2); opacity: .8; } to { transform: scale(1.5); opacity: 0; } }
+.trilha::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 90px 30px #c0201acc; }
+.suspense .trilha::after { animation: pulsar 1s ease-out infinite; }
+@keyframes pulsar { 0% { opacity: .85; } 45% { opacity: .2; } 60% { opacity: .55; } 100% { opacity: .1; } }
+
+/* Lugares que reagem ao toque */
+.lugar { cursor: pointer; }
+.lugar:focus { outline: none; }
+.lugar:focus-visible .placa rect { stroke: var(--sol); stroke-width: 3; }
+.reacao { display: none; pointer-events: none; }
+.mexe .reacao { display: block; animation: aparecer 4.2s ease both; }
+.mexe .placa rect { fill: var(--principal); }
+.jato { fill: #fff; transform-box: fill-box; transform-origin: top; animation: jorrar .5s ease-out calc(var(--i) * .16s) both, tremer .16s linear infinite; }
+@keyframes jorrar { from { transform: scaleY(0); } }
+.nevoa circle { fill: #fff; opacity: .8; transform-box: fill-box; transform-origin: center; animation: enevoar 1.3s ease-in-out calc(var(--i) * -.23s) infinite alternate; }
+@keyframes enevoar { from { transform: scale(.75); } to { transform: translateY(-9px) scale(1.350); opacity: .55; } }
+.arco path { fill: none; stroke-width: 5.5; stroke-dasharray: 1; animation: tracar 1.3s ease-out both; }
+@keyframes tracar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.mexe .carro { animation: atravessar 3.9s ease-in-out both; }
+.mexe .carro.volta { animation-name: voltar; }
+@keyframes atravessar { 0% { transform: none; } 14% { transform: translate(18px, -4px); } 40% { transform: translate(52px, -21px); } 62% { transform: translate(86px, -4px); } 85%, 100% { transform: translate(170px, 0); } }
+@keyframes voltar { 0% { transform: none; } 14% { transform: translate(-22px, -4px); } 40% { transform: translate(-62px, -21px); } 62% { transform: translate(-98px, -4px); } 85%, 100% { transform: translate(-180px, 0); } }
+.sino { transform-origin: 0 -97px; animation: badalar .55s ease-in-out infinite alternate; }
+@keyframes badalar { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+.badaladas path { fill: none; stroke: #f5b81f; stroke-width: 3; stroke-linecap: round; animation: aparecer 1.1s ease-out infinite; }
+.bandeira { animation: hastear .6s ease-out calc(var(--i) * .18s) both; }
+@keyframes hastear { from { transform: translateY(40px) scaleY(0); } }
+
+/* Pódio e medalhas */
+.palco { display: grid; grid-template-columns: 1fr 1.150fr 1fr; align-items: end; gap: 4px; min-height: 0; height: 100%; }
+.quadro > .palco { grid-row: 1 / -1; }
+.degrau { display: grid; justify-items: center; align-content: end; color: var(--tinta-escura); text-align: center; min-width: 0; height: 100%; }
+.degrau .miniatura { width: auto; height: calc(var(--centro-lado) * .36); margin: 0 0 -6px; z-index: 1; }
+.degrau b { width: 100%; padding-top: .35em; border-radius: 10px 10px 0 0; background: #d9dfcb; font: calc(var(--centro-lado) * .085)/1 var(--titulo); }
+.degrau span { width: 100%; padding: .2em 2px .5em; background: #d9dfcb; font-weight: 800; font-size: calc(var(--centro-lado) * .052); overflow: hidden; text-overflow: ellipsis; }
+.d1 { order: 2; } .d2 { order: 1; } .d3 { order: 3; }
+.d1 .miniatura { height: calc(var(--centro-lado) * .46); }
+.d1 :is(b, span) { background: var(--sol); }
+.d1 b { padding-top: .8em; font-size: calc(var(--centro-lado) * .11); }
+.d1 span { padding-bottom: 2.800em; } .d2 span { padding-bottom: 1.900em; }
+.degrau { animation: erguer .6s ease-out both; }
+.d2 { animation-delay: .25s; } .d1 { animation-delay: .5s; }
+@keyframes erguer { from { transform: translateY(40px); opacity: 0; } }
+.vitoria .palco { display: none; }
+.vitoria .d1 :is(b, span) { background: #fff4c9; }
+.medalha { flex-basis: 100%; display: flex; align-items: center; gap: 8px; font-style: normal; font-size: .95rem; line-height: 1.2; padding: 2px 0 4px; }
+.medalha svg { width: 22px; height: 29px; flex: none; }
+.podio .medalha span { flex: 1; padding: 0; margin: 0; }
+.podio .medalha b { display: block; overflow: visible; color: var(--tinta); }
+.tabuleiro.solto .vitoria { .palco { display: grid; height: auto; clear: both; margin-top: 10px; } > .miniatura { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nuvem, .mexe .reacao { opacity: 1; } }

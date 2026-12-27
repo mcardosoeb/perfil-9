@@ -30,6 +30,19 @@ test('cada carta mistura 16 pistas e 4 surpresas em 20 números', () => {
   assert.equal(new Set(ordem.filter((x) => typeof x === 'number')).size, 16);
 });
 
+test('medalhas do fim: mais rápido, mais azarado e rei das surpresas, com empate dividido', () => {
+  let e = mesa(['vermelho', 'azul', 'branco'], 40);
+  e = { ...e, ordem: [{ tipo: 'volta', casas: 1 }, { tipo: 'recua', casas: 2 }, ...e.ordem.slice(2)] };
+  e.jogadores[1].pos = 39;
+  const [, azul, branco] = e.jogadores;
+  e = fazer(e, pista(1), 'seguir', pista(2), { tipo: 'seguir', id: azul.id }, pista(3));
+  assert.equal(visao(e, 'tabuleiro', cartas).medalhas, undefined);
+  e.jogadores[1].pos = 39;
+  const { medalhas } = visao(fazer(e, 'acertou'), 'tabuleiro', cartas);
+  assert.deepEqual(medalhas.map((m) => [m.nome, m.ids]), [['Mais rápido', [azul.id]], ['Mais azarado', [azul.id]], ['Rei das surpresas', [azul.id, branco.id]]]);
+  assert.match(medalhas[0].porque, /3 números abertos/);
+});
+
 test('acertar na primeira pista rende 19 casas, e o leitor anda 1', () => {
   const e = fazer(mesa(), pista(3), 'acertou');
   assert.equal(e.fase, 'resultado');

@@ -1,5 +1,6 @@
 // O tabuleiro: o redemoinho do Rio Paraná. O caminho entra pela margem e gira até a base, numa ilha no centro.
-import { animal } from './animais.js';
+import { animal, CACHORROS, DE_PERFIL } from './animais.js';
+import { balao, estouro, marola, moeda, nuvem, poeira, por, voragem } from './cenas.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
 function sorteador(semente) { return () => (semente = (semente * 16807) % 2147483647) / 2147483647; }
@@ -94,10 +95,23 @@ const MARCOS = [
   { nome: 'Ponte Ayrton Senna', larg: 176, alt: 106, canto: [1, 1], arte: `<path fill="#4aa3b5" d="M-92 -30Q-40 -36 0 -32 50 -36 92 -30V0H-92Z"/><path fill="#5e9a55" d="M-92 -42Q-80 -50 -66 -42L-58 -31H-92ZM92 -42Q80 -50 68 -42L60 -31H92Z"/><path fill="none" stroke="#fff" stroke-width="1.5" opacity=".6" d="M-70 -14q6 -4 12 0t12 0M-20 -7q6 -4 12 0t12 0M30 -16q6 -4 12 0t12 0M56 -5q6 -4 12 0t12 0"/>
     <g stroke="#a9a598" stroke-width="4">${repetir(17, (i) => { const x = -84 + i * 10.5, y = -40 - 22 * Math.exp(-((x / 30) ** 2)); return `<path d="M${x} ${y.toFixed(1)}V${-20 + Math.abs(x) / 14}"/>`; })}</g>
     <path fill="none" stroke="#7f7b70" stroke-width="10" d="M-92 -39H-58C-34 -39 -26 -61 0 -61S34 -39 58 -39H92"/><path fill="none" stroke="#e9e6da" stroke-width="7" d="M-92 -42H-58C-34 -42 -26 -64 0 -64S34 -42 58 -42H92"/><path fill="none" stroke="#d99a1c" stroke-width="1.3" stroke-dasharray="5 4" d="M-92 -42H-58C-34 -42 -26 -64 0 -64S34 -42 58 -42H92"/>
-    <g transform="translate(62 -45)"><path fill="#c2452f" d="M-17 -12H1V0H-17Z"/><path fill="#f1efe6" d="M2 -9H8L11 -4V0H2Z"/><circle cx="-12" cy="0" r="2.5" fill="#22261b"/><circle cx="6" cy="0" r="2.5" fill="#22261b"/></g><g transform="translate(-52 -45)"><path fill="#f5b81f" d="M-9 -4L-5 -9H4L8 -4V0H-9Z"/><circle cx="-5" cy="0" r="2.2" fill="#22261b"/><circle cx="4" cy="0" r="2.2" fill="#22261b"/></g>` },
+    <g transform="translate(62 -45)"><g class="carro volta"><path fill="#c2452f" d="M-17 -12H1V0H-17Z"/><path fill="#f1efe6" d="M2 -9H8L11 -4V0H2Z"/><circle cx="-12" cy="0" r="2.5" fill="#22261b"/><circle cx="6" cy="0" r="2.5" fill="#22261b"/></g></g><g transform="translate(-52 -45)"><g class="carro"><path fill="#f5b81f" d="M-9 -4L-5 -9H4L8 -4V0H-9Z"/><circle cx="-5" cy="0" r="2.2" fill="#22261b"/><circle cx="4" cy="0" r="2.2" fill="#22261b"/></g></g>` },
   { nome: 'Três Fronteiras', larg: 62, alt: 78, lado: [1, .65], arte: `<ellipse class="chao" cx="3" cy="0" rx="27" ry="6"/><path fill="#d8d3c2" d="M-22 -7H22V1H-22ZM-15 -13H15V-7H-15Z"/><path fill="#1f8a45" d="M-10 -13L-6 -68H6L10 -13Z"/><path fill="#f7cf2e" d="M-8.8 -30L-7.4 -50H7.400L8.8 -30Z"/><path fill="#176d36" d="M-6 -68L0 -78 6 -68Z"/><path fill="#000" opacity=".14" d="M2 -68H6L10 -13H3Z"/>` },
   { nome: 'Igrejinha de Pedra', larg: 66, alt: 76, lado: [0, .65], arte: `<ellipse class="chao" cx="3" cy="0" rx="32" ry="6"/><path fill="#9b8a76" d="M-28 0V-32L0 -54 28 -32V0Z"/><g fill="#7f6f5e">${[[-24, -8], [-12, -16], [14, -10], [-22, -24], [16, -26], [-8, -38], [20, -16], [4, -44], [-20, -32]].map(([x, y]) => `<path d="M${x} ${y}h8v5h-8Z"/>`).join('')}</g><g fill="#b9a893">${[[-16, -7], [18, -4], [-14, -27], [8, -36], [12, -20]].map(([x, y]) => `<path d="M${x} ${y}h7v4h-7Z"/>`).join('')}</g><path fill="#8a3f2c" d="M-33 -29L0 -57 33 -29 30 -25 0 -50 -30 -25Z"/><path fill="#4a2f20" d="M-7 0V-14A7 7 0 0 1 7 -14V0Z"/><circle cy="-31" r="5" fill="#f5cf6a"/><path stroke="#f3efe2" stroke-width="3" d="M0 -57V-76M-6 -69H6"/>` },
 ];
+// O que aparece quando alguém toca no lugar.
+const jatos = (xs, y, w, h) => xs.map((x, i) => `<path class="jato" style="--i:${i}" d="M${x} ${y}h${w}l3 ${h}h-${w + 6}Z"/>`).join('');
+const nevoa = (y, n = 7) => `<g class="nevoa">${repetir(n, (i) => `<circle style="--i:${i}" cx="${-75 + (i * 150) / (n - 1)}" cy="${y}" r="17"/>`)}</g>`;
+const arco = (r, cor) => `<path pathLength="1" stroke="${cor}" d="M${-r} 0A${r} ${r} 0 0 1 ${r} 0"/>`;
+const bandeira = (x, cores, i) => `<g transform="translate(${x} -78)"><g class="bandeira" style="--i:${i}"><path stroke="#e9e6da" stroke-width="2" d="M0 0V-34"/>${cores.map((c, k) => `<path fill="${c}" d="M1 ${-34 + k * 6}h24v6H1Z"/>`).join('')}</g></g>`;
+const REACOES = {
+  Itaipu: `${jatos([-86, -70, -54], -72, 15, 68)}${nevoa(-4)}`,
+  'Cataratas do Iguaçu': `<g class="arco" transform="translate(0 -4)">${[['#f0645a', 78], ['#f6a04d', 73], ['#ffd34d', 68], ['#5ec27a', 63], ['#4a86d8', 58], ['#8a5fc0', 53]].map(([c, r]) => arco(r, c)).join('')}</g>${nevoa(-8)}`,
+  'Sete Quedas': `${jatos([-84, -61, -36, -13, 15, 38, 64], -46, 14, 40)}${nevoa(-6)}`,
+  'Ponte Ayrton Senna': '',
+  'Três Fronteiras': `${bandeira(-42, ['#1f8a45', '#f7cf2e', '#1f8a45'], 0)}${bandeira(-12, ['#75aadb', '#fff', '#75aadb'], 1)}${bandeira(18, ['#d52b1e', '#fff', '#0038a8'], 2)}`,
+  'Igrejinha de Pedra': `<g class="sino"><path fill="#f5b81f" stroke="#a87407" stroke-width="1.5" d="M-11 -78q3 -3 3 -11a8 8 0 0 1 16 0q0 8 3 11Z"/><circle cy="-76" r="3" fill="#a87407"/></g><g class="badaladas"><path d="M-17 -96q-7 7 0 14M17 -96q7 7 0 14"/><path d="M-24 -101q-11 12 0 24M24 -101q11 12 0 24"/></g>`,
+};
 // Nome do lugar numa plaquinha, sempre do mesmo tamanho para dar para ler.
 const placa = ({ nome, x, y }, L) => { const w = nome.length * 8.3 + 16; return `<g class="placa" transform="translate(${Math.min(Math.max(x, w / 2 + 3), L - w / 2 - 3).toFixed(1)} ${(y + 11).toFixed(1)})"><rect x="${-w / 2}" y="-10" width="${w}" height="20" rx="6"/><text y="5">${nome}</text></g>`; };
 
@@ -182,20 +196,27 @@ function cenario(L, H, via, comQuadro) {
     ${quedas.map((q) => queda(q, Math.min(62, A * 0.17), r)).join('')}
     <rect class="ilha-pedra" ${ilha(8, 3)}/><rect class="ilha" ${ilha(0, 3)}/>
     ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}
-    ${marcos.map((m) => `<g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}</g>` : m.arte}</g>${placa(m, L)}`).join('')}`;
+    ${marcos.map((m) => `<g class="lugar" data-lugar="${m.nome}" role="button" tabindex="0" aria-label="${m.nome}"><g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}<g class="reacao">${REACOES[m.nome]}</g></g>` : `${m.arte}<g class="reacao">${REACOES[m.nome]}</g>`}</g>${placa(m, L)}</g>`).join('')}`;
 }
 
-export function criarMapa(caixa) {
-  caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="img" aria-label="Tabuleiro"></svg>');
+// O jeito de andar de cada um. v: casas por segundo.
+const ANDAR = { vermelho: 'voa', roxo: 'pula', verde: 'nada' };
+const PASSOS = { corre: { v: 7 }, voa: { v: 8 }, pula: { v: 4.6 }, nada: { v: 5.5 }, corrente: { v: 3 }, voragem: { v: 1.8 } };
+const SONO = 25_000; // quanto tempo sem vez até dar sono
+const { sin, abs, PI } = Math;
+
+// aoTocarLugar(nome): alguém tocou num lugar do cenário.
+export function criarMapa(caixa, { aoTocarLugar } = {}) {
+  caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="group" aria-label="Tabuleiro"></svg>');
   const svg = caixa.firstChild;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
-  const peoes = new Map(); // id -> { g, p, lat, lon, esc, alvo }
-  let via, config, fila = [], quadro = 0, antes = 0, aoParar = null;
+  const peoes = new Map(); // id -> { g, corpo, cor, p, lat, lon, esc, alvo, anda, ar, humores }
+  let via, config, fila = [], quadro = 0, antes = 0, aoParar = null, festa = 0;
 
-  // Entre duas casas o bicho vai em linha reta, aos pulinhos.
+  // Entre duas casas o bicho vai em linha reta.
   function lugar(p) {
     const [x0, y0] = via.casa(Math.floor(p)), [x1, y1] = via.casa(Math.ceil(p)), t = p % 1;
-    return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t, pulo: Math.sin(t * Math.PI) * 22 };
+    return { x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t, dx: x1 - x0 };
   }
 
   function pintar() {
@@ -224,7 +245,7 @@ export function criarMapa(caixa) {
       marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : letra).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
     }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}<g class="peoes"></g>`;
+    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}<rect class="anoitece" width="${L}" height="${H}"/><g class="correntezas"></g><g class="peoes"></g><g class="festa"></g>`;
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
@@ -238,8 +259,86 @@ export function criarMapa(caixa) {
 
   function posicionar(c) {
     if (!via) return;
-    const { x, y, pulo } = lugar(c.p);
-    c.g.setAttribute('transform', `translate(${(x + c.lon).toFixed(2)} ${(y + c.lat + 13 * c.esc - pulo).toFixed(2)}) scale(${c.esc.toFixed(3)})`);
+    const { x, y, dx } = lugar(c.p), t = c.p % 1, s = sin(t * PI);
+    let pulo = c.ar * 44, giro = 0, sx = 1, sy = 1;
+    if (c.anda === 'corre') { pulo = abs(sin(t * 2 * PI)) * 9; giro = sin(t * 2 * PI) * 8; sy = 1 + abs(sin(t * 2 * PI)) * 0.06; }
+    if (c.anda === 'voa') { pulo += sin(c.tempo * 9) * 3; giro = 9 * c.rumo; }
+    if (c.anda === 'pula') { pulo = s * 44; sy = 0.8 + s * 0.36; sx = 1.14 - s * 0.24; }
+    if (c.anda === 'nada') { pulo = -3; giro = sin(c.p * 2 * PI) * 10; }
+    if (c.anda === 'corrente') { pulo = 2 + sin(c.tempo * 7) * 5; giro = sin(c.tempo * 5) * 16; }
+    if (c.anda === 'voragem') { giro = (c.tempo * 620) % 360; sx = sy = 0.86; }
+    if (c.anda && dx) c.rumo = Math.sign(dx) * c.sentido;
+    if (DE_PERFIL.includes(c.cor) && c.anda && c.rumo < 0) sx = -sx;
+    c.g.setAttribute('transform', `translate(${(x + c.lon).toFixed(2)} ${(y + c.lat + 13 * c.esc).toFixed(2)}) scale(${c.esc.toFixed(3)})`);
+    const eixo = c.anda === 'voragem' ? -28 : 0;
+    const corpo = c.anda || c.ar ? `translate(0 ${(eixo - pulo).toFixed(1)}) rotate(${giro.toFixed(1)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(0 ${-eixo})` : '';
+    if (corpo !== c.transforma) { c.corpo.setAttribute('transform', corpo); c.transforma = corpo; }
+  }
+
+  // Começo e fim de cada caminhada.
+  function partir(c, passo) {
+    const de = c.p;
+    c.anda = passo.cena ?? ANDAR[c.cor] ?? 'corre';
+    c.sentido = Math.sign(passo.ate - de) || 1;
+    c.tempo = 0;
+    c.pisada = Math.floor(de * 2);
+    acordar(c);
+    c.g.classList.add('andando', c.anda);
+    svg.querySelector('.peoes')?.append(c.g);
+    if (['nada', 'corrente'].includes(c.anda)) c.enfeite = por(c.g, 'marola', marola);
+    if (c.anda === 'voragem') c.enfeite = por(c.g, 'voragem-desenho', voragem, 0, false);
+    if (c.anda === 'corrente') {
+      const a = (de + 0.2) * via.passo, b = (passo.ate + 0.8) * via.passo;
+      c.correnteza = por(svg.querySelector('.correntezas'), 'correnteza', [-0.34, 0, 0.34].map((lado) => `<path d="${riscar(Array.from({ length: 40 }, (_, i) => via.em(a + ((b - a) * i) / 39, lado * via.faixa)))}"/>`).join(''));
+    }
+  }
+  function chegar(c) {
+    c.g.classList.remove('andando', c.anda);
+    c.enfeite?.remove();
+    c.correnteza?.remove();
+    c.anda = c.enfeite = c.correnteza = null;
+    cumprimentar(c);
+  }
+
+  // Quem para numa casa ocupada cumprimenta quem já estava lá.
+  function cumprimentar(c) {
+    if (calmo.matches || c.p === 0 || c.p === config.casas) return;
+    const outros = [...peoes.values()].filter((o) => o !== c && o.p === c.p && !o.anda);
+    if (!outros.length) return;
+    const o = outros[0], [esq, dir] = c.alvo.lon <= o.alvo.lon ? [c, o] : [o, c], caes = [c, o].every((k) => CACHORROS.includes(k.cor));
+    acordar(o);
+    animar(esq, caes ? 'cheira-direita' : 'acena-direita', 2600);
+    animar(dir, caes ? 'cheira-esquerda' : 'acena-esquerda', 2600);
+    const { x, y } = lugar(c.p);
+    por(svg.querySelector('.festa'), 'balao', balao(x + (c.alvo.lon + o.alvo.lon) / 2, y - 62 * c.alvo.esc, caes ? 'snif, snif' : 'Oi!'), 2600);
+  }
+
+  // Liga uma animação do CSS por um tempo. Sem duração, ela fica até calar().
+  function animar(c, nome, dura) {
+    clearTimeout(c.humores[nome]);
+    c.g.classList.add(nome);
+    c.humores[nome] = dura ? setTimeout(() => c.g.classList.remove(nome), dura) : 0;
+  }
+  const calar = (c, ...nomes) => nomes.forEach((n) => { clearTimeout(c.humores[n]); c.g.classList.remove(n); });
+
+  // Quem espera demais boceja, deita e dorme, até chegar a vez dele ou ele andar.
+  function acordar(c) {
+    clearTimeout(c.sono);
+    c.sono = 0;
+    c.zzz?.remove();
+    c.zzz = null;
+    if (c.g.classList.contains('dorme')) animar(c, 'acorda', 700);
+    calar(c, 'boceja', 'dorme');
+  }
+  function darSono(c, i) {
+    if (c.sono || calmo.matches) return;
+    c.sono = setTimeout(() => {
+      animar(c, 'boceja', 1900);
+      c.sono = setTimeout(() => {
+        animar(c, 'dorme');
+        c.zzz = por(c.g, 'zzz', '<text x="14" y="-40">z</text><text x="14" y="-40">z</text><text x="14" y="-40">Z</text>');
+      }, 1900);
+    }, SONO + i * 6000);
   }
 
   // Reparte a pedra entre os bichos que vão parar na mesma casa.
@@ -265,11 +364,21 @@ export function criarMapa(caixa) {
     let mexeu = false;
     const passoAtual = fila[0];
     if (passoAtual) {
-      const c = peoes.get(passoAtual.id), falta = passoAtual.ate - c.p, v = 6.5 * dt;
-      if (Math.abs(falta) <= v) { c.p = passoAtual.ate; fila.shift(); } else c.p += Math.sign(falta) * v;
+      const c = peoes.get(passoAtual.id);
+      if (!c.anda) partir(c, passoAtual);
+      const falta = passoAtual.ate - c.p, v = PASSOS[c.anda].v * dt;
+      if (Math.abs(falta) <= v) { c.p = passoAtual.ate; fila.shift(); chegar(c); } else c.p += Math.sign(falta) * v;
+      if (c.anda === 'corre' && Math.floor(c.p * 2) !== c.pisada) {
+        c.pisada = Math.floor(c.p * 2);
+        const { x, y } = lugar(c.p);
+        por(svg.querySelector('.correntezas'), 'poeira', `<g transform="translate(${x.toFixed(1)} ${(y + 12).toFixed(1)}) scale(${c.esc.toFixed(2)})"><g>${poeira}</g></g>`, 500);
+      }
       mexeu = true;
     }
     for (const c of peoes.values()) {
+      c.tempo += dt;
+      const ar = c.anda === 'voa' ? 1 : 0;
+      if (c.ar !== ar) { c.ar = ar ? Math.min(1, c.ar + dt * 4) : Math.max(0, c.ar - dt * 3); mexeu = true; }
       for (const k of ['lat', 'lon', 'esc']) {
         const f = c.alvo[k] - c[k];
         if (Math.abs(f) > 0.01) { c[k] += f * Math.min(1, dt * 8); mexeu = true; } else c[k] = c.alvo[k];
@@ -281,14 +390,28 @@ export function criarMapa(caixa) {
     quadro = mexeu ? requestAnimationFrame(andar) : 0;
   }
 
+  function tocarLugar(ev) {
+    const g = ev.target.closest('.lugar');
+    if (!g || (ev.type === 'keydown' && ev.key !== 'Enter')) return;
+    clearTimeout(g.volta);
+    g.classList.remove('mexe');
+    g.getBoundingClientRect(); // recomeça a animação
+    g.classList.add('mexe');
+    g.volta = setTimeout(() => g.classList.remove('mexe'), 4200);
+    aoTocarLugar?.(g.dataset.lugar);
+  }
+  svg.addEventListener('click', tocarLugar);
+  svg.addEventListener('keydown', tocarLugar);
+
   const olho = new ResizeObserver(() => pintar());
   olho.observe(caixa);
 
   return {
-    atualizar(e, movimentos, pronto) {
+    // cena: { id, tipo } de quem é levado pela correnteza ou puxado pelo redemoinho.
+    atualizar(e, movimentos, pronto, cena = null) {
       const comQuadro = !!caixa.querySelector('.quadro') && e.fase !== 'cadastro';
       if (e.config.casas !== config?.casas || comQuadro !== config.quadro) { config = { casas: e.config.casas, quadro: comQuadro }; pintar(); }
-      for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { c.g.remove(); peoes.delete(id); }
+      for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { acordar(c); c.g.remove(); peoes.delete(id); }
       let novos = false;
       for (const j of e.jogadores) {
         let c = peoes.get(j.id);
@@ -296,7 +419,7 @@ export function criarMapa(caixa) {
           const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
           g.classList.add('peao');
           g.innerHTML = animal(j.cor);
-          c = { g, p: movimentos?.find((m) => m.id === j.id)?.de ?? j.pos, lat: 0, lon: 0, esc: 1 };
+          c = { g, p: movimentos?.find((m) => m.id === j.id)?.de ?? j.pos, lat: 0, lon: 0, esc: 1, cor: j.cor, corpo: g.querySelector('.corpo'), anda: null, ar: 0, tempo: 0, rumo: 1, sentido: 1, humores: {}, sono: 0 };
           peoes.set(j.id, c);
           svg.querySelector('.peoes')?.append(g);
           novos = true;
@@ -306,20 +429,55 @@ export function criarMapa(caixa) {
       }
       arrumar();
       if (novos) for (const c of peoes.values()) Object.assign(c, c.alvo);
+      // Uma jogada nova chegou no meio de uma caminhada: ela recomeça de onde está.
+      for (const c of peoes.values()) if (c.anda) { c.g.classList.remove('andando', c.anda); c.enfeite?.remove(); c.correnteza?.remove(); c.anda = c.enfeite = c.correnteza = null; }
       fila = [];
       if (movimentos) for (const m of movimentos) {
         fila.push({ id: m.id, ate: m.para });
       }
-      for (const j of e.jogadores) if (!fila.some((f) => f.id === j.id) && peoes.get(j.id).p !== j.pos) fila.push({ id: j.id, ate: j.pos });
+      for (const j of e.jogadores) if (!fila.some((f) => f.id === j.id) && peoes.get(j.id).p !== j.pos) fila.push({ id: j.id, ate: j.pos, cena: cena?.id === j.id ? cena.tipo : undefined });
       aoParar = pronto ?? null;
       // Partida nova: os peões já aparecem na largada, sem voltar pela trilha.
       if (calmo.matches || e.fase === 'cadastro') {
-        for (const c of peoes.values()) Object.assign(c, c.alvo, { p: c.destino });
+        for (const c of peoes.values()) Object.assign(c, c.alvo, { p: c.destino, ar: 0 });
         fila = [];
       }
+      if (e.fase !== 'fim') { clearInterval(festa); svg.classList.remove('de-festa'); for (const c of peoes.values()) calar(c, 'campeao'); }
+      let espera = 0;
+      e.jogadores.forEach((j, i) => {
+        const c = peoes.get(j.id);
+        if (e.fase === 'pistas' && i !== e.vez && i !== e.leitor) darSono(c, espera++); else acordar(c);
+      });
       antes = performance.now();
       if (!quadro) quadro = requestAnimationFrame(andar);
     },
-    fechar() { olho.disconnect(); cancelAnimationFrame(quadro); },
+    // 'danca', 'chora' ou 'treme'. Quem perde a vez por ordem do dia ganha também a nuvem; quem ganha ficha, a moeda.
+    humor(id, nome, dura = 3600) {
+      const c = peoes.get(id);
+      if (!c) return;
+      acordar(c);
+      animar(c, nome, dura);
+    },
+    enfeitar(id, nome) {
+      const c = peoes.get(id);
+      if (c && !calmo.matches) por(c.g, nome, { nuvem, moeda }[nome], nome === 'nuvem' ? 4200 : 1900);
+    },
+    // Fogos sobre as cascatas, enquanto o campeão dança. aoEstourar toca o som.
+    festejar(id, aoEstourar) {
+      const c = peoes.get(id);
+      if (c) animar(c, 'campeao');
+      if (calmo.matches) return;
+      let n = 0;
+      svg.classList.add('de-festa');
+      clearInterval(festa);
+      festa = setInterval(() => {
+        const camada = svg.querySelector('.festa');
+        if (!camada || !via || document.hidden) return;
+        estouro(camada, via.mx + (Math.random() - 0.5) * via.A * 1.7, PAREDE + Math.random() * via.B * (n % 3 ? 0.7 : 1.5), 60 + Math.random() * 70);
+        aoEstourar?.(n);
+        if (++n > 32) { clearInterval(festa); svg.classList.remove('de-festa'); }
+      }, 330);
+    },
+    fechar() { olho.disconnect(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },
   };
 }

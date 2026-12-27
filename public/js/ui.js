@@ -54,7 +54,9 @@ export const fichas = (j) => (j.fichas ? `<span class="fichas" aria-label="${j.f
 export { ANIMAIS, animal, miniatura } from './animais.js';
 
 // Relógio do palpite: cada aparelho conta sozinho a partir do que o servidor mandou.
-let relogioAtual = {}, avisado = null, aoAcabar = null;
+let relogioAtual = {}, avisado = null, aoAcabar = null, aoContar = null, ultimo = null;
+// Chamada a cada segundo nos 10 finais.
+export const nosSegundosFinais = (f) => { aoContar = f; };
 export const quandoAcabarTempo = (f) => { aoAcabar = f; };
 export function relogio(e) {
   if (!e.prazo) return '';
@@ -67,6 +69,8 @@ setInterval(() => {
     t.firstChild.style.transform = `scaleX(${falta / relogioAtual.total})`;
     t.lastChild.textContent = falta ? `${Math.ceil(falta / 1000)} s` : 'Tempo!';
     t.classList.toggle('pouco', falta < 10_000);
+    const segundos = Math.ceil(falta / 1000), marca = `${relogioAtual.prazo} ${segundos}`;
+    if (falta && segundos <= 10 && ultimo !== marca) { ultimo = marca; aoContar?.(segundos); }
     if (!falta && avisado !== relogioAtual.prazo) { avisado = relogioAtual.prazo; aoAcabar?.(); }
   }
 }, 200);

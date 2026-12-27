@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.9.0', 'Os bichos ganharam vozes gravadas de verdade e vida própria: cada um anda do seu jeito, dança quando acerta, chora quando perde a vez, dorme quando espera demais e cumprimenta quem para na mesma casa. As ordens do dia viram cena, com correnteza, redemoinho, nuvem e moeda. Toque em Itaipu, nas Cataratas, na Igrejinha e nos outros lugares para ver o que acontece. Com o relógio ligado, o coração bate nos 10 segundos finais. No fim, fogos, pódio e medalhas.'],
   ['1.8.0', 'Os bichos têm voz: quem perde a vez, erra ou deixa o tempo acabar chora, e quem acerta ou ganha comemora, com o nome dito em voz alta. O botão de som do tabuleiro liga e desliga.'],
   ['1.7.0', 'A pista aberta aparece também no tabuleiro, em letra grande, no lugar dos números, até o leitor marcar Acertou ou Errou.'],
   ['1.6.0', 'A seta ao lado do tabuleiro esconde a janela lateral. O tabuleiro ocupa a tela inteira, e a vez, o relógio, os botões e os jogadores ficam na água em volta dos números. E mais 50 cartas do Brasil, do Paraná e de Santa Catarina.'],
@@ -11,7 +12,7 @@ const NOVIDADES = [
   ['1.1.0', 'O jogo agora se chama CARDOSO 9. Tabuleiro que desce as Sete Quedas do Rio Paraná em sete patamares, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
   ['1.0.0', 'Primeira versão: tabuleiro e cartas em aparelhos diferentes, 75 cartas, faróis, casas especiais e três tamanhos de estrada.'],
 ];
-export const novidades = () => abrirJanela('Novidades', NOVIDADES.map(([v, t]) => `<h3>Versão ${v}</h3><p>${t}</p>`).join(''));
+export const novidades = () => abrirJanela('Novidades', `${NOVIDADES.map(([v, t]) => `<h3>Versão ${v}</h3><p>${t}</p>`).join('')}<p class="fraco">Os sons são gravações do Freesound. <a href="/sons/CREDITOS.txt" target="_blank">Ver os créditos</a>.</p>`);
 
 export const comoJogar = () => abrirJanela('Como jogar', `
   <ol class="regras">
