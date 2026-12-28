@@ -4,7 +4,7 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 
 ## Onde fica o quê
 - `lib/jogo.js`: regras puras e o que cada aparelho pode ver (`visao`).
-- `lib/cartas.js` e `dados/`: baralho. `lib/armazem.js`: mesas gravadas em `DATA_DIR`.
+- `lib/cartas.js` e `dados/`: baralho. `lib/armazem.js`: mesas e acervo gravados em `DATA_DIR`.
 - `server.js`: arquivos, ações (POST com `rev`, que barra toque duplo) e atualização ao vivo (SSE).
 - `public/js/`: `tabuleiro.js` (tablet), `cartas.js` (celular), `mapa.js` (trilha em SVG), `ui.js` (peças comuns).
 
@@ -19,13 +19,15 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - 2026-12-27, pedido do dono: tabuleiro de caminho contínuo, com a categoria e os 20 números no próprio tabuleiro, e lugares de Guaíra e região em volta. `mapa.js`: espiral no redemoinho do Rio Paraná, cinco cascatas, `MARCOS` nos cantos. Já recusou a trilha em cobrinha. Não usar trilha em 8 ou 9, casas de quebra-cabeça nem faixas de cor, que são do jogo comercial.
 - 2026-12-27, pedido do dono: cartas para brasileiros do Paraná e de Santa Catarina, sem coisa absurda nem muita cultura americana; nível fácil, médio ou difícil escolhido no cadastro. Conferir os fatos das pistas em fonte antes de incluir.
 - 2026-12-27, pedido do dono: Pular carta a qualquer momento da rodada, no celular e no tabuleiro. Mesmo leitor, mesma vez, ninguém anda; dá para desfazer.
-- 2026-12-27, pedido do dono: o jogador não digita nome, só escolhe o personagem: Arara, Luke (pitbull marrom), Lua (pitbull branca), Flora (vira-lata caramelo), Bob (vira-lata marrom bem escuro), Billy (vira-lata peludo, preto com branco), Estela (salsicha caramelo), Sapo e Jacaré (o lagarto). Só esses. Nomes em `PERSONAGENS` (`lib/jogo.js`) e em `ANIMAIS`.
+- 2026-12-27, pedido do dono: o jogador não digita nome, só escolhe o personagem: Arara, Luke (pitbull marrom), Lua (pitbull branca), Flora (vira-lata caramelo), Bob (vira-lata marrom bem escuro), Billy (vira-lata peludo, preto com branco), Estela (salsicha caramelo), Sapo e Jacaré (o lagarto). Só esses e os que ele pedir depois. Nomes em `PERSONAGENS` (`lib/jogo.js`) e em `ANIMAIS`.
 - 2026-12-27, pedido do dono: uma seta esconde a janela lateral durante a partida (classe `solto`), e o que estava nela se espalha pela água em volta do quadro. `mapa.js` mede a água livre (`--lago-*`) e diz se sobra dos lados ou em cima e embaixo (`data-agua`).
 - 2026-12-27, pedido do dono: a pista aberta aparece também no tabuleiro (`pistaAtual` em `visao`), no lugar dos números, enquanto o palpite não é marcado. A resposta continua só no celular.
 - 2026-12-27, pedido do dono: o bicho chora quando perde a vez, erra ou o tempo acaba, e comemora quando acerta ou ganha, com a fala "Fulano ganhou!". Tocados por `som.js`, só no tabuleiro.
 - 2026-12-27, pedido do dono: os sons sintetizados ficaram "cibernéticos"; agora são gravações reais em `public/sons` (Freesound, CC0 e CC BY; todo som novo entra em `CREDITOS.txt`).
 - 2026-12-27, pedido do dono: bichos com vida (jeito de andar, dança, lágrimas, sono, cumprimento), surpresas em cena, lugares que reagem ao toque, suspense nos 10 segundos finais, fogos, pódio e medalhas (`medalhas` em `lib/jogo.js`). `mapa.js` move o grupo `corpo`; o CSS anima só o `jeito`; `cenas.js` desenha os efeitos.
 - 2026-12-27, pedido do dono: antes da partida, cada jogador cadastra 5 palavras (`palavras` no estado) e o jogo busca as pistas. A palavra só sai na rodada em que o dono é o leitor, e uma carta do baralho com a mesma resposta não sai. A busca é feita pelo celular (`pistas.js`, Wikipédia), porque ela recusa pedidos de servidores. O tabuleiro recebe só quantas cada um tem, nunca quais.
+- 2026-12-28, pedido do dono: personagem novo, Mimi, gato pequenininho cinza com branco (`marinho`).
+- 2026-12-28, pedido do dono: carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa, e as palavras cadastradas ficam guardadas para as próximas partidas com a mesma regra. Fica em `lib/acervo.js` (`acervo.json`), comum a todas as mesas, porque só a família joga; as palavras são do personagem. Se tudo estiver descansando, valem os outros níveis e, por fim, a carta mais antiga.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, no manifesto, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

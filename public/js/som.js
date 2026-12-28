@@ -17,7 +17,7 @@ function abrirSom() {
   if (ctx.state !== 'running') ctx.resume();
   return ctx;
 }
-const BICHOS = ['vermelho', 'azul', 'branco', 'amarelo', 'turquesa', 'cinza', 'laranja', 'roxo', 'verde'];
+const BICHOS = ['vermelho', 'azul', 'branco', 'amarelo', 'turquesa', 'cinza', 'laranja', 'marinho', 'roxo', 'verde'];
 const GRAVACOES = [...BICHOS.flatMap((b) => [`${b}-triste`, `${b}-feliz`]), 'agua', 'mergulho', 'sino', 'fogos', 'palmas', 'tambor'];
 const prontas = new Map();
 function carregar(nome) {

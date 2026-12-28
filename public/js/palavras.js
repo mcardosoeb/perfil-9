@@ -1,7 +1,13 @@
-// Palavras secretas: cada jogador cadastra 5 no celular, e as pistas vêm da Wikipédia.
+// Palavras secretas: cada jogador cadastra as suas no celular, e as pistas vêm da Wikipédia.
+// Ficam guardadas para as próximas partidas; a que sai descansa 72 horas.
 import { avisar, CATEGORIAS, confirmar, esc, ICONES, iconeCategoria, miniatura } from './ui.js';
 import { procurar } from './pistas.js';
 export const PALAVRAS = 5;
+
+const daquiA = (quando) => {
+  const horas = Math.max(1, Math.ceil((quando - Date.now()) / 3_600_000)), dias = Math.round(horas / 24);
+  return horas > 36 ? `volta em ${dias} dias` : `volta em ${horas} ${horas === 1 ? 'hora' : 'horas'}`;
+};
 
 export const faltamPalavras = (e) => e.jogadores.filter((j) => (e.palavras?.[j.id] ?? 0) < PALAVRAS);
 // Começar sem todas as palavras é permitido, mas só depois de avisar.
@@ -28,11 +34,14 @@ export function abrirPalavras(tela, { mesa, jogador, conexao, voltar }) {
         <ol class="conferir">${achada.pistas.map((p, i) => `<li><span>${esc(p)}</span><button class="botao vazado" data-troca="${i}" ${achada.reserva.length ? '' : 'disabled'}>Trocar</button></li>`).join('')}</ol></div>
         <div class="rodape-acoes"><button class="botao vazado" data-p="descartar">Descartar</button><button class="botao" data-p="guardar">Guardar</button></div>`;
     } else {
-      const faltam = PALAVRAS - palavras.length;
-      tela.innerHTML = `<div class="meio palavras">${cabeca}<div class="chamada">${miniatura(jogador.cor)}<h2>Palavras de ${esc(jogador.nome)}</h2><p>Vale animal, lugar, pessoa famosa, objeto ou aplicativo. Elas só saem quando você for o leitor.</p></div>
-        ${faltam ? `<form><label for="palavra">${faltam === 1 ? 'Falta 1 palavra' : `Faltam ${faltam} palavras`}</label><input id="palavra" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="search" placeholder="Escreva uma palavra" ${buscando ? 'disabled' : ''}>
-          <button class="botao grande" ${buscando ? 'disabled' : ''}>${buscando ? 'Buscando pistas...' : 'Buscar pistas'}</button></form>` : '<p class="pronto">Suas 5 palavras estão prontas.</p>'}
-        <ul class="minhas">${palavras.map((p) => `<li><b>${esc(p.resposta)}</b><button class="redondo" data-tirar="${esc(p.id)}" aria-label="Tirar ${esc(p.resposta)}">${ICONES.tirar}</button></li>`).join('')}</ul>
+      const prontas = palavras.filter((p) => !p.volta), faltam = Math.max(0, PALAVRAS - prontas.length);
+      const lista = (itens, nota) => `<ul class="minhas">${itens.map((p) => `<li><b>${esc(p.resposta)}</b>${nota(p)}<button class="redondo" data-tirar="${esc(p.id)}" aria-label="Tirar ${esc(p.resposta)}">${ICONES.tirar}</button></li>`).join('')}</ul>`;
+      tela.innerHTML = `<div class="meio palavras">${cabeca}<div class="chamada">${miniatura(jogador.cor)}<h2>Palavras de ${esc(jogador.nome)}</h2><p>Vale animal, lugar, pessoa famosa, objeto ou aplicativo. Elas só saem quando você for o leitor e ficam guardadas para as próximas partidas.</p></div>
+        ${faltam ? '' : '<p class="pronto">Suas 5 palavras estão prontas.</p>'}
+        <form><label for="palavra">${faltam ? (faltam === 1 ? 'Falta 1 palavra' : `Faltam ${faltam} palavras`) : 'Se quiser, guarde mais para outras partidas'}</label><input id="palavra" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="search" placeholder="Escreva uma palavra" ${buscando ? 'disabled' : ''}>
+          <button class="botao ${faltam ? '' : 'vazado'} grande" ${buscando ? 'disabled' : ''}>${buscando ? 'Buscando pistas...' : 'Buscar pistas'}</button></form>
+        ${prontas.length ? `<h3>Prontas para jogar</h3>${lista(prontas, () => '')}` : ''}
+        ${prontas.length < palavras.length ? `<h3>Descansando</h3><p class="fraco">Já saíram em uma partida e voltam sozinhas depois de 72 horas.</p>${lista(palavras.filter((p) => p.volta), (p) => `<span>${daquiA(p.volta)}</span>`)}` : ''}
         <button class="botao ${faltam ? 'vazado' : ''} grande" data-p="voltar">Pronto, esconder</button></div>`;
     }
   }
@@ -73,7 +82,10 @@ export function abrirPalavras(tela, { mesa, jogador, conexao, voltar }) {
       achada.pistas[i] = achada.reserva.shift();
       return pintarMantendo();
     }
-    if (b.dataset.tirar) { await agir('removerPalavra', { palavra: b.dataset.tirar }); return carregar(); }
+    if (b.dataset.tirar) {
+      const p = palavras.find((x) => x.id === b.dataset.tirar);
+      return confirmar(`Tirar ${esc(p.resposta)}?`, 'A palavra e as pistas dela saem do aplicativo.', 'Tirar', async () => { await agir('removerPalavra', { jogador: jogador.id, palavra: p.id }); carregar(); });
+    }
     const acao = b.dataset.p;
     if (acao === 'voltar') return voltar();
     if (acao === 'abrir') { aberta = true; return carregar(); }

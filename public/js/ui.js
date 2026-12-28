@@ -139,10 +139,12 @@ export function desenhar(el, html) {
 }
 
 // Cadastro de jogadores: igual no tabuleiro e no celular.
+// Quantas cartas do nível e das categorias escolhidas não apareceram nas últimas 72 horas.
+const prontas = (b) => (!b ? '' : `<p class="fraco">${b.prontas === b.total ? `${b.total} cartas prontas para jogar.` : `${b.prontas} de ${b.total} cartas prontas. As outras saíram há menos de 72 horas.`}${b.prontas < 15 ? ' <b>São poucas: marque mais categorias ou o nível Misturado.</b>' : ''}</p>`);
 export function cadastro(e, noCelular = false) {
   const quantas = (j) => e.palavras?.[j.id] ?? 0;
   return `<section class="cadastro"><h2>Quem vai jogar?</h2>
-    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 9.</p>
+    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 10.</p>
     <div class="bichos">${Object.entries(ANIMAIS).map(([cor, a]) => {
       const i = e.jogadores.findIndex((j) => j.cor === cor);
       return `<button data-a="${i < 0 ? `adicionarJogador" data-cor="${cor}` : `removerJogador" data-id="${e.jogadores[i].id}`}" aria-pressed="${i >= 0}">${miniatura(cor)}<b>${a.nome}</b>${i < 0 ? '' : `<i>${i + 1}</i>`}</button>`;
@@ -150,12 +152,13 @@ export function cadastro(e, noCelular = false) {
     <ol class="lista-jogadores">${e.jogadores.map((j, i) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}
       ${i ? `<button class="redondo" data-a="subirJogador" data-id="${j.id}" aria-label="Subir ${esc(j.nome)}">${ICONES.subir}</button>` : ''}
       <button class="redondo" data-a="removerJogador" data-id="${j.id}" aria-label="Tirar ${esc(j.nome)}">${ICONES.tirar}</button></li>`).join('')}</ol>
-    ${e.jogadores.length ? `<h3>Palavras secretas</h3><p class="fraco">${noCelular ? 'Cada um toca no seu personagem e cadastra 5 palavras. Elas só saem quando ele for o leitor.' : 'No celular, cada um cadastra 5 palavras, que só saem quando ele for o leitor.'}</p>
+    ${e.jogadores.length ? `<h3>Palavras secretas</h3><p class="fraco">${noCelular ? 'Cada um toca no seu personagem e cadastra 5 palavras. Elas só saem quando ele for o leitor e ficam guardadas para as próximas partidas.' : 'No celular, cada um cadastra 5 palavras, que só saem quando ele for o leitor.'}</p>
       <ul class="secretas">${e.jogadores.map((j) => { const n = quantas(j), dentro = `${miniatura(j.cor)}<b>${esc(j.nome)}</b><span class="${n >= 5 ? 'pronto' : ''}">${n >= 5 ? 'Pronto' : `${n} de 5`}</span>`; return `<li>${noCelular ? `<button data-t="palavras" data-id="${j.id}">${dentro}${ICONES.seta}</button>` : dentro}</li>`; }).join('')}</ul>` : ''}
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
     <h3>Nível das cartas</h3>${segmentos('nivel', e.config.nivel, [['fácil', 'Fácil', 'bem conhecidas'], ['médio', 'Médio', 'precisa pensar'], ['difícil', 'Difícil', 'para quem sabe'], ['todos', 'Misturado', 'os três níveis']])}
     <h3>Categorias no baralho</h3><div class="filtros">${Object.entries(CATEGORIAS).map(([c, n]) => `<button class="${c}" data-a="configurar" data-categoria="${c}" aria-pressed="${e.config.categorias.includes(c)}">${iconeCategoria(c)}${n}</button>`).join('')}</div>
+    ${prontas(e.baralho)}
     <div class="comecar"><button class="botao grande" data-t="iniciar" ${e.jogadores.length < 2 ? 'disabled' : ''}>Começar partida</button></div></section>`;
 }
 const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map(([n, t, s]) => `<button data-a="configurar" data-${campo}="${n}" aria-pressed="${atual === n}">${t}<small>${s}</small></button>`).join('')}</div>`;

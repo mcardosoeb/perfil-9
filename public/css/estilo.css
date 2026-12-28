@@ -501,3 +501,5 @@ dialog::backdrop { background: #0009; }
 .conferir li { counter-increment: c; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--folha); line-height: 1.25; }
 .conferir span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .conferir .botao { min-height: 44px; padding: 6px 12px 4px; font-size: .92rem; flex: none; }
+.minhas span { color: var(--fraca); font-size: .9rem; }
+.palavras form + h3, .minhas + h3 { margin-top: 8px; }

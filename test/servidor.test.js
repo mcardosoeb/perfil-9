@@ -49,3 +49,25 @@ test('não entrega arquivos de fora da pasta pública', async () => {
   assert.equal((await fetch(`${base}/saude`)).status, 200);
   s.encerrar();
 });
+
+test('o acervo passa de uma mesa para outra e sobrevive ao reinício', async () => {
+  const pasta = mkdtempSync(join(tmpdir(), 'pista-'));
+  let { s, base, post } = await abrir(pasta);
+  const novaMesa = async () => {
+    const { codigo } = await (await post('/api/salas')).json();
+    await post(`/api/salas/${codigo}/acao`, { tipo: 'adicionarJogador', cor: 'roxo', rev: 0 });
+    return codigo;
+  };
+  const palavras = async (codigo) => (await fetch(`${base}/api/salas/${codigo}/palavras?jogador=1`)).json();
+  const codigo = await novaMesa(), pistas = Array.from({ length: 16 }, (_, i) => `Pista ${i}`);
+  assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo: 'guardarPalavra', jogador: 1, resposta: 'Zabumba', categoria: 'coisa', pistas, rev: 1 })).status, 200);
+  for (const [tipo, extra, rev] of [['adicionarJogador', { cor: 'azul' }, 2], ['iniciar', {}, 3], ['abrirCarta', {}, 4]]) {
+    assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo, ...extra, rev })).status, 200);
+  }
+  s.encerrar();
+  ({ s, base, post } = await abrir(pasta));
+  const [p] = await palavras(await novaMesa());
+  assert.equal(p.resposta, 'Zabumba');
+  assert.ok(p.volta > Date.now() + 71 * 3_600_000);
+  s.encerrar();
+});

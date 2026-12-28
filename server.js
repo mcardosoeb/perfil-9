@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { randomInt } from 'node:crypto';
 import qrcode from 'qrcode-generator';
 import { carregarCartas } from './lib/cartas.js';
-import { aplicar, ErroJogo, novaSala, palavrasLivres, visao } from './lib/jogo.js';
+import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
+import { palavrasDe, voltaEm } from './lib/acervo.js';
 import { abrirArmazem } from './lib/armazem.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -29,7 +30,7 @@ class ErroHttp extends Error {
 export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40 } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
   const armazem = abrirArmazem(pastaDados, cartas);
-  const { salas } = armazem;
+  const { salas, acervo } = armazem;
   const ouvintes = new Map(); // código -> Set de { res, papel }
   const usos = new Map(); // limite de pedidos por IP
 
@@ -53,7 +54,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     const estado = salas.get(codigo).estado;
     const conectados = conexoes(codigo);
     for (const { res, papel, aparelho } of lista) {
-      res.write(`data: ${JSON.stringify({ ...visao(estado, papel, cartas, aparelho), conectados, versao: VERSAO, agora: Date.now() })}\n\n`);
+      res.write(`data: ${JSON.stringify({ ...visao(estado, papel, cartas, aparelho, { acervo }), conectados, versao: VERSAO, agora: Date.now() })}\n\n`);
     }
   }
 
@@ -114,7 +115,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     // As palavras de um jogador, para ele conferir antes da partida. O tabuleiro nunca pede.
     if (resto === 'palavras' && req.method === 'GET') {
       if (sala.estado.fase !== 'cadastro') throw new ErroHttp(422, 'A partida já começou.');
-      return json(res, 200, palavrasLivres(sala.estado, Number(url.searchParams.get('jogador'))).map(({ id, resposta, pistas }) => ({ id, resposta, pistas })));
+      const cor = sala.estado.jogadores.find((j) => j.id === Number(url.searchParams.get('jogador')))?.cor;
+      return json(res, 200, palavrasDe(acervo, cor).map((p) => ({ id: p.id, resposta: p.resposta, volta: voltaEm(acervo, p, Date.now()) })));
     }
 
     if (resto === 'eventos' && req.method === 'GET') {
@@ -137,7 +139,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       const acao = await lerCorpo(req);
       // rev antiga = toque duplo ou os dois aparelhos ao mesmo tempo: não vale duas vezes.
       if (acao.rev !== sala.estado.rev) throw new ErroHttp(409, 'A mesa já mudou. Confira e toque de novo.');
-      const novo = aplicar(sala.estado, acao, { cartas, sorteio });
+      const novo = aplicar(sala.estado, acao, { cartas, acervo, sorteio });
       armazem.guardar(novo);
       json(res, 200, { rev: novo.rev });
       return enviar(codigo);
