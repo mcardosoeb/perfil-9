@@ -8,6 +8,10 @@ Jogo de adivinhação por pistas para 2 a 10 pessoas. Um aparelho (tablet) mostr
 
 Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jogador abre um número e pode dar um palpite. Quem acerta anda uma casa por número fechado (no mínimo 1) e o leitor anda uma por número aberto. Se ninguém acertar, o leitor anda 20. Uma carta difícil demais pode ser pulada. As regras completas estão em "Como jogar", dentro do jogo.
 
+## Página inicial
+
+A raiz do site (`/`) é a escolha do jogo, com um card por jogo. O CARDOSO 9 começa em `/cardoso-9`. Para incluir outro jogo, ponha uma imagem 4:3 em `public/jogos/` e um item na lista de `public/hub.html`.
+
 ## Rodar no computador
 
 Precisa do Node 22 ou mais novo.

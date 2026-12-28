@@ -172,7 +172,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new ErroHttp(405, 'Método não permitido.');
     let caminho;
     try { caminho = decodeURIComponent(url.pathname); } catch { throw new ErroHttp(400, 'Endereço inválido.'); }
-    if (['/', '/tabuleiro', '/cartas'].includes(caminho)) caminho = '/index.html';
+    if (caminho === '/') caminho = '/hub.html';
+    else if (['/cardoso-9', '/tabuleiro', '/cartas'].includes(caminho)) caminho = '/index.html';
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;

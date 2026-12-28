@@ -76,6 +76,7 @@ h3 { font-size: 1.05rem; }
 .inicio { min-height: 100%; display: grid; grid-template-rows: minmax(210px, 36vh) auto; background: var(--oliva); color: #fff; }
 .cena { grid-row: 1; position: relative; overflow: hidden; }
 .inicio main { grid-row: 2; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; }
+.outros { align-self: flex-start; min-height: 44px; margin: -8px 0 10px -6px; display: inline-flex; align-items: center; gap: 4px; color: #d5dcc5; font-weight: 700; text-decoration: none; }
 .inicio main > p { font-size: 1.12rem; margin: 14px 0 22px; max-width: 30em; color: #d5dcc5; }
 .inicio main > .andamento { margin: 16px 0 0; color: var(--sol); font-weight: 600; }
 .escolha { display: grid; gap: 12px; }

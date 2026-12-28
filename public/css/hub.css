@@ -1,0 +1,23 @@
+/* Página inicial do site: um card por jogo. Não depende do estilo de nenhum jogo. */
+@font-face { font-family: Saira Stencil; src: url(../fontes/saira-stencil.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Overpass; src: url(../fontes/overpass.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root { --fundo: #2c381d; --folha: #fff; --tinta: #1d2512; --fraca: #b3bd9e; --sol: #f5b81f; color-scheme: light; }
+[data-tema='noite'] { --fundo: #11160b; --folha: #212a16; --tinta: #f0f3e6; --fraca: #aab597; color-scheme: dark; }
+
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font: 500 17px/1.4 Overpass, system-ui, sans-serif; background: var(--fundo); color: #fff; -webkit-tap-highlight-color: transparent;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4vh, 40px); width: 100%; max-width: 1240px; margin: 0 auto; }
+h1 { font: 400 clamp(2.1rem, 6vw, 3.6rem)/1.05 'Saira Stencil', Overpass, sans-serif; text-align: center; text-wrap: balance; }
+ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 2.5vw, 30px); }
+li { flex: 0 1 390px; min-width: min(100%, 280px); }
+li:only-child { flex-basis: 560px; }
+a { display: block; overflow: hidden; border-radius: 20px; background: var(--folha); color: var(--tinta); text-decoration: none; transition: transform .15s; }
+a:active { transform: scale(.98); }
+a:focus-visible { outline: 4px solid var(--sol); outline-offset: 4px; }
+img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+b { display: block; padding: 18px 16px 14px; font: 400 1.7rem/1.1 'Saira Stencil', Overpass, sans-serif; text-align: center; }
+footer { padding-top: 24px; text-align: center; font-size: .85rem; color: var(--fraca); }
+@media (hover: hover) { a:hover { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }

@@ -7,6 +7,7 @@ import { abrirTabuleiro } from './tabuleiro.js';
 import { abrirCartas } from './cartas.js';
 
 const app = document.getElementById('app');
+const INICIO = '/cardoso-9'; // a raiz do site é a escolha do jogo (hub.html)
 const VERSAO = document.body.dataset.versao;
 let fechar = null;
 
@@ -30,7 +31,7 @@ function mostrar() {
 
 async function entrar(tela, pedida) {
   const escolher = () => ir(tela);
-  if (!pedida) return trocarTela(() => abrirSalas(app, { entrar: (codigo) => ir(`${tela}?mesa=${codigo}`), voltar: () => ir('/') }));
+  if (!pedida) return trocarTela(() => abrirSalas(app, { entrar: (codigo) => ir(`${tela}?mesa=${codigo}`), voltar: () => ir(INICIO) }));
   const endereco = location.href;
   try {
     const sala = /^[A-Z]{4}$/i.test(pedida) ? await verSala(pedida.toUpperCase()) : null;
@@ -41,7 +42,7 @@ async function entrar(tela, pedida) {
     }
     guardar('mesa', sala.codigo);
     if (sala.codigo !== pedida) history.replaceState(null, '', `${tela}?mesa=${sala.codigo}`);
-    const acoes = { sair: () => ir('/'), trocarSala: escolher };
+    const acoes = { sair: () => ir(INICIO), trocarSala: escolher };
     trocarTela(() => (tela === '/tabuleiro' ? abrirTabuleiro : abrirCartas)(app, sala.codigo, acoes));
   } catch (erro) { semRede(erro, () => entrar(tela, pedida)); }
 }
@@ -49,7 +50,7 @@ async function entrar(tela, pedida) {
 function semRede(erro, repetir) {
   trocarTela(() => {
     desenhar(app, `<main class="entrada"><h1>Sem conexão com a sala</h1><p>${erro instanceof TypeError ? 'Confira a internet deste aparelho.' : erro.message}</p>
-      <button class="botao grande" id="repetir">Tentar de novo</button><button class="botao vazado" data-ir="/">Voltar ao início</button></main>`);
+      <button class="botao grande" id="repetir">Tentar de novo</button><button class="botao vazado" data-ir="${INICIO}">Voltar ao início</button></main>`);
     document.getElementById('repetir').onclick = repetir;
   });
 }
@@ -58,7 +59,7 @@ document.addEventListener('click', (ev) => {
   const alvo = ev.target.closest('[data-ir]');
   if (alvo) ir(alvo.dataset.ir);
 });
-document.addEventListener('pointerdown', () => { if (location.pathname !== '/') manterAcesa(); });
-document.addEventListener('visibilitychange', () => { if (location.pathname !== '/') manterAcesa(); });
+document.addEventListener('pointerdown', () => { if (location.pathname !== INICIO) manterAcesa(); });
+document.addEventListener('visibilitychange', () => { if (location.pathname !== INICIO) manterAcesa(); });
 addEventListener('popstate', mostrar);
 mostrar();
