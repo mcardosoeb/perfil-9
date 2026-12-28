@@ -45,6 +45,8 @@ test('só quem tem a senha mexe nos nomes, e a lista sobrevive a um reinício', 
   assert.deepEqual((await a.ver('/painel')).nomes, []);
   assert.ok(!readFileSync(join(pasta, 'apoio.json'), 'utf8').includes('senha-de-teste'));
 
+  assert.match((await a.post('/jogou', {})).headers.get('set-cookie'), /^jogou=1; Path=\/; Max-Age/);
+
   const b = await abrir(t, pasta);
   assert.equal(b.codigo, undefined);
   assert.equal((await b.ver('/painel', dono)).dentro, true);

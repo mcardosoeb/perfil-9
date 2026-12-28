@@ -1,5 +1,6 @@
 // Liga o aparelho à sala: recebe o estado e os traços ao vivo (SSE), manda ações (POST) e o traço do dedo (WebSocket).
 import { guardar, ler } from './comum.js';
+import { marcarPartida } from '/js/jogou.js';
 
 const API = '/traco-secreto/api';
 let aparelho = ler('traco-aparelho');
@@ -28,7 +29,7 @@ export function conectar(codigo, papel, { aoMudar, aoTraco, aoCair, aoIr, aoPerd
     clearTimeout(tentar);
     fonte?.close();
     fonte = new EventSource(`${API}/salas/${codigo}/eventos?papel=${papel}&aparelho=${aparelho}`);
-    fonte.addEventListener('estado', (ev) => { estado = JSON.parse(ev.data); aoCair(false); aoMudar(estado); });
+    fonte.addEventListener('estado', (ev) => { estado = JSON.parse(ev.data); aoCair(false); marcarPartida(estado.fase); aoMudar(estado); });
     fonte.addEventListener('traco', (ev) => aoTraco(JSON.parse(ev.data)));
     fonte.addEventListener('ir', (ev) => aoIr(JSON.parse(ev.data).sala));
     fonte.onerror = async () => {

@@ -24,9 +24,9 @@ a:focus-visible { outline-offset: -4px; }
 footer { margin-top: auto; font-size: .85rem; }
 /* Apoio por Pix: no celular, um link no rodapé; em tela larga, o QR code pequeno no canto direito. */
 .ajuda { display: inline; width: auto; height: auto; padding: 12px 6px; border-radius: 8px; background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.ajuda img, .ajuda span + span { display: none; }
+.ajuda[hidden], .ajuda img, .ajuda span + span { display: none; }
 @media (min-width: 900px) {
-  .ajuda { position: fixed; right: 16px; bottom: calc(14px + var(--tarja)); display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 14px; font-size: .78rem; font-weight: 500; line-height: 1.35; text-align: right; text-decoration: none; }
+  .ajuda:not([hidden]) { position: fixed; right: 16px; bottom: calc(14px + var(--tarja)); display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 14px; font-size: .78rem; font-weight: 500; line-height: 1.35; text-align: right; text-decoration: none; }
   .ajuda span { display: none; }
   .ajuda span + span { display: block; max-width: 11.5rem; }
   .ajuda img { display: block; width: 92px; aspect-ratio: 1; border: 0; border-radius: 9px; }

@@ -1,5 +1,6 @@
 // Liga o aparelho à sala: recebe o estado ao vivo e manda as ações.
 import { avisar, guardar, ler } from './ui.js';
+import { marcarPartida } from './jogou.js';
 
 let aparelho = ler('aparelho');
 if (!aparelho) {
@@ -26,7 +27,7 @@ export function conectar(codigo, papel, { aoMudar, aoCair, aoPerder }) {
     clearTimeout(tentar);
     fonte?.close();
     fonte = new EventSource(`/api/salas/${codigo}/eventos?papel=${papel}&aparelho=${aparelho}`);
-    fonte.onmessage = (ev) => { estado = JSON.parse(ev.data); aoCair(false); aoMudar(estado); };
+    fonte.onmessage = (ev) => { estado = JSON.parse(ev.data); aoCair(false); marcarPartida(estado.fase); aoMudar(estado); };
     fonte.onerror = async () => {
       aoCair(true);
       if (fonte.readyState !== EventSource.CLOSED || fechada) return;
