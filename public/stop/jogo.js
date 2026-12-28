@@ -3,6 +3,7 @@ import { agir, LETRAS, MAX_JOGADORES, novaPartida } from './regras.js';
 import { CARTAS } from './temas.js';
 import { montarRoda } from './roda.js';
 import { ligarSom, tocar } from './som.js';
+import { marcarPartida } from '../js/jogou.js';
 
 const $ = (s) => document.querySelector(s);
 const esquerda = $('#esquerda'), direita = $('#direita'), cobre = $('#cobre');
@@ -149,6 +150,7 @@ function comecar(nomes) {
   e = novaPartida({ nomes, segundos: ajustes.segundos, meta: ajustes.meta, totalCartas: CARTAS.length, vistas: ler('stop-vistas', []) });
   lembrarCarta();
   gravar('stop-partida', e);
+  marcarPartida('partida');
   tocar('sobe');
   manterAcesa();
   desenhar();

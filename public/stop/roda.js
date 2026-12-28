@@ -1,51 +1,41 @@
-// O tabuleiro, em SVG: 20 teclas em volta do disco vermelho, o anel azul que mostra o tempo e o botão do meio.
-// A espessura das peças é a mesma forma repetida para baixo, para o relevo apontar sempre para o mesmo lado.
+// O tabuleiro: as peças são imagens que o dono gerou (pasta pecas); as letras, o tempo e os textos são desenhados por cima.
+// As teclas de 'tecla-azul' e 'tecla-baixa' são a mesma peça, tingida.
 import { LETRAS } from './regras.js';
 
-const C = 500, PASSOS = 10; // o anel azul apaga em 10 pedaços
+const C = 500, R_DISCO = 388, R_TECLA = 429, L = 119, A = 140; // raio do disco, do meio das teclas e tamanho da tecla
+const CALCOS = 5, POR_VAO = 2, FOLGA = 11.5; // o anel azul aparece entre os calços; cada vão apaga em 2 pedaços
+const PASSOS = CALCOS * POR_VAO;
+const peca = (nome) => new URL(`pecas/${nome}.webp`, import.meta.url).href;
 const ponto = (r, graus) => { const a = (graus - 90) * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)].map((n) => n.toFixed(1)).join(' '); };
 const setor = (r1, r2, a, b) => `M${ponto(r2, a)}A${r2} ${r2} 0 0 1 ${ponto(r2, b)}L${ponto(r1, b)}A${r1} ${r1} 0 0 0 ${ponto(r1, a)}Z`;
-const relevo = (forma, altura, passo = 2) => Array.from({ length: Math.ceil(altura / passo) }, (_, i) => `<g transform="translate(0 ${altura - i * passo})">${forma}</g>`).join('');
-
-const TECLA = 'M435 14Q437 4 449 4H551Q563 4 565 14L557 108Q555 124 539 124H461Q445 124 443 108Z';
+const imagem = (nome, x, y, w, h, mais = '') => `<image href="${peca(nome)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" ${mais}/>`;
 
 function tecla(letra, i) {
-  const giro = -i * 360 / LETRAS.length, forma = (cor) => `<path d="${TECLA}" transform="rotate(${giro} ${C} ${C})" fill="${cor}"/>`;
-  const [x, y] = ponto(430, giro).split(' ');
+  const giro = -i * 360 / LETRAS.length, [x, y] = ponto(R_TECLA, giro).split(' ');
+  const face = (nome) => imagem(nome, C - L / 2, C - R_TECLA - A / 2, L, A, `class="${nome}"`);
+  // A sombra cai sempre para baixo da tela; por isso o deslocamento fica fora do giro.
   return `<g class="tecla" data-letra="${letra}" role="button" tabindex="0" aria-label="Letra ${letra}">
-    <g class="lado">${relevo(forma('#b9bfc7'), 20)}</g>
-    <g class="topo">${forma('#fdfdfd')}<path d="${TECLA}" transform="rotate(${giro} ${C} ${C}) translate(50 7) scale(.9)" fill="url(#brilho)"/>
+    <g class="sombra" transform="translate(3 9)"><g transform="rotate(${giro} ${C} ${C})">${imagem('sombra', C - L * 0.594, C - R_TECLA - A * 0.579, L * 1.188, A * 1.158)}</g></g>
+    <g class="topo"><g transform="rotate(${giro} ${C} ${C})">${face('tecla')}${face('tecla-azul')}${face('tecla-baixa')}</g>
     <text x="${x}" y="${y}" data-giro="${giro}" dy=".36em">${letra}</text></g></g>`;
 }
 
 export function montarRoda(caixa) {
-  const calco = (a, cor) => `<path d="${setor(150, 296, a - 13, a + 13)}" fill="${cor}" stroke="${cor}" stroke-width="16" stroke-linejoin="round"/>`;
-  const pinos = [36, 108, 180, 252, 324].map((a) => a - 36);
-  const pedacos = Array.from({ length: PASSOS }, (_, i) => `<path class="pedaco" d="${setor(192, 268, i * 36, (i + 1) * 36 + 0.4)}"/>`).join('');
-  caixa.innerHTML = `<svg viewBox="0 0 1000 1030" role="group" aria-label="Roda de letras">
-    <defs>
-      <radialGradient id="disco" cx=".42" cy=".34" r=".75"><stop offset="0" stop-color="#f2453b"/><stop offset=".6" stop-color="#df231d"/><stop offset="1" stop-color="#c81a17"/></radialGradient>
-      <linearGradient id="brilho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eceff2"/></linearGradient>
-      <radialGradient id="miolo" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e7eb"/></radialGradient>
-      <radialGradient id="chao"><stop offset=".82" stop-color="#5a636e" stop-opacity=".34"/><stop offset="1" stop-color="#5a636e" stop-opacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="${C}" cy="528" rx="500" ry="500" fill="url(#chao)"/>
-    ${relevo(`<circle cx="${C}" cy="${C}" r="392" fill="#8f1210"/>`, 24, 6)}
-    <circle cx="${C}" cy="${C}" r="392" fill="#b81713"/>
-    <g class="teclas">${LETRAS.map(tecla).join('')}</g>
-    ${relevo(`<circle cx="${C}" cy="${C}" r="366" fill="#a81512"/>`, 12, 3)}
-    <circle cx="${C}" cy="${C}" r="366" fill="url(#disco)"/>
-    <circle cx="${C}" cy="${C}" r="361" fill="none" stroke="#ff7a6e" stroke-opacity=".5" stroke-width="3"/>
-    <circle cx="${C}" cy="${C}" r="230" fill="none" stroke="#8f1210" stroke-width="86"/>
-    <circle cx="${C}" cy="${C + 3}" r="230" fill="none" stroke="#143f7c" stroke-width="76"/>
+  const vao = 360 / CALCOS, passo = (vao - 2 * FOLGA) / POR_VAO;
+  const pedacos = Array.from({ length: PASSOS }, (_, i) => {
+    const a = Math.floor(i / POR_VAO) * vao + FOLGA + (i % POR_VAO) * passo;
+    return `<path class="pedaco" d="${setor(238, 289, a, a + passo + (i % POR_VAO ? 0 : 0.3))}"/>`;
+  }).join('');
+  caixa.innerHTML = `<svg viewBox="0 0 1000 1020" role="group" aria-label="Roda de letras">
+    <defs><radialGradient id="chao"><stop offset=".78" stop-color="#3a424c" stop-opacity=".38"/><stop offset="1" stop-color="#3a424c" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="${C + 4}" cy="${C + 20}" rx="500" ry="498" fill="url(#chao)"/>
+    ${imagem('disco', C - R_DISCO, C - R_DISCO, R_DISCO * 2, R_DISCO * 2)}
     <g class="anel">${pedacos}</g>
-    ${pinos.map((a) => { const f = (cor) => `<path d="${setor(186, 274, a + 36 - 5, a + 36 + 5)}" fill="${cor}" stroke="${cor}" stroke-width="6" stroke-linejoin="round"/>`; return `${relevo(f('#0f3f8a'), 12, 3)}${f('#3b8cf0')}`; }).join('')}
-    ${pinos.map((a) => `${relevo(calco(a, '#8f1210'), 16)}${calco(a, '#ee3a31')}`).join('')}
-    <circle cx="${C}" cy="${C + 6}" r="158" fill="#a81512"/>
+    <g class="teclas">${LETRAS.map(tecla).join('')}</g>
     <g class="botao" role="button" tabindex="0">
-      <g class="lado">${relevo(`<circle cx="${C}" cy="${C}" r="146" fill="#b3bac3"/>`, 26, 3)}</g>
-      <g class="topo"><circle cx="${C}" cy="${C}" r="146" fill="#fff"/><circle cx="${C}" cy="${C + 3}" r="136" fill="url(#miolo)"/>
-        <text class="grande" x="${C}" y="${C - 12}" dy=".36em"></text><text class="pequeno" x="${C}" y="${C + 84}"></text></g>
+      <circle cx="${C + 3}" cy="${C + 12}" r="170" fill="url(#chao)"/>
+      <g class="topo">${imagem('botao', C - 162, C - 162, 324, 324)}
+        <text class="grande" x="${C}" y="${C - 14}" dy=".36em"></text><text class="pequeno" x="${C}" y="${C + 76}"></text></g>
     </g>
   </svg>`;
   const svg = caixa.firstElementChild, teclas = new Map([...svg.querySelectorAll('.tecla')].map((t) => [t.dataset.letra, t]));

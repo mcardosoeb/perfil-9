@@ -1,5 +1,5 @@
 /* Stop
-   IDEIA: o brinquedo de plástico em cima de uma mesa branca, visto de cima.
+   IDEIA: o brinquedo de plástico em cima de uma mesa branca, visto de cima. Disco, tecla e botão são imagens do dono (pecas/).
    CORES: vermelho e azul do plástico, teclas brancas, carta laranja e vermelha.
    LETRA: Outfit pesada, redonda como as teclas.
    MOVIMENTO: só o das peças: a tecla afunda e, na carta nova, todas sobem em volta da roda. */
@@ -22,27 +22,29 @@ section { align-self: stretch; min-width: 0; min-height: 0; display: flex; flex-
 /* Peças */
 .tecla, .botao { cursor: pointer; outline: none; }
 .topo { transition: transform .09s ease-out; }
-.tecla text { font-weight: 800; font-size: 78px; text-anchor: middle; fill: #16191d; }
-.tecla.usada .topo { transform: translateY(19px); }
-.tecla.usada .topo > path { fill: #c3c9d0; }
-.tecla.usada text { fill: #8b939c; }
-.tecla.marcada .topo { transform: translateY(13px); }
-.tecla.marcada .topo > path { fill: var(--azul); }
+.tecla .topo { transform-box: fill-box; transform-origin: center; }
+.tecla text { font-weight: 800; font-size: 74px; text-anchor: middle; fill: #16191d; }
+.tecla .tecla-azul, .tecla .tecla-baixa, .usada .tecla, .marcada .tecla { display: none; }
+.marcada .tecla-azul, .usada .tecla-baixa { display: inline; }
+.tecla.usada .topo, .tecla.marcada .topo { transform: translateY(5px) scale(.93); }
+.usada .sombra, .marcada .sombra { opacity: 0; }
+.tecla.usada text { fill: #5d6670; }
 .tecla.marcada text { fill: #fff; }
-.tecla:focus-visible .topo > path, .botao:focus-visible .topo circle { stroke: var(--azul); stroke-width: 6; }
-.pedaco { fill: #2f82ec; }
-.pedaco.apagado { opacity: 0; }
-.acabando .pedaco { fill: #ffd23f; }
+.tecla:focus-visible text, .botao:focus-visible .grande { text-decoration: underline; text-decoration-thickness: 5px; }
+.pedaco { fill: transparent; }
+.pedaco.apagado { fill: rgb(28 6 8 / .8); }
+.acabando .pedaco:not(.apagado) { fill: #ffd23f; }
 .botao text { text-anchor: middle; fill: var(--tinta); }
-.botao .grande { font-weight: 800; font-size: 132px; font-variant-numeric: tabular-nums; }
-.botao .grande.palavra { font-size: 54px; }
-.botao .pequeno { font-weight: 700; font-size: 27px; fill: var(--cinza); }
-.botao.pronto .pequeno { fill: var(--vermelho); font-size: 34px; }
+.botao .grande { font-weight: 800; font-size: 128px; font-variant-numeric: tabular-nums; }
+.botao .grande.palavra { font-size: 50px; }
+.botao .pequeno { font-weight: 700; font-size: 25px; fill: var(--cinza); }
+.botao.pronto .pequeno { fill: var(--vermelho); font-size: 32px; }
 .acabando .grande { fill: var(--vermelho); }
-.botao:active .topo { transform: translateY(14px); }
+.botao .topo { transform-box: fill-box; transform-origin: center; }
+.botao:active .topo { transform: scale(.95); }
 .botao.bateu .topo { animation: bater .22s ease-out; }
 .botao.nega { animation: negar .28s linear; }
-@keyframes bater { 30% { transform: translateY(20px); } }
+@keyframes bater { 30% { transform: scale(.92); } }
 @keyframes negar { 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
 
 /* Carta */

@@ -8,4 +8,5 @@ Sons, gravações do Freesound em domínio público (CC0), cortadas e com o volu
   340578  Ratchet_Triple_Click_Fast.wav, de mickyman5000 (letras subindo)
 
 Letra: Outfit, licença SIL OFL 1.1 (fontes/LICENSE-outfit.txt).
-Tabuleiro, cartas e temas: feitos para este jogo.
+Disco, tecla, botão do meio e capa: imagens geradas por Cardoso para este jogo.
+Cartas e temas: feitos para este jogo.
