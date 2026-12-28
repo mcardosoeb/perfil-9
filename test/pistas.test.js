@@ -10,7 +10,7 @@ O tucano pode viver até vinte anos na natureza. Este fato é conhecido por todo
 test('monta 16 pistas do artigo sem entregar a resposta nem trocar o sentido', () => {
   const c = montarCarta('tucano', { title: 'Tucano-toco', extract, description: 'espécie de ave' });
   assert.equal(c.resposta, 'Tucano');
-  assert.equal(c.categoria, 'coisa');
+  assert.equal(c.categoria, 'animal');
   assert.equal(new Set(c.pistas).size, 16);
   assert.ok(c.pistas.every((p) => !simples(p).includes('tucan')));
   assert.equal(c.pistas[0], 'É uma ave da família dos ranfastídeos que vive na América do Sul');
@@ -26,7 +26,9 @@ test('adivinha a categoria pelo começo do artigo', () => {
   const casos = [
     ['Santos Dumont', 'aeronauta e inventor brasileiro', 'Alberto Santos Dumont (Palmira, 20 de julho de 1873 — Guarujá, 23 de julho de 1932) foi um aeronauta.', 'pessoa'],
     ['Curitiba', 'município e capital do Paraná', 'Curitiba é um município brasileiro.', 'lugar'],
-    ['Geladeira', 'eletrodoméstico', 'Geladeira é um eletrodoméstico que conserva alimentos.', 'coisa'],
+    ['Geladeira', 'eletrodoméstico', 'Geladeira é um eletrodoméstico que conserva alimentos.', 'objeto'],
+    ['Lasanha', 'prato italiano', 'Lasanha é uma massa em camadas.', 'comida'], ['Orquídea', 'família de plantas', 'As orquídeas são uma flor muito cultivada.', 'natureza'],
+    ['Frevo', 'dança brasileira', 'O frevo é um ritmo do Recife.', 'tradicao'],
     ['WhatsApp', 'aplicativo de mensagens', 'WhatsApp é um aplicativo de mensagens.', 'digital'], ['1984', '', '', 'ano'],
   ];
   for (const [palavra, descricao, texto, certa] of casos) assert.equal(adivinharCategoria(palavra, descricao, texto), certa, palavra);

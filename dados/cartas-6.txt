@@ -502,7 +502,7 @@ Não falta nas festas de São João
 É o Rei do Baião
 Gravou Asa Branca
 
-# coisa | Araucária | fácil
+# natureza | Araucária | fácil
 Existem machos e fêmeas
 Pode viver centenas de anos
 O vento faz sua polinização
@@ -520,7 +520,7 @@ Suas sementes caem no outono e no inverno
 Sua semente é o pinhão
 Também é chamada de pinheiro-do-paraná
 
-# coisa | Erva-mate | médio
+# comida | Erva-mate | médio
 Os jesuítas já a chamaram de planta do diabo
 Cresce à sombra dos pinheiros
 Pode virar uma árvore de 12 metros
@@ -538,7 +538,7 @@ Na praia do Rio, é vendida em copo com limão
 É usada no tereré
 Sem ela não há chimarrão
 
-# coisa | Soja | fácil
+# comida | Soja | fácil
 Veio da Ásia
 É uma leguminosa, parente do feijão
 Cresce em vagens
@@ -556,7 +556,7 @@ Seu óleo está em quase toda cozinha
 Também existe em forma de leite
 É o principal grão exportado pelo Brasil
 
-# coisa | Pierogi | difícil
+# comida | Pierogi | difícil
 É feito com farinha e água
 É fechado com os dedos ou com garfo
 Fica pronto quando boia na panela
@@ -574,7 +574,7 @@ Os ucranianos também fazem
 É quase um ravióli gigante
 É prato típico da Polônia
 
-# coisa | Carne de onça | difícil
+# comida | Carne de onça | difícil
 Nasceu num clube de futebol nos anos 1940
 Leva cebola e cebolinha
 É comida de boteco
@@ -592,7 +592,7 @@ O nome assusta, mas é de boi
 Deixa um hálito forte
 É crua, apesar do nome de fera
 
-# coisa | Oktoberfest | fácil
+# tradicao | Oktoberfest | fácil
 A do Brasil nasceu em 1984
 Foi criada depois de uma grande enchente
 Dura quase três semanas
@@ -610,7 +610,7 @@ Enche os hotéis de Blumenau
 Tem no nome o mês em que acontece
 É a maior festa alemã do Brasil
 
-# coisa | Cuca | médio
+# comida | Cuca | médio
 Chegou ao Sul com os imigrantes
 Precisa crescer antes de ir ao forno
 Pode levar banana ou uva
@@ -628,7 +628,7 @@ Existe um jacaré do folclore com o mesmo nome
 A personagem de mesmo nome vive no Sítio do Picapau Amarelo
 A canção de ninar diz que ela vem pegar
 
-# coisa | Boi de mamão | médio
+# tradicao | Boi de mamão | médio
 É tradição do litoral catarinense
 Tem música, dança e teatro
 Também se vê no litoral do Paraná
@@ -646,7 +646,7 @@ O principal morre e ressuscita
 Tem chifres, mas não pasta
 Tem no nome um animal e uma fruta
 
-# coisa | Renda de bilro | difícil
+# tradicao | Renda de bilro | difícil
 Veio com os açorianos
 Passa de mãe para filha
 Precisa de muita paciência
@@ -664,7 +664,7 @@ Uma peça grande pode levar meses
 Tem desenhos cheios de furinhos
 Faz par com a rede de pesca no ditado popular
 
-# coisa | Tainha | médio
+# animal | Tainha | médio
 Sua chegada é esperada no outono
 Vem do Sul fugindo da água fria
 Anda em cardume
@@ -682,7 +682,7 @@ Vive no mar e em lagoas
 Os pescadores dividem o que o arrasto trouxe
 É o peixe mais famoso do inverno catarinense
 
-# coisa | Ostra | médio
+# animal | Ostra | médio
 Vive grudada
 Filtra a água para se alimentar
 Santa Catarina é o maior produtor do Brasil
@@ -700,7 +700,7 @@ Quem não sai de casa pode ser comparado a ela
 Dentro dela pode haver um tesouro
 É famosa por fabricar pérolas
 
-# coisa | Quero-quero | médio
+# animal | Quero-quero | médio
 Vive nos campos do Sul
 Faz ninho no chão
 Tem esporões nas asas
@@ -718,7 +718,7 @@ Finge ter o ninho em outro lugar
 Seu nome imita seu grito
 Quem fala seu nome parece teimar em um desejo
 
-# coisa | Churrasco | fácil
+# comida | Churrasco | fácil
 Os tropeiros já faziam
 Leva sal grosso
 O fogo precisa virar brasa

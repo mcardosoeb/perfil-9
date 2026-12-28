@@ -14,7 +14,7 @@
   --principal: #4a5d2a; --acerto: #1f7a45; --erro: #b8332a;
   --grama: #4d7a4b; --clara: #6b9456; --capim: #3a6340; --rio: #3f9fb0; --fundo-rio: #175a78; --praia: #f0c69a; --ilha: #8fae5e; --borda: #fffaf0;
   --f0: #f3e3bd; --f1: #b5cf8e; --f2: #a5dbd6; --dezena: #f08a62;
-  --pessoa: #b13a3a; --lugar: #1b7480; --coisa: #a4550f; --ano: #63489c; --digital: #2b62a8;
+  --pessoa: #b13a3a; --lugar: #1b7480; --animal: #806000; --comida: #b3480e; --objeto: #505e6b; --natureza: #37752c; --tradicao: #ad2f74; --ano: #63489c; --digital: #2b62a8;
   --titulo: 'Saira Stencil', Overpass, sans-serif; --letra: 1;
   color-scheme: light;
 }
@@ -233,7 +233,7 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .categoria b { font: 1.75rem var(--titulo); display: flex; align-items: center; gap: 10px; }
 .categoria .icone { width: 30px; height: 30px; }
 .topo small { display: inline-flex; align-items: center; gap: 8px; }
-.pessoa { --p: var(--pessoa); } .lugar { --p: var(--lugar); } .coisa { --p: var(--coisa); } .ano { --p: var(--ano); } .digital { --p: var(--digital); }
+.pessoa { --p: var(--pessoa); } .lugar { --p: var(--lugar); } .animal { --p: var(--animal); } .comida { --p: var(--comida); } .objeto { --p: var(--objeto); } .natureza { --p: var(--natureza); } .tradicao { --p: var(--tradicao); } .ano { --p: var(--ano); } .digital { --p: var(--digital); }
 .chamada { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
 .chamada p { grid-column: 1 / -1; color: var(--fraca); margin-top: 4px; }
 .chamada h2:first-child { grid-column: 1 / -1; }

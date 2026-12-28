@@ -148,11 +148,11 @@ test('com vários celulares, só o que abriu a carta vê a resposta', () => {
 
 test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recomeça', () => {
   let e = novaSala('ABCD');
-  for (const categoria of ['pessoa', 'lugar', 'ano', 'digital']) e = fazer(e, { tipo: 'configurar', categoria });
-  assert.throws(() => fazer(e, { tipo: 'configurar', categoria: 'coisa' }));
+  for (const categoria of CATEGORIAS.filter((c) => c !== 'animal')) e = fazer(e, { tipo: 'configurar', categoria });
+  assert.throws(() => fazer(e, { tipo: 'configurar', categoria: 'animal' }));
   e = fazer(e, { tipo: 'adicionarJogador', cor: 'vermelho' }, { tipo: 'adicionarJogador', cor: 'azul' }, 'iniciar');
   for (let i = 0; i < 40; i++) {
-    assert.ok(e.carta.startsWith('coisa:'));
+    assert.ok(e.carta.startsWith('animal:'));
     const antes = e.carta;
     e = fazer(e, 'pularCarta');
     assert.notEqual(e.carta, antes);
@@ -161,7 +161,7 @@ test('categorias escolhidas valem para o sorteio, mesmo quando o baralho recome�
 
 test('nível escolhido vale para o sorteio, e todo nível tem cartas em todas as categorias', () => {
   for (const nivel of NIVEIS) {
-    for (const c of CATEGORIAS) assert.ok(cartas.filter((x) => x.nivel === nivel && x.categoria === c).length >= 6, `${nivel} ${c}`);
+    for (const c of CATEGORIAS) assert.ok(cartas.filter((x) => x.nivel === nivel && x.categoria === c).length >= 1, `${nivel} ${c}`);
     let e = fazer(novaSala('ABCD'), { tipo: 'configurar', nivel }, { tipo: 'adicionarJogador', cor: 'vermelho' }, { tipo: 'adicionarJogador', cor: 'azul' }, 'iniciar');
     for (let i = 0; i < 30; i++) {
       assert.equal(cartas.find((x) => x.id === e.carta).nivel, nivel);
@@ -258,7 +258,7 @@ test('mesa gravada por versão com outras regras recomeça com os mesmos jogador
 });
 
 const pistasDe = (n) => Array.from({ length: 16 }, (_, i) => `Pista ${n} número ${i}`);
-const guardar = (jogador, resposta, n = 1) => ({ tipo: 'guardarPalavra', jogador, resposta, categoria: 'coisa', pistas: pistasDe(n) });
+const guardar = (jogador, resposta, n = 1) => ({ tipo: 'guardarPalavra', jogador, resposta, categoria: 'objeto', pistas: pistasDe(n) });
 const comJogadores = (...cores) => fazer(novaSala('ABCD'), ...cores.map((cor) => ({ tipo: 'adicionarJogador', cor })));
 // Um aplicativo com o seu acervo e um relógio que os testes adiantam.
 function aplicativo(baralho = cartas) {
@@ -392,4 +392,16 @@ test('somente inéditas vale para todas as mesas e não deixa voltar o que já s
   assert.ok(app.fazer(comJogadores('verde', 'azul'), 'iniciar').carta); // acabaram: o jogo não para
   const e = app.fazer(comJogadores('roxo', 'azul'), 'iniciar');
   assert.throws(() => app.fazer(e, { tipo: 'configurar', ineditas: false }), /antes de começar/);
+});
+
+test('mesa da época da categoria Coisa segue com a mesma carta e as categorias novas', () => {
+  const e = fazer(comJogadores('roxo', 'azul'), 'iniciar', 'abrirCarta');
+  Object.assign(e, { carta: 'coisa:Abacaxi', usadas: ['coisa:Abacaxi', 'coisa:Tatu'], config: { ...e.config, categorias: ['coisa', 'ano'] },
+    palavras: [{ id: 'palavra:x', dono: 1, resposta: 'Pato', categoria: 'coisa', pistas: ['É uma ave que nada', ...pistasDe(1).slice(1)] }] });
+  const nova = completar(e, { cartas, sorteio: Math.random });
+  assert.equal(nova.fase, 'pistas');
+  assert.equal(nova.carta, 'comida:Abacaxi');
+  assert.deepEqual(nova.usadas, ['comida:Abacaxi', 'animal:Tatu']);
+  assert.deepEqual(nova.config.categorias, ['animal', 'comida', 'objeto', 'natureza', 'tradicao', 'ano']);
+  assert.equal(nova.palavras[0].categoria, 'animal');
 });

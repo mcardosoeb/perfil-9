@@ -1,4 +1,4 @@
-# coisa | Leão | fácil
+# animal | Leão | fácil
 Dorme até vinte horas por dia
 Vive em grupo
 Já viveu na Europa e no Oriente Médio
@@ -16,7 +16,7 @@ Come zebra e gnu
 O macho tem juba
 É chamado de rei da selva
 
-# coisa | Elefante | fácil
+# animal | Elefante | fácil
 A gravidez dura quase dois anos
 Come mais de cem quilos de plantas por dia
 Reconhece parentes depois de muito tempo
@@ -34,7 +34,7 @@ Um incomoda muita gente
 Tem presas
 Bebe água usando a tromba
 
-# coisa | Girafa | fácil
+# animal | Girafa | fácil
 Dorme pouquíssimo por dia
 A língua é escura e comprida
 O coração é enorme
@@ -52,7 +52,7 @@ Aparece em Madagascar com o nome de Melman
 É o animal mais alto do mundo
 Tem o pescoço comprido
 
-# coisa | Tubarão | fácil
+# animal | Tubarão | fácil
 Não tem ossos
 Existia antes dos dinossauros
 Troca de dentes a vida toda
@@ -70,7 +70,7 @@ Sente cheiro de sangue de longe
 Assusta banhistas em Recife
 A barbatana corta a água
 
-# coisa | Galinha | fácil
+# animal | Galinha | fácil
 É parente dos dinossauros
 Existe em maior número que as pessoas
 Enxerga cores
@@ -88,7 +88,7 @@ Fica choca
 Seus filhotes são amarelinhos
 Bota ovo
 
-# coisa | Vaca | fácil
+# animal | Vaca | fácil
 Tem quatro partes no estômago
 Tem visão bem ampla para os lados
 Bebe dezenas de litros de água por dia
@@ -106,7 +106,7 @@ O filhote é o bezerro
 É a mulher do boi
 Dá leite
 
-# coisa | Cavalo | fácil
+# animal | Cavalo | fácil
 Consegue dormir em pé
 Não consegue vomitar
 A idade aparece nos dentes
@@ -124,7 +124,7 @@ São Jorge monta um branco
 Leva sela
 Relincha
 
-# coisa | Arroz | fácil
+# comida | Arroz | fácil
 Nasceu na Ásia
 Alimenta metade do mundo
 Costuma ser plantado em terreno alagado
@@ -142,7 +142,7 @@ Precisa ficar soltinho
 Vem em saco de cinco quilos
 Faz par com o feijão
 
-# coisa | Ovo | fácil
+# comida | Ovo | fácil
 A casca é feita de cálcio
 Se boiar na água, está velho
 A cor da casca depende da raça
@@ -160,7 +160,7 @@ Na Páscoa, é de chocolate
 Tem gema
 Ninguém sabe se veio antes da galinha
 
-# coisa | Melancia | fácil
+# comida | Melancia | fácil
 Veio da África
 É mais de 90% água
 É parente do pepino e da abóbora
@@ -178,7 +178,7 @@ A casca é verde e listrada
 A polpa é vermelha
 Tem muitos caroços pretos
 
-# coisa | Queijo | fácil
+# comida | Queijo | fácil
 Já era feito há milhares de anos
 Precisa de coalho
 Existe um azul
@@ -196,7 +196,7 @@ Com goiabada, vira Romeu e Julieta
 Vai com presunto no misto-quente
 É feito de leite
 
-# coisa | Sorvete | fácil
+# comida | Sorvete | fácil
 Ideias parecidas já existiam na China antiga
 Chegou ao Rio com gelo vindo de navio
 Precisa bater enquanto congela
@@ -214,7 +214,7 @@ O pote vira vasilha de feijão
 Vai na casquinha
 Toma-se com colher ou lambendo
 
-# coisa | Escova de dentes | fácil
+# objeto | Escova de dentes | fácil
 Uma versão antiga foi feita na China com pelo de porco
 Ganhou cerdas de náilon em 1938
 Existe versão elétrica
@@ -232,7 +232,7 @@ A criança aprende cedo a usar
 Precisa de pasta
 Deixa a boca limpa
 
-# coisa | Televisão | fácil
+# objeto | Televisão | fácil
 Chegou ao Brasil em 1950
 Assis Chateaubriand a trouxe para o país
 A primeira emissora brasileira foi a Tupi
@@ -250,7 +250,7 @@ Tem controle remoto
 Tem canais
 Reúne a família no sofá
 
-# coisa | Avião | fácil
+# objeto | Avião | fácil
 O maior de passageiros tem dois andares
 Voa a uns dez quilômetros de altura
 A parte de trás se chama cauda
@@ -268,7 +268,7 @@ Tem piloto automático
 Pousa em aeroporto
 O 14-Bis foi um deles
 
-# coisa | Bola | fácil
+# objeto | Bola | fácil
 É brinquedo desde a Antiguidade
 A de Copa ganha nome próprio
 Uma se chamou Jabulani
@@ -286,7 +286,7 @@ Quebra vidraça
 O cachorro corre atrás dela
 Vinte e dois jogadores correm atrás dela
 
-# coisa | Micro-ondas | fácil
+# objeto | Micro-ondas | fácil
 Foi descoberto por acaso
 A ideia veio de um chocolate derretido no bolso
 O inventor trabalhava com radares
@@ -304,7 +304,7 @@ Fica na cozinha
 Esquenta a marmita
 Esquenta o leite rapidinho
 
-# coisa | Máquina de lavar | fácil
+# objeto | Máquina de lavar | fácil
 Mudou a vida das mulheres no século 20
 Existe com abertura em cima ou na frente
 O tanquinho é uma versão mais simples
@@ -322,7 +322,7 @@ Tem molho, enxágue e centrifugação
 Fica na área de serviço
 Deixa a roupa limpa
 
-# coisa | Ventilador | fácil
+# objeto | Ventilador | fácil
 Não baixa a temperatura do lugar
 Ajuda o suor a evaporar
 Existe versão que fica no teto
@@ -340,25 +340,7 @@ Gasta menos que o ar-condicionado
 Some das lojas no verão
 Tem hélices
 
-# coisa | Futebol | fácil
-As regras modernas nasceram na Inglaterra em 1863
-Charles Miller ajudou a trazê-lo ao Brasil
-Já foi proibido para mulheres no Brasil
-Tem dezessete regras
-Um jogador pode usar as mãos
-Tem dois tempos de 45 minutos
-Tem cartão amarelo desde 1970
-Tem impedimento
-Tem escanteio
-Agora tem árbitro de vídeo
-Vira pelada no campinho
-Tem Copa a cada quatro anos
-Tem a versão de botão
-Faz a família discutir no domingo
-O Brasil é cinco vezes campeão
-O objetivo é fazer gol
-
-# coisa | Tucano | médio
+# animal | Tucano | médio
 Come também filhotes de outros pássaros
 O bico ajuda a perder calor
 O bico é grande, mas leve
@@ -376,7 +358,7 @@ A espécie maior tem papo branco
 Tem um primo menor, o araçari
 O bico é laranja
 
-# coisa | Tamanduá-bandeira | médio
+# animal | Tamanduá-bandeira | médio
 Não tem dentes
 Enxerga mal
 Tem ótimo faro
@@ -394,7 +376,7 @@ Quase não é mais visto no Sul
 Tem uma faixa preta no peito
 Come formigas e cupins
 
-# coisa | Onça-pintada | médio
+# animal | Onça-pintada | médio
 Tem a mordida mais forte entre os grandes felinos, para o seu tamanho
 Nada muito bem
 Caça jacaré
@@ -412,7 +394,7 @@ Amiga dela é amigo falso
 Tem manchas em forma de rosa
 Ninguém quer cutucar com vara curta
 
-# coisa | Jabuticaba | médio
+# comida | Jabuticaba | médio
 A árvore é nativa da Mata Atlântica
 A árvore demora anos para produzir
 Estraga pouco depois de colhida
@@ -430,7 +412,7 @@ A polpa é branca e doce
 É pretinha e redonda
 Nasce grudada no tronco
 
-# coisa | Milho | médio
+# comida | Milho | médio
 Foi domesticado no México
 Era sagrado para os maias
 O Paraná é um dos maiores produtores do Brasil
@@ -448,7 +430,7 @@ Costuma ter espantalho na plantação
 Está em quase tudo na festa junina
 Vira pipoca
 
-# coisa | Mel | médio
+# comida | Mel | médio
 Quase não estraga
 Foi achado em tumbas do Egito
 Cristaliza no frio
@@ -466,7 +448,7 @@ O urso adora
 Casais têm uma lua com o nome dele
 É feito por insetos com ferrão
 
-# coisa | Paraquedas | médio
+# objeto | Paraquedas | médio
 Leonardo da Vinci desenhou um
 Um francês fez um salto famoso em 1797
 Pode ser aberto por fita ligada ao avião
@@ -484,7 +466,7 @@ Usa-se com capacete e óculos
 Forma um grande cogumelo no céu
 Salva quem salta do avião
 
-# coisa | Semáforo | médio
+# objeto | Semáforo | médio
 O primeiro, em Londres, era a gás e explodiu
 Veio antes dos carros
 Quem é daltônico se guia pela posição
@@ -502,7 +484,7 @@ Fica no cruzamento
 Tem três cores
 Manda parar no vermelho
 
-# coisa | Sanfona | médio
+# objeto | Sanfona | médio
 Funciona com palhetas de metal
 Nasceu na Europa no século 19
 Chegou ao Brasil com imigrantes
@@ -520,7 +502,7 @@ Usa duas alças
 Luiz Gonzaga ficou famoso com ela
 Abre e fecha
 
-# coisa | Trem | médio
+# objeto | Trem | médio
 Nasceu na Inglaterra no século 19
 O primeiro do Brasil ligava o porto de Mauá à serra
 Ajudou a povoar o norte do Paraná
@@ -538,7 +520,7 @@ Não faz curva fechada
 Para na estação
 Anda nos trilhos
 
-# coisa | Guaraná | médio
+# comida | Guaraná | médio
 Vem da Amazônia
 Era usado pelos indígenas sateré-mawé
 Tem mais cafeína que o café
@@ -556,7 +538,7 @@ Está na festa de criança
 O fruto parece um olho
 Dá nome ao refrigerante mais brasileiro
 
-# coisa | Submarino | médio
+# objeto | Submarino | médio
 Enche tanques de água para descer
 Alguns são movidos a energia nuclear
 O brasileiro Riachuelo é um deles
@@ -574,7 +556,7 @@ Não tem janelas nos de guerra
 É da Marinha
 Anda debaixo do mar
 
-# coisa | Ornitorrinco | difícil
+# animal | Ornitorrinco | difícil
 Vive na Austrália
 Está em moeda de 20 centavos de lá
 Os cientistas acharam que era uma farsa
@@ -592,7 +574,7 @@ Põe ovos
 Tem bico de pato
 O Perry de Phineas e Ferb é um deles
 
-# coisa | Diamante | difícil
+# natureza | Diamante | difícil
 É feito de carbono
 Forma-se a mais de cem quilômetros de profundidade
 Chega à superfície em erupções antigas
@@ -610,7 +592,7 @@ Só ele risca ele mesmo
 Brilha em anel de noivado
 É o material natural mais duro
 
-# coisa | Cavalo-marinho | difícil
+# animal | Cavalo-marinho | difícil
 É um peixe
 Nada em pé
 Nada muito devagar
@@ -628,7 +610,7 @@ O macho é que fica grávido
 Nasce às centenas
 Lembra uma peça do xadrez
 
-# coisa | Porco no rolete | difícil
+# comida | Porco no rolete | difícil
 Nasceu no Paraná
 Tem festa própria em setembro
 A festa começou nos anos 70
@@ -646,7 +628,7 @@ Serve dezenas de pessoas
 É prato típico de Toledo
 O animal vai em um espeto que gira
 
-# coisa | Fandango | difícil
+# tradicao | Fandango | difícil
 Veio da Península Ibérica
 Virou patrimônio cultural do Brasil em 2012
 No litoral, é dos caiçaras
@@ -664,7 +646,7 @@ Os homens batem os pés no assoalho
 Também é nome de um salgadinho, no plural
 É baile e dança do litoral do Paraná
 
-# coisa | Eclipse | difícil
+# natureza | Eclipse | difícil
 Já causou medo em povos antigos
 Os maias sabiam prever
 Ajudou a provar uma teoria de Einstein em Sobral

@@ -60,7 +60,7 @@ test('o acervo passa de uma mesa para outra e sobrevive ao reinício', async () 
   };
   const palavras = async (codigo) => (await fetch(`${base}/api/salas/${codigo}/palavras?jogador=1`)).json();
   const codigo = await novaMesa(), pistas = Array.from({ length: 16 }, (_, i) => `Pista ${i}`);
-  assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo: 'guardarPalavra', jogador: 1, resposta: 'Zabumba', categoria: 'coisa', pistas, rev: 1 })).status, 200);
+  assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo: 'guardarPalavra', jogador: 1, resposta: 'Zabumba', categoria: 'objeto', pistas, rev: 1 })).status, 200);
   for (const [tipo, extra, rev] of [['adicionarJogador', { cor: 'azul' }, 2], ['iniciar', {}, 3], ['abrirCarta', {}, 4]]) {
     assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo, ...extra, rev })).status, 200);
   }

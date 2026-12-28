@@ -81,8 +81,22 @@ export function adivinharCategoria(palavra, descricao, texto) {
   if (/\b(aplicativo|rede social|site|software|jogo eletronico|jogos eletronicos|videogame|plataforma digital|navegador|internet|empresa de tecnologia|programa de computador|sistema operacional)\b/.test(d)) return 'digital';
   if (/\b(nascid[oa]|nasceu|cantora?|atriz|ator|futebolista|jogadora?|escritora?|politic[oa]|presidente|apresentadora?|pintora?|santa?|personagem|profission|humorista|cientista|piloto|inventora?|compositora?|music[oa]|medic[oa]|general|militar|imperador|imperatriz|rainha|rei)\b/.test(simples(descricao)) || /\b(e|foi) uma? [a-z]*\s?(cantora?|atriz|ator|futebolista|ex-futebolista|escritora?|politic[oa]|apresentadora?|pintora?|personagem|humorista|cientista|piloto|profissional|jogadora?)\b/.test(d)) return 'pessoa';
   if (/\b(municipio|cidade|capital|pais|estado|ilha|bairro|montanha|praia|continente|lago|parque|cachoeira|catarata|rio d|regiao|estadio|aeroporto|ponte|museu)\b/.test(simples(descricao || texto.slice(0, 160)))) return 'lugar';
-  return 'coisa';
+  // Vale o que aparece primeiro: "ave que come frutas" é animal, "fruta que atrai aves" é comida.
+  const TIPOS = {
+    objeto: /\b(eletrodomestico|aparelho|instrumento|ferramenta|maquina|veiculo|utensilio|objeto|dispositivo|equipamento|movel|brinquedo|peca|roupa|calcado|embarcacao|aeronave|arma)\b/,
+    animal: /\b(animal|animais|ave|aves|mamiferos?|peixes?|repteis?|reptil|anfibios?|insetos?|aracnideos?|moluscos?|crustaceos?|felinos?|canideos?|roedor|primatas?|cachorro|serpentes?|dinossauros?)\b/,
+    comida: /\b(frutas?|frutos?|pratos?|bebidas?|doces?|alimentos?|alimenticio|comidas?|sobremesas?|culinaria|gastronomia|iguaria|massa|molho|salgado|sanduiche|bolo|legumes?|verduras?|hortalicas?|cereal|tempero|carne|queijo|cerveja|vinho)\b/,
+    natureza: /\b(planta|arvore|flor|flores|especie vegetal|fenomeno|astro|estrela|planeta|satelite natural|corpo celeste|mineral|rocha|metal|elemento quimico|vento|tempestade|precipitacao)\b/,
+    tradicao: /\b(festa|festival|feriado|celebracao|comemoracao|danca|lenda|folclore|luta|arte marcial|esporte|desporto|genero musical|ritmo|tradicao|costume)\b/,
+  };
+  const achados = Object.entries(TIPOS).map(([tipo, re]) => [tipo, d.search(re)]).filter(([, onde]) => onde >= 0).sort((a, b) => a[1] - b[1]);
+  return achados[0]?.[0] ?? 'objeto';
 }
+// Palavra guardada na época em que existia a categoria "coisa".
+export const categoriaDaPalavra = ({ resposta, pistas }) => {
+  const c = adivinharCategoria(resposta, '', pistas.join('. '));
+  return ['animal', 'comida', 'natureza', 'tradicao'].includes(c) ? c : 'objeto';
+};
 
 export function montarCarta(palavra, { title, extract = '', description = '' }) {
   const partes = raizes(palavra, title.replace(/\s*\(.*\)/, '')), vistas = new Set(), boas = [];

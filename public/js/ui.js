@@ -1,10 +1,14 @@
 // Peças usadas por todas as telas.
 import { ANIMAIS, miniatura } from './animais.js';
-export const CATEGORIAS = { pessoa: 'Pessoa', lugar: 'Lugar', coisa: 'Coisa', ano: 'Ano', digital: 'Digital' };
+export const CATEGORIAS = { pessoa: 'Pessoa', lugar: 'Lugar', animal: 'Animal', comida: 'Comida e bebida', objeto: 'Objeto', natureza: 'Natureza', tradicao: 'Festa e tradição', ano: 'Ano', digital: 'Digital' };
 const CATEGORIA_DESENHO = {
   pessoa: 'M0 -1a4.5 4.5 0 1 1 .01 0M-9 10q0-9 9-9t9 9Z',
   lugar: 'M0 11C-6 4-8 1-8-3a8 8 0 0 1 16 0c0 4-2 7-8 14ZM0 0a3 3 0 1 1 .01 0',
-  coisa: 'M-9 -4L0 -9 9 -4V6L0 11-9 6ZM-9 -4L0 1 9 -4M0 1V11',
+  animal: 'M0 0C-4 0-8 5-6 8.5-4.5 11-2 9.5 0 9.5S4.5 11 6 8.5C8 5 4 0 0 0ZM-9 -1a2 2.6 0 1 0 .01 0M9 -1a2 2.6 0 1 0 .01 0M-3.8 -8.5a2 2.8 0 1 0 .01 0M3.8 -8.5a2 2.8 0 1 0 .01 0',
+  comida: 'M-7 -10V-4a3 3 0 0 0 6 0V-10M-4 -10V11M6 11V-10C2 -8 2 0 3 2H6',
+  objeto: 'M-9 -4L0 -9 9 -4V6L0 11-9 6ZM-9 -4L0 1 9 -4M0 1V11',
+  natureza: 'M-8 9C-10 -4 -2 -10 9 -10 10 2 3 9 -8 9ZM-10 11L3 -3',
+  tradicao: 'M-10 10L-5 -3 4 6ZM-1 -5C-1 -8 1 -10 3 -10M3 1C6 -1 9 0 10 2M2 -3L8 -8M9 -4h.01M5 -10h.01',
   ano: 'M-9 -7H9V10H-9ZM-9 -2H9M-5 -10v5M5 -10v5M-4 3h.01M0 3h.01M4 3h.01M-4 6.5h.01M0 6.5h.01',
   digital: 'M-6 -11H6V11H-6ZM-2 7.5h4M-3 -4l-1.5 2 1.5 2M3 -4l1.5 2 -1.5 2',
 };

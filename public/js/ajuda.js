@@ -1,7 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
-  ['1.13.0', 'Mais 150 cartas. Agora são 359, com muito mais anos, coisas do mundo digital, bichos, comidas e lugares do Paraná e de Santa Catarina.'],
+  ['1.13.0', 'A categoria Coisa virou cinco: Animal, Comida e bebida, Objeto, Natureza e Festa e tradição. E chegaram 161 cartas novas: agora são 370.'],
   ['1.12.0', 'Carta que saiu agora só volta depois de uma semana, em qualquer mesa. E a opção Somente inéditas, no cadastro, deixa sair só o que nunca apareceu. Ela vale para todas as mesas.'],
   ['1.11.0', 'Carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa. As palavras secretas ficam guardadas no aplicativo para as próximas partidas, com a mesma regra. E chegou o Mimi, um gato pequenininho, cinza com branco. Agora jogam até 10.'],
   ['1.10.0', 'Palavras secretas: antes da partida, cada um cadastra 5 palavras no celular e o jogo busca as pistas na Wikipédia. A palavra só sai quando quem a cadastrou é o leitor, porque ele já sabe a resposta. E o Jacaré ganhou a voz de um jacaré de verdade.'],

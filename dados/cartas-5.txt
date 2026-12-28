@@ -898,7 +898,7 @@ O Spotify é um exemplo
 A Netflix é um exemplo
 É assistir ou ouvir pela internet na hora
 
-# coisa | Pinhão | fácil
+# comida | Pinhão | fácil
 É mais comum entre abril e julho
 Sua colheita tem data para começar
 Fica dentro de uma bola que se despedaça ao cair
@@ -916,7 +916,7 @@ Aparece desenhado nas calçadas de Curitiba
 Combina com quentão
 É a semente da araucária
 
-# coisa | Chimarrão | fácil
+# comida | Chimarrão | fácil
 Foi herdado dos povos indígenas
 Queima a língua de quem não tem costume
 Não se mexe na bomba
@@ -934,7 +934,7 @@ Vai numa cuia
 É feito com erva-mate
 É a bebida-símbolo dos gaúchos
 
-# coisa | Capivara | fácil
+# animal | Capivara | fácil
 Seu nome vem do tupi
 Quer dizer algo como comedor de capim
 Passa boa parte do tempo perto da água
@@ -952,7 +952,7 @@ Virou queridinha da internet pela calma
 Tem dentes que não param de crescer
 É o maior roedor do mundo
 
-# coisa | Gralha-azul | médio
+# animal | Gralha-azul | médio
 É da família dos corvos
 Vive na Mata Atlântica do Sul
 Tem a cabeça e o peito pretos
@@ -970,7 +970,7 @@ Ajuda a plantar araucárias sem querer
 Seu corpo tem a cor do céu
 É uma ave
 
-# coisa | Barreado | difícil
+# comida | Barreado | difícil
 Fica muitas horas no fogo
 Tem origem no litoral do Paraná
 Era ligado ao Carnaval
