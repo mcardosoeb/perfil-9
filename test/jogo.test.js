@@ -120,8 +120,9 @@ test('o tabuleiro nunca recebe a resposta antes da hora', () => {
 });
 
 test('partidas aleatórias sempre terminam com um vencedor', () => {
-  for (const [n, casas] of [[2, 40], [4, 60], [9, 80]]) {
+  for (const [n, casas] of [[2, 40], [4, 60], [9, 80], [2, 150], [10, 150]]) {
     let e = mesaSorteada(Object.keys(PERSONAGENS).slice(0, n), casas);
+    assert.equal(e.config.casas, casas);
     while (e.fase !== 'fim') {
       if (e.fase === 'resultado') e = fazer(e, 'proximaRodada', 'abrirCarta');
       else if (e.surpresa) e = fazer(e, { tipo: 'seguir', id: e.jogadores[e.leitor].id });

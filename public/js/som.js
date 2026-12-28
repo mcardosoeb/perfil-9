@@ -47,6 +47,31 @@ export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1 } = {}) {
   } catch { /* aparelho sem áudio */ }
   return () => { cancelada = true; try { fonte?.stop(); } catch { /* ainda não tocava */ } };
 }
+export const preparar = (...nomes) => { if (ctx) nomes.forEach(carregar); };
+// Som de fundo que se repete sem emenda. laco: segundos de uma volta; o arquivo tem um pouco mais, igual ao começo. Devolve como parar, ou null se ainda não pode tocar.
+export function ambiente(nome, laco, volume) {
+  if (!podeTocar()) return null;
+  let fonte = null, parado = false, g = null;
+  try {
+    abrirSom();
+    carregar(nome).then((som) => {
+      if (!som || parado) return;
+      g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 2);
+      fonte = Object.assign(ctx.createBufferSource(), { buffer: som, loop: true, loopStart: 0.1, loopEnd: 0.1 + laco });
+      fonte.connect(g).connect(ctx.destination);
+      fonte.start(0, 0.1);
+    });
+  } catch { return null; }
+  return () => {
+    parado = true;
+    if (!fonte) return;
+    g.gain.cancelScheduledValues(ctx.currentTime);
+    g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.4);
+    fonte.stop(ctx.currentTime + 2);
+  };
+}
 // "Tum-tum" grave, uma vez.
 export function coracao(volume) {
   if (!podeTocar()) return;

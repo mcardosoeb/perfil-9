@@ -1,5 +1,6 @@
 // O tabuleiro: o redemoinho do Rio Paraná. O caminho entra pela margem e gira até a base, numa ilha no centro.
 import { animal, CACHORROS, DE_PERFIL } from './animais.js';
+import { criarTempestade, mares, nuvens } from './tempestade.js';
 import { balao, estouro, marola, moeda, nuvem, poeira, por, voragem } from './cenas.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
@@ -9,21 +10,24 @@ function sorteador(semente) { return () => (semente = (semente * 16807) % 214748
 const FORMA = 2.7, FORMA_MARGEM = 2.5;
 const contorno = (g, n = FORMA) => 1 / (Math.abs(Math.cos(g)) ** n + Math.abs(Math.sin(g)) ** n) ** (1 / n);
 const riscar = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
-const VOLTAS = 1.9, PAREDE = 46, AGUA = 25; // altura do paredão e água livre até a margem
+const PAREDE = 46, AGUA = 25; // altura do paredão e água livre até a margem
+// Modo extremo: o mesmo rio, com uma volta a mais no redemoinho e tempestade.
+const EXTREMO = 150;
 
 // meio: metade do espaço do centro, de onde sai o quanto cada volta pode ocupar. ilha: metade do lado da ilha, que pode ser menor.
 function tracar(L, H, casas, meio, ilha = meio) {
+  const voltas = casas === EXTREMO ? 2.9 : 1.9, larga = voltas + 0.75, alta = voltas + 0.4; // quantas passadas cabem de cada lado
   const mx = L / 2, my = (H + PAREDE) / 2 - 2; // meio do rio
-  const passada = Math.min(88, (L / 2 - 26 - AGUA + 11 - meio) / 2.65, ((H - PAREDE) / 2 - 22 - AGUA + 11 - meio * 0.94) / 2.3);
-  const faixa = passada - 11, precisa = passada * 2.65 + AGUA - 11 + meio;
-  const A = Math.max(precisa, L / 2 - 62), B = Math.max(passada * 2.3 + AGUA - 11 + meio * 0.94, (H - PAREDE) / 2 - 36);
+  const passada = Math.min(88, (L / 2 - 26 - AGUA + 11 - meio) / larga, ((H - PAREDE) / 2 - 22 - AGUA + 11 - meio * 0.94) / alta);
+  const faixa = passada - 11, precisa = passada * larga + AGUA - 11 + meio;
+  const A = Math.max(precisa, L / 2 - 62), B = Math.max(passada * alta + AGUA - 11 + meio * 0.94, (H - PAREDE) / 2 - 36);
   // A espiral encolhe enquanto gira; estes desvios a deixam centrada dentro da margem.
   const cx = mx + passada * 0.25, cy = my + passada * 0.25, a = A - AGUA - faixa / 2 + passada * 0.25, b = B - AGUA - faixa / 2 + passada * 0.5;
   const espiral = (volta, fora = 0) => {
     const g = Math.PI + volta * 2 * Math.PI, r = contorno(g), menos = volta * passada - fora;
     return [cx + (a - menos) * r * Math.cos(g), cy + (b - menos) * r * Math.sin(g)];
   };
-  const N = 900, pts = Array.from({ length: N + 1 }, (_, i) => espiral((VOLTAS * i) / N));
+  const N = 900, pts = Array.from({ length: N + 1 }, (_, i) => espiral((voltas * i) / N));
   const soma = [0];
   for (let i = 1; i <= N; i++) soma.push(soma[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const passo = soma[N] / (casas + 1);
@@ -36,12 +40,12 @@ function tracar(L, H, casas, meio, ilha = meio) {
   }
   // Água livre entre a última volta e a ilha, na altura e na largura da ilha: esquerda, direita, cima e baixo.
   const lago = { 'lago-e': 0, 'lago-d': L, 'lago-c': 0, 'lago-b': H };
-  for (let v = VOLTAS - 1; v <= VOLTAS; v += 0.01) {
+  for (let v = voltas - 1; v <= voltas; v += 0.01) {
     const [x, y] = espiral(v, -faixa / 2 - 4);
     if (Math.abs(y - cy) < ilha * 0.45) x < cx ? (lago['lago-e'] = Math.max(lago['lago-e'], x)) : (lago['lago-d'] = Math.min(lago['lago-d'], x));
     if (Math.abs(x - cx) < ilha * 0.45) y < cy ? (lago['lago-c'] = Math.max(lago['lago-c'], y)) : (lago['lago-b'] = Math.min(lago['lago-b'], y));
   }
-  return { lago, mx, my, A, B, cx, cy, meio: ilha, faixa, passada, passo, espiral, em, casa: (n) => em((n + 0.5) * passo) };
+  return { voltas, lago, mx, my, A, B, cx, cy, meio: ilha, faixa, passada, passo, espiral, em, casa: (n) => em((n + 0.5) * passo) };
 }
 
 // Peças do cenário, com a base em 0,0. O tamanho vem de quem coloca.
@@ -60,13 +64,14 @@ const PECAS = {
 const ALTURAS = { araucaria: 66, arvore: 46, palmeira: 58, pedra: 14, moita: 18, barraca: 28, jipe: 30, torre: 74, mastro: 70, sacos: 14 };
 const LARGURAS = { araucaria: 20, barraca: 34, jipe: 33, sacos: 27, torre: 16, mastro: 22 };
 const MATA = ['arvore', 'araucaria', 'moita', 'arvore', 'palmeira', 'araucaria', 'pedra', 'arvore', 'moita'];
+const VERGA = ['araucaria', 'arvore', 'palmeira', 'moita']; // o que o vento da tempestade entorta
 const TONS = `<defs>
   <radialGradient id="copa" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#93bb55"/><stop offset=".55" stop-color="#5a8a3e"/><stop offset="1" stop-color="#335f34"/></radialGradient>
   <linearGradient id="pinho" x1="0" x2="1"><stop offset="0" stop-color="#5c9a55"/><stop offset="1" stop-color="#245b40"/></linearGradient>
   <linearGradient id="rocha" x1="0" x2=".5" y2="1"><stop offset="0" stop-color="#a37a62"/><stop offset="1" stop-color="#5e4238"/></linearGradient>
   <linearGradient id="queda" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed2dc"/><stop offset=".35" stop-color="#e2f6f8"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <radialGradient id="clareira"><stop offset="0" class="clara"/><stop offset="1" class="clara" stop-opacity="0"/></radialGradient>
-  <linearGradient id="poente" x1="0" x2="0" y2="1"><stop offset="0" stop-color="#f49a6c"/><stop offset=".6" stop-color="#fbd9a0"/></linearGradient>
+  <linearGradient id="poente" x1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ceu-alto)"/><stop offset=".6" stop-color="var(--ceu-baixo)"/></linearGradient>
   <clipPath id="cartao"><rect x="-88" y="-106" width="176" height="106" rx="11"/></clipPath>
   <radialGradient id="fundo-rio"><stop offset="0" stop-color="var(--fundo-rio)"/><stop offset=".45" stop-color="var(--fundo-rio)" stop-opacity=".75"/><stop offset="1" stop-color="var(--fundo-rio)" stop-opacity="0"/></radialGradient></defs>`;
 
@@ -84,7 +89,7 @@ const MARCOS = [
     <g fill="#fff">${[[-84, 20, -62], [-58, 24, -64], [-28, 20, -60], [-5, 13, -56], [11, 20, -60], [36, 24, -64], [66, 20, -62]].map(([x, w, y]) => `<path d="M${x} ${y}h${w}l1 27h-${w + 2}Z"/>`).join('')}</g><path fill="#4d8a4a" d="M-88 -36Q-44 -42 0 -30 44 -42 88 -36V-30Q44 -34 0 -23 -44 -34 -88 -30Z"/>
     <g fill="#eefafc">${[[-78, 26, -30], [-44, 28, -28], [-9, 18, -23], [17, 28, -28], [53, 26, -30]].map(([x, w, y]) => `<path d="M${x} ${y}h${w}l2 24h-${w + 4}Z"/>`).join('')}</g><g stroke="#9fd3de" stroke-width="1.4">${repetir(20, (i) => `<path d="M${-80 + i * 8.3} ${-56 + (i % 3) * 2}v14m1 12v14"/>`)}</g>
     <path fill="#63b3c2" d="M-88 -5Q0 -14 88 -5V0H-88Z"/><g fill="#fff" opacity=".9">${repetir(13, (i) => `<circle cx="${-80 + i * 13.3}" cy="${-5 - (i % 2) * 3}" r="${7 + (i % 3)}"/>`)}</g>
-    <g fill="none" stroke-width="3" opacity=".75"><path stroke="#f0645a" d="M-46 -6A48 48 0 0 1 50 -6"/><path stroke="#ffd34d" d="M-43 -6A45 45 0 0 1 47 -6"/><path stroke="#5ec27a" d="M-40 -6A42 42 0 0 1 44 -6"/><path stroke="#4a86d8" d="M-37 -6A39 39 0 0 1 41 -6"/></g>
+    <g class="arco-iris" fill="none" stroke-width="3" opacity=".75"><path stroke="#f0645a" d="M-46 -6A48 48 0 0 1 50 -6"/><path stroke="#ffd34d" d="M-43 -6A45 45 0 0 1 47 -6"/><path stroke="#5ec27a" d="M-40 -6A42 42 0 0 1 44 -6"/><path stroke="#4a86d8" d="M-37 -6A39 39 0 0 1 41 -6"/></g>
     <path fill="none" stroke="#7a5236" stroke-width="3" d="M88 -13H50M54 -13v11M66 -13v11M78 -13v11"/><path fill="none" stroke="#7a5236" stroke-width="1.5" d="M88 -21H50v8M60 -21v8M70 -21v8M80 -21v8"/>` },
   // Os saltos entre ilhotas de pedra, com a ponte pênsil de tábuas por cima.
   { nome: 'Sete Quedas', larg: 176, alt: 106, canto: [0, 1], arte: `<path fill="#5fb0c0" d="M-88 -58Q0 -70 88 -58V-40H-88Z"/><path fill="#5a3b33" d="M-88 -50L-70 -56 -52 -48 -30 -55 -6 -47 18 -55 42 -48 66 -56 88 -50V0H-88Z"/>
@@ -140,13 +145,13 @@ function queda({ x, topo, fundo }, larga, r) {
 }
 
 // O rio no meio da mata: cinco cascatas despejam no redemoinho, e em volta ficam os lugares da região.
-function cenario(L, H, via, comQuadro) {
+function cenario(L, H, via, comQuadro, extremo) {
   const r = sorteador(4177), { mx, my, A, B, cx, cy, meio, espiral } = via;
   let gramado = '', capim = '', giros = '';
   for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
   for (let i = 0; i < 150; i++) capim += `M${(r() * L).toFixed()} ${(r() * H).toFixed()}l-3 -7m3 7v-9m0 9l3 -7`;
   // Correnteza: riscos que acompanham a espiral entre uma volta e outra.
-  for (const fora of [0.5, 0.42, 0.62]) for (let v = -0.02; v < VOLTAS + 0.5;) {
+  for (const fora of [0.5, 0.42, 0.62]) for (let v = -0.02; v < via.voltas + 0.5;) {
     const ate = v + 0.02 + r() * 0.07;
     giros += riscar(Array.from({ length: 9 }, (_, i) => espiral(v + ((ate - v) * i) / 8, via.passada * fora)));
     v = ate + 0.015 + r() * 0.05;
@@ -192,11 +197,11 @@ function cenario(L, H, via, comQuadro) {
   const ilha = (dy, folga) => `x="${(cx - meio - folga).toFixed(1)}" y="${(cy - meio * 0.94 - folga + dy).toFixed(1)}" width="${((meio + folga) * 2).toFixed(1)}" height="${((meio * 0.94 + folga) * 2).toFixed(1)}" rx="${(meio * 0.3).toFixed()}"`;
   return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
     <g class="paredao">${PAREDAO.map(([f, cor]) => `<path fill="${cor}" d="${margem(via, -PAREDE * f)}"/>`).join('')}</g>
-    <path class="praia" d="${margem(via, 5)}"/><path class="agua" d="${margem(via)}"/><path class="fundo-rio" d="${margem(via)}"/><clipPath id="recorte-rio"><path d="${margem(via)}"/></clipPath><path class="giros" clip-path="url(#recorte-rio)" d="${giros}"/>
+    <path class="praia" d="${margem(via, 5)}"/><path class="agua" d="${margem(via)}"/><path class="fundo-rio" d="${margem(via)}"/><clipPath id="recorte-rio"><path d="${margem(via)}"/></clipPath><path class="giros" clip-path="url(#recorte-rio)" d="${giros}"/>${extremo ? `<path class="mares" clip-path="url(#recorte-rio)" d="${mares(via)}"/>` : ''}
     ${quedas.map((q) => queda(q, Math.min(62, A * 0.17), r)).join('')}
     <rect class="ilha-pedra" ${ilha(8, 3)}/><rect class="ilha" ${ilha(0, 3)}/>
-    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})">${PECAS[o.nome]}</g>`).join('')}
-    ${marcos.map((m) => `<g class="lugar" data-lugar="${m.nome}" role="button" tabindex="0" aria-label="${m.nome}"><g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}<g class="reacao">${REACOES[m.nome]}</g></g>` : `${m.arte}<g class="reacao">${REACOES[m.nome]}</g>`}</g>${placa(m, L)}</g>`).join('')}`;
+    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})${extremo && VERGA.includes(o.nome) ? ' skewX(-11)' : ''}">${PECAS[o.nome]}</g>`).join('')}
+    ${marcos.map((m) => `<g class="lugar" data-lugar="${m.nome}" role="button" tabindex="0" aria-label="${m.nome}"><g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}<g class="reacao">${REACOES[m.nome]}</g></g>` : `${m.arte}<g class="reacao">${REACOES[m.nome]}</g>`}</g>${placa(m, L)}</g>`).join('')}${extremo ? nuvens(via) : ''}`;
 }
 
 // O jeito de andar de cada um. v: casas por segundo.
@@ -206,11 +211,12 @@ const SONO = 25_000; // quanto tempo sem vez até dar sono
 const { sin, abs, PI } = Math;
 
 // aoTocarLugar(nome): alguém tocou num lugar do cenário.
-export function criarMapa(caixa, { aoTocarLugar } = {}) {
+// aoTrovejar(perto): caiu um raio no modo extremo.
+export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
   caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="group" aria-label="Tabuleiro"></svg><svg class="mapa vivo" aria-hidden="true"></svg>');
   // Duas camadas: o cenário, que é pesado e quase não muda, e os bichos por cima. Assim, quando um bicho
   // se mexe, o navegador não redesenha o cenário. Numa TV isso faz muita diferença.
-  const svg = caixa.firstChild, vivo = svg.nextSibling;
+  const svg = caixa.firstChild, vivo = svg.nextSibling, tempestade = criarTempestade(vivo, aoTrovejar);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const peoes = new Map(); // id -> { g, corpo, cor, p, lat, lon, esc, alvo, anda, ar, humores }
   let via, config, fila = [], quadro = 0, antes = 0, aoParar = null, festa = 0;
@@ -243,13 +249,14 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
     for (let n = 0; n <= config.casas; n++) {
       const ponta = n === 0 || n === config.casas, d = laje(via, n, r), [x, y] = via.casa(n);
       sombras += d;
-      lajes += `<path class="casa ${n === config.casas ? 'ponta base-final' : ponta ? 'ponta' : n % 10 ? `f${n % 3}` : 'dezena'}" d="${d}"/>`;
-      marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : letra).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
+      lajes += `<path class="casa ${n === config.casas ? 'ponta base-final' : ponta ? 'ponta' : n % 10 ? `f${n % 3}` : n % 50 || !config.extremo ? 'dezena' : 'dezena cinquenta'}" d="${d}"/>`;
+      marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : n < 100 ? letra : letra * 0.84).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
     }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}`;
+    svg.innerHTML = `${cenario(L, H, via, config.quadro, config.extremo)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}`;
     vivo.setAttribute('viewBox', `0 0 ${L} ${H}`);
     vivo.innerHTML = `<rect class="anoitece" width="${L}" height="${H}"/><g class="correntezas"></g><g class="peoes"></g><g class="festa"></g>`;
+    tempestade.medir(L, H, via);
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
@@ -347,6 +354,7 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
 
   // Reparte a pedra entre os bichos que vão parar na mesma casa.
   function arrumar() {
+    const t = config?.extremo ? 0.8 : 1; // pedras menores, bichos menores
     const casas = new Map();
     for (const c of peoes.values()) casas.set(c.destino, [...(casas.get(c.destino) ?? []), c]);
     for (const grupo of casas.values()) {
@@ -354,9 +362,9 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
       grupo.forEach((c, i) => {
         const linha = Math.floor(i / colunas), nesta = linha ? n - colunas : colunas;
         c.alvo = {
-          lon: (i % colunas - (nesta - 1) / 2) * (n <= 3 ? 36 : 30),
-          lat: (linha - (linhas - 1) / 2) * 32,
-          esc: n === 1 ? 0.95 : n <= 3 ? 0.72 : 0.58,
+          lon: (i % colunas - (nesta - 1) / 2) * (n <= 3 ? 36 : 30) * t,
+          lat: (linha - (linhas - 1) / 2) * 32 * t,
+          esc: (n === 1 ? 0.95 : n <= 3 ? 0.72 : 0.58) * t,
         };
       });
     }
@@ -426,7 +434,8 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
     // cena: { id, tipo } de quem é levado pela correnteza ou puxado pelo redemoinho.
     atualizar(e, movimentos, pronto, cena = null) {
       const comQuadro = !!caixa.querySelector('.quadro') && e.fase !== 'cadastro';
-      if (e.config.casas !== config?.casas || comQuadro !== config.quadro) { config = { casas: e.config.casas, quadro: comQuadro }; pintar(); }
+      if (e.config.casas !== config?.casas || comQuadro !== config.quadro) { config = { casas: e.config.casas, quadro: comQuadro, extremo: e.config.casas === EXTREMO }; caixa.parentElement.classList.toggle('extremo', config.extremo); pintar(); }
+      if (config.extremo && e.fase !== 'fim') tempestade.comecar(); else if (!config.extremo) tempestade.passar();
       for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { acordar(c); c.g.remove(); peoes.delete(id); }
       let novos = false;
       for (const j of e.jogadores) {
@@ -478,9 +487,17 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
       const c = peoes.get(id);
       if (c && !calmo.matches) por(c.g, nome, { nuvem, moeda }[nome], nome === 'nuvem' ? 4200 : 1900);
     },
+    // Raio em cima de alguém, só no modo extremo.
+    raio(id) {
+      const c = peoes.get(id);
+      if (!c || !config?.extremo) return;
+      const { x, y } = lugar(c.p);
+      tempestade.raio(x + c.lon, y + c.lat);
+    },
     // Fogos sobre as cascatas, enquanto o campeão dança. aoEstourar toca o som.
     festejar(id, aoEstourar) {
       const c = peoes.get(id);
+      tempestade.passar(); // a tempestade acaba quando alguém ganha
       if (c) animar(c, 'campeao');
       if (calmo.matches) return;
       let n = 0;
@@ -494,6 +511,6 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
         if (++n > 32) { clearInterval(festa); vivo.classList.remove('de-festa'); }
       }, 330);
     },
-    fechar() { olho.disconnect(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },
+    fechar() { olho.disconnect(); tempestade.passar(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },
   };
 }

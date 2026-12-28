@@ -5,7 +5,7 @@ import { criarMapa } from './mapa.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
-import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, tocar } from './som.js';
+import { alternarSom, ambiente, chorar, comemorar, coracao, destravarSom, gravacao, ligado, preparar, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -35,9 +35,18 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       if (SOM_DO_LUGAR[nome]) pararLugar = gravacao(SOM_DO_LUGAR[nome], { volume: 0.55 });
       else tocar(nome === 'Ponte Ayrton Senna' ? 'buzina' : 'clarim');
     },
+    // Longe, o trovão demora mais e chega mais baixo.
+    aoTrovejar: (perto) => gravacao(perto ? 'trovao-perto' : 'trovao-longe', perto ? { volume: 0.6 } : { volume: 0.3 + Math.random() * 0.15, espera: 0.5 + Math.random() * 0.9, tom: 0.9 + Math.random() * 0.2 }),
   });
   let e = null, anterior = null, caiu = false, andando = false, jaChorou = '';
-  raiz.addEventListener('pointerdown', destravarSom, { once: true });
+  raiz.addEventListener('pointerdown', () => { destravarSom(); chover(); }, { once: true });
+  // Chuva do modo extremo: para com o som desligado, com a tela escondida e quando alguém ganha.
+  let pararChuva = null;
+  function chover() {
+    const quer = !!e && raiz.classList.contains('extremo') && ligado && !document.hidden && (e.fase !== 'fim' || andando);
+    if (!quer) { pararChuva?.(); pararChuva = null; } else if (!pararChuva) { preparar('trovao-perto', 'trovao-longe'); pararChuva = ambiente('chuva', 9, 0.16); }
+  }
+  document.addEventListener('visibilitychange', chover);
   // Quem perde a vez chora, uma vez só: se o tempo acabou e depois o leitor marcou Errou, não repete.
   function chorarNaVez(estado, espera) {
     const vez = [estado.rodada, estado.puladas, estado.abertas.length].join();
@@ -84,7 +93,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         } else if (e.abertas.length > anterior.abertas.length) {
           tocar('pista');
           const { id } = e.jogadores[e.vez], tipo = e.surpresa?.tipo;
-          if (tipo === 'perde') { chorarNaVez(e, 0.3); mapa.enfeitar(id, 'nuvem'); }
+          if (tipo === 'perde') { chorarNaVez(e, 0.3); mapa.enfeitar(id, 'nuvem'); mapa.raio(id); }
           if (tipo === 'ficha') mapa.enfeitar(id, 'moeda');
         } else if (anterior.podePalpitar && e.rodada === anterior.rodada && e.abertas.length === anterior.abertas.length && (agora || e.vez !== anterior.vez)) chorarNaVez(anterior);
       }
@@ -178,6 +187,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
 
   function pintar() {
     raiz.dataset.fase = e.fase;
+    chover();
     raiz.classList.toggle('muitos', e.jogadores.length > 6);
     pintarLigacao();
     desenhar(quadro, e.fase === 'cadastro' ? '' : e.fase === 'fim' && !andando ? palco() : numeros());
@@ -217,12 +227,12 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
     ({
       sair, menu, iniciar: () => comecar(e, conexao), tema: trocarTema, painel: alternarPainel,
-      som: () => { alternarSom(); pintarLigacao(); },
+      som: () => { alternarSom(); pintarLigacao(); chover(); },
       cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
       pular: () => pularCarta(e, conexao),
       proxima: () => conexao.agir('proximaRodada'),
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();
   });
-  return () => { acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
+  return () => { document.removeEventListener('visibilitychange', chover); pararChuva?.(); acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
 }

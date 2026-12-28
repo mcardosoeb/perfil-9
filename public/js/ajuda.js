@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.28.0', 'Chegou o Modo extremo no CARDOSO 9: 150 casas no mesmo rio, com chuva, raios e trovões. Escolha no Tamanho da missão, antes de começar. As regras são as mesmas, e quem perde a vez leva um raio de susto.'],
   ['1.27.1', 'Ao compartilhar o site ou salvar na tela inicial, aparece a imagem da Flora e da Estela.'],
   ['1.27.0', 'Todos os jogos ganharam o botão Erro ou sugestão: escreva o que aconteceu ou a sua ideia, e o recado chega para quem cuida do site.'],
   ['1.26.2', 'No Stop, o tic-tac ficou mais calmo e não acelera mais no fim do tempo.'],
@@ -46,5 +47,6 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
     <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
     <li>No tablet, a <b>seta</b> ao lado do tabuleiro esconde a janela lateral e deixa o tabuleiro na tela inteira. Toque de novo para ela voltar.</li>
+    <li>O <b>Modo extremo</b>, no Tamanho da missão, tem 150 casas e tempestade no rio. As regras são as mesmas, mas a partida é muito longa. Dá para parar e continuar outro dia na mesma sala.</li>
     <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>
   </ol>`);
