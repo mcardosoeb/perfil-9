@@ -49,6 +49,7 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 - Quem Está Aí?: ele pediu Mickey e Minnie. O site é público, então o repositório não leva desenho de personagem com dono; o adulto põe a imagem em Figuras da casa (`casa.js`), que recorta, faz a sombra e guarda só no aparelho.
 - 2026-12-28, pedido do dono: Stop (o nome é só esse; `/stop`, em `public/stop/`), o stop de mesa da foto que ele mandou: roda vermelha e azul com 20 teclas, diz a palavra, aperta a letra e bate no botão do meio para passar a vez. Um aparelho só, sem servidor. `regras.js` é puro e testado; `roda.js` monta com as imagens que ele gerou (`pecas/`). Tic-tac rápido enquanto o tempo corre, pedido dele, com gravação de relógio. Nome, cartas e temas são nossos. Tem card no hub.
 - 2026-12-28, pedido do dono: antes de fazer um jogo novo, dar a ele os prompts das imagens; ele gera em outra IA e manda prontas. Pedir peças separadas, vistas de cima e sem texto.
+- 2026-12-28, pedido do dono: o ícone do aplicativo (`public/app-*.png`) é Flora e Estela no barco, imagem que ele gerou. `app-512-recorte.png` tem mais folga, para o recorte redondo do Android. Flora é mãe da Estela, e as duas têm a mesma cor, caramelo ruivo.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, `hub.html`, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

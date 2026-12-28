@@ -1,8 +1,9 @@
 {
   "name": "Jogos do Cardoso", "short_name": "Jogos", "lang": "pt-BR",
-  "start_url": "/", "display": "fullscreen", "background_color": "#2c381d", "theme_color": "#2c381d",
+  "start_url": "/", "display": "fullscreen", "background_color": "#8fcdf0", "theme_color": "#8fcdf0",
   "icons": [
-    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/app-512-recorte.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

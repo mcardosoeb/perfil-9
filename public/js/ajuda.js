@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.25.0', 'O aplicativo dos jogos tem ícone novo: Flora e Estela no barco. Para ver, apague o atalho antigo e salve o site de novo na tela inicial.'],
   ['1.24.0', 'Chegou o Stop, para jogar com o tablet no meio da mesa: diga uma palavra do tema, aperte a letra e bata no botão do meio para passar a vez antes de o tempo acabar.'],
   ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena, com 31 personagens, bichos, números, letras e Papai do Céu: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou. E a janela do Pix não abre mais sozinha.'],
   ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
