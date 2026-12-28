@@ -74,13 +74,27 @@ function listar(nomes) {
   }));
 }
 
+const TELAS = {
+  'cardoso-9': ['CARDOSO 9', ['Tabuleiro', '/tabuleiro?mesa='], ['Cartas', '/cartas?mesa=']],
+  'traco-secreto': ['Traço Secreto', ['TV', '/traco-secreto/tv?sala='], ['Celular', '/traco-secreto/celular?sala=']],
+};
+function listarCasas(casas) {
+  $('#casa ul').replaceChildren(...Object.entries(casas).filter(([, codigo]) => codigo).map(([j, codigo]) => {
+    const [nome, ...telas] = TELAS[j], li = document.createElement('li'), texto = document.createElement('span');
+    texto.append(nome, criarNo('small', `Código ${codigo}`));
+    li.append(texto, ...telas.map(([rotulo, caminho]) => Object.assign(criarNo('a', rotulo), { href: caminho + codigo })));
+    return li;
+  }));
+}
+
 async function abrir() {
-  const { temSenha, dentro, nomes, recados: chegaram } = await pedir('/painel');
+  const { temSenha, dentro, nomes, casas, recados: chegaram } = await pedir('/painel');
   const criando = !temSenha && !!criar;
   senha.hidden = dentro || (!temSenha && !criar);
   painel.hidden = !dentro;
   if (dentro) {
     listar(nomes);
+    listarCasas(casas);
     listarRecados(chegaram);
     // Quem abriu já viu: some o número da página inicial, e a marca Novo fica até a próxima visita.
     if (chegaram.some((r) => !r.visto)) await pedir('/recados/vistos', { ate: chegaram[0].em });

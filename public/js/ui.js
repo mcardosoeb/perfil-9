@@ -175,8 +175,7 @@ export function acaoDoBotao(b) {
   return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
 }
 
-// O código só aparece onde ajuda: na Casa ele é o próprio nome.
-export const nomeDaSala = (e) => `Sala <b>${esc(e.nome)}</b>${e.codigo === e.nome.toUpperCase() ? '' : ` <span>${e.codigo}</span>`}`;
+export const nomeDaSala = (e) => `Sala <b>${esc(e.nome)}</b> <span>${e.codigo}</span>`;
 
 export const vitorias = (e, j) => (e.vitorias[j.nome] ? `<em class="vitorias">${e.vitorias[j.nome]} ${e.vitorias[j.nome] === 1 ? 'vitória' : 'vitórias'}</em>` : '');
 export const jogador = (e, id) => e.jogadores.find((j) => j.id === id);

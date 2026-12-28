@@ -5,7 +5,7 @@ import { abrirCelular, ICONES } from './celular.js';
 import { abrirTv } from './tv.js';
 import { abrirRecado } from '../../js/recado.js';
 
-const app = document.getElementById('app'), RAIZ = '/traco-secreto', CASA = 'CASA';
+const app = document.getElementById('app'), RAIZ = '/traco-secreto';
 const ehCelular = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 600;
 let fechar = null;
 
@@ -19,7 +19,7 @@ async function mostrar() {
   const { pathname, searchParams, href } = new URL(location.href), pedida = searchParams.get('sala')?.toUpperCase();
   const naTv = searchParams.get('trocar')?.toUpperCase();
   if (pathname === `${RAIZ}/tv` && /^[A-Z]{4}$/.test(naTv ?? '')) return montar(() => escolherSala(naTv, '', 'tv'));
-  if (pathname === `${RAIZ}/tv`) return telaTv(/^[A-Z]{4}$/.test(pedida ?? '') ? pedida : ler('traco-sala-tv') || CASA, href);
+  if (pathname === `${RAIZ}/tv`) return telaTv(/^[A-Z]{4}$/.test(pedida ?? '') ? pedida : ler('traco-sala-tv'), href);
   if (pathname !== `${RAIZ}/celular`) return ir(`${RAIZ}/${ehCelular ? 'celular' : 'tv'}`, true);
   if (!/^[A-Z]{4}$/.test(pedida ?? '')) return montar(() => escolherSala(searchParams.get('de')));
   const sala = await procurar(pedida, href);
@@ -32,9 +32,9 @@ async function mostrar() {
 const irPara = (tela) => (codigo) => ir(`${RAIZ}/${tela}?sala=${codigo}`, true);
 
 // undefined: a pessoa já saiu desta tela, ou falta internet (e a tela diz isso).
-async function procurar(codigo, endereco) {
+async function procurar(codigo, endereco, buscar = verSala) {
   try {
-    const sala = await verSala(codigo);
+    const sala = await buscar(codigo);
     return location.href === endereco ? sala : undefined;
   } catch (erro) {
     if (location.href !== endereco) return undefined;
@@ -48,11 +48,19 @@ async function procurar(codigo, endereco) {
 }
 
 async function telaTv(codigo, endereco) {
+  // Sem sala guardada: a última deste aparelho ou, na primeira vez, uma só dele. Nunca uma sala comum a outras famílias.
+  if (!codigo) {
+    const minha = await procurar(null, endereco, async () => (await listarSalas())[0] ?? criarSala(''));
+    return minha && ir(`${RAIZ}/tv?sala=${minha.codigo}`, true);
+  }
   const sala = await procurar(codigo, endereco);
   if (sala === undefined) return;
-  if (!sala) { guardar('traco-sala-tv', CASA); return ir(`${RAIZ}/tv?sala=${CASA}`, true); }
+  if (!sala) {
+    guardar('traco-sala-tv', '');
+    return montar(() => escolherSala(null, codigo === 'CASA' ? 'A sala Casa agora tem um código próprio. Entre com ele ou crie uma sala nova.' : 'Não achei essa sala.', 'tv'));
+  }
   guardar('traco-sala-tv', codigo);
-  montar(() => abrirTv(app, (avisos) => conectar(codigo, 'tv', { ...avisos, aoIr: irPara('tv'), aoPerder: () => ir(`${RAIZ}/tv?sala=${CASA}`, true) }), {
+  montar(() => abrirTv(app, (avisos) => conectar(codigo, 'tv', { ...avisos, aoIr: irPara('tv'), aoPerder: mostrar }), {
     controlar: () => ir(`${RAIZ}/celular?sala=${codigo}`), trocarSala: () => ir(`${RAIZ}/tv?trocar=${codigo}`), sair: () => { location.href = '/'; },
   }));
   manterAcesa();
@@ -61,11 +69,11 @@ async function telaTv(codigo, endereco) {
 // Salas guardadas. `de` é a sala de onde o aparelho veio: os outros aparelhos dela vão junto.
 function escolherSala(de, recado = '', tela = 'celular') {
   app.innerHTML = `<div class="celular neutro"><header class="barra"><button class="redondo" data-t="voltar" aria-label="Voltar">${ICONES.voltar}</button><strong class="sala">Traço Secreto</strong></header>
-    <main><h1>Escolha a sala</h1><p>${de ? `${tela === 'tv' ? 'Os celulares vão' : 'A TV vai'} junto para a sala escolhida.` : 'Para entrar, aponte a câmera para o código na TV ou escolha abaixo.'}</p><p class="erro" role="alert">${esc(recado)}</p>
+    <main><h1>Escolha a sala</h1><p>${de ? `${tela === 'tv' ? 'Os celulares vão' : 'A TV vai'} junto para a sala escolhida.` : tela === 'tv' ? 'Cada família joga na sua sala.' : 'Para entrar, aponte a câmera para o código na TV ou escolha abaixo.'}</p><p class="erro" role="alert">${esc(recado)}</p>
     <ul class="salas"></ul>
     <form data-f="codigo"><label>Código da sala<input name="valor" maxlength="4" minlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><button class="botao">Entrar</button></form>
     <form data-f="nova"><label>Sala nova<input name="valor" maxlength="24" required autocomplete="off" enterkeyhint="go" placeholder="Praia"></label><button class="botao claro">Criar</button></form>
-    ${de ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}<button class="discreto" data-t="recado">Erro ou sugestão</button></main></div>`;
+    ${de || tela === 'tv' ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}<button class="discreto" data-t="recado">Erro ou sugestão</button></main></div>`;
   const erro = app.querySelector('.erro'), lista = app.querySelector('.salas');
   let vivo = true;
   const falhar = (x) => { erro.textContent = x instanceof TypeError ? 'Sem internet. Tente de novo.' : x.message; };

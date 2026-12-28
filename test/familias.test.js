@@ -1,0 +1,98 @@
+// A regra do dono: o jogo de uma família nunca mexe no de outra, a menos que estejam na mesma sala.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { criarServidor } from '../server.js';
+import { novoAcervo } from '../lib/acervo.js';
+import { novaSala } from '../lib/jogo.js';
+import { novaSala as novaSalaTraco } from '../lib/traco-secreto/jogo.js';
+
+const JOGOS = { 'CARDOSO 9': ['/api', 'tabuleiro', (i) => ({ tipo: 'adicionarJogador', cor: ['roxo', 'azul'][i] })], 'Traço Secreto': ['/traco-secreto/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, time: i })] };
+const pastaNova = () => mkdtempSync(join(tmpdir(), 'familias-'));
+
+async function abrir(t, pastaDados) {
+  const s = criarServidor({ pastaDados });
+  await new Promise((r) => s.listen(0, r));
+  t.after(() => s.encerrar());
+  const base = `http://localhost:${s.address().port}`;
+  // Cada aparelho tem o seu cookie.
+  return Object.assign(() => {
+    let cookie = '';
+    return async (rota, corpo) => {
+      const r = await fetch(base + rota, { headers: { cookie, 'content-type': 'application/json' }, ...(corpo && { method: 'POST', body: JSON.stringify(corpo) }) });
+      cookie = r.headers.get('set-cookie')?.split(';')[0] ?? cookie;
+      return { status: r.status, corpo: await r.json() };
+    };
+  }, { base, s });
+}
+
+for (const [jogo, [api, tela, jogador]] of Object.entries(JOGOS)) test(`${jogo}: duas famílias ao mesmo tempo não se veem nem se mexem`, async (t) => {
+  const aparelho = await abrir(t, pastaNova()), a = aparelho(), b = aparelho(), estranho = aparelho();
+  const salaA = (await a(`${api}/salas`, { nome: 'Casa' })).corpo.codigo, salaB = (await b(`${api}/salas`, { nome: 'Casa' })).corpo.codigo;
+  assert.notEqual(salaA, salaB); // o mesmo nome não junta as salas
+
+  const fluxo = (await fetch(`${aparelho.base}${api}/salas/${salaB}/eventos?papel=${tela}`)).body.getReader();
+  let recebido = '';
+  const ler = async () => { recebido += new TextDecoder().decode((await fluxo.read()).value); };
+  while (!recebido.includes('"rev":0')) await ler();
+  recebido = '';
+
+  const antes = (await b(`${api}/salas/${salaB}`)).corpo;
+  for (const i of [0, 1]) assert.equal((await a(`${api}/salas/${salaA}/acao`, { aparelho: 'aparelho-a', rev: i, ...jogador(i) })).status, 200);
+  if (tela === 'tv') assert.equal((await a(`${api}/salas/${salaA}/levar`, { para: salaA })).status, 200);
+  assert.deepEqual((await b(`${api}/salas/${salaB}`)).corpo, antes);
+  const { jogadores } = (await a(`${api}/salas/${salaA}`)).corpo;
+  assert.equal(jogadores.length ?? jogadores, 2); // lista num jogo, contagem no outro
+
+  // Só a ação da própria família chega à tela dela, e nada da outra chegou antes.
+  assert.equal((await b(`${api}/salas/${salaB}/acao`, { aparelho: 'aparelho-b', rev: 0, ...jogador(0) })).status, 200);
+  while (!recebido.includes('"rev":1')) await ler();
+  assert.ok(!recebido.includes(salaA) && !recebido.includes('"rev":2') && !recebido.includes('event: ir'));
+  await fluxo.cancel();
+
+  const lista = async (quem) => (await quem(`${api}/salas`)).corpo.map((s) => s.codigo);
+  assert.deepEqual([await lista(a), await lista(b), await lista(estranho)], [[salaA], [salaB], []]);
+});
+
+test('a Casa que já existe ganha código próprio, com tudo dentro, e some para os visitantes', async (t) => {
+  const pasta = pastaNova(), traco = join(pasta, 'traco-secreto');
+  mkdirSync(traco);
+  const comum = { rev: 7, historico: [JSON.stringify({ codigo: 'CASA' })] };
+  writeFileSync(join(pasta, 'salas.json'), JSON.stringify({ antigas: ['ABCD'], salas: [{ estado: { ...novaSala('CASA', 'Casa'), ...comum, vitorias: { Sapo: 3 } }, acervo: { ...novoAcervo(), vistas: { x: Date.now() } }, em: 1 }] }));
+  writeFileSync(join(traco, 'CASA.json'), JSON.stringify({ estado: { ...novaSalaTraco('CASA', 'Casa'), rev: 7, vitorias: [2, 1] }, desenhos: {}, vistas: { y: Date.now() }, em: 1 }));
+  let codigo;
+  for (let vez = 0; vez < 2; vez++) { // o código não muda no reinício
+    const aparelho = await abrir(t, pasta), visitante = aparelho();
+    const { salas } = JSON.parse(readFileSync(join(pasta, 'salas.json'), 'utf8'));
+    assert.equal(salas.length, 1);
+    const [{ estado, casa }] = salas;
+    codigo ??= estado.codigo;
+    assert.notEqual(codigo, 'CASA');
+    assert.deepEqual([estado.codigo, estado.historico, estado.vitorias, casa], [codigo, [], { Sapo: 3 }, true]);
+    assert.ok(existsSync(join(traco, `${codigo}.json`)) && !existsSync(join(traco, 'CASA.json')));
+    assert.ok(existsSync(join(traco, 'CASA.json.antes-da-1.29')) && existsSync(join(pasta, 'salas.json.antes-da-1.29')));
+    for (const api of ['/api', '/traco-secreto/api']) {
+      assert.deepEqual((await visitante(`${api}/salas`)).corpo, []);
+      assert.equal((await visitante(`${api}/salas/CASA`)).status, 410);
+      const sala = (await aparelho()(`${api}/salas/${codigo}`)).corpo;
+      assert.deepEqual([sala.nome, sala.descansando], ['Casa', 1]);
+    }
+    assert.equal((await visitante('/api/salas/ABCD')).corpo.codigo, codigo); // QR code antigo da família
+    assert.deepEqual((await visitante('/api/apoio/painel')).corpo.casas, {}); // o código só sai com a senha
+    // Jogar não tira a marca da Casa.
+    if (!vez) assert.equal((await aparelho()(`/api/salas/${codigo}/acao`, { tipo: 'adicionarJogador', cor: 'roxo', rev: 8 })).status, 200);
+    aparelho.s.encerrar();
+  }
+  assert.equal(readdirSync(traco).length, 2);
+});
+
+test('quem tenta adivinhar códigos é barrado também nos que existem', async (t) => {
+  const aparelho = await abrir(t, pastaNova()), a = aparelho();
+  for (const api of ['/api', '/traco-secreto/api']) {
+    const { codigo } = (await a(`${api}/salas`, { nome: 'Praia' })).corpo;
+    for (let i = 0; i < 60; i++) assert.equal((await a(`${api}/salas/ZZ${String.fromCharCode(65 + (i / 26), 65 + (i % 26))}`)).status, 404);
+    assert.equal((await a(`${api}/salas/${codigo}`)).status, 429);
+  }
+});

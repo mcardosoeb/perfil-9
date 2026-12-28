@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.29.0', 'Cada família joga na sua sala: a lista mostra só as salas em que o aparelho já entrou, e nas outras só entra quem tem o código. A sala Casa deixou de aparecer para todos e ganhou um código próprio. No Traço Secreto, a TV cria uma sala só dela na primeira vez.'],
   ['1.28.0', 'Chegou o Modo extremo no CARDOSO 9: 150 casas no mesmo rio, com chuva, raios e trovões. Escolha no Tamanho da missão, antes de começar. As regras são as mesmas, e quem perde a vez leva um raio de susto.'],
   ['1.27.1', 'Ao compartilhar o site ou salvar na tela inicial, aparece a imagem da Flora e da Estela.'],
   ['1.27.0', 'Todos os jogos ganharam o botão Erro ou sugestão: escreva o que aconteceu ou a sua ideia, e o recado chega para quem cuida do site.'],

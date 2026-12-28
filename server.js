@@ -9,7 +9,8 @@ import qrcode from 'qrcode-generator';
 import { carregarCartas } from './lib/cartas.js';
 import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
 import { descansando, palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
-import { abrirArmazem, CASA } from './lib/armazem.js';
+import { abrirArmazem } from './lib/armazem.js';
+import { criarLimite, sortearCodigo } from './lib/codigo.js';
 import { criarApoio } from './lib/apoio.js';
 import { criarRecados } from './lib/recados.js';
 import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
@@ -17,7 +18,6 @@ import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servido
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const PUBLICO = join(RAIZ, 'public');
 const { version: VERSAO } = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
-const LETRAS = 'ABCDEFGHJKLMNPRSTUVXZ'; // sem as que se confundem (I, O, Q)
 const MAX_SALAS = 2000;
 const MAX_LEMBRADAS = 40; // salas que um aparelho lembra
 const TIPOS = {
@@ -35,17 +35,9 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   const cartas = carregarCartas(join(RAIZ, 'dados'));
   const armazem = abrirArmazem(pastaDados, cartas);
   const { salas } = armazem;
-  const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO });
+  const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO, casa: armazem.casa() });
   const ouvintes = new Map(); // código -> Set de { res, papel }
-  const usos = new Map(); // limite de pedidos por IP
-
-  function limitar(req, tipo, maximo) {
-    const chave = `${tipo}|${req.headers['x-real-ip'] || req.socket.remoteAddress}`;
-    const agora = Date.now();
-    const uso = usos.get(chave);
-    if (!uso || uso.ate < agora) usos.set(chave, { n: 1, ate: agora + 10 * 60_000 });
-    else if (++uso.n > maximo) throw new ErroHttp(429, 'Muitas tentativas. Espere alguns minutos.');
-  }
+  const { limitar, achar, limpar: limparLimite } = criarLimite(ErroHttp);
 
   function conexoes(codigo) {
     const c = { tabuleiro: 0, cartas: 0 };
@@ -75,14 +67,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     jogadores: jogadores.map(({ nome: n, cor }) => ({ nome: n, cor })), descansando: descansando(acervo, Date.now()),
   });
 
-  function buscarSala(req, codigo) {
-    const sala = armazem.buscar(codigo);
-    if (!sala) {
-      limitar(req, 'erro', 60); // freia quem tenta adivinhar códigos
-      throw new ErroHttp(404, 'Não achei essa sala. Confira o código no tabuleiro.');
-    }
-    return sala;
-  }
+  const buscarSala = (req, codigo) => achar(req, codigo, armazem.buscar, 'Não achei essa sala. Confira o código no tabuleiro.');
 
   async function lerCorpo(req) {
     if (!/^application\/json\b/.test(req.headers['content-type'] ?? '')) throw new ErroHttp(415, 'Formato inválido.');
@@ -108,15 +93,14 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       if (salas.size >= MAX_SALAS) throw new ErroHttp(503, 'Há salas demais no jogo. Continue em uma das que já existem.');
       const { nome: pedido } = await lerCorpo(req);
       const nome = typeof pedido === 'string' ? pedido.replace(/\s+/g, ' ').trim().slice(0, 24) : '';
-      let codigo;
-      do codigo = Array.from({ length: 4 }, () => LETRAS[randomInt(LETRAS.length)]).join(''); while (armazem.existe(codigo));
+      const codigo = sortearCodigo(armazem.existe);
       armazem.guardar(novaSala(codigo, nome || undefined));
       lembrar(req, res, codigo);
       return json(res, 201, { codigo });
     }
-    // As salas em que este aparelho já entrou, e a Casa. As outras só com o código.
+    // Só as salas em que este aparelho já entrou. As outras, de outras famílias, só com o código.
     if (url.pathname === '/api/salas' && req.method === 'GET') {
-      const lista = [...new Set([CASA, ...lembradas(req)])].map((c) => salas.get(c)).filter(Boolean);
+      const lista = lembradas(req).map((c) => salas.get(c)).filter(Boolean);
       return json(res, 200, lista.sort((a, b) => b.em - a.em).map(resumir));
     }
     const [, pedida, resto] = url.pathname.match(/^\/api\/salas\/([A-Z]{4})(?:\/(\w+))?$/) ?? [];
@@ -192,7 +176,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     res.end(req.method === 'HEAD' ? undefined : conteudo);
   }
 
-  const apoio = criarApoio({ pastaDados, trocarSenha, recados: criarRecados({ pastaDados, versao: VERSAO, ErroHttp }), json, lerCorpo, limitar, ErroHttp });
+  const apoio = criarApoio({ pastaDados, trocarSenha, casas: () => ({ 'cardoso-9': armazem.casa(), 'traco-secreto': traco.casa() }), recados: criarRecados({ pastaDados, versao: VERSAO, ErroHttp }), json, lerCorpo, limitar, ErroHttp });
 
   const servidor = createServer(async (req, res) => {
     res.setHeader('x-content-type-options', 'nosniff');
@@ -220,7 +204,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   }, 20_000);
   const faxina = setInterval(() => {
     armazem.limpar((codigo) => ouvintes.has(codigo));
-    for (const [chave, uso] of usos) if (uso.ate < Date.now()) usos.delete(chave);
+    limparLimite();
   }, 10 * 60_000);
   pulso.unref();
   faxina.unref();
