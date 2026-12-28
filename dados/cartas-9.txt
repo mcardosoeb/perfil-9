@@ -1,0 +1,683 @@
+# coisa | Leão | fácil
+Dorme até vinte horas por dia
+Vive em grupo
+Já viveu na Europa e no Oriente Médio
+Ainda há uma pequena população na Índia
+O rugido é ouvido a quilômetros
+As fêmeas caçam mais
+O macho cuida do território
+É um signo do zodíaco
+Está no símbolo de muitos clubes
+Era atração de circo
+Aparece no Mágico de Oz com medo
+É o símbolo do imposto de renda
+Simba é um deles
+Come zebra e gnu
+O macho tem juba
+É chamado de rei da selva
+
+# coisa | Elefante | fácil
+A gravidez dura quase dois anos
+Come mais de cem quilos de plantas por dia
+Reconhece parentes depois de muito tempo
+Não consegue pular
+Toma banho de lama
+Vive em grupos guiados por uma fêmea
+Existe na África e na Ásia
+As orelhas ajudam a refrescar o corpo
+É caçado por causa do marfim
+Dizem que tem medo de rato
+Um deles voa com as orelhas em um desenho
+Dizem que tem boa memória
+Um incomoda muita gente
+É o maior animal terrestre
+Tem presas
+Bebe água usando a tromba
+
+# coisa | Girafa | fácil
+Dorme pouquíssimo por dia
+A língua é escura e comprida
+O coração é enorme
+Tem o mesmo número de ossos no pescoço que nós
+O filhote cai de quase dois metros ao nascer
+O filhote anda em poucas horas
+Come folhas de acácia
+Precisa abrir as pernas para beber água
+Pode matar um leão com um coice
+Tem dois chifrinhos com pelos
+Quase não faz barulho
+As manchas são diferentes em cada uma
+Vive na África
+Aparece em Madagascar com o nome de Melman
+É o animal mais alto do mundo
+Tem o pescoço comprido
+
+# coisa | Tubarão | fácil
+Não tem ossos
+Existia antes dos dinossauros
+Troca de dentes a vida toda
+Sente a eletricidade de outros animais
+A maior espécie come plâncton
+Algumas espécies dão à luz filhotes vivos
+Um tem a cabeça em formato de martelo
+Um tem nome de tigre
+É morto por causa das barbatanas
+Mata bem menos gente do que se pensa
+É também nome de cidade em Santa Catarina
+Aparece em um filme de Spielberg
+Tem uma música infantil com a família inteira
+Sente cheiro de sangue de longe
+Assusta banhistas em Recife
+A barbatana corta a água
+
+# coisa | Galinha | fácil
+É parente dos dinossauros
+Existe em maior número que as pessoas
+Enxerga cores
+Toma banho de terra
+Cisca o chão
+Não tem dentes
+Dorme empoleirada
+Faz parte de um ditado sobre encher o papo de grão em grão
+Tem uma famosa que é azul com pintinhas
+Dá canja
+Tem crista
+Vai bem com polenta
+Dorme cedo
+Fica choca
+Seus filhotes são amarelinhos
+Bota ovo
+
+# coisa | Vaca | fácil
+Tem quatro partes no estômago
+Tem visão bem ampla para os lados
+Bebe dezenas de litros de água por dia
+Passa horas ruminando
+Cada uma tem um focinho único, como impressão digital
+É sagrada na Índia
+Uma raça é a Jersey
+Usa brinco com número
+O arroto dela esquenta o planeta
+Vai para o brejo quando dá tudo errado
+Uma raça preta e branca veio da Holanda
+Alguns usam sino nela
+É mansa no presépio
+O filhote é o bezerro
+É a mulher do boi
+Dá leite
+
+# coisa | Cavalo | fácil
+Consegue dormir em pé
+Não consegue vomitar
+A idade aparece nos dentes
+O filhote anda pouco depois de nascer
+A altura é medida até a cernelha
+É peça do xadrez
+Puxava carroças e bondes
+A força dos motores leva o nome dele
+Um de madeira enganou Troia
+Usa ferradura
+Dorme em baia
+Anda a trote e a galope
+Uma raça é a Manga-larga
+São Jorge monta um branco
+Leva sela
+Relincha
+
+# coisa | Arroz | fácil
+Nasceu na Ásia
+Alimenta metade do mundo
+Costuma ser plantado em terreno alagado
+O Rio Grande do Sul é o maior produtor do Brasil
+Tem versão integral
+Tem versão parboilizada
+Vira farinha, papel e bebida
+É base do sushi
+Vira doce com leite e canela
+Fica bom com pequi em Goiás
+É jogado nos noivos
+Usa-se para secar celular molhado
+Solta água branca quando é lavado
+Precisa ficar soltinho
+Vem em saco de cinco quilos
+Faz par com o feijão
+
+# coisa | Ovo | fácil
+A casca é feita de cálcio
+Se boiar na água, está velho
+A cor da casca depende da raça
+Já foi acusado de fazer mal ao coração
+Serve para saber se o sal da água está certo
+Um de avestruz vale por mais de vinte
+A clara vira suspiro
+Pode ser poché
+Faz a massa do bolo crescer
+Colombo teria colocado um em pé
+Vira omelete
+É vendido por dúzia
+Pode ser de codorna
+Na Páscoa, é de chocolate
+Tem gema
+Ninguém sabe se veio antes da galinha
+
+# coisa | Melancia | fácil
+Veio da África
+É mais de 90% água
+É parente do pepino e da abóbora
+No Japão existe uma quadrada
+Pode pesar mais de dez quilos
+Bate-se nela para saber se está madura
+Existe versão com polpa amarela
+Existe versão quase sem sementes
+Cresce no chão
+Dizem que com leite faz mal, mas é lenda
+É a fruta preferida da Magali
+É vendida em caminhão na beira da estrada
+Come-se gelada no verão
+A casca é verde e listrada
+A polpa é vermelha
+Tem muitos caroços pretos
+
+# coisa | Queijo | fácil
+Já era feito há milhares de anos
+Precisa de coalho
+Existe um azul
+A França tem centenas de tipos
+Pode ficar meses maturando
+Um tipo tem buracos feitos por bactérias
+Um tipo leva o nome de Minas
+Vai na pizza
+Assado no espeto, faz sucesso na praia
+Combina com vinho
+Em Witmarsum, no Paraná, é produto famoso
+Pode ser ralado no macarrão
+Com goiabada, vira Romeu e Julieta
+É posto na ratoeira
+Vai com presunto no misto-quente
+É feito de leite
+
+# coisa | Sorvete | fácil
+Ideias parecidas já existiam na China antiga
+Chegou ao Rio com gelo vindo de navio
+Precisa bater enquanto congela
+Pode ser à base de água ou de leite
+Pode ser de massa ou de palito
+O italiano se chama gelato
+Napolitano tem três sabores
+Dá dor de cabeça se comido depressa
+Pode levar cobertura
+Vira banana split
+Vira milk-shake
+Vende mais no verão
+Derrete na mão
+O pote vira vasilha de feijão
+Vai na casquinha
+Toma-se com colher ou lambendo
+
+# coisa | Escova de dentes | fácil
+Uma versão antiga foi feita na China com pelo de porco
+Ganhou cerdas de náilon em 1938
+Existe versão elétrica
+Tem versão macia, média e dura
+Deve ser trocada a cada três meses
+Não se deve emprestar
+Fica em um copo
+Tem versão infantil com bichinhos
+Vai na mala de viagem
+Depois de velha, limpa cantinhos
+Tem cabo e cabeça
+Usa-se depois de comer
+Usa-se antes de dormir
+A criança aprende cedo a usar
+Precisa de pasta
+Deixa a boca limpa
+
+# coisa | Televisão | fácil
+Chegou ao Brasil em 1950
+Assis Chateaubriand a trouxe para o país
+A primeira emissora brasileira foi a Tupi
+No começo, tudo era ao vivo
+Ganhou cor no Brasil nos anos 70
+Já teve tubo atrás
+Já precisou de palha de aço na antena
+Era preciso levantar para trocar o canal
+Mostrou a chegada do homem à Lua
+Fica na sala
+Hoje é fina e grande
+Mostra a novela
+Mostra o jogo do domingo
+Tem controle remoto
+Tem canais
+Reúne a família no sofá
+
+# coisa | Avião | fácil
+O maior de passageiros tem dois andares
+Voa a uns dez quilômetros de altura
+A parte de trás se chama cauda
+Tem luz vermelha em um lado e verde no outro
+Tem caixa-preta, que é laranja
+A Embraer fabrica
+Leva combustível nas asas
+Precisa de torre de controle
+Dá sensação de ouvido tapado
+Não pode levar líquido em excesso na mão
+Tem turbulência
+Tem saída de emergência
+Tem comissários
+Tem piloto automático
+Pousa em aeroporto
+O 14-Bis foi um deles
+
+# coisa | Bola | fácil
+É brinquedo desde a Antiguidade
+A de Copa ganha nome próprio
+Uma se chamou Jabulani
+Uma se chamou Tango
+Já foi feita de bexiga de porco
+Já teve cadarço
+Pode ser de meia
+Precisa de ar
+Uma pequena é usada no tênis
+Uma pesada é usada no boliche
+A de basquete é laranja
+A do rugby é oval
+O dono dela acaba com o jogo quando vai embora
+Quebra vidraça
+O cachorro corre atrás dela
+Vinte e dois jogadores correm atrás dela
+
+# coisa | Micro-ondas | fácil
+Foi descoberto por acaso
+A ideia veio de um chocolate derretido no bolso
+O inventor trabalhava com radares
+O primeiro tinha quase o tamanho de uma geladeira
+Faz a água dos alimentos se agitar
+Não pode receber metal
+Tem um prato que gira
+Apita no fim
+Tem botão para descongelar
+Tem luz dentro
+Faz pipoca em três minutos
+Deixa o pão borrachudo
+Ovo com casca explode nele
+Fica na cozinha
+Esquenta a marmita
+Esquenta o leite rapidinho
+
+# coisa | Máquina de lavar | fácil
+Mudou a vida das mulheres no século 20
+Existe com abertura em cima ou na frente
+O tanquinho é uma versão mais simples
+Tem um filtro para fiapos
+Precisa de torneira por perto
+Precisa ficar nivelada
+Tem nível de água
+Some com um pé da meia
+Já lavou muito dinheiro no bolso
+Faz barulho e treme
+Tem um cesto que gira
+Leva sabão em pó
+Leva amaciante
+Tem molho, enxágue e centrifugação
+Fica na área de serviço
+Deixa a roupa limpa
+
+# coisa | Ventilador | fácil
+Não baixa a temperatura do lugar
+Ajuda o suor a evaporar
+Existe versão que fica no teto
+Existe versão de coluna
+Existe versão de mesa
+Junta poeira
+Usa motor elétrico
+Tem grade para proteger os dedos
+Costuma ter três velocidades
+Tem pino para girar de um lado para o outro
+Crianças falam nele para mudar a voz
+Espalha os papéis da mesa
+Espanta mosquito
+Gasta menos que o ar-condicionado
+Some das lojas no verão
+Tem hélices
+
+# coisa | Futebol | fácil
+As regras modernas nasceram na Inglaterra em 1863
+Charles Miller ajudou a trazê-lo ao Brasil
+Já foi proibido para mulheres no Brasil
+Tem dezessete regras
+Um jogador pode usar as mãos
+Tem dois tempos de 45 minutos
+Tem cartão amarelo desde 1970
+Tem impedimento
+Tem escanteio
+Agora tem árbitro de vídeo
+Vira pelada no campinho
+Tem Copa a cada quatro anos
+Tem a versão de botão
+Faz a família discutir no domingo
+O Brasil é cinco vezes campeão
+O objetivo é fazer gol
+
+# coisa | Tucano | médio
+Come também filhotes de outros pássaros
+O bico ajuda a perder calor
+O bico é grande, mas leve
+A língua parece uma pena
+Dorme com o bico virado sobre as costas
+Faz ninho em oco de árvore
+Espalha sementes da mata
+Vive nas Américas
+Põe de dois a quatro ovos
+Voa em ondas
+Um deles é mascote de um cereal colorido
+Pode ser visto no Parque das Aves
+A espécie maior tem papo branco
+É símbolo de um partido político
+Tem um primo menor, o araçari
+O bico é laranja
+
+# coisa | Tamanduá-bandeira | médio
+Não tem dentes
+Enxerga mal
+Tem ótimo faro
+Dorme coberto pelo próprio rabo
+A temperatura do corpo é baixa
+Anda apoiado nos nós dos dedos
+A língua tem uns 60 centímetros
+Pode comer 30 mil insetos por dia
+Carrega o filhote nas costas
+Abre os braços para se defender
+O abraço dele é perigoso
+Vive no Cerrado e no Pantanal
+Sofre com atropelamento e queimadas
+Quase não é mais visto no Sul
+Tem uma faixa preta no peito
+Come formigas e cupins
+
+# coisa | Onça-pintada | médio
+Tem a mordida mais forte entre os grandes felinos, para o seu tamanho
+Nada muito bem
+Caça jacaré
+Vive sozinha
+Existe no Parque Nacional do Iguaçu
+Existe no Pantanal
+Pode nascer toda preta
+Marca território arranhando árvores
+O filhote fica com a mãe até dois anos
+Está na nota de 50 reais
+É o maior felino das Américas
+É símbolo dos guerreiros de selva do Exército
+Amiga dela é amigo falso
+É hora dela beber água
+Tem manchas em forma de rosa
+Ninguém quer cutucar com vara curta
+
+# coisa | Jabuticaba | médio
+A árvore é nativa da Mata Atlântica
+A árvore demora anos para produzir
+Estraga pouco depois de colhida
+Dá licor
+Dá geleia
+A casca tem bastante vitamina e fibra
+Também existe na Argentina e no Paraguai
+As flores são brancas e grudadas na madeira
+O nome vem do tupi
+Dizem que só existe no Brasil
+Serve para falar de coisa muito brasileira
+Olho bonito é comparado a ela
+Come-se no pé
+A polpa é branca e doce
+É pretinha e redonda
+Nasce grudada no tronco
+
+# coisa | Milho | médio
+Foi domesticado no México
+Era sagrado para os maias
+O Paraná é um dos maiores produtores do Brasil
+Muito dele vira ração
+Vira também etanol
+Cada fio do cabelo corresponde a um grão
+Vira fubá
+Vira polenta
+Vira curau
+Vira pamonha
+Vira amido para mingau
+Cai o preço quando a safrinha é boa
+Costuma ter espantalho na plantação
+É vendido cozido na praia
+Está em quase tudo na festa junina
+Vira pipoca
+
+# coisa | Mel | médio
+Quase não estraga
+Foi achado em tumbas do Egito
+Cristaliza no frio
+O sabor muda conforme a flor
+O favo tem lados iguais, seis em cada casinha
+Não deve ser dado a bebê com menos de um ano
+Ortigueira, no Paraná, é famosa por ele
+Era o adoçante antes do açúcar
+É usado para acalmar a tosse
+Vai com própolis
+Vai com limão
+Vai na massa de um pão coberto de chocolate
+É dourado e grudento
+O urso adora
+Casais têm uma lua com o nome dele
+É feito por insetos com ferrão
+
+# coisa | Paraquedas | médio
+Leonardo da Vinci desenhou um
+Um francês fez um salto famoso em 1797
+Pode ser aberto por fita ligada ao avião
+Há um de reserva
+Precisa ser dobrado com cuidado
+Já foi feito de seda
+Hoje é de náilon
+Freia carros de arrancada
+Já ajudou naves a voltar à Terra
+Foi usado no Dia D
+Leva carga e remédios
+O Exército tem uma brigada especializada nele, no Rio
+Quem chega de repente a uma festa caiu dele
+Usa-se com capacete e óculos
+Forma um grande cogumelo no céu
+Salva quem salta do avião
+
+# coisa | Semáforo | médio
+O primeiro, em Londres, era a gás e explodiu
+Veio antes dos carros
+Quem é daltônico se guia pela posição
+Existe versão com som para cegos
+Existe versão só para pedestre
+Agora usa lâmpadas de LED
+Alguns têm contagem regressiva
+Há malabaristas quando ele fecha
+Pisca de madrugada
+Avançar nele dá multa gravíssima
+Em alguns lugares se chama farol
+Em Curitiba, chama-se sinaleiro
+No Rio Grande do Sul, chama-se sinaleira
+Fica no cruzamento
+Tem três cores
+Manda parar no vermelho
+
+# coisa | Sanfona | médio
+Funciona com palhetas de metal
+Nasceu na Europa no século 19
+Chegou ao Brasil com imigrantes
+Pode ter 120 baixos
+Pesa mais de dez quilos
+O gaúcho a chama de gaita
+Também se chama acordeão
+Dominguinhos era mestre nela
+Sivuca era mestre nela
+Tem teclas de um lado e botões do outro
+Vai com zabumba e triângulo
+Anima baile e festa junina
+O bandoneón do tango é parente dela
+Usa duas alças
+Luiz Gonzaga ficou famoso com ela
+Abre e fecha
+
+# coisa | Trem | médio
+Nasceu na Inglaterra no século 19
+O primeiro do Brasil ligava o porto de Mauá à serra
+Ajudou a povoar o norte do Paraná
+Leva soja até Paranaguá
+O mais rápido do Japão parece uma bala
+Em Minas, é qualquer coisa
+Adoniran não podia perder o das onze
+Já foi movido a lenha
+Maria-fumaça é um deles
+Um caipira tem em música de Villa-Lobos
+Tem um passeio famoso de Curitiba a Morretes
+Tem locomotiva
+Tem vagões
+Não faz curva fechada
+Para na estação
+Anda nos trilhos
+
+# coisa | Guaraná | médio
+Vem da Amazônia
+Era usado pelos indígenas sateré-mawé
+Tem mais cafeína que o café
+Maués, no Amazonas, tem festa para ele
+Uma lenda fala de um menino picado por cobra
+É vendido em pó
+Dá energia
+A planta é um cipó
+A casca do fruto é vermelha
+Era ralado em língua de pirarucu
+Vai com açaí
+Vai no copo com gelo e laranja
+Vira xarope
+Está na festa de criança
+O fruto parece um olho
+Dá nome ao refrigerante mais brasileiro
+
+# coisa | Submarino | médio
+Enche tanques de água para descer
+Alguns são movidos a energia nuclear
+O brasileiro Riachuelo é um deles
+Os U-boats alemães eram temidos
+Alguns alemães afundaram navios brasileiros
+Dispara torpedos
+Usa sonar
+O Nautilus era um deles nos livros
+Júlio Verne escreveu sobre um
+Tem periscópio
+Os beliches são apertados
+Os Beatles cantaram um amarelo
+A tripulação fica semanas sem ver o sol
+Não tem janelas nos de guerra
+É da Marinha
+Anda debaixo do mar
+
+# coisa | Ornitorrinco | difícil
+Vive na Austrália
+Está em moeda de 20 centavos de lá
+Os cientistas acharam que era uma farsa
+O macho tem esporão com veneno
+Sente eletricidade na água
+Fecha os olhos quando mergulha
+Não tem estômago como o nosso
+Tem pelo que brilha na luz ultravioleta
+Tem pés com membranas
+O filhote lambe o leite na barriga da mãe
+O leite sai pela pele
+Dorme em toca na beira do rio
+É mamífero
+Põe ovos
+Tem bico de pato
+O Perry de Phineas e Ferb é um deles
+
+# coisa | Diamante | difícil
+É feito de carbono
+Forma-se a mais de cem quilômetros de profundidade
+Chega à superfície em erupções antigas
+O nome vem do grego "invencível"
+A Índia foi a primeira grande produtora
+O Rio Tibagi, no Paraná, já teve garimpo dele
+Dá nome a uma cidade mineira
+O peso é medido em quilates
+Pode ser feito em laboratório
+Corta vidro
+Usa-se em brocas
+O Hope é azul
+Queima em temperatura muito alta
+Só ele risca ele mesmo
+Brilha em anel de noivado
+É o material natural mais duro
+
+# coisa | Cavalo-marinho | difícil
+É um peixe
+Nada em pé
+Nada muito devagar
+Não tem estômago
+Não tem dentes
+Muda de cor
+Mexe um olho de cada vez
+Agarra-se às plantas com a cauda
+Dança com o par
+Come pequenos camarões
+Vive em mangues e recifes
+É vendido seco, o que é proibido
+Está ameaçado de extinção
+O macho é que fica grávido
+Nasce às centenas
+Lembra uma peça do xadrez
+
+# coisa | Porco no rolete | difícil
+Nasceu no Paraná
+Tem festa própria em setembro
+A festa começou nos anos 70
+Surgiu de um desafio entre amigos
+É assado inteiro
+Leva umas oito horas para ficar pronto
+Pode levar recheio
+Fica girando
+Precisa de brasa forte
+É temperado de véspera
+Reúne muitas equipes em concurso
+A pele fica pururuca
+Serve dezenas de pessoas
+É prato do oeste do estado
+É prato típico de Toledo
+O animal vai em um espeto que gira
+
+# coisa | Fandango | difícil
+Veio da Península Ibérica
+Virou patrimônio cultural do Brasil em 2012
+No litoral, é dos caiçaras
+É tradição em Paranaguá e na Ilha dos Valadares
+Usa rabeca
+Usa viola
+Usa adufo, um tipo de pandeiro
+Acontecia depois do mutirão
+Combina com barreado
+Também existe no Rio Grande do Sul
+É dançado em roda ou em pares
+A dança costuma varar a noite
+Usa tamancos de madeira
+Os homens batem os pés no assoalho
+Também é nome de um salgadinho, no plural
+É baile e dança do litoral do Paraná
+
+# coisa | Eclipse | difícil
+Já causou medo em povos antigos
+Os maias sabiam prever
+Ajudou a provar uma teoria de Einstein em Sobral
+Acontece algumas vezes por ano no mundo
+Pode ser parcial
+Pode ser anular, com um anel de fogo
+Pode durar poucos minutos
+Os animais ficam confusos
+Alguns bichos vão dormir
+Exige óculos especiais em um dos tipos
+Um dos tipos deixa a Lua avermelhada
+Precisa de três astros alinhados
+É também nome de um filme de vampiros
+É também nome de um carro
+Um tipo só acontece na lua cheia
+Escurece o dia

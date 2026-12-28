@@ -1,0 +1,521 @@
+# lugar | São Paulo | fácil
+Nasceu em volta de um colégio de jesuítas
+Faz aniversário em 25 de janeiro
+Tem um museu suspenso sobre um vão livre
+Tem uma catedral na Praça da Sé
+Tem o bairro japonês da Liberdade
+Tem um parque com lago e museus chamado Ibirapuera
+Recebe a Fórmula 1 em Interlagos
+Tem rodízio de carros
+Tem o metrô mais movimentado do Brasil
+O sanduíche de mortadela do Mercadão é famoso
+É chamada de Terra da Garoa
+Tem uma avenida cheia de bancos e de gente aos domingos
+É sede de Corinthians e Palmeiras
+O Rio Tietê passa por ela
+Tem fama de não dormir
+É a maior cidade do Brasil
+
+# lugar | Itália | fácil
+Tem um vulcão ativo na Sicília
+Tem dois pequenos países dentro do seu território
+A bandeira tem três cores
+Fica em uma península
+Virou um país unificado no século 19
+Tem uma torre inclinada
+É a terra da Ferrari
+É a terra de Leonardo da Vinci
+Usa o euro
+Ganhou quatro Copas do Mundo
+Perdeu a final de 1994 para o Brasil
+Muitas famílias de Santa Catarina vieram de lá
+Tem o formato de uma bota
+A capital teve gladiadores
+Tem uma cidade com gôndolas
+É a terra da pizza e do macarrão
+
+# lugar | Portugal | fácil
+Teve uma revolução com cravos
+O ponto mais ocidental do continente europeu fica lá
+Fez parte do reino da Espanha por 60 anos
+Tem dois arquipélagos no Atlântico
+Produz muita cortiça
+Faz um vinho com nome de cidade
+Tem só um vizinho
+É famoso pelos azulejos
+Tem o santuário de Fátima
+A capital sofreu um terremoto em 1755
+É a terra do bacalhau e do pastel de nata
+Lá, trem se chama comboio
+É a terra do fado
+Cristiano Ronaldo nasceu lá
+A capital é Lisboa
+Colonizou o Brasil
+
+# lugar | Argentina | fácil
+O nome vem do latim para prata
+Disputou uma guerra pelas Ilhas Malvinas
+Tem a montanha mais alta das Américas
+Tem a cidade mais ao sul do mundo
+Tem uma avenida larguíssima com um obelisco
+Tem a geleira Perito Moreno
+Evita Perón é lembrada até hoje
+Produz vinhos em Mendoza
+Come-se muito doce de leite
+É a terra do alfajor
+Faz fronteira com Santa Catarina
+O tango nasceu às margens do Rio da Prata
+A bandeira é azul-clara e branca, com um sol
+Os brasileiros compram roupa de frio em Bariloche
+Ganhou a Copa de 2022
+A capital é Buenos Aires
+
+# lugar | Paraguai | fácil
+Não tem saída para o mar
+A bandeira tem desenhos diferentes de cada lado
+Tem duas línguas oficiais
+A moeda tem o mesmo nome de uma língua
+Teve o ditador Stroessner por quase 35 anos
+Tem muita terra plana e seca no Chaco
+Toma mate gelado
+Solano López foi seu governante
+Enfrentou três países em uma guerra
+Tem ruínas de missões jesuítas
+Muitos brasileiros plantam soja lá
+Tem a harpa como instrumento símbolo
+É dono de metade de Itaipu
+Salto del Guairá fica lá, perto de Guaíra
+A capital é Assunção
+Muita gente vai fazer compras lá, em Ciudad del Este
+
+# lugar | China | fácil
+Tem o rio Amarelo
+Tem um só fuso horário, apesar de enorme
+Inventou o papel
+Inventou a pólvora
+Inventou a bússola
+A bandeira é vermelha com cinco estrelas
+Tem um exército de guerreiros de terracota
+Sediou a Olimpíada de 2008
+Cada ano tem um animal do horóscopo
+O chá é a bebida tradicional
+Usa palitinhos para comer
+É a terra dos pandas
+É o país que mais compra soja do Brasil
+Teve imperadores na Cidade Proibida
+A capital é Pequim
+Fabrica boa parte dos produtos do mundo
+
+# lugar | Cristo Redentor | fácil
+Fica dentro de uma floresta
+Foi inaugurado em 1931
+É revestido de pedra-sabão
+O engenheiro foi Heitor da Silva Costa
+As mãos foram modeladas na França
+Costuma levar raios
+Tem uma capela embaixo
+Tem 30 metros, sem contar a base
+Fica a mais de 700 metros de altitude
+Dá para chegar de trenzinho
+Ganha luzes coloridas em datas especiais
+Foi eleito uma das novas maravilhas do mundo
+Fica no alto do Corcovado
+Está sempre de braços abertos
+Os turistas imitam a sua pose nas fotos
+É o cartão-postal do Rio de Janeiro
+
+# lugar | Torre Eiffel | fácil
+Foi montada em pouco mais de dois anos
+Ia ser desmontada depois de 20 anos
+Muitos artistas foram contra
+Foi salva por servir de antena
+É repintada de tempos em tempos
+Cresce alguns centímetros no verão
+Foi a construção mais alta do mundo por 41 anos
+Tem três andares para visitantes
+Tem restaurantes
+Pisca à noite, de hora em hora
+Santos Dumont deu a volta nela em um dirigível
+É toda de ferro
+Foi feita para uma exposição em 1889
+Tem o nome do dono da empresa que a fez
+Fica perto do Rio Sena
+É o símbolo de Paris
+
+# lugar | Floresta Amazônica | fácil
+Tem mais de 390 bilhões de árvores, segundo cientistas
+Fica em nove países
+Lá vive a cobra mais pesada do mundo, a sucuri
+Tem árvores que ficam meses com o tronco na água
+Tem rios de água preta e de água barrenta
+Tem indígenas que evitam contato com o mundo
+Lá vive o uirapuru
+Teve um ciclo da borracha
+Chico Mendes a defendeu
+É cortada por uma estrada aberta nos anos 70
+Solta umidade que vira chuva no Sul e no Sudeste
+Sofre com queimadas e garimpo
+Tem botos e vitórias-régias
+A lenda do boto vem de lá
+Manaus fica no meio dela
+É a maior mata tropical do mundo
+
+# lugar | Maracanã | fácil
+O nome vem de uma ave
+Fica na Zona Norte do Rio
+Foi inaugurado em 1950
+Viu uma derrota que calou o país
+Já recebeu mais de 170 mil pessoas
+Leva oficialmente o nome do jornalista Mário Filho
+Pelé fez ali o milésimo gol
+Frank Sinatra cantou nele em 1980
+O Papa João Paulo II rezou missa ali
+Recebeu o jogo decisivo de duas Copas
+Teve a festa de abertura da Olimpíada de 2016
+Tinha um setor popular chamado geral
+Tem uma calçada da fama
+Tem um ginásio menor ao lado
+É a casa de Flamengo e Fluminense
+É o estádio mais famoso do Brasil
+
+# lugar | Estados Unidos | fácil
+Comprou o Alasca da Rússia
+Tem um estado formado por ilhas
+Comemora a independência em 4 de julho
+Teve uma guerra civil no século 19
+Tem o Grand Canyon
+Mede distância em milhas
+Tem cinquenta estrelas na bandeira
+O peru é prato do feriado de novembro
+Sediou a Copa de 1994
+Colocou os primeiros homens na Lua
+O símbolo é uma águia
+O presidente mora na Casa Branca
+Tem a Estátua da Liberdade
+A Disney fica lá
+A moeda é o dólar
+A capital é Washington
+
+# lugar | Recife | médio
+Foi ocupada pelos holandeses
+Maurício de Nassau morou lá
+Tem a sinagoga mais antiga das Américas
+O nome vem das pedras na beira do mar
+Tem pontes sobre o Capibaribe
+Foi a primeira cidade com ponte grande no Brasil
+Tem a Praia de Boa Viagem
+Tem placas de aviso sobre tubarões
+Tem um polo de tecnologia chamado Porto Digital
+Tem o maior bloco de Carnaval do mundo
+É vizinha de Olinda
+Manuel Bandeira nasceu lá
+É a terra do bolo de rolo
+É a terra do frevo
+É sede de Sport, Náutico e Santa Cruz
+É a capital de Pernambuco
+
+# lugar | Fortaleza | médio
+Nasceu em volta de um forte holandês
+Tem dunas por perto
+Tem uma estátua de Iracema
+Tem jangadas na praia
+É berço de muitos humoristas
+Tem um teatro com o nome de José de Alencar
+Tem a Praia do Futuro
+Quinta-feira é dia de comer caranguejo lá
+Tem um grande parque aquático na região
+Faz calor o ano todo
+Tem uma feirinha à noite na Beira-Mar
+Recebeu jogos da Copa de 2014
+Fica perto de Canoa Quebrada
+Um clube de futebol tem o seu nome
+Seu clássico é o Clássico-Rei
+É a capital do Ceará
+
+# lugar | Porto Alegre | médio
+Foi fundada por casais vindos dos Açores
+Já se chamou São Francisco dos Casais
+Foi cercada na Guerra dos Farrapos
+Mário Quintana morou em um hotel do centro
+Fica à beira do Guaíba
+Tem um pôr do sol famoso
+Teve enchentes históricas em 1941 e em 2024
+Recebeu o primeiro Fórum Social Mundial
+Tem um mercado público no centro
+Tem um muro contra as cheias
+Tem o Parque da Redenção
+Elis Regina nasceu lá
+Tem o Beira-Rio
+Tem muito churrasco e chimarrão
+É a terra do Grenal
+É a capital do Rio Grande do Sul
+
+# lugar | Belém | médio
+Foi fundada em 1616
+Tem mangueiras por toda parte
+Enriqueceu com a borracha
+Tem o Theatro da Paz
+Chove quase todo dia
+Tem um forte chamado Presépio
+A cozinha usa muito jambu
+Lá se come pato no tucupi
+O açaí vai à mesa com peixe frito
+Fica perto da Ilha do Marajó
+Recebeu a COP30 em 2025
+Tem o clássico Re-Pa
+Tem o Mercado Ver-o-Peso
+Tem o Círio de Nazaré em outubro
+Tem o nome da cidade onde nasceu Jesus
+É a capital do Pará
+
+# lugar | Lençóis Maranhenses | médio
+Fica no Nordeste
+É parque nacional desde 1981
+Virou patrimônio mundial em 2024
+Barreirinhas é a principal porta de entrada
+Santo Amaro também recebe os visitantes
+O Rio Preguiças passa por perto
+Atins é uma vila próxima
+Já foi cenário de filme com Fernanda Montenegro
+Chove bastante no primeiro semestre
+A melhor época para visitar vai de junho a setembro
+Parece deserto, mas não é
+Tem peixes que surgem com a chuva
+Os passeios são feitos em veículos com tração
+Tem lagoas de água doce azuis e verdes
+Tem dunas brancas a perder de vista
+Visto do alto, lembra um tecido estendido
+
+# lugar | Coliseu | médio
+Tem quase dois mil anos
+Começou a ser feito pelo imperador Vespasiano
+Foi inaugurado por Tito, com cem dias de jogos
+Teria sido coberto por um toldo contra o sol
+Tinha elevadores para animais
+Tem corredores embaixo da arena
+Perdeu uma parte em terremotos
+Suas pedras foram usadas em outras construções
+Cabiam cerca de 50 mil pessoas
+Aparece na moeda italiana de cinco centavos
+Os gatos moram em suas ruínas
+O Papa faz ali a Via-Sacra na Sexta-Feira Santa
+Tem formato oval
+Recebia feras vindas da África
+Tinha lutas de gladiadores
+Fica em Roma
+
+# lugar | Londres | médio
+Foi fundada pelos romanos
+Pegou fogo quase inteira em 1666
+Foi bombardeada na Segunda Guerra
+Tem o metrô mais antigo do mundo
+Recebeu a Olimpíada três vezes
+Sherlock Holmes morava lá, nos livros
+Tem uma roda-gigante à beira do rio
+Tem uma ponte que levanta
+As cabines telefônicas são vermelhas
+Os carros andam pela esquerda
+Tem corvos que protegem uma torre
+O Rio Tâmisa passa por ela
+Tem fama de chuva e neblina
+Tem ônibus de dois andares
+Tem o Big Ben
+O rei mora lá, em um palácio com guardas de chapéu alto
+
+# lugar | Muralha da China | médio
+Levou séculos para ficar pronta
+Milhares de trabalhadores morreram na obra
+Tem torres de vigia
+Usava sinais de fumaça para avisar perigo
+Parte da massa levou arroz
+Passa por montanhas e desertos
+Tem mais de 20 mil quilômetros, somando os trechos
+A parte mais visitada foi feita pela dinastia Ming
+Tem trechos caindo aos pedaços
+Foi feita contra povos do norte
+Virou patrimônio mundial em 1987
+Não dá para vê-la da Lua a olho nu
+Tem muitos degraus
+Tem uma maratona em cima dela
+Fica perto de Pequim
+É a maior construção de defesa do mundo
+
+# lugar | Bombinhas | médio
+Tornou-se município em 1992
+Antes fazia parte de Porto Belo
+Fica em uma península
+Tem costa de areia e de mata
+Tem uma praia com o nome de Quatro Ilhas
+Tem uma praia chamada Mariscal
+Tem uma praia chamada Zimbros
+Cobra taxa ambiental dos carros na temporada
+Recebe muitos argentinos no verão
+Foi terra de pescadores açorianos
+Fica perto da Reserva do Arvoredo
+Tem um morro com mirante chamado Macaco
+Tem águas claras
+É um dos menores municípios de Santa Catarina
+É chamada de capital do mergulho ecológico
+O nome lembra a festa junina, no diminutivo
+
+# lugar | Guarapuava | médio
+O nome quer dizer "lobo bravo", segundo uma versão
+Fica no Paraná
+Fica na parte alta do Terceiro Planalto
+Costuma gear no inverno
+Tem uma colônia de suábios do Danúbio
+O distrito de Entre Rios fica nela
+Produz muita cevada para cerveja
+Tem uma das maiores maltarias da América Latina
+Tem a Lagoa das Lágrimas
+A lagoa vem de uma lenda indígena
+Tem as Cavalhadas
+Foi caminho de tropeiros
+Tem o Salto São Francisco na região
+Tem a Unicentro
+Fica no centro do estado
+Está na BR-277, entre Curitiba e Foz do Iguaçu
+
+# lugar | Jaraguá do Sul | médio
+Emílio Carlos Jourdan foi seu fundador
+Recebeu alemães, húngaros, italianos e poloneses
+Fica no norte de Santa Catarina
+Tem um morro com antenas e rampa de voo livre
+Tem um festival internacional de música
+Tem a Schützenfest, festa dos atiradores
+O nome é de origem indígena
+Fica perto de Pomerode e de Joinville
+Tem fábrica de motores elétricos famosa no mundo
+A WEG nasceu lá
+A Malwee nasceu lá
+O Duas Rodas, de aromas, nasceu lá
+Foi a casa de um time de futsal multicampeão
+Falcão jogou futsal lá
+Tem a Arena onde o futsal joga
+O nome termina com um ponto cardeal
+
+# lugar | Treze Tílias | difícil
+Foi fundada em 1933
+O fundador era ministro da Agricultura em seu país
+Fica no meio-oeste catarinense
+É conhecida pelas esculturas em madeira
+As casas têm sacadas floridas
+Tem cervejaria artesanal
+Tem grupos de dança com calças de couro
+Comemora a Tirolerfest em outubro
+Produz muito leite
+Tem um castelinho que virou museu
+É pequena, com menos de dez mil habitantes
+O nome veio de um poema
+O nome tem um número
+O nome tem uma árvore
+Foi colonizada por austríacos
+É chamada de Tirol brasileiro
+
+# lugar | Lapa | difícil
+Fica no Paraná
+Foi parada de tropeiros
+Tem um centro histórico tombado
+Tem o Theatro São João
+A coxinha de farofa é tradição lá
+Tem uma gruta que atrai romeiros
+A gruta é a do Monge
+O monge se chamava João Maria
+Lá se come quirera com carne de porco
+Tem um panteão com heróis
+Sofreu um cerco em 1894
+O General Carneiro morreu defendendo a cidade
+Resistiu 26 dias aos maragatos
+Fica a uns 70 quilômetros de Curitiba
+Tem o mesmo nome de um bairro boêmio do Rio
+Tem o mesmo nome de um bairro de São Paulo
+
+# lugar | Castro | difícil
+Fica nos Campos Gerais
+Nasceu às margens do Rio Iapó
+Foi a primeira a virar cidade depois que o Paraná se separou de São Paulo
+Já se chamou Pouso do Iapó
+Tem um Museu do Tropeiro
+Já foi capital do estado por alguns meses
+Tem invernos com geada forte
+Tem uma colônia de holandeses
+A colônia tem um moinho enorme
+Também tem uma colônia de alemães, a Terra Nova
+Recebeu muitas famílias holandesas nos anos 50
+Tem uma feira famosa de gado leiteiro
+É vizinha de Carambeí
+Tem vacas da raça holandesa por toda parte
+É a capital nacional do leite
+Tem o sobrenome do líder da Revolução Cubana
+
+# lugar | Prudentópolis | difícil
+Fica no centro-sul do Paraná
+O nome homenageia um presidente
+O presidente homenageado foi o primeiro civil no cargo
+Produz muito feijão preto
+Tem muitas igrejas com cúpulas
+Conserva o rito bizantino
+Lá se pintam ovos chamados pêssankas
+Lá se come perohê
+Tem festa de São Josafat
+Tem o Salto São João
+Divide o Salto São Francisco com outros municípios
+Tem uma cachoeira com quase 200 metros
+É chamada de terra das cachoeiras gigantes
+Fica perto de Irati e de Guarapuava
+Muitos moradores falam ucraniano
+É a cidade mais ucraniana do Brasil
+
+# lugar | Urubici | difícil
+Fica em Santa Catarina
+Tem inscrições rupestres
+É grande produtora de hortaliças
+Tem muita maçã
+Fica em um vale do Rio Canoas
+Tem pousadas com lareira
+Tem a Serra do Corvo Branco
+A estrada passa por um corte enorme na rocha
+Tem a cachoeira do Avencal
+Tem uma cascata chamada Véu de Noiva
+Tem uma gruta de Nossa Senhora de Lourdes
+Tem o Morro da Igreja
+Tem a Pedra Furada
+Fica perto de São Joaquim
+Registrou uma das temperaturas mais baixas do Brasil
+Às vezes amanhece com neve
+
+# lugar | Antonina | difícil
+Fica no litoral do Paraná
+Fica no fundo de uma baía
+Teve um porto importante para a erva-mate
+Tem ruínas de armazéns
+Tem casarões antigos coloridos
+Sofreu deslizamentos em 2011
+Ganhou esse nome em homenagem a um príncipe
+A padroeira é Nossa Senhora do Pilar
+Tem trilho de trem que vem de Morretes
+Tem um festival de inverno da universidade federal
+Tem um Carnaval de rua famoso
+Tem balas de banana
+Come-se barreado e siri lá
+Quem nasce lá também é chamado de capelista
+É vizinha de Morretes
+Tem nome de mulher
+
+# lugar | Cânion Guartelá | difícil
+Fica no Paraná
+É um parque estadual
+O Rio Iapó corre no fundo dele
+Fica em Tibagi
+Tem pinturas rupestres
+Tem uma cachoeira chamada Ponte de Pedra
+Tem banheiras naturais chamadas panelões
+Tem uns 30 quilômetros de extensão
+Tem desníveis de até 450 metros
+É formado por arenito
+Mistura campos e mata com araucárias
+Fica na região dos Campos Gerais
+Recebe trilheiros
+O nome teria vindo de um aviso contra ataque indígena
+A frase da lenda é "Guarda-te lá, que cá bem fico"
+É um dos maiores do mundo em extensão
