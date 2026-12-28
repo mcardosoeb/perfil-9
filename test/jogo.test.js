@@ -396,11 +396,12 @@ test('somente inéditas vale para todas as mesas e não deixa voltar o que já s
 
 test('mesa da época da categoria Coisa segue com a mesma carta e as categorias novas', () => {
   const e = fazer(comJogadores('roxo', 'azul'), 'iniciar', 'abrirCarta');
-  Object.assign(e, { carta: 'coisa:Abacaxi', usadas: ['coisa:Abacaxi', 'coisa:Tatu'], config: { ...e.config, categorias: ['coisa', 'ano'] },
+  Object.assign(e, { historico: ['{"carta":"coisa:Tatu"}'], carta: 'coisa:Abacaxi', usadas: ['coisa:Abacaxi', 'coisa:Tatu'], config: { ...e.config, categorias: ['coisa', 'ano'] },
     palavras: [{ id: 'palavra:x', dono: 1, resposta: 'Pato', categoria: 'coisa', pistas: ['É uma ave que nada', ...pistasDe(1).slice(1)] }] });
   const nova = completar(e, { cartas, sorteio: Math.random });
   assert.equal(nova.fase, 'pistas');
   assert.equal(nova.carta, 'comida:Abacaxi');
+  assert.deepEqual(nova.historico, []);
   assert.deepEqual(nova.usadas, ['comida:Abacaxi', 'animal:Tatu']);
   assert.deepEqual(nova.config.categorias, ['animal', 'comida', 'objeto', 'natureza', 'tradicao', 'ano']);
   assert.equal(nova.palavras[0].categoria, 'animal');
