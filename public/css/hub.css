@@ -1,23 +1,34 @@
-/* Página inicial do site: um card por jogo. Não depende do estilo de nenhum jogo. */
-@font-face { font-family: Saira Stencil; src: url(../fontes/saira-stencil.woff2) format('woff2'); font-display: swap; }
-@font-face { font-family: Overpass; src: url(../fontes/overpass.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-
-:root { --fundo: #2c381d; --folha: #fff; --tinta: #1d2512; --fraca: #b3bd9e; --sol: #f5b81f; color-scheme: light; }
-[data-tema='noite'] { --fundo: #11160b; --folha: #212a16; --tinta: #f0f3e6; --fraca: #aab597; color-scheme: dark; }
+/* Página inicial do site: um carrossel com um card por jogo. Não depende do estilo de nenhum jogo. */
+@font-face { font-family: Lexend; src: url(../fontes/lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
 * { box-sizing: border-box; margin: 0; }
-body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; font: 500 17px/1.4 Overpass, system-ui, sans-serif; background: var(--fundo); color: #fff; -webkit-tap-highlight-color: transparent;
-  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
-main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(22px, 4vh, 40px); width: 100%; max-width: 1240px; margin: 0 auto; }
-h1 { font: 400 clamp(2.1rem, 6vw, 3.6rem)/1.05 'Saira Stencil', Overpass, sans-serif; text-align: center; text-wrap: balance; }
-ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(18px, 2.5vw, 30px); }
-li { flex: 0 1 390px; min-width: min(100%, 280px); }
-li:only-child { flex-basis: 560px; }
-a { display: block; overflow: hidden; border-radius: 20px; background: var(--folha); color: var(--tinta); text-decoration: none; transition: transform .15s; }
-a:active { transform: scale(.98); }
-a:focus-visible { outline: 4px solid var(--sol); outline-offset: 4px; }
-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-b { display: block; padding: 18px 16px 14px; font: 400 1.7rem/1.1 'Saira Stencil', Overpass, sans-serif; text-align: center; }
-footer { padding-top: 24px; text-align: center; font-size: .85rem; color: var(--fraca); }
-@media (hover: hover) { a:hover { transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { a { transition: none; } }
+body { --cor: #0f7f96; --tinta: #fff; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: clamp(12px, 3vh, 30px); overflow-x: hidden;
+  padding: max(20px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom)); font: 500 1rem/1.4 Lexend, system-ui, sans-serif; text-align: center;
+  background: var(--cor); color: var(--tinta); transition: background-color .45s, color .45s; -webkit-tap-highlight-color: transparent; }
+h1 { font-size: 1.15rem; font-weight: 700; margin-top: auto; }
+ul { --lado: max(200px, min(78vw, 620px, (100vh - 270px) * 1.33)); list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc((100% - var(--lado)) / 2); }
+ul::-webkit-scrollbar { display: none; }
+li { flex: 0 0 var(--lado); scroll-snap-align: center; transform: scale(.84); opacity: .55; transition: transform .35s, opacity .35s; }
+li.atual, li:only-child { transform: none; opacity: 1; }
+a { display: block; color: inherit; text-decoration: none; border-radius: 34px; }
+a:active img { transform: scale(.98); }
+img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 34px; border: 6px solid #fff; transition: transform .15s; }
+b { display: block; padding-top: 18px; font-size: clamp(1.8rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+nav { display: flex; justify-content: center; gap: 12px; }
+nav[hidden] { display: none; }
+button { width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--tinta); color: var(--cor); display: grid; place-items: center; cursor: pointer; }
+button:disabled { opacity: .3; cursor: default; }
+svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 4px solid var(--tinta); outline-offset: 4px; }
+a:focus-visible { outline-offset: -4px; }
+footer { margin-top: auto; font-size: .85rem; }
+/* Celular deitado */
+@media (max-height: 500px) {
+  body { gap: 8px; padding-block: 12px; }
+  ul { --lado: min(60vw, (100vh - 190px) * 1.33); padding-block: 4px; }
+  a, img { border-radius: 24px; }
+  b { padding-top: 10px; font-size: 1.4rem; }
+  button { width: 44px; height: 44px; }
+  footer { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

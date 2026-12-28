@@ -10,7 +10,7 @@ Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jog
 
 ## Página inicial
 
-A raiz do site (`/`) é a escolha do jogo, com um card por jogo. O CARDOSO 9 começa em `/cardoso-9`. Para incluir outro jogo, ponha uma imagem 4:3 em `public/jogos/` e um item na lista de `public/hub.html`.
+A raiz do site (`/`) é a escolha do jogo, com um card por jogo. O CARDOSO 9 começa em `/cardoso-9`. Para incluir outro jogo, ponha uma imagem 4:3 em `public/jogos/` e um item na lista de `public/hub.html`, com a cor da página (`data-cor`) e a do texto (`data-tinta`).
 
 ## Rodar no computador
 
