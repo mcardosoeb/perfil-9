@@ -39,12 +39,8 @@ function falar(texto) {
   f.rate = 0.9;
   speechSynthesis.speak(f);
 }
-const palmas = new Audio(new URL('../sons/palmas.mp3', import.meta.url).href);
-palmas.volume = 0.35;
 const CORES = ['#ffc928', '#e23b2e', '#2f7fd0', '#58a942', '#c2519d'];
 function festejar(quantos = 26) {
-  palmas.currentTime = 0;
-  palmas.play().catch(() => { /* aparelho sem som */ });
   papeis.replaceChildren(...Array.from({ length: quantos }, (_, i) => {
     const p = document.createElement('i'), s = p.style;
     s.setProperty('--c', CORES[i % CORES.length]);
@@ -57,7 +53,7 @@ function festejar(quantos = 26) {
   setTimeout(() => papeis.replaceChildren(), 3500);
 }
 
-const daCasa = async () => (await casa.listar().catch(() => [])).map((f) => ({ ...f, fala: f.nome, pergunta: 'Quem está aí?', cor: '#c2519d' }));
+const daCasa = async () => (await casa.listar().catch(() => [])).map((f) => ({ ...f, fala: `É ${f.nome}!`, pergunta: 'Quem está aí?', cor: '#c2519d' }));
 const doTema = (chave) => TEMAS[chave].figuras.map((f) => ({ ...f, pergunta: TEMAS[chave].pergunta, cor: TEMAS[chave].cor }));
 
 function inicio() {
@@ -112,8 +108,7 @@ function partida(figuras) {
       if (!certo) fila = repetir(fila, n, f.id);
       if (f.contar) figura.append(el('div', { class: `contar${f.contar.vezes === 1 ? ' uma' : ''}` }, ...Array.from({ length: f.contar.vezes }, () => el('img', { src: imagem(f.contar.imagem), alt: '' }))));
       tela.classList.add('aberta', certo ? 'sim' : 'nao');
-      const frase = `É ${f.fala}!`;
-      const dizer = () => falar(`${certo ? 'Muito bem! Acertou!' : 'Não foi dessa vez.'} ${frase}${f.extra ? ` ${f.extra}.` : ''}`);
+      const dizer = () => falar(`${certo ? 'Muito bem! Acertou!' : 'Não foi dessa vez.'} ${f.fala}${f.extra ? ` ${f.extra}.` : ''}`);
       fala.replaceChildren(el('h1', {}, f.nome), el('p', {}, `${certo ? 'Acertou!' : 'Não foi dessa vez.'}${f.extra ? ` ${f.extra}` : ''}`));
       const novos = passos();
       progresso.replaceWith(novos);

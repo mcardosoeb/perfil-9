@@ -38,20 +38,13 @@ addEventListener('keydown', (ev) => {
 });
 acompanhar();
 
-// Apoio por Pix: nada aparece para quem é novo. Depois da primeira partida, a janela abre uma vez a cada abertura do site, e não a cada volta de um jogo.
-const abrir = () => { if (!janela.open) janela.showModal(); };
-document.querySelector('.ajuda').addEventListener('click', abrir);
+// Apoio por Pix: só o QR code pequeno no canto (ou o link, no celular), e só para quem já jogou. A janela abre apenas quando a pessoa toca nele.
+const mostrarAjuda = () => { document.querySelector('.ajuda').hidden = !jaJogou(); };
+document.querySelector('.ajuda').addEventListener('click', () => janela.showModal());
 document.querySelector('.fechar').addEventListener('click', () => janela.close());
 janela.addEventListener('click', (ev) => { if (ev.target === janela) janela.close(); });
-function pedirAjuda() {
-  if (!jaJogou()) return;
-  document.querySelector('.ajuda').hidden = false;
-  let vista = false;
-  try { vista = sessionStorage.getItem('apoio') === '1'; sessionStorage.setItem('apoio', '1'); } catch { /* sem armazenamento, a janela só aparece de novo */ }
-  if (!vista) abrir();
-}
-pedirAjuda();
-addEventListener('pageshow', (ev) => { if (ev.persisted) pedirAjuda(); }); // voltou do jogo pelo botão do navegador
+mostrarAjuda();
+addEventListener('pageshow', (ev) => { if (ev.persisted) mostrarAjuda(); }); // voltou do jogo pelo botão do navegador
 
 // Quem abre o site no próprio celular não tem como apontar a câmera para o QR code: copia o código e cola no banco.
 const pix = document.querySelector('[data-pix]'), rotulo = pix.textContent;

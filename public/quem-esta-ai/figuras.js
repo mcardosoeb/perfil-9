@@ -1,7 +1,8 @@
-// Temas do jogo. Cada figura: { id, nome, fala (com o artigo), imagem ou texto grande }.
+// Temas do jogo. Cada figura: { id, nome, fala (a frase da resposta), imagem ou texto grande }.
 const lista = (texto) => texto.trim().split('\n').map((linha) => {
   const [id, artigo, nome, extra] = linha.split('|').map((p) => p.trim());
-  return { id, nome, fala: `${artigo} ${nome}`, imagem: id, extra };
+  // Sem artigo na lista é plural.
+  return { id, nome, fala: artigo ? `É ${artigo} ${nome}!` : `São os ${nome}!`, imagem: id, extra };
 });
 
 const bichos = lista(`
@@ -42,7 +43,28 @@ papai-noel|o|Papai Noel
 boneco-de-neve|o|Boneco de Neve
 unicornio|o|Unicórnio
 palhaco|o|Palhaço
-dinossauro|o|Dinossauro`);
+dinossauro|o|Dinossauro
+chapeuzinho-vermelho|a|Chapeuzinho Vermelho
+lobo-mau|o|Lobo Mau
+tres-porquinhos||Três Porquinhos
+pinoquio|o|Pinóquio
+branca-de-neve|a|Branca de Neve
+rapunzel|a|Rapunzel
+saci|o|Saci
+principe|o|Príncipe
+super-heroina|a|Super-heroína
+mago|o|Mago
+genio|o|Gênio da lâmpada
+fantasminha|o|Fantasminha
+et|o|ET
+monstrinho|o|Monstrinho
+ursinho|o|Ursinho
+astronauta|o|Astronauta
+policial|o|Policial
+cozinheira|a|Cozinheira
+fazendeiro|o|Fazendeiro
+medica|a|Médica
+dancarina|a|Dançarina`);
 
 const coisas = lista(`
 bola|a|Bola
@@ -75,7 +97,7 @@ terco|o|Terço`);
 
 const NOMES = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez'];
 const CONTAR = ['', 'sol', 'gato', 'bola', 'maca', 'estrela', 'pato', 'flor', 'peixe', 'balao', 'borboleta'];
-const numeros = NOMES.map((nome, n) => ({ id: `n${n}`, texto: String(n), nome: nome[0].toUpperCase() + nome.slice(1), fala: `o número ${nome}`, contar: n ? { imagem: CONTAR[n], vezes: n } : null }));
+const numeros = NOMES.map((nome, n) => ({ id: `n${n}`, texto: String(n), nome: nome[0].toUpperCase() + nome.slice(1), fala: `É o número ${nome}!`, contar: n ? { imagem: CONTAR[n], vezes: n } : null }));
 
 // letra | como se fala | palavra | figura. K, W e Y ficam de fora: quase não há palavra simples com elas.
 const letras = `
@@ -103,7 +125,7 @@ V|vê|Vaca|vaca
 X|xis|Xícara|xicara
 Z|zê|Zebra|zebra`.trim().split('\n').map((linha) => {
   const [letra, som, palavra, imagem] = linha.split('|');
-  return { id: `l${letra}`, texto: letra, nome: `${letra} de ${palavra}`, fala: `a letra ${som}, de ${palavra}`, contar: { imagem, vezes: 1 } };
+  return { id: `l${letra}`, texto: letra, nome: `${letra} de ${palavra}`, fala: `É a letra ${som}, de ${palavra}!`, contar: { imagem, vezes: 1 } };
 });
 
 export const TEMAS = {
