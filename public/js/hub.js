@@ -33,3 +33,13 @@ addEventListener('keydown', (ev) => {
   if (p) { ev.preventDefault(); passo(p); }
 });
 acompanhar();
+
+// Quem abre o site no próprio celular não tem como apontar a câmera para o QR code: copia o código e cola no banco.
+const pix = document.querySelector('[data-pix]'), rotulo = pix.textContent;
+pix.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(pix.dataset.pix);
+    pix.textContent = 'Código copiado';
+  } catch { pix.textContent = 'Não copiou. Use o QR code'; }
+  setTimeout(() => { pix.textContent = rotulo; }, 2500);
+});
