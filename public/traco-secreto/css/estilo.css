@@ -7,6 +7,20 @@
 .inteira { margin: 0; overflow: hidden; background: #fff; }
 .inteira #app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
 .personagem { display: block; overflow: visible; }
+/* Adesivo: borda branca, contorno preto e o bicho por cima. */
+.personagem .base, .personagem .bocejo, .personagem .lagrimas { display: none; }
+.personagem .chao { stroke: var(--preto); stroke-width: 2.4; }
+.personagem .borda *, .personagem .contorno * { stroke-linejoin: round; stroke-linecap: round; }
+.personagem .borda * { stroke: #fff; stroke-width: 9; }
+.personagem .contorno * { stroke: var(--preto); stroke-width: 4.6; }
+.personagem .borda [fill=none] { stroke-width: 13; }
+.personagem .contorno [fill=none] { stroke-width: 8.6; }
+.personagem .riscos { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.personagem.feliz .pose { transform: translateY(-4px) rotate(-3deg); }
+.personagem.triste .pose { transform: rotate(4deg) scaleY(.95); }
+.personagem.triste .lagrimas { display: block; }
+.personagem.triste .lagrimas path { fill: #6fc3ea; stroke: var(--preto); stroke-width: .9; }
+.personagem.triste .olhos { transform-box: fill-box; transform-origin: center; transform: scaleY(.55); }
 .t0 { --time: var(--time0); }
 .t1 { --time: var(--time1); }
 
@@ -89,6 +103,7 @@
 .chama p { font-size: 58px; margin-top: 14px; }
 .chama .quem { display: flex; justify-content: center; align-items: flex-end; margin-bottom: 14px; }
 .chama .quem .personagem { width: 280px; margin: 0 -20px; }
+.chama .quem .personagem:not(:only-child) { width: 205px; }
 .revela .quem { margin: 30px 0 0; }
 .revela .personagem { width: 260px; }
 .revela .bolinha { width: 130px; margin-left: 40px; }
@@ -194,9 +209,9 @@
 .times { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 16px 0; }
 .times section { border-radius: 18px; background: var(--time); color: #fff; padding: 12px 10px; }
 .times h2 { text-align: center; }
-.novos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 10px; }
-.novos button { padding: 4px; border-radius: 12px; border: 3px dashed #fff; }
-.novos .personagem { height: 66px; margin: 0 auto; }
+.novos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px; }
+.novos button { min-height: 58px; padding: 2px; border-radius: 12px; border: 3px dashed #fff; }
+.novos .personagem { height: 56px; width: calc(100% + 16px); margin: 0 -8px; }
 .times ul { list-style: none; padding: 0; display: grid; gap: 6px; }
 .times li button { width: 100%; min-height: 54px; display: flex; align-items: center; text-align: left; border-radius: 12px; background: #fff; color: var(--preto); padding: 3px 8px 3px 4px; line-height: 1.1; font-size: 15px; }
 .times li .personagem { height: 48px; width: 42px; flex: none; margin-right: 6px; }

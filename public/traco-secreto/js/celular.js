@@ -1,7 +1,7 @@
 // Tela do celular: comanda o jogo todo. Só o celular do desenhista recebe a palavra.
 import { artistas, criarRelogio, DESAFIOS, esc, juntar, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
 import { criarFolha, pintar } from './folha.js';
-import { personagem, TIPOS } from './personagens.js';
+import { personagem, PERSONAGENS } from './personagens.js';
 
 const LOTE = 30; // ms entre envios do traço
 const PASSO = 4; // distância mínima entre pontos, em 1000
@@ -59,9 +59,9 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
 
   function cadastro() {
     const falta = [0, 1].some((t) => e.jogadores.filter((j) => j.time === t).length < 2);
-    return `<h1>Quem vai jogar?</h1><p>Toque numa ferramenta para entrar no time. Toque na pessoa para pôr o nome, trocar de time ou tirar. De 2 a 5 em cada time.</p>
+    return `<h1>Quem vai jogar?</h1><p>Toque num personagem para entrar no time. Toque na pessoa para pôr o nome, trocar de time ou tirar. De 2 a 5 em cada time.</p>
       <div class="times">${[0, 1].map((t) => `<section class="t${t}"><h2>${TIMES[t]}</h2>
-        <div class="novos">${Object.keys(TIPOS).map((tipo) => `<button data-a="adicionar" data-time="${t}" data-tipo="${tipo}" aria-label="${TIPOS[tipo]} no time ${TIMES[t]}">${personagem({ tipo, time: t })}</button>`).join('')}</div>
+        <div class="novos">${Object.keys(PERSONAGENS).filter((cor) => !e.jogadores.some((j) => j.cor === cor)).map((cor) => `<button data-a="adicionar" data-time="${t}" data-cor="${cor}" aria-label="${PERSONAGENS[cor]} no time ${TIMES[t]}">${personagem({ cor, time: t })}</button>`).join('')}</div>
         <ul>${e.jogadores.filter((j) => j.time === t).map((j) => `<li><button data-t="pessoa" data-id="${j.id}">${personagem(j, 'feliz')}<b>${esc(j.nome)}</b></button></li>`).join('')}</ul></section>`).join('')}</div>
       <label class="chave"><input type="checkbox" data-c="desafios" ${e.config.desafios ? 'checked' : ''}><span><b>Desafios</b>Um traço só, folha virada e desenho que some</span></label>
       <label class="chave"><input type="checkbox" data-c="duplas" ${e.config.duplas ? 'checked' : ''}><span><b>Quatro mãos</b>Com 2 celulares e 3 pessoas no time</span></label>
@@ -300,10 +300,10 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   tela.addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b || janela.contains(b)) return;
-    const { t, a, id, g, c, time, tipo, artista, valor, quem } = b.dataset;
+    const { t, a, id, g, c, time, cor, artista, valor, quem } = b.dataset;
     if (t === 'sair') return sair();
     if (!e) return;
-    if (a) return conexao.agir(a, { ...(id && { id: Number(id) }), ...(time && { time: Number(time) }), ...(tipo && { tipoPessoa: tipo }), ...(artista && { artista: Number(artista) }), ...(valor && { valor: Number(valor) }), ...(quem && { quem }) });
+    if (a) return conexao.agir(a, { ...(id && { id: Number(id) }), ...(time && { time: Number(time) }), ...(cor && { cor }), ...(artista && { artista: Number(artista) }), ...(valor && { valor: Number(valor) }), ...(quem && { quem }) });
     if (g || c) return folha?.escolher(b);
     ({
       menu,

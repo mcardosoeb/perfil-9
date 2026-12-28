@@ -5,14 +5,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
 import { criarServidor } from '../server.js';
-import { aplicar, DESCANSO, ErroJogo, META, novaSala, riscar, visao } from '../lib/traco-secreto/jogo.js';
+import { PERSONAGENS as DO_CARDOSO_9 } from '../lib/jogo.js';
+import { aplicar, completar, DESCANSO, ErroJogo, META, novaSala, PERSONAGENS, riscar, visao } from '../lib/traco-secreto/jogo.js';
 import { carregarPalavras } from '../lib/traco-secreto/palavras.js';
 
 const listas = carregarPalavras(new URL('../dados/traco-secreto', import.meta.url).pathname);
 const A = 'aparelho-a', B = 'aparelho-b';
 const contexto = (extra = {}) => ({ ...listas, vistas: {}, sorteio: Math.random, celulares: 2, agora: 1_000_000, ...extra });
 const fazer = (e, ctx, ...acoes) => acoes.reduce((s, a) => aplicar(s, { aparelho: A, ...(typeof a === 'string' ? { tipo: a } : a) }, ctx), e);
-const times = (n) => Array.from({ length: 2 * n }, (_, i) => ({ tipo: 'adicionar', time: i % 2, tipoPessoa: ['lapis', 'pincel', 'giz', 'carimbo'][i % 4] }));
+const times = (n) => Array.from({ length: 2 * n }, (_, i) => ({ tipo: 'adicionar', time: i % 2, cor: Object.keys(PERSONAGENS)[i % 10] }));
 const sala = (n = 2, ctx = contexto()) => fazer(novaSala('ABCD'), ctx, ...times(n), 'iniciar');
 const abrir = { tipo: 'abrir', artista: 0 };
 
@@ -69,6 +70,13 @@ test('partidas inteiras: a TV e o outro celular nunca recebem a palavra antes do
     assert.ok(visao(e, 'tv').premios.engracado.length);
   }
   assert.deepEqual([...vistos].sort(), ['cabeca-baixo', 'dupla', 'some', 'um-traco']);
+});
+
+test('personagens são os do CARDOSO 9, um de cada, e as salas com ferramentas são convertidas', () => {
+  assert.deepEqual(PERSONAGENS, DO_CARDOSO_9);
+  assert.throws(() => fazer(sala(), contexto(), 'novoJogo', { tipo: 'adicionar', time: 0, cor: 'vermelho' }), /já está/);
+  const antiga = { ...sala(), jogadores: [{ id: 1, time: 0, tipo: 'lapis', enfeite: 'oculos', nome: 'Lápis de óculos' }, { id: 2, time: 1, tipo: 'giz', enfeite: '', nome: 'Ana' }] };
+  assert.deepEqual(completar(antiga).jogadores, [{ id: 1, time: 0, cor: 'vermelho', nome: 'Arara' }, { id: 2, time: 1, cor: 'azul', nome: 'Ana' }]);
 });
 
 test('times de 2 a 5, vez alternada e desenhista que roda no time', () => {
