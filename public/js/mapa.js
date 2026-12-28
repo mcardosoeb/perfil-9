@@ -207,8 +207,10 @@ const { sin, abs, PI } = Math;
 
 // aoTocarLugar(nome): alguém tocou num lugar do cenário.
 export function criarMapa(caixa, { aoTocarLugar } = {}) {
-  caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="group" aria-label="Tabuleiro"></svg>');
-  const svg = caixa.firstChild;
+  caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="group" aria-label="Tabuleiro"></svg><svg class="mapa vivo" aria-hidden="true"></svg>');
+  // Duas camadas: o cenário, que é pesado e quase não muda, e os bichos por cima. Assim, quando um bicho
+  // se mexe, o navegador não redesenha o cenário. Numa TV isso faz muita diferença.
+  const svg = caixa.firstChild, vivo = svg.nextSibling;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const peoes = new Map(); // id -> { g, corpo, cor, p, lat, lon, esc, alvo, anda, ar, humores }
   let via, config, fila = [], quadro = 0, antes = 0, aoParar = null, festa = 0;
@@ -245,14 +247,16 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
       marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : letra).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
     }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}<rect class="anoitece" width="${L}" height="${H}"/><g class="correntezas"></g><g class="peoes"></g><g class="festa"></g>`;
+    svg.innerHTML = `${cenario(L, H, via, config.quadro)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}`;
+    vivo.setAttribute('viewBox', `0 0 ${L} ${H}`);
+    vivo.innerHTML = `<rect class="anoitece" width="${L}" height="${H}"/><g class="correntezas"></g><g class="peoes"></g><g class="festa"></g>`;
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
 
   // Quem está mais embaixo na tela fica na frente.
   function ordenar() {
-    const camada = svg.querySelector('.peoes');
+    const camada = vivo.querySelector('.peoes');
     if (camada) camada.append(...[...peoes.values()].sort((a, b) => altura(a) - altura(b)).map((c) => c.g));
   }
   const altura = (c) => lugar(c.p).y + c.lat;
@@ -284,12 +288,12 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
     c.pisada = Math.floor(de * 2);
     acordar(c);
     c.g.classList.add('andando', c.anda);
-    svg.querySelector('.peoes')?.append(c.g);
+    vivo.querySelector('.peoes')?.append(c.g);
     if (['nada', 'corrente'].includes(c.anda)) c.enfeite = por(c.g, 'marola', marola);
     if (c.anda === 'voragem') c.enfeite = por(c.g, 'voragem-desenho', voragem, 0, false);
     if (c.anda === 'corrente') {
       const a = (de + 0.2) * via.passo, b = (passo.ate + 0.8) * via.passo;
-      c.correnteza = por(svg.querySelector('.correntezas'), 'correnteza', [-0.34, 0, 0.34].map((lado) => `<path d="${riscar(Array.from({ length: 40 }, (_, i) => via.em(a + ((b - a) * i) / 39, lado * via.faixa)))}"/>`).join(''));
+      c.correnteza = por(vivo.querySelector('.correntezas'), 'correnteza', [-0.34, 0, 0.34].map((lado) => `<path d="${riscar(Array.from({ length: 40 }, (_, i) => via.em(a + ((b - a) * i) / 39, lado * via.faixa)))}"/>`).join(''));
     }
   }
   function chegar(c) {
@@ -310,7 +314,7 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
     animar(esq, caes ? 'cheira-direita' : 'acena-direita', 2600);
     animar(dir, caes ? 'cheira-esquerda' : 'acena-esquerda', 2600);
     const { x, y } = lugar(c.p);
-    por(svg.querySelector('.festa'), 'balao', balao(x + (c.alvo.lon + o.alvo.lon) / 2, y - 62 * c.alvo.esc, caes ? 'snif, snif' : 'Oi!'), 2600);
+    por(vivo.querySelector('.festa'), 'balao', balao(x + (c.alvo.lon + o.alvo.lon) / 2, y - 62 * c.alvo.esc, caes ? 'snif, snif' : 'Oi!'), 2600);
   }
 
   // Liga uma animação do CSS por um tempo. Sem duração, ela fica até calar().
@@ -358,8 +362,20 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
     }
   }
 
+  // Aparelho lento, como o navegador de muita TV: ficam só as animações curtas (classe leve).
+  let quadros = 0, gasto = 0;
+  function medir(dt) {
+    quadros += 1;
+    gasto += dt;
+    if (quadros < 15) return;
+    if (gasto / quadros > 0.045) caixa.parentElement.classList.add('leve');
+    quadros = gasto = 0;
+  }
+
   function andar(agora) {
-    const dt = Math.min(0.05, (agora - antes) / 1000 || 0.016);
+    // Aparelho lento desenha menos quadros, mas o bicho chega na mesma hora.
+    const dt = Math.min(0.25, (agora - antes) / 1000 || 0.016);
+    medir(dt);
     antes = agora;
     let mexeu = false;
     const passoAtual = fila[0];
@@ -371,7 +387,7 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
       if (c.anda === 'corre' && Math.floor(c.p * 2) !== c.pisada) {
         c.pisada = Math.floor(c.p * 2);
         const { x, y } = lugar(c.p);
-        por(svg.querySelector('.correntezas'), 'poeira', `<g transform="translate(${x.toFixed(1)} ${(y + 12).toFixed(1)}) scale(${c.esc.toFixed(2)})"><g>${poeira}</g></g>`, 500);
+        por(vivo.querySelector('.correntezas'), 'poeira', `<g transform="translate(${x.toFixed(1)} ${(y + 12).toFixed(1)}) scale(${c.esc.toFixed(2)})"><g>${poeira}</g></g>`, 500);
       }
       mexeu = true;
     }
@@ -421,7 +437,7 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
           g.innerHTML = animal(j.cor);
           c = { g, p: movimentos?.find((m) => m.id === j.id)?.de ?? j.pos, lat: 0, lon: 0, esc: 1, cor: j.cor, corpo: g.querySelector('.corpo'), anda: null, ar: 0, tempo: 0, rumo: 1, sentido: 1, humores: {}, sono: 0 };
           peoes.set(j.id, c);
-          svg.querySelector('.peoes')?.append(g);
+          vivo.querySelector('.peoes')?.append(g);
           novos = true;
         }
         c.destino = j.pos;
@@ -442,7 +458,7 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
         for (const c of peoes.values()) Object.assign(c, c.alvo, { p: c.destino, ar: 0 });
         fila = [];
       }
-      if (e.fase !== 'fim') { clearInterval(festa); svg.classList.remove('de-festa'); for (const c of peoes.values()) calar(c, 'campeao'); }
+      if (e.fase !== 'fim') { clearInterval(festa); vivo.classList.remove('de-festa'); for (const c of peoes.values()) calar(c, 'campeao'); }
       let espera = 0;
       e.jogadores.forEach((j, i) => {
         const c = peoes.get(j.id);
@@ -468,14 +484,14 @@ export function criarMapa(caixa, { aoTocarLugar } = {}) {
       if (c) animar(c, 'campeao');
       if (calmo.matches) return;
       let n = 0;
-      svg.classList.add('de-festa');
+      vivo.classList.add('de-festa');
       clearInterval(festa);
       festa = setInterval(() => {
-        const camada = svg.querySelector('.festa');
+        const camada = vivo.querySelector('.festa');
         if (!camada || !via || document.hidden) return;
         estouro(camada, via.mx + (Math.random() - 0.5) * via.A * 1.7, PAREDE + Math.random() * via.B * (n % 3 ? 0.7 : 1.5), 60 + Math.random() * 70);
         aoEstourar?.(n);
-        if (++n > 32) { clearInterval(festa); svg.classList.remove('de-festa'); }
+        if (++n > 32) { clearInterval(festa); vivo.classList.remove('de-festa'); }
       }, 330);
     },
     fechar() { olho.disconnect(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },

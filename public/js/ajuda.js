@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
   ['1.15.0', 'A página inicial agora é a escolha do jogo: deslize para o lado e toque no card. O CARDOSO 9 ficou com a sua própria página de início. As salas e os QR codes continuam os mesmos.'],
   ['1.14.0', 'Salas guardadas: ao tocar em Tabuleiro ou Cartas, escolha a sala e continue de onde parou. Cada sala guarda a partida, as vitórias, as palavras secretas e as cartas que já saíram. A sala Casa ficou com tudo o que já existia, e uma sala nova começa do zero.'],
   ['1.13.0', 'A categoria Coisa virou cinco: Animal, Comida e bebida, Objeto, Natureza e Festa e tradição. E chegaram 161 cartas novas: agora são 370.'],

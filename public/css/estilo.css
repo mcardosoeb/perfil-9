@@ -281,7 +281,8 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
 .podio span { color: var(--fraca); font-size: .95rem; flex-basis: 100%; padding-left: 5em; margin-top: -8px; }
 
 /* Mapa */
-.mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mapa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+.mapa.vivo { pointer-events: none; }
 .grama { fill: var(--grama); }
 .clara { stop-color: var(--clara); stop-opacity: .85; }
 stop.clara:last-child { stop-opacity: 0; }
@@ -416,6 +417,12 @@ dialog::backdrop { background: #0009; }
 
 /* Cenas do tabuleiro */
 .correntezas, .festa, .anoitece { pointer-events: none; }
+/* Aparelho lento: nada fica se mexendo sem parar */
+.leve :is(.dorme .jeito, .zzz text, .marola-espuma, .correnteza path, .voragem-giro) { animation-iteration-count: 1; }
+.leve .zzz text:not(:last-child), .leve .poeira { display: none; }
+.leve .zzz text { animation: none; transform: translate(10px, -17px); }
+.leve.suspense .trilha::after, .leve.suspense .peao.da-vez .jeito { animation: none; }
+.leve.suspense .trilha::after { opacity: .4; }
 .anoitece { fill: #071430; opacity: 0; transition: opacity 1.2s; }
 .de-festa .anoitece { opacity: .58; }
 :is(.nada, .corrente, .voragem) > .base { opacity: 0; }
@@ -451,27 +458,32 @@ dialog::backdrop { background: #0009; }
 .suspense .trilha::after { animation: pulsar 1s ease-out infinite; }
 @keyframes pulsar { 0% { opacity: .85; } 45% { opacity: .2; } 60% { opacity: .55; } 100% { opacity: .1; } }
 
-/* Lugares que reagem ao toque */
+/* Lugares que reagem ao toque. As animações só existem com .mexe: escondidas, elas continuariam gastando o aparelho. */
 .lugar { cursor: pointer; }
 .lugar:focus { outline: none; }
 .lugar:focus-visible .placa rect { stroke: var(--sol); stroke-width: 3; }
 .reacao { display: none; pointer-events: none; }
 .mexe .reacao { display: block; animation: aparecer 4.2s ease both; }
 .mexe .placa rect { fill: var(--principal); }
-.jato { fill: #fff; transform-box: fill-box; transform-origin: top; animation: jorrar .5s ease-out calc(var(--i) * .16s) both, tremer .16s linear infinite; }
+.jato { fill: #fff; transform-box: fill-box; transform-origin: top; }
+.mexe .jato { animation: jorrar .5s ease-out calc(var(--i) * .16s) both, tremer .16s linear infinite; }
 @keyframes jorrar { from { transform: scaleY(0); } }
-.nevoa circle { fill: #fff; opacity: .8; transform-box: fill-box; transform-origin: center; animation: enevoar 1.3s ease-in-out calc(var(--i) * -.23s) infinite alternate; }
+.nevoa circle { fill: #fff; opacity: .8; transform-box: fill-box; transform-origin: center; }
+.mexe .nevoa circle { animation: enevoar 1.3s ease-in-out calc(var(--i) * -.23s) infinite alternate; }
 @keyframes enevoar { from { transform: scale(.75); } to { transform: translateY(-9px) scale(1.350); opacity: .55; } }
-.arco path { fill: none; stroke-width: 5.5; stroke-dasharray: 1; animation: tracar 1.3s ease-out both; }
+.arco path { fill: none; stroke-width: 5.5; stroke-dasharray: 1; }
+.mexe .arco path { animation: tracar 1.3s ease-out both; }
 @keyframes tracar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .mexe .carro { animation: atravessar 3.9s ease-in-out both; }
 .mexe .carro.volta { animation-name: voltar; }
 @keyframes atravessar { 0% { transform: none; } 14% { transform: translate(18px, -4px); } 40% { transform: translate(52px, -21px); } 62% { transform: translate(86px, -4px); } 85%, 100% { transform: translate(170px, 0); } }
 @keyframes voltar { 0% { transform: none; } 14% { transform: translate(-22px, -4px); } 40% { transform: translate(-62px, -21px); } 62% { transform: translate(-98px, -4px); } 85%, 100% { transform: translate(-180px, 0); } }
-.sino { transform-origin: 0 -97px; animation: badalar .55s ease-in-out infinite alternate; }
+.sino { transform-origin: 0 -97px; }
+.mexe .sino { animation: badalar .55s ease-in-out infinite alternate; }
 @keyframes badalar { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-.badaladas path { fill: none; stroke: #f5b81f; stroke-width: 3; stroke-linecap: round; animation: aparecer 1.1s ease-out infinite; }
-.bandeira { animation: hastear .6s ease-out calc(var(--i) * .18s) both; }
+.badaladas path { fill: none; stroke: #f5b81f; stroke-width: 3; stroke-linecap: round; }
+.mexe .badaladas path { animation: aparecer 1.1s ease-out infinite; }
+.mexe .bandeira { animation: hastear .6s ease-out calc(var(--i) * .18s) both; }
 @keyframes hastear { from { transform: translateY(40px) scaleY(0); } }
 
 /* Pódio e medalhas */
