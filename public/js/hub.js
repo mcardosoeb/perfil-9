@@ -57,18 +57,17 @@ pix.addEventListener('click', async () => {
 });
 
 // Tarja de quem ajudou. A lista se repete até passar da largura da tela, para a volta não deixar buraco.
-const PONTOS = ['#d62839', '#0b6478', '#1d5fd1', '#2c7a3a', '#8a3fb0'], VELOCIDADE = 70; // pontos por segundo
+const VELOCIDADE = 28; // pontos por segundo; eram 70, e ele pediu mais devagar
 async function mostrarTarja() {
   const r = await fetch('/api/apoio');
   if (!r.ok) return;
   const { nomes } = await r.json();
   if (!nomes.length) return;
   const tarja = document.querySelector('.tarja'), fita = tarja.querySelector('.fita');
-  const lista = () => nomes.map(({ nome, dia }, i) => {
+  const lista = () => nomes.map(({ nome, dia }) => {
     const item = document.createElement('span'), quem = document.createElement('em'), [, mes, d] = dia.split('-');
     quem.textContent = nome;
     item.append(quem, ` contribuiu em ${d}/${mes}`);
-    item.style.setProperty('--ponto', PONTOS[i % PONTOS.length]);
     return item;
   });
   document.body.classList.add('com-tarja');
