@@ -1,8 +1,8 @@
-/* Oficina de cartazes: papel branco, tinta rosa contra tinta azul, contorno preto e pincel grosso. */
+/* Oficina de cartazes: papel branco, tinta vermelha contra tinta azul, contorno preto e pincel grosso. */
 @font-face { font-family: Knewave; src: url(../fontes/knewave.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Archivo; src: url(../fontes/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
-.tv, .celular { --time0: #f21d6b; --time1: #1748e6; --preto: #17131a; --papel: #fff; color: var(--preto); font-family: Archivo, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+.tv, .celular { --time0: #e0162b; --time1: #1748e6; --preto: #17131a; --papel: #fff; color: var(--preto); font-family: Archivo, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 .tv *, .celular * { box-sizing: border-box; margin: 0; }
 .inteira { margin: 0; overflow: hidden; background: #fff; }
 .inteira #app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
@@ -131,7 +131,7 @@
 .cheia canvas { display: block; background: #fff; outline: 5px solid var(--preto); }
 .galeria li i { position: absolute; left: -12px; top: -12px; min-width: 72px; height: 72px; padding: 0 12px; border-radius: 40px; background: var(--time); color: #fff; font: 400 50px/74px Knewave, sans-serif; text-align: center; }
 .galeria li b { display: block; padding-top: 10px; font-size: 30px; line-height: 1; height: 42px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cheia.fim > h1 { position: absolute; left: 80px; top: 60px; font-size: 170px; }
+.cheia.fim > h1 { position: absolute; left: 80px; top: 60px; font-size: 138px; }
 .podio { position: absolute; left: 80px; bottom: 0; display: flex; align-items: flex-end; }
 .degrau { width: 540px; }
 .degrau .personagem { width: 180px; margin: 0 -40px -6px; }

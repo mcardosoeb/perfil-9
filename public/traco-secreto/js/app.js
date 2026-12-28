@@ -72,7 +72,7 @@ function escolherSala(de, recado = '') {
     } catch (x) { falhar(x); }
   }
   listarSalas().then((salas) => {
-    if (vivo) lista.innerHTML = salas.map((s) => `<li><button data-sala="${s.codigo}"><b>${esc(s.nome)}</b><small>${s.codigo}</small><span>${s.emJogo ? `Continuar: Rosa ${s.pontos[0]}, Azul ${s.pontos[1]}` : 'Sem partida em andamento'}${s.descansando ? `. ${s.descansando} ${s.descansando === 1 ? 'palavra descansando' : 'palavras descansando'}` : ''}</span></button></li>`).join('');
+    if (vivo) lista.innerHTML = salas.map((s) => `<li><button data-sala="${s.codigo}"><b>${esc(s.nome)}</b><small>${s.codigo}</small><span>${s.emJogo ? `Continuar: Vermelho ${s.pontos[0]}, Azul ${s.pontos[1]}` : 'Sem partida em andamento'}${s.descansando ? `. ${s.descansando} ${s.descansando === 1 ? 'palavra descansando' : 'palavras descansando'}` : ''}</span></button></li>`).join('');
   }).catch(falhar);
   app.firstChild.onclick = (ev) => {
     const b = ev.target.closest('button');

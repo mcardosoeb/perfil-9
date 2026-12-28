@@ -1,8 +1,8 @@
 // Peças usadas pela TV e pelo celular.
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ESCAPES[c]);
-export const TIMES = ['Rosa', 'Azul'];
-export const TINTAS = ['#f21d6b', '#1748e6'];
+export const TIMES = ['Vermelho', 'Azul'];
+export const TINTAS = ['#e0162b', '#1748e6'];
 export const DESAFIOS = {
   'um-traco': { nome: 'Um traço só', regra: 'Tirou o dedo, acabou o desenho.' },
   'cabeca-baixo': { nome: 'De cabeça para baixo', regra: 'Na TV, o desenho aparece virado.' },

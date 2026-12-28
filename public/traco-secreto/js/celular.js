@@ -129,7 +129,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   function fim() {
     const [a, b] = e.pontos;
     return `<div class="meio">${placar()}<h1>${a === b ? 'Empate!' : `${TIMES[a > b ? 0 : 1]} venceu!`}</h1>${grupo(e.jogadores.filter((j) => a === b || j.time === (a > b ? 0 : 1)), 'feliz')}
-      <p>Vitórias nesta sala: Rosa ${e.vitorias[0]}, Azul ${e.vitorias[1]}.</p></div><div class="fundo"><button class="botao" data-a="novoJogo">Jogar de novo</button>${desfazer()}</div>`;
+      <p>Vitórias nesta sala: Vermelho ${e.vitorias[0]}, Azul ${e.vitorias[1]}.</p></div><div class="fundo"><button class="botao" data-a="novoJogo">Jogar de novo</button>${desfazer()}</div>`;
   }
 
   function assistir() {
