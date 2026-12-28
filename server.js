@@ -179,6 +179,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     else if (caminho === '/apoiadores') caminho = '/apoiadores.html';
     else if (['/cardoso-9', '/tabuleiro', '/cartas'].includes(caminho)) caminho = '/index.html';
     else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
+    else if (caminho === '/quem-esta-ai') caminho = '/quem-esta-ai/index.html';
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quem Está Aí?</title>
+<meta name="description" content="A criança vê a sombra e conta quem é.">
+<meta name="theme-color" content="#9fdcf3">
+<link rel="icon" href="/quem-esta-ai/figuras/elefante.svg" type="image/svg+xml">
+<link rel="preload" href="/fontes/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/quem-esta-ai/estilo.css">
+</head>
+<body>
+<svg class="cenario" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="150" cy="120" r="55" fill="#e9b11c" opacity=".35" transform="translate(4 7)"/><circle cx="150" cy="120" r="55" fill="#ffc928"/>
+  <path d="M700 150a34 34 0 0 1 54-30 43 43 0 0 1 79 12 29 29 0 0 1 7 56H720a31 31 0 0 1-20-38z" fill="#fff"/><path d="M320 210a22 22 0 0 1 36-20 29 29 0 0 1 53 8 19 19 0 0 1 4 37H334a20 20 0 0 1-14-25z" fill="#fff"/>
+  <path d="M0 420Q200 300 420 395T800 370T1000 385V600H0Z" fill="#8bcf69"/><path d="M0 482Q260 395 520 465T1000 455V600H0Z" fill="#5fb14f"/>
+</svg>
+<main id="tela"></main>
+<div id="papeis" aria-hidden="true"></div>
+<script type="module" src="/quem-esta-ai/jogo.js"></script>
+</body>
+</html>

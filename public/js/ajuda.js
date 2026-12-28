@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou.'],
   ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
   ['1.21.0', 'A página de escolha dos jogos ganhou um QR code do Pix para quem quiser ajudar a manter o site no ar.'],
   ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
