@@ -1,4 +1,4 @@
-// Regras do Stop na Roda, sem tela: cada ação recebe o estado e devolve outro.
+// Regras do Stop, sem tela: cada ação recebe o estado e devolve outro.
 // Fases: carta (escolher o tema), pronto (esperando o botão do meio), vez (tempo correndo), rodada (alguém ganhou a carta) e fim.
 export const LETRAS = [...'ABCDEFGHIJLMNOPRSTUV'];
 export const MAX_JOGADORES = 8;

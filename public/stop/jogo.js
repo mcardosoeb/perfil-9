@@ -1,4 +1,4 @@
-// Tela do Stop na Roda. Um aparelho só, no meio da mesa: não há sala nem envio de dados.
+// Tela do Stop. Um aparelho só, no meio da mesa: não há sala nem envio de dados.
 import { agir, LETRAS, MAX_JOGADORES, novaPartida } from './regras.js';
 import { CARTAS } from './temas.js';
 import { montarRoda } from './roda.js';
@@ -145,7 +145,7 @@ function comecar(nomes) {
 
 function cadastro() {
   roda.tempo(1);
-  roda.escrever('STOP', 'na roda');
+  roda.escrever('STOP', '');
   const salvar = () => gravar('stop-ajustes', ajustes);
   const opcoes = (titulo, chave, lista) => el('fieldset', {}, el('legend', {}, titulo), el('div', { class: 'opcoes' }, ...lista.map(([v, t]) =>
     el('label', {}, el('input', { type: 'radio', name: chave, checked: ajustes[chave] === v, onchange: () => { ajustes[chave] = v; salvar(); roda.virar(ajustes.emVolta); } }), el('span', {}, t)))));
@@ -155,7 +155,7 @@ function cadastro() {
   esquerda.replaceChildren();
   direita.replaceChildren(
     el('div', { class: 'barra' }, icone('voltar', 'Voltar aos jogos', null, 'a', { href: '/' }), icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom)),
-    el('h1', {}, 'Stop na Roda'),
+    el('h1', {}, 'Stop'),
     el('p', { class: 'regra' }, 'Diga uma palavra do tema, aperte a letra em que ela começa e bata no botão do meio para passar a vez.'),
     el('fieldset', {}, el('legend', {}, 'Quem joga, na ordem da mesa'), el('div', { class: 'nomes' }, ...campos,
       ajustes.nomes.length < MAX_JOGADORES && el('button', { class: 'mais', onclick: () => { ajustes.nomes.push(''); salvar(); desenhar(); direita.querySelectorAll('.nome input')[ajustes.nomes.length - 1].focus(); } }, 'Mais um'))),
