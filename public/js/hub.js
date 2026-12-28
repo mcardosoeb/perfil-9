@@ -54,3 +54,28 @@ pix.addEventListener('click', async () => {
   } catch { pix.textContent = 'Não copiou. Use o QR code'; }
   setTimeout(() => { pix.textContent = rotulo; }, 2500);
 });
+
+// Tarja de quem ajudou. A lista se repete até passar da largura da tela, para a volta não deixar buraco.
+const PONTOS = ['#d62839', '#0b6478', '#1d5fd1', '#2c7a3a', '#8a3fb0'], VELOCIDADE = 70; // pontos por segundo
+async function mostrarTarja() {
+  const r = await fetch('/api/apoio');
+  if (!r.ok) return;
+  const { nomes } = await r.json();
+  if (!nomes.length) return;
+  const tarja = document.querySelector('.tarja'), fita = tarja.querySelector('.fita');
+  const lista = () => nomes.map(({ nome, dia }, i) => {
+    const item = document.createElement('span'), quem = document.createElement('em'), [, mes, d] = dia.split('-');
+    quem.textContent = nome;
+    item.append(quem, ` contribuiu em ${d}/${mes}`);
+    item.style.setProperty('--ponto', PONTOS[i % PONTOS.length]);
+    return item;
+  });
+  document.body.classList.add('com-tarja');
+  tarja.hidden = false;
+  fita.append(...lista());
+  await document.fonts.ready;
+  const vezes = Math.ceil(Math.max(screen.width, innerWidth) / fita.offsetWidth);
+  for (let i = 1; i < vezes * 2; i++) for (const item of lista()) { item.ariaHidden = 'true'; fita.append(item); }
+  fita.style.setProperty('--tempo', `${fita.offsetWidth / 2 / VELOCIDADE}s`);
+}
+mostrarTarja().catch(() => { /* sem a tarja, o resto da página segue igual */ });

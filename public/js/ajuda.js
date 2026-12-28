@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
   ['1.21.0', 'A página de escolha dos jogos ganhou um QR code do Pix para quem quiser ajudar a manter o site no ar.'],
   ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
   ['1.15.0', 'A página inicial agora é a escolha do jogo: deslize para o lado e toque no card. O CARDOSO 9 ficou com a sua própria página de início. As salas e os QR codes continuam os mesmos.'],

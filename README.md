@@ -36,6 +36,7 @@ npm test
 | --- | --- |
 | `PORT` | Porta do servidor. O Railway define sozinho. |
 | `DATA_DIR` | Pasta onde as salas ficam guardadas (`salas.json`). No Railway, `/data` (volume). |
+| `TROCAR_SENHA_APOIO` | Só para senha esquecida: com `1`, o servidor apaga a senha de `/apoiadores` ao iniciar e põe um link novo no registro. Tire a variável depois de criar a senha. |
 
 ## Publicar no Railway
 
