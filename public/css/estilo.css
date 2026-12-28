@@ -503,3 +503,4 @@ dialog::backdrop { background: #0009; }
 .conferir .botao { min-height: 44px; padding: 6px 12px 4px; font-size: .92rem; flex: none; }
 .minhas span { color: var(--fraca); font-size: .9rem; }
 .palavras form + h3, .minhas + h3 { margin-top: 8px; }
+.segmentos:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
