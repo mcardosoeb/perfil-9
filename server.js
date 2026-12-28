@@ -10,6 +10,7 @@ import { carregarCartas } from './lib/cartas.js';
 import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
 import { descansando, palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
 import { abrirArmazem, CASA } from './lib/armazem.js';
+import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const PUBLICO = join(RAIZ, 'public');
@@ -32,6 +33,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   const cartas = carregarCartas(join(RAIZ, 'dados'));
   const armazem = abrirArmazem(pastaDados, cartas);
   const { salas } = armazem;
+  const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO });
   const ouvintes = new Map(); // código -> Set de { res, papel }
   const usos = new Map(); // limite de pedidos por IP
 
@@ -174,6 +176,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     try { caminho = decodeURIComponent(url.pathname); } catch { throw new ErroHttp(400, 'Endereço inválido.'); }
     if (caminho === '/') caminho = '/hub.html';
     else if (['/cardoso-9', '/tabuleiro', '/cartas'].includes(caminho)) caminho = '/index.html';
+    else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;
@@ -191,7 +194,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     try {
       const url = new URL(req.url, 'http://local');
       if (url.pathname === '/saude') return json(res, 200, { ok: true, versao: VERSAO });
-      if (url.pathname.startsWith('/api/')) await api(req, res, url);
+      if (traco.atende(url.pathname)) await traco.api(req, res, url);
+      else if (url.pathname.startsWith('/api/')) await api(req, res, url);
       else await arquivo(req, res, url);
     } catch (erro) {
       const status = erro instanceof ErroJogo ? 422 : erro.status ?? 500;
@@ -200,6 +204,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       else res.end();
     }
   });
+
+  servidor.on('upgrade', traco.ligarTraco);
 
   const pulso = setInterval(() => {
     for (const lista of ouvintes.values()) for (const { res } of lista) res.write(': vivo\n\n');
@@ -215,6 +221,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     clearInterval(pulso);
     clearInterval(faxina);
     armazem.gravarAgora();
+    traco.encerrar();
     for (const lista of ouvintes.values()) for (const { res } of lista) res.end();
     servidor.close();
     servidor.closeAllConnections();

@@ -1,0 +1,40 @@
+# Bichos daqui
+fácil: capivara, jacaré, papagaio, tatu, coruja
+média: tamanduá, quati, joão-de-barro, gralha-azul, bicho-preguiça
+difícil: lontra, ouriço, tainha, bugio, saracura
+# Comida e bebida
+fácil: churrasco, cachorro-quente, pizza, sorvete, bolo de aniversário
+média: chimarrão, pinhão, pastel de feira, milho cozido, pão de queijo
+difícil: barreado, cuca de banana, quentão, polenta frita, sagu
+# Praia e mar
+fácil: guarda-sol, castelo de areia, barco a vela, tubarão, prancha de surfe
+média: farol, salva-vidas, rede de pesca, água-viva, balsa
+difícil: maré alta, trapiche, costão, vendedor de picolé, ressaca do mar
+# Frio e serra
+fácil: cachecol, boneco de neve, fogueira, gorro, araucária
+média: lareira, neblina, luva de lã, geada, fogão a lenha
+difícil: poncho, corte de lenha, bolsa de água quente, frente fria, queixo batendo
+# Festas e tradições
+fácil: balão de festa, bandeirinha, chapéu de palha, presente, sanfona
+média: quadrilha, pescaria de festa junina, coelho da Páscoa, boi de mamão, pau de sebo
+difícil: casamento caipira, baile de debutante, dança das fitas, amigo-secreto, correio elegante
+# Lugares do Paraná e de Santa Catarina
+fácil: cataratas, ponte, ilha, praia, montanha
+média: Jardim Botânico de Curitiba, Ilha do Mel, Ponte Hercílio Luz, Usina de Itaipu, Vila Velha
+difícil: Serra do Rio do Rastro, Museu do Olho, Beto Carrero World, trem da Serra do Mar, Ópera de Arame
+# Casa e quintal
+fácil: escada, chuveiro, geladeira, vassoura, guarda-chuva
+média: varal, rede de dormir, mangueira de jardim, panela de pressão, ventilador
+difícil: goteira, pregador de roupa, desentupidor, campainha, caixa-d'água
+# Roça e colheita
+fácil: trator, vaca, galinha, espantalho, cavalo
+média: carroça, porteira, horta, ordenha, colheitadeira
+difícil: silo, erva-mate, plantação de soja, enxada, apicultor
+# Gente e trabalho
+fácil: bombeiro, dentista, pintor, astronauta, palhaço
+média: carteiro, pescador, cabeleireiro, mágico, gari
+difícil: maquinista, afinador de piano, árbitro, encanador, dublê
+# Esporte e brincadeira
+fácil: futebol, bicicleta, pipa, piscina, balanço
+média: amarelinha, cabo de guerra, bolinha de gude, pular corda, perna de pau
+difícil: cabra-cega, bocha, corrida de saco, rapel, queda de braço

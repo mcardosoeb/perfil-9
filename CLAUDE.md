@@ -1,6 +1,6 @@
 # CARDOSO 9
 
-Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`), sem etapa de build.
+Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generator` e `ws`), sem etapa de build.
 
 ## Onde fica o quê
 - `lib/jogo.js`: regras puras e o que cada aparelho pode ver (`visao`).
@@ -8,7 +8,15 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - `server.js`: arquivos, ações (POST com `rev`, que barra toque duplo) e atualização ao vivo (SSE).
 - `public/js/`: `tabuleiro.js` (tablet), `cartas.js` (celular), `mapa.js` (trilha em SVG), `ui.js` (peças comuns).
 
+- Traço Secreto (`/traco-secreto`), separado do CARDOSO 9: `lib/traco-secreto/` (`jogo.js` regras e `visao`, `servidor.js` rotas, SSE e WebSocket do traço, `armazem.js` salas), `dados/traco-secreto/` e `public/traco-secreto/` (`tv.js`, `celular.js`, `folha.js` o desenho, `personagens.js`, `som.js`). `server.js` só o encaixa.
+
 ## Decisões
+- 2026-12-28, pedido do dono: Traço Secreto, com identidade própria (oficina de cartazes, tinta rosa contra azul, Lápis, Pincel, Giz e Carimbo). Não copiar visual, bichos nem sons do CARDOSO 9, e não mudar o CARDOSO 9 por causa dele.
+- Traço Secreto: a palavra nunca vai para a TV nem para o outro celular antes do fim da rodada; o teste joga partidas inteiras conferindo isso. Depois do resultado não há desfazer, só corrigir quem acertou.
+- Traço Secreto: o traço sobe por WebSocket (0,28 s até a TV, contra 0,40 s com POST em fila, com 130 ms por sentido). O celular reenvia o traço inteiro depois de uma queda, e o servidor aproveita só o que falta.
+- Traço Secreto: a TV é um palco fixo de 1920 x 1080 ajustado por `transform: scale`, sem animação contínua. Só `transform` e `opacity` se mexem, e o amassado troca de pose em passos.
+- Traço Secreto: palavra desenhada descansa uma semana na sala; a que só foi oferecida pode voltar. Quatro mãos pede 2 celulares e 3 pessoas no time, para sobrar quem adivinhe.
+- O dono joga: não listar as palavras em mensagem nem na prévia, só o índice dos temas.
 - 2026-12-27, pedido do dono: tela inicial com a escolha entre Tabuleiro e Cartas, em aparelhos ligados entre si.
 - O jogo é original. Não usar marca, cartas, arte, layout ou manual de jogos comerciais.
 - A resposta só vai para o celular que abriu a carta; o tabuleiro a recebe quando a rodada acaba.

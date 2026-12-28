@@ -12,6 +12,14 @@ Cada carta tem 20 números: 16 pistas e 4 surpresas sorteadas. Na sua vez, o jog
 
 A raiz do site (`/`) é a escolha do jogo, com um card por jogo. O CARDOSO 9 começa em `/cardoso-9`. Para incluir outro jogo, ponha uma imagem 4:3 em `public/jogos/` e um item na lista de `public/hub.html`, com a cor da página (`data-cor`) e a do texto (`data-tinta`).
 
+## Traço Secreto
+
+Jogo de desenho em times, em `/traco-secreto`: a TV mostra a folha, e 1 ou 2 celulares comandam tudo. Ninguém toca na TV. As regras completas estão no menu do celular, em "Como jogar".
+
+- Numa tela grande, o endereço abre a TV na última sala usada (ou na Casa). Num celular, abre a escolha da sala. Trocar de sala no celular leva a TV junto.
+- As salas ficam em `DATA_DIR/traco-secreto`, um arquivo por sala, separadas das salas do CARDOSO 9.
+- As palavras ficam em `dados/traco-secreto/palavras.txt`: temas com `#` e uma linha por nível (`fácil`, `média` ou `difícil`). As ideias para quatro mãos ficam em `duplas.txt`: `nível: metade | metade | ideia inteira`.
+
 ## Rodar no computador
 
 Precisa do Node 22 ou mais novo.

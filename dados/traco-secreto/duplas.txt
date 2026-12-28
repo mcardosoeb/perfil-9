@@ -1,0 +1,31 @@
+# Quatro mãos: cada desenhista recebe uma metade. nível: metade | metade | ideia inteira
+fácil: um gato | um guarda-chuva | gato de guarda-chuva
+fácil: uma vaca | patins nos pés | vaca de patins
+fácil: um peixe | um chapéu | peixe de chapéu
+fácil: um cachorro | um skate | cachorro andando de skate
+fácil: uma galinha | óculos de sol | galinha de óculos de sol
+fácil: um elefante | uma bicicleta | elefante andando de bicicleta
+fácil: um sapo | um violão | sapo tocando violão
+fácil: um boneco de neve | uma praia | boneco de neve na praia
+fácil: um macaco | um sorvete gigante | macaco com um sorvete gigante
+fácil: um jacaré | uma escova de dentes | jacaré escovando os dentes
+média: uma capivara | uma banheira de espuma | capivara tomando banho de espuma
+média: um astronauta | uma churrasqueira | astronauta fazendo churrasco
+média: uma vovó | uma motocicleta | vovó de motocicleta
+média: um pinguim | uma cuia de chimarrão | pinguim tomando chimarrão
+média: uma girafa | um elevador | girafa no elevador
+média: um tatu | um campo de futebol | tatu jogando futebol
+média: um polvo | muitos tambores | polvo tocando tambores
+média: um fantasma | um varal de roupa | fantasma pendurado no varal
+média: um dinossauro | uma cadeira de dentista | dinossauro no dentista
+média: um robô | uma horta | robô cuidando da horta
+difícil: uma coruja | uma sala de aula | coruja dando aula
+difícil: uma tartaruga | uma multa de trânsito | tartaruga multada por correr
+difícil: um caracol | um caminhão de mudança | caracol fazendo mudança
+difícil: um espantalho | uma pista de dança | espantalho dançando na festa
+difícil: um tubarão | uma aula de natação | tubarão na aula de natação
+difícil: uma formiga | halteres de academia | formiga na academia
+difícil: um vampiro | um dia de sol na praia | vampiro com medo do sol
+difícil: um morcego | uma cama de cabeça para baixo | morcego com insônia
+difícil: um cavalo | um salão de beleza | cavalo no salão de beleza
+difícil: um camelo | uma nevasca | camelo perdido na neve

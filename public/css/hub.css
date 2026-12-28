@@ -6,7 +6,7 @@ body { --cor: #0f7f96; --tinta: #fff; min-height: 100vh; min-height: 100dvh; dis
   padding: max(20px, env(safe-area-inset-top)) 0 max(16px, env(safe-area-inset-bottom)); font: 500 1rem/1.4 Lexend, system-ui, sans-serif; text-align: center;
   background: var(--cor); color: var(--tinta); transition: background-color .45s, color .45s; -webkit-tap-highlight-color: transparent; }
 h1 { font-size: 1.15rem; font-weight: 700; margin-top: auto; }
-ul { --lado: max(200px, min(78vw, 620px, (100vh - 270px) * 1.33)); list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc((100% - var(--lado)) / 2); }
+ul { --lado: max(200px, min(78vw, 620px, (100vh - 300px) * 1.33)); list-style: none; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 10px calc((100% - var(--lado)) / 2); }
 ul::-webkit-scrollbar { display: none; }
 li { flex: 0 0 var(--lado); scroll-snap-align: center; transform: scale(.84); opacity: .55; transition: transform .35s, opacity .35s; }
 li.atual, li:only-child { transform: none; opacity: 1; }
