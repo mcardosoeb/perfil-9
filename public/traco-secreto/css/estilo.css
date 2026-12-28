@@ -201,6 +201,8 @@
 .celular .botao.claro { background: #fff; color: var(--preto); box-shadow: inset 0 0 0 3px var(--preto); }
 .celular .discreto { min-height: 46px; padding: 0 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; text-decoration: underline; text-underline-offset: 4px; }
 .discreto .icone { margin-right: 8px; }
+.acertou { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.celular .acertou .botao { padding: 6px 8px; line-height: 1.1; }
 .fila { display: flex; justify-content: space-between; }
 .celular p.regra { margin: 12px 0 0; padding: 10px 14px; border: 3px solid var(--preto); border-radius: 14px; font-size: 16px; line-height: 1.3; text-align: center; }
 .celular p.placar { display: flex; justify-content: center; margin-bottom: 14px; }
@@ -209,9 +211,9 @@
 .times { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 16px 0; }
 .times section { border-radius: 18px; background: var(--time); color: #fff; padding: 12px 10px; }
 .times h2 { text-align: center; }
-.novos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 8px 0 10px; }
-.novos button { min-height: 58px; padding: 2px; border-radius: 12px; border: 3px dashed #fff; }
-.novos .personagem { height: 56px; width: calc(100% + 16px); margin: 0 -8px; }
+.celular .novo { display: flex; flex-direction: row; gap: 6px; margin: 8px 0 10px; }
+.celular .novo input:not([type=checkbox]) { flex: 1; min-width: 0; height: 50px; margin: 0; padding: 0 10px; color: var(--preto); font-size: 18px; }
+.novo button { flex: none; width: 46px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: var(--preto); color: #fff; }
 .times ul { list-style: none; padding: 0; display: grid; gap: 6px; }
 .times li button { width: 100%; min-height: 54px; display: flex; align-items: center; text-align: left; border-radius: 12px; background: #fff; color: var(--preto); padding: 3px 8px 3px 4px; line-height: 1.1; font-size: 15px; }
 .times li .personagem { height: 48px; width: 42px; flex: none; margin-right: 6px; }

@@ -13,7 +13,7 @@ const listas = carregarPalavras(new URL('../dados/traco-secreto', import.meta.ur
 const A = 'aparelho-a', B = 'aparelho-b';
 const contexto = (extra = {}) => ({ ...listas, vistas: {}, sorteio: Math.random, celulares: 2, agora: 1_000_000, ...extra });
 const fazer = (e, ctx, ...acoes) => acoes.reduce((s, a) => aplicar(s, { aparelho: A, ...(typeof a === 'string' ? { tipo: a } : a) }, ctx), e);
-const times = (n) => Array.from({ length: 2 * n }, (_, i) => ({ tipo: 'adicionar', time: i % 2, cor: Object.keys(PERSONAGENS)[i % 10] }));
+const times = (n) => Array.from({ length: 2 * n }, (_, i) => ({ tipo: 'adicionar', time: i % 2, nome: `Pessoa ${i + 1}` }));
 const sala = (n = 2, ctx = contexto()) => fazer(novaSala('ABCD'), ctx, ...times(n), 'iniciar');
 const abrir = { tipo: 'abrir', artista: 0 };
 
@@ -56,8 +56,8 @@ test('partidas inteiras: a TV e o outro celular nunca recebem a palavra antes do
         if (dupla) {
           assert.equal(visao(e, 'celular', A).segredo.texto, e.palavra.metades[0]);
           assert.equal(visao(e, 'celular', B).segredo.texto, e.palavra.metades[1]);
-          e = r < 0.5 ? fazer(e, ctx, 'metade', { tipo: 'metade', aparelho: B }) : fazer(e, ctx, 'acabou');
-        } else e = fazer(e, ctx, r < 0.6 ? { tipo: 'julgar', quem: 'vez' } : 'acabou');
+          e = r < 0.5 ? fazer(e, ctx, ...[A, B].map((aparelho) => ({ tipo: 'metade', quem: r < 0.25 ? 'outro' : 'vez', aparelho }))) : fazer(e, ctx, 'acabou');
+        } else e = fazer(e, ctx, r < 0.6 ? { tipo: 'julgar', quem: r < 0.2 ? 'outro' : 'vez' } : 'acabou');
       } else if (e.fase === 'roubo') e = fazer(e, ctx, { tipo: 'julgar', quem: r < 0.4 ? 'outro' : 'ninguem' });
       else if (e.fase === 'resultado') { assert.equal(visao(e, 'tv').palavra, e.palavra.texto); e = fazer(e, ctx, 'proxima'); }
       else if (e.fase === 'galeria') {
@@ -74,7 +74,10 @@ test('partidas inteiras: a TV e o outro celular nunca recebem a palavra antes do
 
 test('personagens são os do CARDOSO 9, um de cada, e as salas com ferramentas são convertidas', () => {
   assert.deepEqual(PERSONAGENS, DO_CARDOSO_9);
-  assert.throws(() => fazer(sala(), contexto(), 'novoJogo', { tipo: 'adicionar', time: 0, cor: 'vermelho' }), /já está/);
+  const dez = sala(5);
+  assert.deepEqual(dez.jogadores.map((j) => j.cor).sort(), Object.keys(PERSONAGENS).sort());
+  assert.throws(() => fazer(sala(), contexto(), 'novoJogo', { tipo: 'adicionar', time: 0, nome: ' pessoa  1 ' }), /esse nome/);
+  assert.throws(() => fazer(sala(), contexto(), 'novoJogo', { tipo: 'adicionar', time: 0, nome: ' ' }), /Escreva/);
   const antiga = { ...sala(), jogadores: [{ id: 1, time: 0, tipo: 'lapis', enfeite: 'oculos', nome: 'Lápis de óculos' }, { id: 2, time: 1, tipo: 'giz', enfeite: '', nome: 'Ana' }] };
   assert.deepEqual(completar(antiga).jogadores, [{ id: 1, time: 0, cor: 'vermelho', nome: 'Arara' }, { id: 2, time: 1, cor: 'azul', nome: 'Ana' }]);
 });
@@ -95,7 +98,9 @@ test('roubo, correção do resultado e desfazer', () => {
   const ctx = contexto({ celulares: 1 });
   let e = fazer(sala(2, ctx), ctx, abrir, { tipo: 'escolher', valor: 3 });
   const time = e.vez;
-  assert.throws(() => fazer(e, ctx, { tipo: 'julgar', quem: 'outro' }), /tempo acaba/);
+  assert.throws(() => fazer(e, ctx, { tipo: 'julgar', quem: 'ninguem' }), /não acabou/);
+  const antes = fazer(e, ctx, { tipo: 'julgar', quem: 'outro' }); // o outro time acertou durante o desenho
+  assert.deepEqual([antes.fase, antes.resultado.time, antes.pontos[1 - time], antes.pontos[time]], ['resultado', 1 - time, 3, 0]);
   assert.throws(() => fazer(e, ctx, { tipo: 'julgar', quem: 'vez', aparelho: B }), /outro celular/);
   assert.throws(() => fazer(e, ctx, 'tempo'), ErroJogo);
   const folha = e.folha, volta = fazer(e, { ...ctx, agora: ctx.agora + 30_000 }, 'pular', 'desfazer');
@@ -109,6 +114,16 @@ test('roubo, correção do resultado e desfazer', () => {
   e = fazer(e, ctx, { tipo: 'corrigir', quem: 'vez' });
   assert.deepEqual([e.pontos[time], e.pontos[1 - time], e.galeria.length], [3, 0, 1]);
   assert.equal(fazer(e, ctx, 'proxima', 'desfazer').fase, 'resultado');
+});
+
+test('quatro mãos: o ponto vai para o time que disser as duas metades', () => {
+  const ctx = contexto(), base = fazer(sala(3, ctx), ctx, abrir);
+  const e = { ...base, artistas: base.artistas.concat(99), aparelhos: [A, B], fase: 'desenhar', prazo: ctx.agora + 1000, palavra: { texto: 'x', valor: 2, metades: ['y', 'z'] } };
+  const meias = fazer(e, ctx, { tipo: 'metade', quem: 'vez' }, { tipo: 'metade', quem: 'outro', aparelho: B });
+  assert.equal(meias.fase, 'desenhar');
+  assert.deepEqual(visao(meias, 'tv').metades, [[true, false], [false, true]]);
+  assert.equal(fazer(meias, ctx, { tipo: 'metade', quem: 'outro' }).resultado.time, 1 - e.vez);
+  assert.throws(() => fazer(e, ctx, { tipo: 'julgar', quem: 'outro' }), /não acabou/);
 });
 
 test('palavra desenhada só volta depois de uma semana, e sem palavras a partida vai para a galeria', () => {

@@ -111,7 +111,7 @@ export function abrirTv(raiz, ligar) {
     papel.innerHTML = '<canvas width="900" height="900"></canvas><div class="faixa"></div>';
     const virada = e.desafio === 'cabeca-baixo';
     papel.classList.toggle('virada', virada);
-    desenho = criarFolha(papel.firstChild, { cor: TINTAS[e.vez], escorre: e.desafio !== 'some', sentido: virada ? -1 : 1, some: e.desafio === 'some', aoRiscar: () => som.manter('grafite', 220, 0.5) });
+    desenho = criarFolha(papel.firstChild, { cor: TINTAS[e.vez], some: e.desafio === 'some', aoRiscar: () => som.manter('grafite', 220, 0.5) });
     if (recebido?.f === e.folha) desenho.receber(recebido);
   }
 
@@ -220,10 +220,10 @@ export function abrirTv(raiz, ligar) {
     }
     const faixa = papel?.querySelector('.faixa');
     if (faixa) {
-      const metade = e.metades.filter(Boolean).length === 1 && fase === 'desenhar';
-      faixa.className = `faixa ${fase === 'roubo' ? `sobe t${1 - e.vez}` : metade ? `sobe t${e.vez}` : ''}`;
+      const metade = fase === 'desenhar' ? e.metades.findIndex((m) => m.some(Boolean)) : -1;
+      faixa.className = `faixa ${fase === 'roubo' ? `sobe t${1 - e.vez}` : metade >= 0 ? `sobe t${metade ? 1 - e.vez : e.vez}` : ''}`;
       if (fase === 'roubo') faixa.textContent = `${TIMES[1 - e.vez]}, um palpite!`;
-      else if (metade) faixa.textContent = 'Metade certa!';
+      else if (metade >= 0) faixa.textContent = e.metades.every((m) => m.some(Boolean)) ? 'Cada time tem uma metade!' : 'Metade certa!';
     }
     if (antes?.fase === 'desenhar' && fase !== 'desenhar') { som.parar('relogio'); som.parar('grafite'); }
     if (antes?.fase === 'desenhar' && fase === 'roubo') som.tocar('sineta');

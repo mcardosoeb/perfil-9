@@ -1,21 +1,21 @@
 // Tela do celular: comanda o jogo todo. Só o celular do desenhista recebe a palavra.
 import { artistas, criarRelogio, DESAFIOS, esc, juntar, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
 import { criarFolha, pintar } from './folha.js';
-import { personagem, PERSONAGENS } from './personagens.js';
+import { personagem } from './personagens.js';
 
 const LOTE = 30; // ms entre envios do traço
 const PASSO = 4; // distância mínima entre pontos, em 1000
 const traco = (d) => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 export const ICONES = {
   voltar: traco('M14 6l-6 6 6 6'), menu: traco('M4 7h16M4 12h16M4 17h16'), fechar: traco('M6 6l12 12M18 6L6 18'),
-  desfazer: traco('M9 6L4 11l5 5M4 11h10a5.5 5.5 0 0 1 0 8h-3'), trocar: traco('M4 9h15l-4-4M20 15H5l4 4'),
+  mais: traco('M12 5v14M5 12h14'), desfazer: traco('M9 6L4 11l5 5M4 11h10a5.5 5.5 0 0 1 0 8h-3'), trocar: traco('M4 9h15l-4-4M20 15H5l4 4'),
 };
 const vibrar = (padrao = 25) => { try { navigator.vibrate?.(padrao); } catch { /* sem vibração */ } };
 
 export const REGRAS = `<ol class="regras"><li>O desenhista escolhe uma palavra no celular: fácil vale 1, média vale 2 e difícil vale 3.</li>
-  <li>Ele desenha por 60 segundos, sem falar, sem letras e sem números. O time dele adivinha em voz alta.</li>
-  <li>Acertaram? O desenhista toca em Acertaram. Se o tempo acabar, o outro time tem um palpite para roubar os pontos.</li>
-  <li>Quatro mãos: com 2 celulares e 3 pessoas no time, dois desenham juntos e cada um recebe metade da ideia. Só vale o ponto com as duas metades.</li>
+  <li>Ele desenha por 60 segundos, sem falar, sem letras e sem números. Todos adivinham em voz alta.</li>
+  <li>Alguém acertou? O desenhista toca no time que acertou, e os pontos vão para ele. Se o tempo acabar, o outro time tem um palpite para roubar os pontos.</li>
+  <li>Quatro mãos: com 2 celulares e 3 pessoas no time, dois desenham juntos e cada um recebe metade da ideia. Só vale o ponto quando um time acerta as duas metades.</li>
   <li>Desafios saem de surpresa, a partir da terceira rodada.</li>
   <li>Quem fizer 15 pontos vence. No fim, todos votam no desenho mais engraçado.</li></ol>`;
 
@@ -59,9 +59,9 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
 
   function cadastro() {
     const falta = [0, 1].some((t) => e.jogadores.filter((j) => j.time === t).length < 2);
-    return `<h1>Quem vai jogar?</h1><p>Toque num personagem para entrar no time. Toque na pessoa para pôr o nome, trocar de time ou tirar. De 2 a 5 em cada time.</p>
+    return `<h1>Quem vai jogar?</h1><p>Digite o nome de cada um no seu time. São de 2 a 5 pessoas por time. Para corrigir, toque no nome.</p>
       <div class="times">${[0, 1].map((t) => `<section class="t${t}"><h2>${TIMES[t]}</h2>
-        <div class="novos">${Object.keys(PERSONAGENS).filter((cor) => !e.jogadores.some((j) => j.cor === cor)).map((cor) => `<button data-a="adicionar" data-time="${t}" data-cor="${cor}" aria-label="${PERSONAGENS[cor]} no time ${TIMES[t]}">${personagem({ cor, time: t })}</button>`).join('')}</div>
+        <form class="novo" data-time="${t}"><input name="nome" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nome" aria-label="Nome de quem joga no time ${TIMES[t]}"><button aria-label="Adicionar ao time ${TIMES[t]}">${ICONES.mais}</button></form>
         <ul>${e.jogadores.filter((j) => j.time === t).map((j) => `<li><button data-t="pessoa" data-id="${j.id}">${personagem(j, 'feliz')}<b>${esc(j.nome)}</b></button></li>`).join('')}</ul></section>`).join('')}</div>
       <label class="chave"><input type="checkbox" data-c="desafios" ${e.config.desafios ? 'checked' : ''}><span><b>Desafios</b>Um traço só, folha virada e desenho que some</span></label>
       <label class="chave"><input type="checkbox" data-c="duplas" ${e.config.duplas ? 'checked' : ''}><span><b>Quatro mãos</b>Com 2 celulares e 3 pessoas no time</span></label>
@@ -90,12 +90,16 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
 
   function desenhar() {
     const dupla = e.artistas.length > 1, unico = e.desafio === 'um-traco';
+    const acertou = [0, 1].map((t) => {
+      const outro = t !== e.vez, dito = dupla && e.metades[outro ? 1 : 0][e.eu];
+      return `<button class="botao t${t}" data-t="acertaram" data-faz="${dupla ? 'metade' : 'julgar'}" data-quem="${outro ? 'outro' : 'vez'}" ${dito ? 'disabled' : ''}>${TIMES[t]} ${dito ? 'já tem' : 'acertou'}</button>`;
+    }).join('');
     return `<div class="segredo"><span>${dupla ? 'Sua metade' : 'Desenhe'}</span><h1>${esc(e.segredo.texto)}</h1><b class="relogio">${e.tempo}</b></div>
       ${desafio()}<div class="area"><canvas width="900" height="900" aria-label="Folha de desenho"></canvas></div>
       <div class="ferramentas"><button data-g="0" aria-label="Traço fino"><i class="fino"></i></button><button data-g="1" aria-label="Traço grosso"><i class="grosso"></i></button>
         <button data-c="0" aria-label="Tinta do time"><i class="cor"></i></button><button data-c="1" aria-label="Tinta preta"><i class="cor preta"></i></button>
         ${unico ? '' : `<button data-t="apagar" aria-label="Desfazer o último traço">${ICONES.desfazer}</button>`}</div>
-      <div class="fundo">${dupla ? `<button class="botao" data-t="acertaram" data-faz="metade" ${e.metades[e.eu] ? 'disabled' : ''}>${e.metades[e.eu] ? 'Metade certa' : 'Acertaram a metade'}</button>` : '<button class="botao" data-t="acertaram" data-faz="julgar">Acertaram!</button>'}
+      <div class="fundo"><div class="acertou">${acertou}</div>
         <div class="fila"><button class="discreto" data-t="desistir">Encerrar</button><button class="discreto" data-t="pular">Pular palavra</button></div></div>`;
   }
 
@@ -108,7 +112,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
 
   function resultado() {
     const { quem, time, pontos: n } = e.resultado, acabou = Math.max(...e.pontos) >= e.meta;
-    return `<div class="meio">${placar()}<h1>${esc(e.palavra)}</h1><p>${quem === 'ninguem' ? 'Ninguém acertou.' : `${pontos(n)} para o time ${TIMES[time]}${quem === 'outro' ? ', que roubou' : ''}.`}</p></div>
+    return `<div class="meio">${placar()}<h1>${esc(e.palavra)}</h1><p>${quem === 'ninguem' ? 'Ninguém acertou.' : `${pontos(n)} para o time ${TIMES[time]}.`}</p></div>
       <div class="fundo"><button class="botao" data-a="proxima">${acabou ? 'Ir para a galeria' : 'Próxima rodada'}</button><button class="discreto" data-t="corrigir">Corrigir quem acertou</button></div>`;
   }
 
@@ -237,6 +241,12 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       const novoFundo = document.createElement('div');
       novoFundo.innerHTML = novo;
       main.querySelector('.fundo').replaceWith(novoFundo.querySelector('.fundo'));
+    } else if (fase === 'cadastro' && antes?.fase === fase) {
+      // Os campos ficam: refazer a tela fecharia o teclado e apagaria o nome pela metade.
+      const nova = document.createElement('div');
+      nova.innerHTML = novo;
+      for (const s of ['.t0 ul', '.t1 ul', '.fundo']) main.querySelector(s).replaceWith(nova.querySelector(s));
+      for (const c of main.querySelectorAll('[data-c]')) c.checked = e.config[c.dataset.c];
     } else if (novo !== html || antes?.fase !== fase || naFolha) {
       const rolagem = antes?.fase === fase ? main.scrollTop : 0;
       main.innerHTML = novo;
@@ -292,7 +302,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
     if (confirma === b) { confirma = null; return fazer(); }
     const antes = b.textContent;
     confirma = b;
-    b.textContent = 'Toque de novo para confirmar';
+    b.textContent = 'Toque de novo';
     b.classList.add('confirma');
     setTimeout(() => { if (confirma === b) confirma = null; b.textContent = antes; b.classList.remove('confirma'); }, 2500);
   }
@@ -300,16 +310,16 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   tela.addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b || janela.contains(b)) return;
-    const { t, a, id, g, c, time, cor, artista, valor, quem } = b.dataset;
+    const { t, a, id, g, c, time, artista, valor, quem } = b.dataset;
     if (t === 'sair') return sair();
     if (!e) return;
-    if (a) return conexao.agir(a, { ...(id && { id: Number(id) }), ...(time && { time: Number(time) }), ...(cor && { cor }), ...(artista && { artista: Number(artista) }), ...(valor && { valor: Number(valor) }), ...(quem && { quem }) });
+    if (a) return conexao.agir(a, { ...(id && { id: Number(id) }), ...(time && { time: Number(time) }), ...(artista && { artista: Number(artista) }), ...(valor && { valor: Number(valor) }), ...(quem && { quem }) });
     if (g || c) return folha?.escolher(b);
     ({
       menu,
       pessoa: () => pessoa(Number(id)),
       apagar: () => folha?.apagar(),
-      acertaram: () => doisToques(b, () => conexao.agir(b.dataset.faz, { quem: 'vez' })),
+      acertaram: () => doisToques(b, () => conexao.agir(b.dataset.faz, { quem })),
       desistir: () => confirmar('Encerrar o desenho?', `O time ${TIMES[1 - e.vez]} vai ter um palpite.`, 'Encerrar', () => conexao.agir('acabou')),
       pular: () => confirmar('Pular esta palavra?', 'A folha é trocada e saem outras palavras. Ninguém perde pontos.', 'Pular palavra', () => conexao.agir('pular')),
       assumir: () => confirmar('Mostrar a palavra aqui?', `Só confirme se este celular está com ${esc(artistas(e)[Number(artista)].nome)}.`, 'Mostrar', () => conexao.agir('assumir', { artista: Number(artista) })),
@@ -319,6 +329,14 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       encerrar: () => confirmar('Encerrar a votação?', 'Quem não votou fica de fora.', 'Encerrar', () => conexao.agir('encerrarVotos')),
     })[t]?.();
   });
+  main.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const campo = ev.target.nome, nome = campo.value;
+    if (!nome.trim()) return campo.focus();
+    if (await conexao.agir('adicionar', { time: Number(ev.target.dataset.time), nome }) && campo.value === nome) campo.value = '';
+  });
+  // O botão de adicionar não tira o foco do campo: o teclado fica aberto para o próximo nome.
+  main.addEventListener('mousedown', (ev) => { if (ev.target.closest('.novo button')) ev.preventDefault(); });
   main.addEventListener('change', (ev) => { const { c } = ev.target.dataset; if (c) conexao.agir('configurar', { [c]: ev.target.checked }); });
   tela.addEventListener('pointerdown', manterAcesa);
 

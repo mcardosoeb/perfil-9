@@ -13,6 +13,7 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 ## Decisões
 - 2026-12-28, pedido do dono: Traço Secreto, com identidade própria (oficina de cartazes, tinta rosa contra azul). Não copiar visual nem sons do CARDOSO 9, e não mudar o CARDOSO 9 por causa dele.
 - 2026-12-28, pedido do dono: os personagens do Traço Secreto são os mesmos do CARDOSO 9 (no lugar de Lápis, Pincel, Giz e Carimbo). `personagens.js` usa `public/js/animais.js` com borda de adesivo: bicho novo entra nos dois jogos.
+- 2026-12-28, pedido do dono: no Traço Secreto cada pessoa digita o nome e o jogo sorteia o personagem (no CARDOSO 9 continua a escolha do bicho, sem nome). O traço não escorre: ele não gostou do efeito derretido. Durante o desenho há um botão de acerto para cada time, e os pontos vão para o time tocado.
 - Traço Secreto: a palavra nunca vai para a TV nem para o outro celular antes do fim da rodada; o teste joga partidas inteiras conferindo isso. Depois do resultado não há desfazer, só corrigir quem acertou.
 - Traço Secreto: o traço sobe por WebSocket (0,28 s até a TV, contra 0,40 s com POST em fila, com 130 ms por sentido). O celular reenvia o traço inteiro depois de uma queda, e o servidor aproveita só o que falta.
 - Traço Secreto: a TV é um palco fixo de 1920 x 1080 ajustado por `transform: scale`, sem animação contínua. Só `transform` e `opacity` se mexem, e o amassado troca de pose em passos.
