@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.26.2', 'No Stop, o tic-tac ficou mais calmo e não acelera mais no fim do tempo.'],
   ['1.26.1', 'Os nomes de quem já ajudou passam mais devagar, na mesma cor da página.'],
   ['1.26.0', 'A página dos jogos agora se chama CRD Games e tem endereço novo: crd-games.up.railway.app. Salve o site de novo na tela inicial.'],
   ['1.25.0', 'O aplicativo dos jogos tem ícone novo: Flora e Estela no barco. Para ver, apague o atalho antigo e salve o site de novo na tela inicial.'],

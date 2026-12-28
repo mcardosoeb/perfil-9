@@ -69,15 +69,14 @@ function contar() {
   tiquetaquear();
   mostrarTempo(resta);
 }
-// Tic-tac: 4 batidas por segundo, e 8 nos 3 segundos finais. Marcadas um pouco antes, no relógio do áudio, para sair no ritmo.
+// Tic-tac: 2 batidas por segundo, iguais até o fim, porque acelerar dava muita pressão. Marcadas um pouco antes, no relógio do áudio, para sair no ritmo.
 function tiquetaquear() {
   const agora = performance.now();
   proximoTique = Math.max(proximoTique, agora);
   while (proximoTique < Math.min(agora + 180, fimDaVez)) {
-    const correndo = fimDaVez - proximoTique <= 3000;
-    tocar('tique', { volume: correndo ? 1 : 0.7, tom: tac ? 0.8 : 1, em: (proximoTique - agora) / 1000 });
+    tocar('tique', { volume: 0.7, tom: tac ? 0.8 : 1, em: (proximoTique - agora) / 1000 });
     tac = !tac;
-    proximoTique += correndo ? 125 : 250;
+    proximoTique += 500;
   }
 }
 function mostrarTempo(resta = fimDaVez - performance.now()) {
