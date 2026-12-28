@@ -144,7 +144,7 @@ export function desenhar(el, html) {
 
 // Cadastro de jogadores: igual no tabuleiro e no celular.
 // Quantas cartas do nível e das categorias escolhidas podem sair agora.
-const prontas = (b) => (!b ? '' : `<p class="fraco">${b.prontas === b.total ? `${b.total} cartas prontas para jogar.` : `${b.prontas} de ${b.total} cartas prontas. ${b.ineditas ? 'As outras já saíram em alguma partida.' : 'As outras saíram há menos de uma semana.'}`}${b.prontas < 15 ? ` <b>São poucas: marque mais categorias ou o nível Misturado.${b.ineditas ? ' Quando as inéditas acabarem, voltam as que descansaram uma semana.' : ''}</b>` : ''}</p>`);
+const prontas = (b) => (!b ? '' : `<p class="fraco">${b.prontas === b.total ? `${b.total} cartas prontas para jogar.` : `${b.prontas} de ${b.total} cartas prontas. ${b.ineditas ? 'As outras já saíram em alguma partida desta sala.' : 'As outras saíram há menos de uma semana.'}`}${b.prontas < 15 ? ` <b>São poucas: marque mais categorias ou o nível Misturado.${b.ineditas ? ' Quando as inéditas acabarem, voltam as que descansaram uma semana.' : ''}</b>` : ''}</p>`);
 export function cadastro(e, noCelular = false) {
   const quantas = (j) => e.palavras?.[j.id] ?? 0;
   return `<section class="cadastro"><h2>Quem vai jogar?</h2>
@@ -173,6 +173,9 @@ export function acaoDoBotao(b) {
   const { a, id, cor, casas: c, tempo, categoria, nivel, ineditas } = b.dataset;
   return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
 }
+
+// O código só aparece onde ajuda: na Casa ele é o próprio nome.
+export const nomeDaSala = (e) => `Sala <b>${esc(e.nome)}</b>${e.codigo === e.nome.toUpperCase() ? '' : ` <span>${e.codigo}</span>`}`;
 
 export const vitorias = (e, j) => (e.vitorias[j.nome] ? `<em class="vitorias">${e.vitorias[j.nome]} ${e.vitorias[j.nome] === 1 ? 'vitória' : 'vitórias'}</em>` : '');
 export const jogador = (e, id) => e.jogadores.find((j) => j.id === id);

@@ -8,14 +8,15 @@ import { randomInt } from 'node:crypto';
 import qrcode from 'qrcode-generator';
 import { carregarCartas } from './lib/cartas.js';
 import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
-import { palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
-import { abrirArmazem } from './lib/armazem.js';
+import { descansando, palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
+import { abrirArmazem, CASA } from './lib/armazem.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const PUBLICO = join(RAIZ, 'public');
 const { version: VERSAO } = JSON.parse(readFileSync(join(RAIZ, 'package.json'), 'utf8'));
 const LETRAS = 'ABCDEFGHJKLMNPRSTUVXZ'; // sem as que se confundem (I, O, Q)
 const MAX_SALAS = 2000;
+const MAX_LEMBRADAS = 40; // salas que um aparelho lembra
 const TIPOS = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json',
@@ -30,7 +31,7 @@ class ErroHttp extends Error {
 export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40 } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
   const armazem = abrirArmazem(pastaDados, cartas);
-  const { salas, acervo } = armazem;
+  const { salas } = armazem;
   const ouvintes = new Map(); // código -> Set de { res, papel }
   const usos = new Map(); // limite de pedidos por IP
 
@@ -51,18 +52,30 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   function enviar(codigo) {
     const lista = ouvintes.get(codigo);
     if (!lista?.size) return;
-    const estado = salas.get(codigo).estado;
+    const { estado, acervo } = salas.get(codigo);
     const conectados = conexoes(codigo);
     for (const { res, papel, aparelho } of lista) {
       res.write(`data: ${JSON.stringify({ ...visao(estado, papel, cartas, aparelho, { acervo }), conectados, versao: VERSAO, agora: Date.now() })}\n\n`);
     }
   }
 
+  // O servidor grava o cookie porque o Safari apaga em 7 dias o que a página guarda sozinha.
+  const lembradas = (req) => req.headers.cookie?.match(/(?:^|;\s*)salas=([A-Z.]*)/)?.[1].split('.') ?? [];
+  function lembrar(req, res, codigo) {
+    const lista = [...new Set([codigo, ...lembradas(req)])].filter((c) => salas.has(c)).slice(0, MAX_LEMBRADAS);
+    res.setHeader('set-cookie', `salas=${lista.join('.')}; Path=/; Max-Age=34560000; HttpOnly; SameSite=Lax`);
+  }
+
+  const resumir = ({ estado: { codigo, nome, fase, rodada, jogadores }, acervo, em }) => ({
+    codigo, nome, em, rodada, emJogo: fase !== 'cadastro' && fase !== 'fim',
+    jogadores: jogadores.map(({ nome: n, cor }) => ({ nome: n, cor })), descansando: descansando(acervo, Date.now()),
+  });
+
   function buscarSala(req, codigo) {
-    const sala = salas.get(codigo);
+    const sala = armazem.buscar(codigo);
     if (!sala) {
       limitar(req, 'erro', 60); // freia quem tenta adivinhar códigos
-      throw new ErroHttp(404, 'Não achei essa mesa. Confira o código no tabuleiro.');
+      throw new ErroHttp(404, 'Não achei essa sala. Confira o código no tabuleiro.');
     }
     return sala;
   }
@@ -88,19 +101,27 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   async function api(req, res, url) {
     if (url.pathname === '/api/salas' && req.method === 'POST') {
       limitar(req, 'criar', 30);
-      if (salas.size >= MAX_SALAS) throw new ErroHttp(503, 'Há mesas demais abertas agora. Tente mais tarde.');
+      if (salas.size >= MAX_SALAS) throw new ErroHttp(503, 'Há salas demais no jogo. Continue em uma das que já existem.');
+      const { nome: pedido } = await lerCorpo(req);
+      const nome = typeof pedido === 'string' ? pedido.replace(/\s+/g, ' ').trim().slice(0, 24) : '';
       let codigo;
-      do codigo = Array.from({ length: 4 }, () => LETRAS[randomInt(LETRAS.length)]).join(''); while (salas.has(codigo));
-      armazem.guardar(novaSala(codigo));
+      do codigo = Array.from({ length: 4 }, () => LETRAS[randomInt(LETRAS.length)]).join(''); while (armazem.existe(codigo));
+      armazem.guardar(novaSala(codigo, nome || undefined));
+      lembrar(req, res, codigo);
       return json(res, 201, { codigo });
     }
-    const [, codigo, resto] = url.pathname.match(/^\/api\/salas\/([A-Z]{4})(?:\/(\w+))?$/) ?? [];
-    if (!codigo) throw new ErroHttp(404, 'Endereço não encontrado.');
-    const sala = buscarSala(req, codigo);
+    // As salas em que este aparelho já entrou, e a Casa. As outras só com o código.
+    if (url.pathname === '/api/salas' && req.method === 'GET') {
+      const lista = [...new Set([CASA, ...lembradas(req)])].map((c) => salas.get(c)).filter(Boolean);
+      return json(res, 200, lista.sort((a, b) => b.em - a.em).map(resumir));
+    }
+    const [, pedida, resto] = url.pathname.match(/^\/api\/salas\/([A-Z]{4})(?:\/(\w+))?$/) ?? [];
+    if (!pedida) throw new ErroHttp(404, 'Endereço não encontrado.');
+    const sala = buscarSala(req, pedida), { acervo } = sala, { codigo } = sala.estado;
 
     if (!resto && req.method === 'GET') {
-      const { fase, jogadores } = sala.estado;
-      return json(res, 200, { codigo, emJogo: fase !== 'cadastro' && fase !== 'fim', jogadores: jogadores.map((j) => j.nome) });
+      lembrar(req, res, codigo);
+      return json(res, 200, resumir(sala));
     }
 
     if (resto === 'qr' && req.method === 'GET') {
@@ -138,7 +159,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     if (resto === 'acao' && req.method === 'POST') {
       const acao = await lerCorpo(req);
       // rev antiga = toque duplo ou os dois aparelhos ao mesmo tempo: não vale duas vezes.
-      if (acao.rev !== sala.estado.rev) throw new ErroHttp(409, 'A mesa já mudou. Confira e toque de novo.');
+      if (acao.rev !== sala.estado.rev) throw new ErroHttp(409, 'A sala já mudou. Confira e toque de novo.');
       const novo = aplicar(sala.estado, acao, { cartas, acervo, sorteio });
       armazem.guardar(novo);
       json(res, 200, { rev: novo.rev });

@@ -1,18 +1,18 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
-import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, tocar } from './som.js';
 
-export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
+export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
-      ${logo('pequeno')}<span class="codigo">Mesa <b>${mesa}</b></span><span class="ligacao"></span>
+      ${logo('pequeno')}<span class="codigo"></span><span class="ligacao"></span>
       <button class="redondo" data-t="som" aria-label="Som"></button><button class="redondo" data-t="tema" aria-label="Dia ou noite">${ICONES.tema}</button>
       <button class="redondo" data-t="cheia" aria-label="Tela cheia">${ICONES.cheia}</button><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
     <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><button class="puxador" data-t="painel">${ICONES.seta}</button><aside class="painel"></aside></div>`;
-  const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao');
+  const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao'), codigo = raiz.querySelector('.codigo');
   const puxador = raiz.querySelector('.puxador');
   // Janela lateral escondida: o tabuleiro ocupa a tela, e a vez, os botões e os jogadores ficam na água em volta do quadro.
   function mostrarPainel(aberto) {
@@ -71,6 +71,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
     aoMudar(novo) {
       anterior = e;
       e = novo;
+      desenhar(codigo, nomeDaSala(e));
       if (!e.abertas.length) jaChorou = '';
       const acabou = e.fase === 'resultado' || e.fase === 'fim';
       const agora = acabou && anterior && anterior.fase !== e.fase;
@@ -110,7 +111,7 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       pintar();
     },
     aoCair(v) { if (v !== caiu) { caiu = v; pintarLigacao(); } },
-    aoPerder() { avisar('Essa mesa não existe mais.'); outraMesa(); },
+    aoPerder() { avisar('Essa sala não existe mais.'); trocarSala(); },
   });
 
   function pintarLigacao() {
@@ -196,13 +197,13 @@ export function abrirTabuleiro(app, mesa, { sair, outraMesa }) {
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       ${e.fase === 'cadastro' ? '' : `<button class="botao vazado" data-j="tempo">Relógio do palpite: ${e.config.tempo ? `${e.config.tempo} s` : 'desligado'}</button>`}
-      <button class="botao vazado" data-j="outra">Abrir outra mesa</button></div>`, (j) => ({
+      <button class="botao vazado" data-j="outra">Trocar de sala</button></div>`, (j) => ({
       pistas: () => conexao.agir('configurar', { mostrarPistas: !e.config.mostrarPistas }),
       desfazer: () => conexao.agir('desfazer'),
       tempo: () => conexao.agir('configurar', { tempo: { 0: 30, 30: 60, 60: 0 }[e.config.tempo] }),
       regras: comoJogar,
       novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
-      outra: () => confirmar('Abrir outra mesa?', 'O código muda e o celular precisa conectar de novo.', 'Abrir outra', outraMesa),
+      outra: trocarSala,
     })[j]());
   }
 

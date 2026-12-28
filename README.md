@@ -23,7 +23,7 @@ npm test
 | Nome | Para que serve |
 | --- | --- |
 | `PORT` | Porta do servidor. O Railway define sozinho. |
-| `DATA_DIR` | Pasta onde as mesas ficam guardadas. No Railway, `/data` (volume). |
+| `DATA_DIR` | Pasta onde as salas ficam guardadas (`salas.json`). No Railway, `/data` (volume). |
 
 ## Publicar no Railway
 
@@ -31,7 +31,7 @@ npm test
 2. Crie um volume montado em `/data` e a variável `DATA_DIR=/data`.
 3. Use `/saude` como verificação de saúde e gere um domínio.
 
-Use uma réplica só: as mesas ficam na memória do servidor.
+Use uma réplica só: as salas ficam na memória do servidor.
 
 ## Cartas
 

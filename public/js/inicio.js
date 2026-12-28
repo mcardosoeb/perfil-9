@@ -22,10 +22,10 @@ export function abrirInicio(app, { versao, mesa }) {
   const peoes = [['laranja', 4], ['amarelo', 9], ['vermelho', 14], ['verde', 19], ['azul', 25], ['roxo', 30], ['branco', 36]];
   mapa.atualizar({ fase: '', config: { casas: 40 }, jogadores: peoes.map(([cor, pos], id) => ({ id, cor, pos, nome: ' ' })) });
 
-  if (mesa) fetch(`/api/salas/${mesa}`).then((r) => r.json()).then((m) => {
+  if (mesa) fetch(`/api/salas/${mesa}`).then((r) => (r.ok ? r.json() : null)).then((m) => {
     const aviso = app.querySelector('.andamento');
-    if (!m.emJogo || !aviso) return;
-    aviso.innerHTML = `Partida em andamento na mesa <b>${m.codigo}</b>, com ${esc(new Intl.ListFormat('pt-BR').format(m.jogadores))}. Toque em Tabuleiro ou Cartas para continuar.`;
+    if (!m?.emJogo || !aviso) return;
+    aviso.innerHTML = `Partida em andamento na sala <b>${esc(m.nome)}</b>, com ${esc(new Intl.ListFormat('pt-BR').format(m.jogadores.map((j) => j.nome)))}. Toque em Tabuleiro ou Cartas e escolha a sala para continuar.`;
     aviso.hidden = false;
   }).catch(() => { /* sem rede: a tela inicial funciona igual */ });
   return () => mapa.fechar();

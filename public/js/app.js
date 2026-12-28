@@ -1,7 +1,8 @@
 // Entrada do app: escolhe entre início, tabuleiro e cartas.
 import { avisar, desenhar, guardar, ICONES, ler, manterAcesa } from './ui.js';
-import { criarMesa, mesaExiste } from './conexao.js';
+import { verSala } from './conexao.js';
 import { abrirInicio } from './inicio.js';
+import { abrirSalas } from './salas.js';
 import { abrirTabuleiro } from './tabuleiro.js';
 import { abrirCartas } from './cartas.js';
 
@@ -20,53 +21,37 @@ function trocarTela(fazer) {
   else mudar();
 }
 
+// A sala fica no endereço: recarregar a página volta para a mesma partida.
 function mostrar() {
-  const url = new URL(location.href);
-  if (url.pathname === '/tabuleiro') return entrarTabuleiro();
-  if (url.pathname === '/cartas') return entrarCartas(url.searchParams.get('mesa'));
+  const { pathname, searchParams } = new URL(location.href);
+  if (pathname === '/tabuleiro' || pathname === '/cartas') return entrar(pathname, searchParams.get('mesa'));
   trocarTela(() => abrirInicio(app, { versao: VERSAO, mesa: ler('mesa'), ir }));
 }
 
-async function entrarTabuleiro(nova = false) {
+async function entrar(tela, pedida) {
+  const escolher = () => ir(tela);
+  if (!pedida) return trocarTela(() => abrirSalas(app, { entrar: (codigo) => ir(`${tela}?mesa=${codigo}`), voltar: () => ir('/') }));
+  const endereco = location.href;
   try {
-    let mesa = nova ? null : ler('mesa');
-    if (!mesa || !(await mesaExiste(mesa))) mesa = await criarMesa();
-    guardar('mesa', mesa);
-    if (location.pathname !== '/tabuleiro') return; // voltou enquanto carregava
-    trocarTela(() => abrirTabuleiro(app, mesa, { sair: () => ir('/'), outraMesa: () => entrarTabuleiro(true) }));
-  } catch (erro) { semRede(erro, () => entrarTabuleiro(nova)); }
-}
-
-async function entrarCartas(pedida) {
-  try {
-    const mesa = (pedida || ler('mesa') || '').toUpperCase();
-    if (/^[A-Z]{4}$/.test(mesa) && (await mesaExiste(mesa))) {
-      guardar('mesa', mesa);
-      if (location.pathname !== '/cartas') return;
-      if (pedida) history.replaceState(null, '', '/cartas');
-      return trocarTela(() => abrirCartas(app, mesa, { sair: () => ir('/'), trocarMesa: () => trocarTela(pedirCodigo) }));
+    const sala = /^[A-Z]{4}$/i.test(pedida) ? await verSala(pedida.toUpperCase()) : null;
+    if (location.href !== endereco) return; // voltou enquanto carregava
+    if (!sala) {
+      avisar('Não achei essa sala. Confira o código no tabuleiro.');
+      return ir(tela, true);
     }
-    if (pedida) avisar('Não achei essa mesa. Confira o código no tabuleiro.');
-    trocarTela(pedirCodigo);
-  } catch (erro) { semRede(erro, () => entrarCartas(pedida)); }
+    guardar('mesa', sala.codigo);
+    if (sala.codigo !== pedida) history.replaceState(null, '', `${tela}?mesa=${sala.codigo}`);
+    const acoes = { sair: () => ir('/'), trocarSala: escolher };
+    trocarTela(() => (tela === '/tabuleiro' ? abrirTabuleiro : abrirCartas)(app, sala.codigo, acoes));
+  } catch (erro) { semRede(erro, () => entrar(tela, pedida)); }
 }
 
 function semRede(erro, repetir) {
   trocarTela(() => {
-    desenhar(app, `<main class="entrada"><h1>Sem conexão com a mesa</h1><p>${erro instanceof TypeError ? 'Confira a internet deste aparelho.' : erro.message}</p>
+    desenhar(app, `<main class="entrada"><h1>Sem conexão com a sala</h1><p>${erro instanceof TypeError ? 'Confira a internet deste aparelho.' : erro.message}</p>
       <button class="botao grande" id="repetir">Tentar de novo</button><button class="botao vazado" data-ir="/">Voltar ao início</button></main>`);
     document.getElementById('repetir').onclick = repetir;
   });
-}
-
-function pedirCodigo() {
-  desenhar(app, `<main class="entrada"><button class="redondo" data-ir="/" aria-label="Voltar">${ICONES.voltar}</button>
-    <h1>Código da mesa</h1><p>São as 4 letras que aparecem no tabuleiro.</p>
-    <form id="codigo"><input name="mesa" maxlength="4" minlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Código da mesa">
-    <button class="botao grande">Entrar</button></form></main>`);
-  const form = document.getElementById('codigo');
-  form.onsubmit = (ev) => { ev.preventDefault(); entrarCartas(form.mesa.value); };
-  form.mesa.focus();
 }
 
 document.addEventListener('click', (ev) => {

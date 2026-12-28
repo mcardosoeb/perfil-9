@@ -110,12 +110,20 @@ h3 { font-size: 1.05rem; }
 .entrada form { display: grid; gap: 14px; }
 input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6px; border-radius: 10px; border: 2px solid var(--linha); background: var(--campo); }
 .entrada input { font-size: 3rem !important; font-weight: 900; letter-spacing: .25em; text-align: center; text-transform: uppercase; padding-left: .4em !important; }
+.entrada input.nome { font-size: 1.5rem !important; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.salas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.salas button { width: 100%; text-align: left; border-radius: 16px; padding: 14px 18px 12px; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; background: var(--campo); border: 2px solid var(--linha); transition: transform .15s; }
+.salas button:active { transform: scale(.98); }
+.salas b { font: 1.7rem/1.15 var(--titulo); overflow-wrap: anywhere; }
+.salas small { letter-spacing: .1em; font-weight: 700; color: var(--fraca); }
+.salas span, .salas i { grid-column: 1 / -1; }
+.salas i { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
 
 /* Barra do topo */
 .barra { display: flex; align-items: center; gap: 6px; background: var(--oliva); color: #fff; padding: 4px 8px; padding-top: calc(4px + env(safe-area-inset-top)); }
 .barra strong { font-weight: 900; font-size: 1.2rem; white-space: nowrap; }
-.codigo { margin-left: 12px; white-space: nowrap; }
-.codigo b { letter-spacing: .1em; }
+.codigo { margin-left: 12px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.codigo span { letter-spacing: .1em; margin-left: 6px; opacity: .8; }
 .ligacao { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: .92rem; font-weight: 600; white-space: nowrap; padding: 4px 12px 2px; border-radius: 8px; }
 .ligacao .icone { width: 20px; height: 20px; }
 .ligacao:not(.boa):not(:empty) { background: var(--sol); color: var(--tinta-escura); }

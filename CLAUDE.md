@@ -4,7 +4,7 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 
 ## Onde fica o quê
 - `lib/jogo.js`: regras puras e o que cada aparelho pode ver (`visao`).
-- `lib/cartas.js` e `dados/`: baralho. `lib/armazem.js`: mesas e acervo gravados em `DATA_DIR`.
+- `lib/cartas.js` e `dados/`: baralho. `lib/armazem.js`: salas, cada uma com a partida e o acervo, gravadas em `DATA_DIR/salas.json`.
 - `server.js`: arquivos, ações (POST com `rev`, que barra toque duplo) e atualização ao vivo (SSE).
 - `public/js/`: `tabuleiro.js` (tablet), `cartas.js` (celular), `mapa.js` (trilha em SVG), `ui.js` (peças comuns).
 
@@ -27,9 +27,10 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - 2026-12-27, pedido do dono: bichos com vida (jeito de andar, dança, lágrimas, sono, cumprimento), surpresas em cena, lugares que reagem ao toque, suspense nos 10 segundos finais, fogos, pódio e medalhas (`medalhas` em `lib/jogo.js`). `mapa.js` move o grupo `corpo`; o CSS anima só o `jeito`; `cenas.js` desenha os efeitos.
 - 2026-12-27, pedido do dono: antes da partida, cada jogador cadastra 5 palavras (`palavras` no estado) e o jogo busca as pistas. A palavra só sai na rodada em que o dono é o leitor, e uma carta do baralho com a mesma resposta não sai. A busca é feita pelo celular (`pistas.js`, Wikipédia), porque ela recusa pedidos de servidores. O tabuleiro recebe só quantas cada um tem, nunca quais.
 - 2026-12-28, pedido do dono: personagem novo, Mimi, gato pequenininho cinza com branco (`marinho`).
-- 2026-12-28, pedido do dono: carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa, e as palavras cadastradas ficam guardadas para as próximas partidas com a mesma regra. Fica em `lib/acervo.js` (`acervo.json`), comum a todas as mesas, porque só a família joga; as palavras são do personagem. Se tudo estiver descansando, valem os outros níveis e, por fim, a carta mais antiga.
-- 2026-12-28, pedido do dono: o descanso passou de 72 horas para uma semana, e a opção Somente inéditas (`acervo.ineditas`) vale para todas as mesas.
+- 2026-12-28, pedido do dono: carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa, e as palavras cadastradas ficam guardadas para as próximas partidas com a mesma regra. Fica em `lib/acervo.js`; as palavras são do personagem. Se tudo estiver descansando, valem os outros níveis e, por fim, a carta mais antiga.
+- 2026-12-28, pedido do dono: o descanso passou de 72 horas para uma semana, e entrou a opção Somente inéditas (`acervo.ineditas`).
 - 2026-12-28, pedido do dono: a categoria Coisa era genérica demais e virou Animal, Comida e bebida, Objeto, Natureza e Festa e tradição. Não criar outra categoria que sirva para tudo. O sorteio dá a mesma chance a cada carta, porque as categorias têm tamanhos diferentes.
+- 2026-12-28, pedido do dono: cada sala tem o seu histórico de cartas, palavras e Somente inéditas (substitui o acervo comum a todas as mesas). As salas não vencem, e o jogador escolhe a sala ao tocar em Tabuleiro ou Cartas. A sala `CASA` recebeu tudo o que existia; sala nova começa do zero. O aparelho lista a Casa e as salas em que já entrou (cookie `salas`); nas outras, só com o código.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, no manifesto, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

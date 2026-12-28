@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { criarServidor } from '../server.js';
+import { chave, novoAcervo } from '../lib/acervo.js';
+import { carregarCartas } from '../lib/cartas.js';
+import { aplicar, novaSala } from '../lib/jogo.js';
 
 const abrir = async (pastaDados) => {
   const s = criarServidor({ pastaDados });
@@ -50,24 +53,60 @@ test('não entrega arquivos de fora da pasta pública', async () => {
   s.encerrar();
 });
 
-test('o acervo passa de uma mesa para outra e sobrevive ao reinício', async () => {
+test('cada sala guarda as suas cartas e palavras, e tudo sobrevive ao reinício', async () => {
   const pasta = mkdtempSync(join(tmpdir(), 'pista-'));
   let { s, base, post } = await abrir(pasta);
-  const novaMesa = async () => {
-    const { codigo } = await (await post('/api/salas')).json();
-    await post(`/api/salas/${codigo}/acao`, { tipo: 'adicionarJogador', cor: 'roxo', rev: 0 });
-    return codigo;
-  };
+  const agir = async (codigo, ...acoes) => { for (const [tipo, extra, rev] of acoes) assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo, ...extra, rev })).status, 200); };
   const palavras = async (codigo) => (await fetch(`${base}/api/salas/${codigo}/palavras?jogador=1`)).json();
-  const codigo = await novaMesa(), pistas = Array.from({ length: 16 }, (_, i) => `Pista ${i}`);
-  assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo: 'guardarPalavra', jogador: 1, resposta: 'Zabumba', categoria: 'objeto', pistas, rev: 1 })).status, 200);
-  for (const [tipo, extra, rev] of [['adicionarJogador', { cor: 'azul' }, 2], ['iniciar', {}, 3], ['abrirCarta', {}, 4]]) {
-    assert.equal((await post(`/api/salas/${codigo}/acao`, { tipo, ...extra, rev })).status, 200);
-  }
+  const ver = async (codigo) => (await fetch(`${base}/api/salas/${codigo}`)).json();
+  const criada = await post('/api/salas', { nome: '  Praia   de Itapoá ' });
+  const { codigo } = await criada.json(), pistas = Array.from({ length: 16 }, (_, i) => `Pista ${i}`);
+  await agir(codigo, ['adicionarJogador', { cor: 'roxo' }, 0], ['guardarPalavra', { jogador: 1, resposta: 'Zabumba', categoria: 'objeto', pistas }, 1],
+    ['adicionarJogador', { cor: 'azul' }, 2], ['iniciar', {}, 3], ['abrirCarta', {}, 4]);
+  await agir('CASA', ['adicionarJogador', { cor: 'roxo' }, 1]);
+  assert.deepEqual(await palavras('CASA'), []);
   s.encerrar();
+
   ({ s, base, post } = await abrir(pasta));
-  const [p] = await palavras(await novaMesa());
+  const sala = await ver(codigo);
+  assert.deepEqual([sala.nome, sala.emJogo, sala.rodada, sala.descansando], ['Praia de Itapoá', true, 1, 1]);
+  assert.equal((await ver('CASA')).descansando, 0);
+  // O aparelho que entrou na sala a encontra na lista; os outros veem só a Casa.
+  const cookie = criada.headers.get('set-cookie').split(';')[0];
+  const lista = async (headers) => (await (await fetch(`${base}/api/salas`, { headers })).json()).map((x) => x.codigo).sort();
+  assert.deepEqual(await lista({ cookie }), ['CASA', codigo].sort());
+  assert.deepEqual(await lista({}), ['CASA']);
+  await agir(codigo, ['novoJogo', {}, 5]);
+  const [p] = await palavras(codigo);
   assert.equal(p.resposta, 'Zabumba');
   assert.ok(p.volta > Date.now() + 167 * 3_600_000);
   s.encerrar();
+});
+
+test('as mesas antigas viram a sala Casa, com a partida, as vitórias e o tempo de cada carta', async () => {
+  const pasta = mkdtempSync(join(tmpdir(), 'pista-')), cartas = carregarCartas('dados'), agora = Date.now();
+  const acervo = { ...novoAcervo(), ineditas: true, vistas: { [chave(cartas[0].resposta)]: agora - 5_000, [chave(cartas[1].resposta)]: agora - 9_000 } };
+  const mesa = (codigo, vitorias, em, ...tipos) => {
+    const cores = ['roxo', 'azul'].map((cor) => ({ tipo: 'adicionarJogador', cor }));
+    const estado = [...cores, ...tipos.map((tipo) => ({ tipo }))].reduce((e, a) => aplicar(e, a, { cartas, sorteio: Math.random }), novaSala(codigo));
+    delete estado.nome; // as versões antigas não tinham nome
+    return { estado: { ...estado, vitorias }, em };
+  };
+  const mesas = [mesa('ABCD', { Sapo: 2 }, agora - 9_000), mesa('EFGH', { Sapo: 1, Luke: 1 }, agora - 1_000, 'iniciar', 'abrirCarta', 'pularCarta'), { estado: novaSala('JKLM'), em: agora }];
+  writeFileSync(join(pasta, 'mesas.json'), JSON.stringify(mesas));
+  writeFileSync(join(pasta, 'acervo.json'), JSON.stringify(acervo));
+  for (let vez = 0; vez < 2; vez++) { // na segunda, já lê salas.json
+    const { s, base } = await abrir(pasta);
+    for (const codigo of ['CASA', 'ABCD', 'EFGH', 'JKLM']) {
+      const sala = await (await fetch(`${base}/api/salas/${codigo}`)).json();
+      assert.deepEqual([sala.codigo, sala.nome, sala.emJogo, sala.descansando], ['CASA', 'Casa', true, 2]);
+    }
+    s.encerrar();
+    const { salas } = JSON.parse(readFileSync(join(pasta, 'salas.json'), 'utf8'));
+    assert.equal(salas.length, 1);
+    assert.deepEqual(salas[0].acervo, acervo);
+    assert.equal(salas[0].estado.carta, mesas[1].estado.carta);
+    assert.deepEqual(salas[0].estado.vitorias, { Sapo: 3, Luke: 1 });
+  }
+  assert.ok(existsSync(join(pasta, 'mesas.json'))); // a cópia de segurança fica
 });

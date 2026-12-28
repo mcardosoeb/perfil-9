@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.14.0', 'Salas guardadas: ao tocar em Tabuleiro ou Cartas, escolha a sala e continue de onde parou. Cada sala guarda a partida, as vitórias, as palavras secretas e as cartas que já saíram. A sala Casa ficou com tudo o que já existia, e uma sala nova começa do zero.'],
   ['1.13.0', 'A categoria Coisa virou cinco: Animal, Comida e bebida, Objeto, Natureza e Festa e tradição. E chegaram 161 cartas novas: agora são 370.'],
   ['1.12.0', 'Carta que saiu agora só volta depois de uma semana, em qualquer mesa. E a opção Somente inéditas, no cadastro, deixa sair só o que nunca apareceu. Ela vale para todas as mesas.'],
   ['1.11.0', 'Carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa. As palavras secretas ficam guardadas no aplicativo para as próximas partidas, com a mesma regra. E chegou o Mimi, um gato pequenininho, cinza com branco. Agora jogam até 10.'],
@@ -20,10 +21,11 @@ export const novidades = () => abrirJanela('Novidades', `${NOVIDADES.map(([v, t]
 
 export const comoJogar = () => abrirJanela('Como jogar', `
   <ol class="regras">
-    <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Leia o QR code ou digite o código da mesa.</li>
+    <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Escolha a <b>sala</b>, ou crie uma. Para o celular entrar em uma sala nova, leia o QR code ou digite o código.</li>
     <li>Cada um escolhe o seu personagem, de 2 a 10, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
     <li>Antes de começar, cada um pode cadastrar 5 <b>palavras secretas</b> no celular. O jogo busca as pistas, e a palavra só sai quando o dono dela é o leitor. Ela fica guardada para as próximas partidas.</li>
-    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra mesa. Com <b>Somente inéditas</b>, não volta.</li>
+    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas.</li>
+    <li>Pode fechar o jogo quando quiser: a sala guarda a partida, as vitórias, as palavras e as cartas. É só escolher a mesma sala para continuar.</li>
     <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>

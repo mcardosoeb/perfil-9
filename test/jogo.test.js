@@ -260,7 +260,7 @@ test('mesa gravada por versão com outras regras recomeça com os mesmos jogador
 const pistasDe = (n) => Array.from({ length: 16 }, (_, i) => `Pista ${n} número ${i}`);
 const guardar = (jogador, resposta, n = 1) => ({ tipo: 'guardarPalavra', jogador, resposta, categoria: 'objeto', pistas: pistasDe(n) });
 const comJogadores = (...cores) => fazer(novaSala('ABCD'), ...cores.map((cor) => ({ tipo: 'adicionarJogador', cor })));
-// Um aplicativo com o seu acervo e um relógio que os testes adiantam.
+// Uma sala com o seu acervo e um relógio que os testes adiantam.
 function aplicativo(baralho = cartas) {
   const app = { cartas: baralho, sorteio: Math.random, acervo: novoAcervo(), agora: 1_000 * DESCANSO };
   const contexto = () => ({ ...app });
@@ -292,7 +292,7 @@ test('a palavra cadastrada só sai quando o dono dela é o leitor, e ninguém ma
   assert.deepEqual(vistas.sort(), ['Berimbau', 'Quindim', 'Zabumba']);
 });
 
-test('as palavras ficam guardadas para outra mesa e voltam depois de uma semana', () => {
+test('as palavras ficam guardadas para outra partida e voltam depois de uma semana', () => {
   const app = aplicativo();
   let e = app.fazer(comJogadores('roxo', 'azul'), guardar(1, 'Zabumba'), guardar(1, 'Quindim', 2), 'iniciar', 'abrirCarta');
   const saiu = app.ver(e, 'cartas').carta.resposta;
@@ -332,7 +332,7 @@ test('no máximo 5 palavras de cada um por partida, sem repetir, e o baralho nã
   }
 });
 
-test('carta aberta descansa uma semana em qualquer mesa; a que ninguém abriu, não', () => {
+test('carta aberta descansa uma semana na sala; a que ninguém abriu, não', () => {
   const app = aplicativo(cartas.filter((c) => c.categoria === 'lugar').slice(0, 12));
   const vistas = new Set();
   for (let i = 0; i < 12; i++) { // 12 mesas novas, 12 cartas diferentes
@@ -375,7 +375,7 @@ test('mesas da versão anterior levam palavras e cartas usadas para o acervo', (
   assert.deepEqual(Object.values(a.vistas), [5_000, 5_000]);
 });
 
-test('somente inéditas vale para todas as mesas e não deixa voltar o que já saiu', () => {
+test('somente inéditas vale para a sala e não deixa voltar o que já saiu', () => {
   const app = aplicativo(cartas.filter((c) => c.categoria === 'lugar').slice(0, 6)), vistas = new Set();
   app.fazer(comJogadores('roxo'), guardar(1, 'Zabumba'), { tipo: 'configurar', ineditas: true });
   for (let i = 0; i < 6; i++) {
