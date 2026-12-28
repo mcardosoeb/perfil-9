@@ -27,7 +27,15 @@ a:focus-visible { outline-offset: -4px; }
 .apoio button { width: auto; height: 44px; padding: 0 20px; border-radius: 22px; font: inherit; font-weight: 700; }
 footer { font-size: .85rem; }
 /* Com altura de sobra, o card encolhe para o apoio caber na primeira tela; sem ela, o apoio fica logo abaixo. */
-@media (min-height: 760px) { ul { --lado: max(200px, min(78vw, 620px, (100vh - 575px) * 1.33)); } }
+@media (min-height: 760px) and (max-width: 899px) { ul { --lado: max(200px, min(78vw, 620px, (100vh - 575px) * 1.33)); } }
+/* Computador, TV e tablet deitado: o apoio vai para uma faixa à direita, e os jogos usam o resto da tela. */
+@media (min-width: 900px) {
+  body { --faixa: clamp(210px, 19vw, 300px); padding-right: var(--faixa); }
+  ul { --lado: max(200px, min(48vw, 620px, (100vh - 280px) * 1.33)); }
+  .apoio { position: fixed; inset: 0 0 0 auto; width: var(--faixa); margin: 0; padding: 24px 20px; align-content: end; background: rgb(0 0 0 / .14); }
+  .apoio img { width: clamp(150px, 11vw, 210px); }
+  footer { margin-top: auto; }
+}
 /* Celular deitado */
 @media (max-height: 500px) {
   body { gap: 8px; padding-block: 12px; }
