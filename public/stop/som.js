@@ -15,11 +15,12 @@ function preparar() {
 // O navegador só libera o áudio depois de um toque.
 for (const ev of ['pointerdown', 'pointerup', 'keydown']) addEventListener(ev, preparar, { capture: true });
 
-export function tocar(nome, volume = 1) {
+export function tocar(nome, { volume = 1, tom = 1, em = 0 } = {}) {
   if (!ligado || !prontos.has(nome)) return;
   const fonte = ctx.createBufferSource(), ganho = ctx.createGain();
   fonte.buffer = prontos.get(nome);
+  fonte.playbackRate.value = tom;
   ganho.gain.value = volume;
   fonte.connect(ganho).connect(ctx.destination);
-  fonte.start();
+  fonte.start(ctx.currentTime + em);
 }

@@ -13,7 +13,7 @@ const gravar = (chave, valor) => { try { localStorage.setItem(chave, JSON.string
 const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, ...ler('stop-ajustes', {}) };
 let e = ler('stop-partida', null); // null: cadastro
 if (e?.fase === 'vez') e = agir(e, 'pausar'); // a página foi reaberta no meio da vez
-let fimDaVez = 0, relogio = 0, ultimo = 0;
+let fimDaVez = 0, relogio = 0, proximoTique = 0, tac = false;
 
 const ICONES = {
   voltar: '<path d="M15 4l-8 8 8 8"/>', som: '<path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7M19.500 6a8.500 8.500 0 0 1 0 12"/>', mudo: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',
@@ -57,16 +57,27 @@ function lembrarCarta() {
 function iniciarTempo() {
   clearInterval(relogio);
   fimDaVez = performance.now() + e.segundos * 1000;
-  ultimo = e.segundos;
+  proximoTique = performance.now() + 200;
+  tac = false;
   relogio = setInterval(contar, 100);
 }
 function pararTempo() { clearInterval(relogio); relogio = 0; }
 function contar() {
   const resta = fimDaVez - performance.now();
   if (resta <= 0) { tocar('tempo'); navigator.vibrate?.(300); fazer('acabouTempo'); return; }
-  const s = Math.ceil(resta / 1000);
-  if (s !== ultimo) { ultimo = s; tocar('tique', s <= 3 ? 1 : 0.45); }
+  tiquetaquear();
   mostrarTempo(resta);
+}
+// Tic-tac: 4 batidas por segundo, e 8 nos 3 segundos finais. Marcadas um pouco antes, no relógio do áudio, para sair no ritmo.
+function tiquetaquear() {
+  const agora = performance.now();
+  proximoTique = Math.max(proximoTique, agora);
+  while (proximoTique < Math.min(agora + 180, fimDaVez)) {
+    const correndo = fimDaVez - proximoTique <= 3000;
+    tocar('tique', { volume: correndo ? 1 : 0.7, tom: tac ? 0.8 : 1, em: (proximoTique - agora) / 1000 });
+    tac = !tac;
+    proximoTique += correndo ? 125 : 250;
+  }
 }
 function mostrarTempo(resta = fimDaVez - performance.now()) {
   roda.tempo(resta / (e.segundos * 1000));
