@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.12.0', 'Carta que saiu agora só volta depois de uma semana, em qualquer mesa. E a opção Somente inéditas, no cadastro, deixa sair só o que nunca apareceu. Ela vale para todas as mesas.'],
   ['1.11.0', 'Carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa. As palavras secretas ficam guardadas no aplicativo para as próximas partidas, com a mesma regra. E chegou o Mimi, um gato pequenininho, cinza com branco. Agora jogam até 10.'],
   ['1.10.0', 'Palavras secretas: antes da partida, cada um cadastra 5 palavras no celular e o jogo busca as pistas na Wikipédia. A palavra só sai quando quem a cadastrou é o leitor, porque ele já sabe a resposta. E o Jacaré ganhou a voz de um jacaré de verdade.'],
   ['1.9.0', 'Os bichos ganharam vozes gravadas de verdade e vida própria: cada um anda do seu jeito, dança quando acerta, chora quando perde a vez, dorme quando espera demais e cumprimenta quem para na mesma casa. As ordens do dia viram cena, com correnteza, redemoinho, nuvem e moeda. Toque em Itaipu, nas Cataratas, na Igrejinha e nos outros lugares para ver o que acontece. Com o relógio ligado, o coração bate nos 10 segundos finais. No fim, fogos, pódio e medalhas.'],
@@ -21,7 +22,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Leia o QR code ou digite o código da mesa.</li>
     <li>Cada um escolhe o seu personagem, de 2 a 10, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
     <li>Antes de começar, cada um pode cadastrar 5 <b>palavras secretas</b> no celular. O jogo busca as pistas, e a palavra só sai quando o dono dela é o leitor. Ela fica guardada para as próximas partidas.</li>
-    <li>Carta ou palavra que saiu descansa: só volta depois de <b>72 horas</b>.</li>
+    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra mesa. Com <b>Somente inéditas</b>, não volta.</li>
     <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>

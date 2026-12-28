@@ -28,6 +28,7 @@ Comandos: `npm start`, `npm test`. Node 22, uma dependência (`qrcode-generator`
 - 2026-12-27, pedido do dono: antes da partida, cada jogador cadastra 5 palavras (`palavras` no estado) e o jogo busca as pistas. A palavra só sai na rodada em que o dono é o leitor, e uma carta do baralho com a mesma resposta não sai. A busca é feita pelo celular (`pistas.js`, Wikipédia), porque ela recusa pedidos de servidores. O tabuleiro recebe só quantas cada um tem, nunca quais.
 - 2026-12-28, pedido do dono: personagem novo, Mimi, gato pequenininho cinza com branco (`marinho`).
 - 2026-12-28, pedido do dono: carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa, e as palavras cadastradas ficam guardadas para as próximas partidas com a mesma regra. Fica em `lib/acervo.js` (`acervo.json`), comum a todas as mesas, porque só a família joga; as palavras são do personagem. Se tudo estiver descansando, valem os outros níveis e, por fim, a carta mais antiga.
+- 2026-12-28, pedido do dono: o descanso passou de 72 horas para uma semana, e a opção Somente inéditas (`acervo.ineditas`) vale para todas as mesas.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, no manifesto, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

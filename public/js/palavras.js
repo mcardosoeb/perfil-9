@@ -1,5 +1,5 @@
 // Palavras secretas: cada jogador cadastra as suas no celular, e as pistas vêm da Wikipédia.
-// Ficam guardadas para as próximas partidas; a que sai descansa 72 horas.
+// Ficam guardadas para as próximas partidas; a que sai descansa uma semana.
 import { avisar, CATEGORIAS, confirmar, esc, ICONES, iconeCategoria, miniatura } from './ui.js';
 import { procurar } from './pistas.js';
 export const PALAVRAS = 5;
@@ -34,14 +34,14 @@ export function abrirPalavras(tela, { mesa, jogador, conexao, voltar }) {
         <ol class="conferir">${achada.pistas.map((p, i) => `<li><span>${esc(p)}</span><button class="botao vazado" data-troca="${i}" ${achada.reserva.length ? '' : 'disabled'}>Trocar</button></li>`).join('')}</ol></div>
         <div class="rodape-acoes"><button class="botao vazado" data-p="descartar">Descartar</button><button class="botao" data-p="guardar">Guardar</button></div>`;
     } else {
-      const prontas = palavras.filter((p) => !p.volta), faltam = Math.max(0, PALAVRAS - prontas.length);
+      const prontas = palavras.filter((p) => p.pronta), faltam = Math.max(0, PALAVRAS - prontas.length);
       const lista = (itens, nota) => `<ul class="minhas">${itens.map((p) => `<li><b>${esc(p.resposta)}</b>${nota(p)}<button class="redondo" data-tirar="${esc(p.id)}" aria-label="Tirar ${esc(p.resposta)}">${ICONES.tirar}</button></li>`).join('')}</ul>`;
       tela.innerHTML = `<div class="meio palavras">${cabeca}<div class="chamada">${miniatura(jogador.cor)}<h2>Palavras de ${esc(jogador.nome)}</h2><p>Vale animal, lugar, pessoa famosa, objeto ou aplicativo. Elas só saem quando você for o leitor e ficam guardadas para as próximas partidas.</p></div>
         ${faltam ? '' : '<p class="pronto">Suas 5 palavras estão prontas.</p>'}
         <form><label for="palavra">${faltam ? (faltam === 1 ? 'Falta 1 palavra' : `Faltam ${faltam} palavras`) : 'Se quiser, guarde mais para outras partidas'}</label><input id="palavra" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="search" placeholder="Escreva uma palavra" ${buscando ? 'disabled' : ''}>
           <button class="botao ${faltam ? '' : 'vazado'} grande" ${buscando ? 'disabled' : ''}>${buscando ? 'Buscando pistas...' : 'Buscar pistas'}</button></form>
         ${prontas.length ? `<h3>Prontas para jogar</h3>${lista(prontas, () => '')}` : ''}
-        ${prontas.length < palavras.length ? `<h3>Descansando</h3><p class="fraco">Já saíram em uma partida e voltam sozinhas depois de 72 horas.</p>${lista(palavras.filter((p) => p.volta), (p) => `<span>${daquiA(p.volta)}</span>`)}` : ''}
+        ${prontas.length < palavras.length ? `<h3>Descansando</h3><p class="fraco">Já saíram em uma partida e voltam sozinhas depois de uma semana.</p>${lista(palavras.filter((p) => !p.pronta), (p) => `<span>${p.volta ? daquiA(p.volta) : 'já saiu'}</span>`)}` : ''}
         <button class="botao ${faltam ? 'vazado' : ''} grande" data-p="voltar">Pronto, esconder</button></div>`;
     }
   }

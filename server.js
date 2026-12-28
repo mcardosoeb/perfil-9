@@ -8,7 +8,7 @@ import { randomInt } from 'node:crypto';
 import qrcode from 'qrcode-generator';
 import { carregarCartas } from './lib/cartas.js';
 import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
-import { palavrasDe, voltaEm } from './lib/acervo.js';
+import { palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
 import { abrirArmazem } from './lib/armazem.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -116,7 +116,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     if (resto === 'palavras' && req.method === 'GET') {
       if (sala.estado.fase !== 'cadastro') throw new ErroHttp(422, 'A partida já começou.');
       const cor = sala.estado.jogadores.find((j) => j.id === Number(url.searchParams.get('jogador')))?.cor;
-      return json(res, 200, palavrasDe(acervo, cor).map((p) => ({ id: p.id, resposta: p.resposta, volta: voltaEm(acervo, p, Date.now()) })));
+      return json(res, 200, palavrasDe(acervo, cor).map((p) => ({ id: p.id, resposta: p.resposta, pronta: podeSair(acervo, p, Date.now()), volta: voltaEm(acervo, p, Date.now()) })));
     }
 
     if (resto === 'eventos' && req.method === 'GET') {

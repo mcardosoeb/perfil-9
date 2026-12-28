@@ -292,7 +292,7 @@ test('a palavra cadastrada só sai quando o dono dela é o leitor, e ninguém ma
   assert.deepEqual(vistas.sort(), ['Berimbau', 'Quindim', 'Zabumba']);
 });
 
-test('as palavras ficam guardadas para outra mesa e voltam depois de 72 horas', () => {
+test('as palavras ficam guardadas para outra mesa e voltam depois de uma semana', () => {
   const app = aplicativo();
   let e = app.fazer(comJogadores('roxo', 'azul'), guardar(1, 'Zabumba'), guardar(1, 'Quindim', 2), 'iniciar', 'abrirCarta');
   const saiu = app.ver(e, 'cartas').carta.resposta;
@@ -332,7 +332,7 @@ test('no máximo 5 palavras de cada um por partida, sem repetir, e o baralho nã
   }
 });
 
-test('carta aberta descansa 72 horas em qualquer mesa; a que ninguém abriu, não', () => {
+test('carta aberta descansa uma semana em qualquer mesa; a que ninguém abriu, não', () => {
   const app = aplicativo(cartas.filter((c) => c.categoria === 'lugar').slice(0, 12));
   const vistas = new Set();
   for (let i = 0; i < 12; i++) { // 12 mesas novas, 12 cartas diferentes
@@ -342,7 +342,7 @@ test('carta aberta descansa 72 horas em qualquer mesa; a que ninguém abriu, nã
     assert.ok(!vistas.has(e.carta));
     vistas.add(e.carta);
     app.agora += 60_000;
-    assert.deepEqual(app.ver(comJogadores('roxo')).baralho, { prontas: 11 - i, total: 12 });
+    assert.deepEqual(app.ver(comJogadores('roxo')).baralho, { prontas: 11 - i, total: 12, ineditas: false });
   }
   // Tudo descansando: o jogo não para, e volta a mais antiga.
   assert.equal(app.fazer(comJogadores('roxo', 'azul'), 'iniciar').carta, [...vistas][0]);
@@ -373,4 +373,23 @@ test('mesas da versão anterior levam palavras e cartas usadas para o acervo', (
   const a = importarMesas([{ estado, em: 5_000 }], cartas);
   assert.deepEqual(a.palavras.map((p) => [p.cor, p.resposta]), [['roxo', 'Zabumba'], ['azul', 'Quindim']]);
   assert.deepEqual(Object.values(a.vistas), [5_000, 5_000]);
+});
+
+test('somente inéditas vale para todas as mesas e não deixa voltar o que já saiu', () => {
+  const app = aplicativo(cartas.filter((c) => c.categoria === 'lugar').slice(0, 6)), vistas = new Set();
+  app.fazer(comJogadores('roxo'), guardar(1, 'Zabumba'), { tipo: 'configurar', ineditas: true });
+  for (let i = 0; i < 6; i++) {
+    const e = app.fazer(comJogadores('verde', 'azul'), 'iniciar', 'abrirCarta'); // sempre outra mesa
+    assert.ok(!vistas.has(e.carta));
+    vistas.add(e.carta);
+    app.agora += DESCANSO; // descansada, mas já não é inédita
+  }
+  assert.deepEqual(app.ver(comJogadores('verde')).baralho, { prontas: 0, total: 6, ineditas: true });
+  assert.equal(app.ver(comJogadores('roxo')).palavras[1], 1);
+  app.fazer(comJogadores('roxo', 'azul'), 'iniciar', 'abrirCarta');
+  app.agora += DESCANSO;
+  assert.equal(app.ver(comJogadores('roxo')).palavras[1], 0);
+  assert.ok(app.fazer(comJogadores('verde', 'azul'), 'iniciar').carta); // acabaram: o jogo não para
+  const e = app.fazer(comJogadores('roxo', 'azul'), 'iniciar');
+  assert.throws(() => app.fazer(e, { tipo: 'configurar', ineditas: false }), /antes de começar/);
 });

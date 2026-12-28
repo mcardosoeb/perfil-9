@@ -68,6 +68,6 @@ test('o acervo passa de uma mesa para outra e sobrevive ao reinício', async () 
   ({ s, base, post } = await abrir(pasta));
   const [p] = await palavras(await novaMesa());
   assert.equal(p.resposta, 'Zabumba');
-  assert.ok(p.volta > Date.now() + 71 * 3_600_000);
+  assert.ok(p.volta > Date.now() + 167 * 3_600_000);
   s.encerrar();
 });
