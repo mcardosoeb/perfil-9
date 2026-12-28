@@ -49,7 +49,7 @@ if (!vista) abrir();
 const pix = document.querySelector('[data-pix]'), rotulo = pix.textContent;
 pix.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(pix.dataset.pix);
+    await navigator.clipboard.writeText(atob(pix.dataset.pix));
     pix.textContent = 'Código copiado';
   } catch { pix.textContent = 'Não copiou. Use o QR code'; }
   setTimeout(() => { pix.textContent = rotulo; }, 2500);
