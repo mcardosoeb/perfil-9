@@ -1,4 +1,4 @@
-// Tela da TV: só mostra. Tudo é comandado pelo celular.
+// Tela da TV: mostra o jogo, comandado pelo celular. O menu existe para ninguém ficar preso nela quando não há celular ligado.
 import { artistas, criarRelogio, DESAFIOS, esc, jogador, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
 import { criarFolha, pintar } from './folha.js';
 import { personagem } from './personagens.js';
@@ -10,13 +10,17 @@ const BORDA = 'M90 0H46C20 60 70 96 40 170C14 226 58 262 48 330C40 392 4 410 22 
 const DOBRAS = '<svg class="dobras" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L38 30 22 62 0 48ZM38 30L70 12 100 0 78 44ZM22 62L55 70 40 100 0 100ZM55 70L78 44 100 60 100 100 70 88Z" fill="#17131a" opacity=".13"/><path d="M38 30L78 44 55 70 22 62Z" fill="#17131a" opacity=".06"/><path d="M0 0L38 30 22 62 55 70 78 44 38 30M78 44L100 0M55 70L40 100M22 62L0 100M78 44L100 60M55 70L70 88 100 100" fill="none" stroke="#17131a" stroke-width=".7" opacity=".45"/></svg>';
 export const BOLINHA = '<svg class="bolinha" viewBox="0 0 120 110" aria-hidden="true"><path d="M20 28L44 8 78 12 104 32 112 66 92 96 56 104 24 92 8 60Z" fill="#fff" stroke="#17131a" stroke-width="6" stroke-linejoin="round"/><path d="M20 28L52 40 44 8M52 40L78 12M52 40L88 52 104 32M88 52L112 66M88 52L70 78 92 96M70 78L56 104M70 78L34 66 24 92M34 66L8 60M34 66L52 40" fill="none" stroke="#17131a" stroke-width="3.5" stroke-linejoin="round"/></svg>';
 
-export function abrirTv(raiz, ligar) {
+const SEM_CELULAR = 25_000; // um celular que só apagou a tela volta antes disso
+
+export function abrirTv(raiz, ligar, { controlar, trocarSala, sair } = {}) {
   raiz.innerHTML = `<div class="tv"><div class="palco">
     <div class="tinta-azul"><svg viewBox="0 0 90 1080" aria-hidden="true"><path d="${BORDA}"/></svg></div>
     <section class="lado lado0"></section><section class="lado lado1"></section>
     <div class="mural"><div class="tira"></div></div><div class="prendedores"><i></i><i></i></div>
     <section class="cheia" hidden></section>
-    <p class="caiu" hidden>Sem internet. Tentando de novo.</p><p class="sem-som" hidden>Para ligar o som, aperte OK no controle</p></div></div>`;
+    <p class="caiu" hidden>Sem internet. Tentando de novo.</p><p class="sem-som" hidden>Para ligar o som, aperte OK no controle</p>
+    <button class="abre-menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <section class="menu" role="dialog" aria-label="Menu" hidden></section></div></div>`;
   const tv = raiz.firstChild, palco = tv.firstChild, $ = (s) => palco.querySelector(s);
   const mural = $('.mural'), cheia = $('.cheia'), semSom = $('.sem-som');
   const som = criarSom();
@@ -35,6 +39,65 @@ export function abrirTv(raiz, ligar) {
   som.destravar();
   setTimeout(conferirSom, 1200);
   addEventListener('keydown', tocarNaTela);
+
+  // ---- menu, para tocar na tela, usar o mouse ou as setas do controle remoto
+  const menu = $('.menu'), abreMenu = $('.abre-menu');
+  let semCelular = null, dispensado = false, abriuSozinho = false, sumirMouse = null;
+  function abrirMenu(sozinho = false) {
+    const parada = e.fase !== 'cadastro';
+    abriuSozinho = sozinho;
+    menu.innerHTML = `<div class="opcoes-tv"><h1>${parada ? 'Partida em andamento' : 'Menu'}</h1>
+      <button data-m="continuar">${parada ? 'Continuar' : 'Voltar ao jogo'}</button>
+      ${parada ? '<button data-m="novo">Começar outro jogo</button>' : ''}
+      <button data-m="controlar">Usar este aparelho como controle</button><button data-m="trocarSala">Trocar de sala</button><button data-m="sair">Sair para os jogos</button><p role="alert"></p></div>
+      <div class="ligar"><img src="${esc(conexao.qr)}" alt="QR code da sala"><p>${e.conectados.celular ? 'Para ligar outro celular, aponte a câmera' : 'Nenhum celular ligado. Aponte a câmera para continuar'}</p><b>${esc(e.codigo)}</b></div>`;
+    menu.hidden = false;
+    menu.querySelector('button').focus();
+  }
+  function fecharMenu() { menu.hidden = true; abreMenu.blur(); }
+  async function novoJogo(b) {
+    if (!b.dataset.certeza) {
+      b.dataset.certeza = 1;
+      b.textContent = 'Toque de novo: a partida acaba';
+      return;
+    }
+    if (await conexao.agir('novoJogo')) fecharMenu();
+  }
+  abreMenu.addEventListener('click', () => abrirMenu());
+  menu.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (b) ({ continuar: () => { dispensado = true; fecharMenu(); }, novo: () => novoJogo(b), controlar, trocarSala, sair })[b.dataset.m]?.();
+  });
+  function teclas(ev) {
+    if (!e) return;
+    if (menu.hidden) {
+      if (ev.key === 'Enter' && !som.mudo && document.activeElement !== abreMenu) { ev.preventDefault(); abrirMenu(); }
+      return;
+    }
+    const passo = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[ev.key];
+    if (ev.key === 'Escape') { dispensado = true; fecharMenu(); }
+    if (!passo) return;
+    ev.preventDefault();
+    const botoes = [...menu.querySelectorAll('button')], agora = botoes.indexOf(document.activeElement);
+    botoes[(agora + passo + botoes.length) % botoes.length].focus();
+  }
+  addEventListener('keydown', teclas);
+  tv.addEventListener('pointermove', () => {
+    tv.classList.add('com-mouse');
+    clearTimeout(sumirMouse);
+    sumirMouse = setTimeout(() => tv.classList.remove('com-mouse'), 3000);
+  });
+  // Partida parada e nenhum celular para comandar: o menu aparece sozinho, e sai quando um celular entra.
+  function conferirCelular(antes) {
+    if (e.conectados.celular || e.fase === 'cadastro') {
+      clearTimeout(semCelular);
+      semCelular = null;
+      dispensado = false;
+      if (!menu.hidden && abriuSozinho) fecharMenu();
+    } else if (!semCelular && !dispensado && menu.hidden) {
+      semCelular = setTimeout(() => { semCelular = null; if (menu.hidden) abrirMenu(true); }, antes ? SEM_CELULAR : 1500);
+    }
+  }
   tv.addEventListener('pointerdown', tocarNaTela);
 
   const relogio = criarRelogio((s) => {
@@ -232,6 +295,7 @@ export function abrirTv(raiz, ligar) {
     relogio.acertar(e);
     if (antes?.fase !== fase) relogio.repetir();
     conferirSom();
+    conferirCelular(antes);
   }
 
   const conexao = ligar({
@@ -243,14 +307,18 @@ export function abrirTv(raiz, ligar) {
       else if (m.t === 'tudo' && e?.fase === 'resultado' && e.resultado.quem !== 'ninguem' && m.f === e.folha) pintar(papel.querySelector('canvas'), m.tracos, TINTAS[e.vez]);
     },
     aoCair(v) { $('.caiu').hidden = !v; },
+    aoAvisar(texto) { const p = menu.querySelector('[role=alert]'); if (p) p.textContent = texto; },
   });
   return () => {
     clearTimeout(espera);
+    clearTimeout(semCelular);
+    clearTimeout(sumirMouse);
     medidor.disconnect();
     relogio.parar();
     desenho?.fechar();
     som.fechar();
     removeEventListener('keydown', tocarNaTela);
+    removeEventListener('keydown', teclas);
     conexao.fechar();
   };
 }
