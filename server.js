@@ -11,6 +11,7 @@ import { aplicar, ErroJogo, novaSala, visao } from './lib/jogo.js';
 import { descansando, palavrasDe, podeSair, voltaEm } from './lib/acervo.js';
 import { abrirArmazem, CASA } from './lib/armazem.js';
 import { criarApoio } from './lib/apoio.js';
+import { criarRecados } from './lib/recados.js';
 import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -176,7 +177,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     let caminho;
     try { caminho = decodeURIComponent(url.pathname); } catch { throw new ErroHttp(400, 'Endereço inválido.'); }
     if (caminho === '/') caminho = '/hub.html';
-    else if (caminho === '/apoiadores') caminho = '/apoiadores.html';
+    else if (['/central', '/apoiadores'].includes(caminho)) caminho = '/central.html';
     else if (['/cardoso-9', '/tabuleiro', '/cartas'].includes(caminho)) caminho = '/index.html';
     else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
     else if (caminho === '/quem-esta-ai') caminho = '/quem-esta-ai/index.html';
@@ -191,7 +192,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     res.end(req.method === 'HEAD' ? undefined : conteudo);
   }
 
-  const apoio = criarApoio({ pastaDados, trocarSenha, json, lerCorpo, limitar, ErroHttp });
+  const apoio = criarApoio({ pastaDados, trocarSenha, recados: criarRecados({ pastaDados, versao: VERSAO, ErroHttp }), json, lerCorpo, limitar, ErroHttp });
 
   const servidor = createServer(async (req, res) => {
     res.setHeader('x-content-type-options', 'nosniff');

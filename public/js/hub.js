@@ -1,5 +1,6 @@
 // Escolha do jogo: um por vez, e a página muda de cor com ele.
 import { jaJogou } from './jogou.js';
+import { abrirRecado } from './recado.js';
 
 const lista = document.querySelector('ul'), itens = [...lista.children], setas = [...document.querySelectorAll('[data-passo]')];
 const janela = document.querySelector('dialog');
@@ -58,10 +59,7 @@ pix.addEventListener('click', async () => {
 
 // Tarja de quem ajudou. A lista se repete até passar da largura da tela, para a volta não deixar buraco.
 const VELOCIDADE = 28; // pontos por segundo; eram 70, e ele pediu mais devagar
-async function mostrarTarja() {
-  const r = await fetch('/api/apoio');
-  if (!r.ok) return;
-  const { nomes } = await r.json();
+function mostrarTarja(nomes) {
   if (!nomes.length) return;
   const tarja = document.querySelector('.tarja'), fita = tarja.querySelector('.fita');
   const lista = () => nomes.map(({ nome, dia }) => {
@@ -73,9 +71,36 @@ async function mostrarTarja() {
   document.body.classList.add('com-tarja');
   tarja.hidden = false;
   fita.append(...lista());
-  await document.fonts.ready;
   const vezes = Math.ceil(Math.max(screen.width, innerWidth) / fita.offsetWidth);
   for (let i = 1; i < vezes * 2; i++) for (const item of lista()) { item.ariaHidden = 'true'; fita.append(item); }
   fita.style.setProperty('--tempo', `${fita.offsetWidth / 2 / VELOCIDADE}s`);
 }
-mostrarTarja().catch(() => { /* sem a tarja, o resto da página segue igual */ });
+
+// Entrada da Central, só para o dono: segurar 2 segundos na assinatura. Quem achar por acaso para na senha.
+const assinatura = document.querySelector('.assinatura');
+let segurando = 0;
+assinatura.addEventListener('pointerdown', () => { clearTimeout(segurando); segurando = setTimeout(() => { location.href = '/central'; }, 2000); });
+for (const tipo of ['pointerup', 'pointerleave', 'pointercancel']) assinatura.addEventListener(tipo, () => clearTimeout(segurando));
+assinatura.addEventListener('contextmenu', (ev) => ev.preventDefault());
+
+// `novos` só vem no aparelho em que o dono entrou com a senha.
+function mostrarCentral(novos) {
+  const atalho = document.querySelector('.central');
+  atalho.hidden = novos === undefined;
+  atalho.textContent = 'Central';
+  if (!novos) return;
+  const numero = document.createElement('i');
+  numero.textContent = novos;
+  atalho.append(numero);
+  atalho.setAttribute('aria-label', `Central: ${novos} ${novos === 1 ? 'recado novo' : 'recados novos'}`);
+}
+const buscar = async () => { const r = await fetch('/api/apoio'); if (!r.ok) throw new Error('sem resposta'); return r.json(); };
+buscar().then(async ({ nomes, novos }) => {
+  mostrarCentral(novos);
+  await document.fonts.ready;
+  mostrarTarja(nomes);
+}).catch(() => { /* sem a tarja, o resto da página segue igual */ });
+document.addEventListener('visibilitychange', () => { // o dono volta ao aplicativo: confere se chegou recado
+  if (!document.hidden && !document.querySelector('.central').hidden) buscar().then(({ novos }) => mostrarCentral(novos)).catch(() => { /* fica o número de antes */ });
+});
+document.querySelector('.recado').addEventListener('click', () => abrirRecado('site'));

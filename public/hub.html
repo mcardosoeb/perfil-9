@@ -15,6 +15,8 @@
 </head>
 <body>
 <h1>CRD Games</h1>
+<!-- Só no aparelho do dono, depois que ele entrou na Central. -->
+<a class="central" href="/central" hidden>Central</a>
 <!-- Um item por jogo: imagem 4:3 em /jogos, o nome embaixo, a cor da página e a cor do texto sobre ela. -->
 <ul>
   <li data-cor="#0f7f96" data-tinta="#ffffff"><a href="/cardoso-9"><img src="/jogos/cardoso-9.jpg" width="1100" height="825" alt=""><b>CARDOSO 9</b></a></li>
@@ -26,10 +28,11 @@
   <button data-passo="-1" aria-label="Jogo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button data-passo="1" aria-label="Próximo jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </nav>
-<footer>Desenvolvido por Cardoso
+<footer><span class="assinatura">Desenvolvido por Cardoso</span>
+  <button class="recado">Erro ou sugestão</button>
   <button class="ajuda" hidden aria-haspopup="dialog"><span>Ajude a manter o site</span><span>Ajude com qualquer valor a manter os jogos online no ar.</span><img src="/pix.svg" width="92" height="92" alt="QR code do Pix"></button>
 </footer>
-<!-- Tarja de quem ajudou: só aparece quando há nomes (/apoiadores). -->
+<!-- Tarja de quem ajudou: só aparece quando há nomes (/central). -->
 <section class="tarja" aria-label="Quem já ajudou" hidden><strong>Quem já ajudou</strong><div class="janela"><div class="fita"></div></div></section>
 <!-- Apoio por Pix: pix.svg e data-pix trazem o mesmo código, sem valor definido. O data-pix vai em base64 porque a chave é um e-mail, e robôs de spam leem a página. -->
 <dialog aria-label="Ajude a manter o site">

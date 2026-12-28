@@ -3,6 +3,7 @@ import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nome
 import { conectar } from './conexao.js';
 import { abrirPalavras, comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
+import { abrirRecado } from './recado.js';
 
 export function abrirCartas(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="cartas"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -109,8 +110,8 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     }
     if (b.dataset.t === 'menu') {
       abrirJanela('Menu', `<div class="pilha"><button class="botao vazado" data-j="regras">Como jogar</button><button class="botao vazado" data-j="maior">Aumentar a letra das pistas</button><button class="botao vazado" data-j="menor">Diminuir a letra das pistas</button><button class="botao vazado" data-j="tema">Dia ou noite</button>
-        ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}<button class="botao vazado" data-j="mesa">Trocar de sala</button></div>`, (j) => ({
-        regras: comoJogar, maior: () => tamanhoLetra(0.2), menor: () => tamanhoLetra(-0.2), tema: trocarTema, mesa: trocarSala,
+        ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}<button class="botao vazado" data-j="mesa">Trocar de sala</button><button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
+        regras: comoJogar, maior: () => tamanhoLetra(0.2), menor: () => tamanhoLetra(-0.2), tema: trocarTema, mesa: trocarSala, recado: () => abrirRecado('cardoso-9'),
         novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
       })[j]());
     }

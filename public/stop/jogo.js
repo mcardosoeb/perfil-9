@@ -4,6 +4,7 @@ import { CARTAS } from './temas.js';
 import { montarRoda } from './roda.js';
 import { ligarSom, tocar } from './som.js';
 import { marcarPartida } from '../js/jogou.js';
+import { abrirRecado } from '../js/recado.js';
 
 const $ = (s) => document.querySelector(s);
 const esquerda = $('#esquerda'), direita = $('#direita'), cobre = $('#cobre');
@@ -174,7 +175,8 @@ function cadastro() {
     opcoes('Tempo para responder', 'segundos', [[10, '10 s'], [15, '15 s'], [20, '20 s']]),
     opcoes('Cartas para vencer', 'meta', [[3, '3'], [5, '5'], [7, '7']]),
     opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
-    el('button', { class: 'cheio jogar', onclick: () => comecar(ajustes.nomes.map((n, i) => n.trim() || `Jogador ${i + 1}`)) }, 'Jogar'));
+    el('button', { class: 'cheio jogar', onclick: () => comecar(ajustes.nomes.map((n, i) => n.trim() || `Jogador ${i + 1}`)) }, 'Jogar'),
+    el('button', { class: 'recado', onclick: () => abrirRecado('stop') }, 'Erro ou sugestão'));
 }
 
 // Toque: vale no instante em que o dedo encosta.

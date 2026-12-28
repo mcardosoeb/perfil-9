@@ -1,4 +1,5 @@
 // Tela do celular: comanda o jogo todo. Só o celular do desenhista recebe a palavra.
+import { abrirRecado } from '../../js/recado.js';
 import { artistas, criarRelogio, DESAFIOS, esc, juntar, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
 import { criarFolha, pintar } from './folha.js';
 import { personagem } from './personagens.js';
@@ -290,9 +291,9 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   }
 
   function menu() {
-    abrirJanela('Menu', `<button class="botao claro" data-j="regras">Como jogar</button><button class="botao claro" data-j="salas">Salas guardadas</button>
+    abrirJanela('Menu', `<button class="botao claro" data-j="regras">Como jogar</button><button class="botao claro" data-j="salas">Salas guardadas</button><button class="botao claro" data-j="recado">Erro ou sugestão</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao claro" data-j="novo">Novo jogo</button>'}`, (j) => ({
-      regras: () => abrirJanela('Como jogar', REGRAS), salas: trocarSala,
+      regras: () => abrirJanela('Como jogar', REGRAS), salas: trocarSala, recado: () => abrirRecado('traco-secreto'),
       novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. As pessoas continuam nos times.', 'Novo jogo', () => conexao.agir('novoJogo')),
     })[j]());
   }

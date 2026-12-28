@@ -3,6 +3,7 @@ import { esc, guardar, ler, manterAcesa } from './comum.js';
 import { conectar, criarSala, levarTodos, listarSalas, verSala } from './conexao.js';
 import { abrirCelular, ICONES } from './celular.js';
 import { abrirTv } from './tv.js';
+import { abrirRecado } from '../../js/recado.js';
 
 const app = document.getElementById('app'), RAIZ = '/traco-secreto', CASA = 'CASA';
 const ehCelular = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 600;
@@ -60,7 +61,7 @@ function escolherSala(de, recado = '') {
     <ul class="salas"></ul>
     <form data-f="codigo"><label>Código da sala<input name="valor" maxlength="4" minlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><button class="botao">Entrar</button></form>
     <form data-f="nova"><label>Sala nova<input name="valor" maxlength="24" required autocomplete="off" enterkeyhint="go" placeholder="Praia"></label><button class="botao claro">Criar</button></form>
-    ${de ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}</main></div>`;
+    ${de ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}<button class="discreto" data-t="recado">Erro ou sugestão</button></main></div>`;
   const erro = app.querySelector('.erro'), lista = app.querySelector('.salas');
   let vivo = true;
   const falhar = (x) => { erro.textContent = x instanceof TypeError ? 'Sem internet. Tente de novo.' : x.message; };
@@ -77,7 +78,7 @@ function escolherSala(de, recado = '') {
   app.firstChild.onclick = (ev) => {
     const b = ev.target.closest('button');
     if (b?.dataset.sala) entrar(b.dataset.sala);
-    else if (b?.dataset.t === 'voltar') { if (de) ir(`${RAIZ}/celular?sala=${de}`); else location.href = '/'; } else if (b?.dataset.t === 'tv') ir(`${RAIZ}/tv`);
+    else if (b?.dataset.t === 'voltar') { if (de) ir(`${RAIZ}/celular?sala=${de}`); else location.href = '/'; } else if (b?.dataset.t === 'tv') ir(`${RAIZ}/tv`); else if (b?.dataset.t === 'recado') abrirRecado('traco-secreto');
   };
   for (const form of app.querySelectorAll('form')) form.onsubmit = async (ev) => {
     ev.preventDefault();

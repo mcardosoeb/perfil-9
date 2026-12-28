@@ -4,6 +4,7 @@ import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
+import { abrirRecado } from './recado.js';
 import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
@@ -197,13 +198,15 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       ${e.fase === 'cadastro' ? '' : `<button class="botao vazado" data-j="tempo">Relógio do palpite: ${e.config.tempo ? `${e.config.tempo} s` : 'desligado'}</button>`}
-      <button class="botao vazado" data-j="outra">Trocar de sala</button></div>`, (j) => ({
+      <button class="botao vazado" data-j="outra">Trocar de sala</button>
+      <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
       pistas: () => conexao.agir('configurar', { mostrarPistas: !e.config.mostrarPistas }),
       desfazer: () => conexao.agir('desfazer'),
       tempo: () => conexao.agir('configurar', { tempo: { 0: 30, 30: 60, 60: 0 }[e.config.tempo] }),
       regras: comoJogar,
       novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
       outra: trocarSala,
+      recado: () => abrirRecado('cardoso-9'),
     })[j]());
   }
 

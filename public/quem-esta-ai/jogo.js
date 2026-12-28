@@ -2,6 +2,7 @@
 import { TEMAS } from './figuras.js';
 import { escolher, repetir } from './escolha.js';
 import * as casa from './casa.js';
+import { abrirRecado } from '../js/recado.js';
 
 const tela = document.querySelector('#tela'), papeis = document.querySelector('#papeis');
 const imagem = (id) => new URL(`figuras/${id}.svg`, import.meta.url).href;
@@ -65,7 +66,8 @@ function inicio() {
     el('h1', {}, 'Quem Está Aí?'),
     el('div', { class: 'temas' }, ...Object.entries(TEMAS).map(([c, t]) => cartao(c, t)),
       el('button', { class: 'tema misturado', onclick: async () => partida([...Object.keys(TEMAS).flatMap(doTema), ...await daCasa()]) }, el('span', {}, 'Tudo misturado')),
-      el('button', { class: 'tema misturado', style: 'background:#fff', onclick: telaCasa }, el('span', {}, 'Figuras da casa'))));
+      el('button', { class: 'tema misturado', style: 'background:#fff', onclick: telaCasa }, el('span', {}, 'Figuras da casa'))),
+    el('button', { class: 'recado', onclick: () => abrirRecado('quem-esta-ai') }, 'Erro ou sugestão'));
 }
 
 function partida(figuras) {
