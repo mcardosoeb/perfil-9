@@ -33,9 +33,9 @@ class ErroHttp extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
 }
 
-export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false, velocidade } = {}) {
+export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false, velocidade, juntarNaCasa } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
-  const armazem = abrirArmazem(pastaDados, cartas);
+  const armazem = abrirArmazem(pastaDados, cartas, juntarNaCasa);
   const { salas } = armazem;
   const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO, casa: armazem.casa() });
   const experimentar = criarExperimentar({ velocidade });
@@ -233,7 +233,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const servidor = criarServidor({ pastaDados: process.env.DATA_DIR || join(RAIZ, 'data'), trocarSenha: process.env.TROCAR_SENHA_APOIO === '1' });
+  const servidor = criarServidor({ pastaDados: process.env.DATA_DIR || join(RAIZ, 'data'), trocarSenha: process.env.TROCAR_SENHA_APOIO === '1', juntarNaCasa: process.env.JUNTAR_NA_CASA });
   const porta = Number(process.env.PORT) || 3000;
   servidor.listen(porta, () => console.log(`CARDOSO 9 ${VERSAO} em http://localhost:${porta}`));
   for (const sinal of ['SIGTERM', 'SIGINT']) process.on(sinal, () => { servidor.encerrar(); process.exit(0); });
