@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.39.0', 'A narração do CARDOSO 9 ganhou mais 8 falas.'],
   ['1.38.0', 'No CARDOSO 9, carta que já saiu agora só volta depois de 2 meses. Para recomeçar antes, há o botão Zerar o histórico de cartas, no cadastro da partida.'],
   ['1.37.1', 'O tabuleiro do CARDOSO 9 voltou a caber na tela do celular, e a música de fundo ficou bem mais baixa.'],
   ['1.37.0', 'O tabuleiro do CARDOSO 9 ganhou o botão de engrenagem, com as configurações: música de fundo, pistas anteriores, relógio do palpite e narração.'],

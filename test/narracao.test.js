@@ -26,8 +26,16 @@ test('não fala duas vezes seguidas em menos de 12 segundos, mas a vitória semp
   const n = criarNarrador(() => 0);
   assert.ok(n.sortear('acertou', 0));
   assert.equal(n.sortear('vez', 5000), null);
-  assert.equal(n.sortear('vitoria', 6000), 'grande-dia');
+  assert.ok(FALAS.vitoria.includes(n.sortear('vitoria', 6000)));
   assert.ok(n.sortear('vez', 18_000));
+});
+
+test('cada partida começa com falas diferentes, e todas acabam saindo', () => {
+  for (const momento of ['acertou', 'errou', 'recuou', 'vitoria']) {
+    const s = semente(11), primeiras = new Set();
+    for (let i = 0; i < 200; i++) { const n = criarNarrador(s); for (let t = 0, f = null; !f; t++) if ((f = n.sortear(momento, t * 20_000))) primeiras.add(f); }
+    assert.deepEqual([...primeiras].sort(), [...FALAS[momento]].sort());
+  }
 });
 
 test('não repete a fala que acabou de sair', () => {
