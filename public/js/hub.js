@@ -59,9 +59,10 @@ pix.addEventListener('click', async () => {
 });
 
 // Tarja de quem ajudou. A lista se repete até passar da largura da tela, para a volta não deixar buraco.
+const MOSTRAR_TARJA = false; // escondida pelo dono em 2026-12-28, junto com o pedido de Pix; só ele manda voltar (true)
 const VELOCIDADE = 28; // pontos por segundo; eram 70, e ele pediu mais devagar
 function mostrarTarja(nomes) {
-  if (!nomes.length) return;
+  if (!MOSTRAR_TARJA || !nomes.length) return;
   const tarja = document.querySelector('.tarja'), fita = tarja.querySelector('.fita');
   const lista = () => nomes.map(({ nome, dia }) => {
     const item = document.createElement('span'), quem = document.createElement('em'), [, mes, d] = dia.split('-');

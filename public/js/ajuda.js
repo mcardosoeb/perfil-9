@@ -1,7 +1,8 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
-  ['1.32.0', 'Chegou a página Jogos em teste, com dez jogos novos para experimentar e avaliar: seis na TV com um celular por pessoa e quatro em um aparelho só. O botão fica no alto da página inicial.'],
+  ['1.33.0', 'A página Jogos em teste ficou com os cinco escolhidos: Pescaria no Paraná, Leilão dos Baús, O Infiltrado, Batata Quente e Noite na Vila.'],
+  ['1.32.0', 'Chegou a página Jogos em teste, com jogos novos para experimentar e avaliar. O botão fica no alto da página inicial.'],
   ['1.31.0', 'Stop: a roleta vai de A a S, sem T, U e V, com teclas maiores. No celular e no tablet menor dá para escolher entre Teclado e Roleta antes de jogar.'],
   ['1.30.0', 'Stop no celular e no tablet menor: as letras viram um teclado, em ordem, de pé e com teclas maiores, e o botão fica embaixo, perto do polegar. No iPhone, o som passa a tocar mesmo no modo silencioso.'],
   ['1.29.0', 'Cada família joga na sua sala: a lista mostra só as salas em que o aparelho já entrou, e nas outras só entra quem tem o código. A sala Casa deixou de aparecer para todos e ganhou um código próprio. No Traço Secreto, a TV cria uma sala só dela na primeira vez.'],
@@ -9,12 +10,10 @@ const NOVIDADES = [
   ['1.27.1', 'Ao compartilhar o site ou salvar na tela inicial, aparece a imagem da Flora e da Estela.'],
   ['1.27.0', 'Todos os jogos ganharam o botão Erro ou sugestão: escreva o que aconteceu ou a sua ideia, e o recado chega para quem cuida do site.'],
   ['1.26.2', 'No Stop, o tic-tac ficou mais calmo e não acelera mais no fim do tempo.'],
-  ['1.26.1', 'Os nomes de quem já ajudou passam mais devagar, na mesma cor da página.'],
   ['1.26.0', 'A página dos jogos agora se chama CRD Games e tem endereço novo: crd-games.up.railway.app. Salve o site de novo na tela inicial.'],
   ['1.25.0', 'O aplicativo dos jogos tem ícone novo: Flora e Estela no barco. Para ver, apague o atalho antigo e salve o site de novo na tela inicial.'],
   ['1.24.0', 'Chegou o Stop, para jogar com o tablet no meio da mesa: diga uma palavra do tema, aperte a letra e bata no botão do meio para passar a vez antes de o tempo acabar.'],
   ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena, com 31 personagens, bichos, números, letras e Papai do Céu: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou.'],
-  ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
   ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
   ['1.15.0', 'A página inicial agora é a escolha do jogo: deslize para o lado e toque no card. O CARDOSO 9 ficou com a sua própria página de início. As salas e os QR codes continuam os mesmos.'],
   ['1.14.0', 'Salas guardadas: ao tocar em Tabuleiro ou Cartas, escolha a sala e continue de onde parou. Cada sala guarda a partida, as vitórias, as palavras secretas e as cartas que já saíram. A sala Casa ficou com tudo o que já existia, e uma sala nova começa do zero.'],
