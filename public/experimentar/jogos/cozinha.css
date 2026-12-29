@@ -1,0 +1,38 @@
+.parede { position: absolute; inset: 0; background: #e9f0ee; background-image: linear-gradient(#bccbc8 4px, transparent 4px), linear-gradient(90deg, #bccbc8 4px, transparent 4px); background-size: 120px 120px; background-position: -2px -2px; }
+.trilho { position: absolute; left: 0; right: 0; top: 104px; height: 26px; background: #5b6468; border-block: 6px solid #87939a; }
+.comandas { position: absolute; inset: 86px 40px 236px; list-style: none; padding: 0; display: flex; justify-content: center; gap: 22px; color: #211b17; }
+.comandas > li { flex: 1 1 0; max-width: 400px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.comandas .vazia { justify-content: flex-end; }
+.papel-pedido { padding: 34px 20px 22px; background: #fffbe9; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 92% 100%, 84% calc(100% - 14px), 76% 100%, 68% calc(100% - 14px), 60% 100%, 52% calc(100% - 14px), 44% 100%, 36% calc(100% - 14px), 28% 100%, 20% calc(100% - 14px), 12% 100%, 0 calc(100% - 14px)); animation: cai .3s cubic-bezier(.3, 1.4, .6, 1); text-align: center; }
+@keyframes cai { from { transform: translateY(-420px); } }
+.prato { width: 92px; height: 92px; }
+.papel-pedido h2 { font-size: 34px; min-height: 2.05em; display: grid; place-items: center; }
+.papel-pedido ul { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; font-size: 27px; font-weight: 600; min-height: 236px; align-content: start; }
+.papel-pedido li { display: flex; align-items: center; gap: 12px; }
+.papel-pedido li .fig { width: 52px; height: 52px; flex: none; }
+.papel-pedido .veio { opacity: .32; text-decoration: line-through; }
+.barra { height: 18px; border-radius: 9px; background: #d9d2ba; overflow: hidden; margin-bottom: 12px; }
+.barra i { display: block; height: 100%; background: #2c8a4b; }
+.barra .acabando { background: #c5281c; }
+.dono { display: flex; flex-direction: column; align-items: center; font-size: 28px; min-width: 0; width: 100%; }
+.dono .miniatura { width: 128px; }
+.dono b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-n="6"] .papel-pedido h2, [data-n="7"] .papel-pedido h2, [data-n="8"] .papel-pedido h2 { font-size: 25px; }
+[data-n="7"] .papel-pedido li, [data-n="8"] .papel-pedido li { font-size: 21px; gap: 6px; }
+[data-n="7"] .papel-pedido li .fig, [data-n="8"] .papel-pedido li .fig { width: 40px; height: 40px; }
+.balcao { position: absolute; inset: auto 0 0; height: 236px; padding: 0 60px; display: flex; align-items: center; gap: 70px; background: var(--cor); border-top: 26px solid #8b1710; font-size: 40px; }
+.balcao .relogio { font: 130px/1 var(--letra); min-width: 330px; }
+.feitos b { font: 96px/1 var(--letra); vertical-align: -14px; margin-right: 10px; }
+.fala { flex: 1; font-size: 42px; font-weight: 700; text-align: right; text-wrap: balance; line-height: 1.15; }
+/* celular */
+[data-jogo=cozinha] .dentro { grid-template-rows: auto 1fr; gap: 14px; }
+.meu { padding: 16px 18px; background: #fffbe9; color: #211b17; border-radius: 6px 6px 22px 22px; border-top: 10px solid #5b6468; min-height: 216px; }
+.meu ul { list-style: none; padding: 0; margin: 8px 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 1.2rem; font-weight: 700; }
+.meu li { display: flex; align-items: center; gap: 8px; }
+.meu li .fig { width: 42px; height: 42px; }
+.meu .veio { opacity: .3; text-decoration: line-through; }
+.despensa { display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; align-content: start; }
+.itens button { display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 108px; padding: 8px 4px; border: 0; border-bottom: 8px solid #c9d6d2; border-radius: 18px; background: #fff; color: #211b17; font-weight: 700; }
+.itens button:active { transform: translateY(5px); border-bottom-width: 3px; margin-bottom: 5px; }
+.itens .fig { width: 58px; height: 58px; }

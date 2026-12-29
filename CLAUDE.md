@@ -10,7 +10,11 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 
 - Traço Secreto (`/traco-secreto`), separado do CARDOSO 9: `lib/traco-secreto/` (`jogo.js` regras e `visao`, `servidor.js` rotas, SSE e WebSocket do traço, `armazem.js` salas), `dados/traco-secreto/` e `public/traco-secreto/` (`tv.js`, `celular.js`, `folha.js` o desenho, `personagens.js`, `som.js`). `server.js` só o encaixa.
 
+- Jogos em teste (`/experimentar`), dez prévias fora do carrossel: `public/experimentar/js/catalogo.js` é a lista (servidor e telas usam a mesma), `js/tv.js`, `js/celular.js` e `js/mesa.js` são as três telas comuns, e cada jogo tem `jogos/ID.js` e `ID.css`. Os seis de TV têm as regras em `lib/experimentar/jogos/`, e `sala.js` cuida de gente, robôs e relógio. `velocidade` em `criarServidor` acelera as partidas nos testes.
+
 ## Decisões
+- 2026-12-28, pedido do dono: prévia jogável dos dez jogos novos, publicada em campo separado, para ele experimentar e avaliar. Quero completo, Talvez e Não quero chegam à Central como sugestão. As salas vivem só na memória (somem ao publicar), porque são prévias. Os robôs existem para ele testar sozinho. Jogo escolhido sai daqui, ganha as imagens que ele gerar e entra no carrossel; os recusados são apagados.
+- Jogos em teste: a TV recebe só o que todos podem ver (`publico`), e cada celular só o que é dele (`privado`). A briga com o peixe roda no celular, para responder na hora. As perguntas de `dados/experimentar/perguntas.txt` seguem a regra das cartas: conferir antes de incluir e não listar em mensagem.
 - 2026-12-28, pedido do dono: Traço Secreto, com identidade própria (oficina de cartazes, tinta vermelha contra azul; eram rosa e azul, e ele pediu os times Vermelho e Azul). Não copiar visual nem sons do CARDOSO 9, e não mudar o CARDOSO 9 por causa dele.
 - 2026-12-28, pedido do dono: os personagens do Traço Secreto são os mesmos do CARDOSO 9 (no lugar de Lápis, Pincel, Giz e Carimbo). `personagens.js` usa `public/js/animais.js` com borda de adesivo: bicho novo entra nos dois jogos.
 - 2026-12-28, pedido do dono: no Traço Secreto cada pessoa digita o nome e o jogo sorteia o personagem (no CARDOSO 9 continua a escolha do bicho, sem nome). O traço não escorre: ele não gostou do efeito derretido. Durante o desenho há um botão de acerto para cada time, e os pontos vão para o time tocado.

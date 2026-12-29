@@ -1,0 +1,12 @@
+[data-jogo=batata] .cena h1 { font-size: clamp(2.8rem, 11vw, 6.5rem); }
+.batata { border: 0; padding: 0; background: none; width: min(560px, 88vw, 62vh); touch-action: none; }
+.tuberculo { display: block; stroke: none; width: 100%; animation: tremer var(--pressa, .5s) infinite alternate ease-in-out; }
+@keyframes tremer { from { transform: rotate(-4deg); } to { transform: rotate(4deg) scale(1.03); } }
+.batata:active { transform: scale(.94); }
+.tema-vivo { padding: 8px 24px; border-radius: 16px; background: #fff; color: #7a2503; font-weight: 800; }
+.vidas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.vidas li { padding: 8px 16px; border-radius: 16px; background: rgb(0 0 0 / .2); }
+.vidas b { display: block; }
+.vidas .fig { width: 26px; height: 26px; margin: 0 1px; }
+.vidas .saiu { opacity: .5; text-decoration: line-through; }
+.bum .fig { width: min(300px, 50vw); height: min(300px, 50vw); animation: surge .3s cubic-bezier(.2, 2, .5, 1); }

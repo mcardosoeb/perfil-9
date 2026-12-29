@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.32.0', 'Chegou a página Jogos em teste, com dez jogos novos para experimentar e avaliar: seis na TV com um celular por pessoa e quatro em um aparelho só. O botão fica no alto da página inicial.'],
   ['1.31.0', 'Stop: a roleta vai de A a S, sem T, U e V, com teclas maiores. No celular e no tablet menor dá para escolher entre Teclado e Roleta antes de jogar.'],
   ['1.30.0', 'Stop no celular e no tablet menor: as letras viram um teclado, em ordem, de pé e com teclas maiores, e o botão fica embaixo, perto do polegar. No iPhone, o som passa a tocar mesmo no modo silencioso.'],
   ['1.29.0', 'Cada família joga na sua sala: a lista mostra só as salas em que o aparelho já entrou, e nas outras só entra quem tem o código. A sala Casa deixou de aparecer para todos e ganhou um código próprio. No Traço Secreto, a TV cria uma sala só dela na primeira vez.'],

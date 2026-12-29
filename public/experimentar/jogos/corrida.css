@@ -1,0 +1,35 @@
+.ceu { position: absolute; inset: 0 0 auto; height: 250px; background: #a9dcef; overflow: hidden; }
+.mata { position: absolute; inset: auto -500px 0 0; height: 150px; width: 2900px; background:
+  radial-gradient(circle at 80px 150px, #14602a 84px, transparent 85px) 0 0 / 480px 150px, radial-gradient(circle at 210px 160px, #1f7a34 110px, transparent 111px) 0 0 / 480px 150px, radial-gradient(circle at 370px 155px, #14602a 100px, transparent 101px) 0 0 / 480px 150px; }
+.chao { position: absolute; inset: 250px 0 70px; overflow: hidden; background: #b9552b; }
+.mundo { position: absolute; inset: 0; width: 0; will-change: transform; }
+.raia { position: absolute; left: -1000px; width: 18000px; border-bottom: 5px dashed #e7a57f; }
+.raia.par { background: #ad4c24; }
+.chegada { position: absolute; top: 0; bottom: 0; width: 72px; background: conic-gradient(#fff 25%, #17181c 0 50%, #fff 0 75%, #17181c 0) 0 0 / 36px 36px; }
+.metros { position: absolute; white-space: nowrap; top: 4px; font: 46px/1 var(--letra); color: #ffd9c2; }
+.obst, .premio { position: absolute; transform: translateX(-50%); }
+.corredor { position: absolute; left: 0; will-change: transform; text-align: center; }
+.corredor > b { position: absolute; right: 100%; top: 48%; padding: 2px 14px; border-radius: 12px; background: #17181c; font-size: 26px; white-space: nowrap; }
+.corredor.longe > b { right: auto; left: 100%; }
+.salto { transition: transform .32s cubic-bezier(.2, .8, .4, 1); }
+.noar .salto { transform: translateY(-85px); }
+.correndo:not(.noar):not(.tonto) .passo { animation: galope .26s infinite alternate ease-in-out; }
+@keyframes galope { from { transform: rotate(-7deg); } to { transform: translateY(-14px) rotate(8deg); } }
+.tonto .passo { transform: rotate(80deg) translate(10px, 10px); }
+.faixa { position: absolute; left: 100px; top: 74px; width: 1660px; height: 60px; }
+.faixa i { position: absolute; left: 0; right: 0; top: 40px; height: 12px; border-radius: 6px; background: #fff; }
+.faixa span { position: absolute; left: 0; bottom: 8px; width: 66px; }
+.contagem { position: absolute; inset: 0; display: grid; place-items: center; font: 420px/1 var(--letra); color: #fff; -webkit-text-stroke: 14px #17181c; paint-order: stroke fill; pointer-events: none; }
+/* celular */
+[data-jogo=corrida] .dentro { grid-template: auto auto 1fr 1.5fr / 1fr 1fr; gap: 12px; height: 100vh; height: 100dvh; touch-action: none; user-select: none; -webkit-user-select: none; }
+.andou { grid-column: 1 / -1; height: 16px; border-radius: 8px; background: rgb(0 0 0 / .25); overflow: hidden; }
+.andou i { display: block; height: 100%; background: #fff; transform-origin: left; transition: transform .2s; }
+.recado-corrida { grid-column: 1 / -1; font: 2rem/1.1 var(--letra); min-height: 1.1em; }
+.dentro .pular, .dentro .correr, .dentro .banana { border: 0; border-radius: 28px; font: 2.4rem/1 var(--letra); touch-action: none; }
+.correr { grid-column: 1 / -1; background: #fff; color: #17181c; font-size: 4rem !important; }
+.pular { background: #17181c; color: #fff; }
+.banana { background: #ffd84a; color: #17181c; font-size: 1.35rem !important; display: grid; place-content: center; justify-items: center; gap: 8px; }
+.banana .fig { width: 64px; height: 64px; }
+.toque { transform: scale(.96); }
+.pule .pular { background: #ffd84a; color: #17181c; }
+.dentro.tonto .correr { opacity: .4; }
