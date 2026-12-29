@@ -31,6 +31,8 @@ function carregar(nome) {
 // Toca uma gravação e devolve como parar. Se ela demorar a chegar da internet, não toca fora de hora. `aoFim` vem no fim dela, ou logo que se sabe que ela não vai tocar.
 export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, aoFim } = {}) {
   if (!podeTocar()) return () => {};
+  // Com a narração ligada, os bichos não choram nem comemoram em voz alta: ele achou poluído.
+  if (politicaLigada() && /-(triste|feliz)$/.test(nome)) { aoFim?.(); return () => {}; }
   let fonte = null, cancelada = false;
   try {
     abrirSom();
