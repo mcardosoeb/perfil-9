@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.33.1', 'O Modo extremo do CARDOSO 9 ficou sem chuva. As nuvens, as ondas, os raios e os trovões continuam.'],
   ['1.33.0', 'A página Jogos em teste ficou com os cinco escolhidos: Pescaria no Paraná, Leilão dos Baús, O Infiltrado, Batata Quente e Noite na Vila.'],
   ['1.32.0', 'Chegou a página Jogos em teste, com jogos novos para experimentar e avaliar. O botão fica no alto da página inicial.'],
   ['1.31.0', 'Stop: a roleta vai de A a S, sem T, U e V, com teclas maiores. No celular e no tablet menor dá para escolher entre Teclado e Roleta antes de jogar.'],

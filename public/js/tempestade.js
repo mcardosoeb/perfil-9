@@ -1,4 +1,4 @@
-// Tempestade do modo extremo: chuva, raios e trovões por cima do tabuleiro.
+// Tempestade do modo extremo: raios e trovões por cima do tabuleiro.
 // Fica fora dos desenhos do mapa, e só transform e opacity se mexem, para não pesar na TV.
 const NS = 'http://www.w3.org/2000/svg';
 const { random, cos, sin, abs, PI } = Math;
@@ -41,7 +41,7 @@ export function criarTempestade(depoisDe, aoTrovejar) {
     camada = document.createElement('div');
     camada.className = 'tempestade';
     camada.setAttribute('aria-hidden', 'true');
-    camada.innerHTML = '<i class="chuvarada longe"></i><i class="chuvarada"></i><i class="relampago"></i>';
+    camada.innerHTML = '<i class="relampago"></i>';
     ceu = document.createElementNS(NS, 'svg');
     ceu.setAttribute('viewBox', `0 0 ${L} ${H}`);
     camada.append(ceu);
