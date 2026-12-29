@@ -3,7 +3,7 @@
 export const FALAS = {
   acertou: ['parabens', 'parabenizar', 'acertou'],
   acertouMuito: ['pib', 'parabenizar', 'acertou'],
-  errou: ['errou', 'equivocado', 'calma', 'programa-social', 'no-tocante', 'fake-news'],
+  errou: ['equivocado', 'calma', 'programa-social', 'no-tocante'],
   vez: ['tua-vez'],
   avancou: ['pib'],
   recuou: ['calma'],
