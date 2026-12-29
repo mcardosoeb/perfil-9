@@ -13,6 +13,8 @@ import { abrirArmazem } from './lib/armazem.js';
 import { criarLimite, sortearCodigo } from './lib/codigo.js';
 import { criarApoio } from './lib/apoio.js';
 import { criarRecados } from './lib/recados.js';
+import { CAMINHO as TESTE, criarExperimentar } from './lib/experimentar/servidor.js';
+import { achar as acharTeste } from './public/experimentar/js/catalogo.js';
 import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -31,11 +33,12 @@ class ErroHttp extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
 }
 
-export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false } = {}) {
+export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false, velocidade } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
   const armazem = abrirArmazem(pastaDados, cartas);
   const { salas } = armazem;
   const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO, casa: armazem.casa() });
+  const experimentar = criarExperimentar({ velocidade });
   const ouvintes = new Map(); // código -> Set de { res, papel }
   const { limitar, achar, limpar: limparLimite } = criarLimite(ErroHttp);
 
@@ -156,6 +159,9 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     throw new ErroHttp(404, 'Endereço não encontrado.');
   }
 
+  // Jogo que saiu dos testes: /ID, /ID/tv e /ID/celular. O endereço de quando estava em teste continua valendo.
+  const jogoPronto = (caminho) => { const [, id] = caminho.match(/^\/([a-z]+)(?:\/(?:tv|celular))?$/) ?? []; return acharTeste(id)?.pronto; };
+
   async function arquivo(req, res, url) {
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new ErroHttp(405, 'Método não permitido.');
     let caminho;
@@ -166,6 +172,9 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
     else if (caminho === '/quem-esta-ai') caminho = '/quem-esta-ai/index.html';
     else if (caminho === '/stop') caminho = '/stop/index.html';
+    else if (caminho === TESTE) caminho = `${TESTE}/index.html`;
+    else if (acharTeste(caminho.match(/^\/experimentar\/([a-z]+)(?:\/(?:tv|celular))?$/)?.[1])) caminho = `${TESTE}/jogo.html`;
+    else if (jogoPronto(caminho)) caminho = `${TESTE}/jogo.html`;
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;
@@ -186,6 +195,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       const url = new URL(req.url, 'http://local');
       if (url.pathname === '/saude') return json(res, 200, { ok: true, versao: VERSAO });
       if (traco.atende(url.pathname)) await traco.api(req, res, url);
+      else if (experimentar.atende(url.pathname)) await experimentar.api(req, res, url);
       else if (apoio.atende(url.pathname)) await apoio.api(req, res, url);
       else if (url.pathname.startsWith('/api/')) await api(req, res, url);
       else await arquivo(req, res, url);
@@ -197,7 +207,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     }
   });
 
-  servidor.on('upgrade', traco.ligarTraco);
+  servidor.on('upgrade', (req, soquete, cabeca) => { if (!experimentar.ligar(req, soquete, cabeca)) traco.ligarTraco(req, soquete, cabeca); });
 
   const pulso = setInterval(() => {
     for (const lista of ouvintes.values()) for (const { res } of lista) res.write(': vivo\n\n');
@@ -214,6 +224,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     clearInterval(faxina);
     armazem.gravarAgora();
     traco.encerrar();
+    experimentar.encerrar();
     for (const lista of ouvintes.values()) for (const { res } of lista) res.end();
     servidor.close();
     servidor.closeAllConnections();

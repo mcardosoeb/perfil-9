@@ -1,0 +1,12 @@
+[data-jogo=infiltrado] .cena h1 { font-size: clamp(2.3rem, 8vw, 4.8rem); }
+.ficha { position: relative; width: min(480px, 88vw); min-height: 280px; padding: 30px 22px 22px; border-radius: 4px 14px 14px 14px; background: #d9b877; color: #2a1c0c; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.ficha::before { content: ''; position: absolute; left: 0; top: -26px; width: 44%; height: 28px; border-radius: 12px 12px 0 0; background: #d9b877; }
+.capa-ficha { font: 1.9rem/1.2 var(--letra); }
+.miolo { width: 100%; padding: 26px 16px; background: #fffdf6; display: grid; gap: 10px; font-size: 1.15rem; }
+.miolo strong { font: clamp(2rem, 8vw, 3rem)/1.05 var(--letra); }
+.fila { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 34px; padding-left: 1.4em; font-size: 1.35rem; font-weight: 700; }
+.hora-caso { font: 4.4rem/1 var(--letra) !important; }
+.suspeitos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: min(720px, 90vw); }
+.suspeitos button { min-height: 92px; border: 0; border-radius: 6px; background: #fffdf6; color: #2a1c0c; font: 1.6rem/1.1 var(--letra); }
+.carimbo { padding: 14px 34px 8px; border: 8px solid #ff7a66; border-radius: 12px; color: #ff7a66; font: clamp(3rem, 12vw, 6rem)/1 var(--letra); transform: rotate(-8deg); animation: bate .25s ease-in; }
+@keyframes bate { from { transform: rotate(-8deg) scale(2.6); opacity: 0; } }

@@ -62,7 +62,7 @@ for (const aba of document.querySelectorAll('[data-aba]')) aba.addEventListener(
 });
 
 function listar(nomes) {
-  $('h2').textContent = nomes.length ? `Na tarja: ${nomes.length}` : 'Ninguém na tarja ainda. Ela só aparece depois do primeiro nome.';
+  $('h2').textContent = nomes.length ? `Na tarja: ${nomes.length} (escondida na página inicial)` : 'Ninguém na tarja ainda. Ela está escondida na página inicial.';
   $('#apoiadores ul').replaceChildren(...nomes.map(({ id, nome, dia }) => {
     const li = document.createElement('li'), texto = document.createElement('span'), data = document.createElement('small'), tirar = document.createElement('button');
     data.textContent = dia.split('-').reverse().join('/');

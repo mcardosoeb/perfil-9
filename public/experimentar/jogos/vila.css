@@ -1,0 +1,9 @@
+[data-jogo=vila] .cena { background: linear-gradient(#e9b98a, #c77d6a); color: #221c52; --cor: #ffe9c9; --tinta: #221c52; transition: none; }
+[data-jogo=vila] .cena h1 { font-size: clamp(2.6rem, 10vw, 5.4rem); }
+[data-jogo=vila] .cena.noite { background: radial-gradient(circle at 50% 120%, #3a3183, #110c33 70%); color: #f4eecf; --cor: #110c33; --tinta: #f4eecf; }
+[data-jogo=vila] .parar { color: #fff; background: rgb(17 12 51 / .55); }
+.historia { font: clamp(1.5rem, 4.4vw, 2.5rem)/1.3 var(--letra) !important; }
+.lua { width: min(210px, 40vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 36%, #d8d0a4 11%, transparent 12%), radial-gradient(circle at 66% 62%, #d8d0a4 15%, transparent 16%), #f4eecf; }
+.carta-papel { width: min(200px, 40vw); height: min(200px, 40vw); }
+.moradores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; width: min(760px, 92vw); }
+.moradores button { min-height: 84px; border: 0; border-radius: 42px 42px 10px 10px; background: var(--tinta); color: var(--cor); font: 1.7rem/1.1 var(--letra); }
