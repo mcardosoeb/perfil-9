@@ -1,4 +1,5 @@
 // Bichos, água, sino, fogos, palmas e tambor são gravações reais (public/sons, com os créditos). Os avisos curtos são feitos na hora.
+import { FALAS } from './narracao.js';
 import { guardar, ler } from './ui.js';
 let ctx;
 export let ligado = ler('som') !== 'nao';
@@ -27,21 +28,23 @@ function carregar(nome) {
   }).then((b) => ctx.decodeAudioData(b)).catch(() => { prontas.delete(nome); return null; }));
   return prontas.get(nome);
 }
-// Toca uma gravação e devolve como parar. Se ela demorar a chegar da internet, não toca fora de hora.
-export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1 } = {}) {
+// Toca uma gravação e devolve como parar. Se ela demorar a chegar da internet, não toca fora de hora. `aoFim` vem no fim dela, ou logo que se sabe que ela não vai tocar.
+export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, aoFim } = {}) {
   if (!podeTocar()) return () => {};
   let fonte = null, cancelada = false;
   try {
     abrirSom();
     const hora = ctx.currentTime + espera;
     carregar(nome).then((som) => {
-      if (!som || cancelada || !ligado || ctx.currentTime > hora + 1.5) return;
+      if (cancelada) return;
+      if (!som || !ligado || ctx.currentTime > hora + 1.5) { aoFim?.(); return; }
       const g = ctx.createGain();
       g.gain.value = volume;
       fonte = ctx.createBufferSource();
       fonte.buffer = som;
       fonte.playbackRate.value = tom;
       fonte.connect(g).connect(ctx.destination);
+      if (aoFim) fonte.onended = () => { if (!cancelada) aoFim(); };
       fonte.start(Math.max(hora, ctx.currentTime));
       if (!nome.startsWith('trovao')) abaixarMusica(som.duration, espera);
     });
@@ -74,6 +77,7 @@ export function destravarSom() {
   try {
     abrirSom();
     GRAVACOES.forEach(carregar);
+    if (politicaLigada()) prepararNarracao();
     speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
   } catch { /* aparelho sem áudio ou sem fala */ }
 }
@@ -124,6 +128,19 @@ export function comemorar(cor, frase, espera = 0.5) {
   }, espera * 1000);
 }
 
+// Narração política: começa desligada e se desliga sozinha depois de 12 horas, para não tocar por engano com outras visitas.
+const DURA_POLITICA = 12 * 3600_000;
+let politicaDesde = Number(ler('politica')) || 0;
+export const politicaLigada = () => Date.now() - politicaDesde < DURA_POLITICA;
+export function escolherPolitica(sim) {
+  politicaDesde = sim ? Date.now() : 0;
+  guardar('politica', sim ? politicaDesde : null);
+  if (!sim) return;
+  if (!ligado) alternarSom();
+  try { abrirSom(); prepararNarracao(); } catch { /* aparelho sem áudio */ }
+}
+const prepararNarracao = () => new Set(Object.values(FALAS).flat()).forEach((f) => carregar(`narracao/${f}`));
+
 // Música de fundo, só no tabuleiro. `dura` é o tamanho exato da volta: o arquivo tem 0,25 s de sobra em cada ponta, para a emenda não falhar.
 export const MUSICAS = {
   coelho: { nome: 'Pulo do coelho', dura: 38.4 },
@@ -131,7 +148,7 @@ export const MUSICAS = {
   vila: { nome: 'Vila tranquila', dura: 258.09 },
   amazonas: { nome: 'Tema do Amazonas', dura: 56.046875 },
 };
-const SOBRA = 0.25, VOLUME = 0.35, BAIXO = 0.1;
+const SOBRA = 0.25, VOLUME = 0.12, BAIXO = 0.04; // ao fundo: ele achou 0,35 alto demais
 export let musica = ler('musica') ?? 'coelho';
 if (musica !== 'nenhuma' && !MUSICAS[musica]) musica = 'coelho';
 let noTabuleiro = false, tocando = null, ganho = null, baixaAte = 0, subir = 0;

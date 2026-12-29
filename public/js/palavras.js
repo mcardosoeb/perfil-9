@@ -1,5 +1,5 @@
 // Palavras secretas: cada jogador cadastra as suas no celular, e as pistas vêm da Wikipédia.
-// Ficam guardadas para as próximas partidas; a que sai descansa uma semana.
+// Ficam guardadas para as próximas partidas; a que sai descansa 2 meses.
 import { avisar, CATEGORIAS, confirmar, esc, ICONES, iconeCategoria, miniatura } from './ui.js';
 import { procurar } from './pistas.js';
 export const PALAVRAS = 5;
@@ -41,7 +41,7 @@ export function abrirPalavras(tela, { mesa, jogador, conexao, voltar }) {
         <form><label for="palavra">${faltam ? (faltam === 1 ? 'Falta 1 palavra' : `Faltam ${faltam} palavras`) : 'Se quiser, guarde mais para outras partidas'}</label><input id="palavra" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="search" placeholder="Escreva uma palavra" ${buscando ? 'disabled' : ''}>
           <button class="botao ${faltam ? '' : 'vazado'} grande" ${buscando ? 'disabled' : ''}>${buscando ? 'Buscando pistas...' : 'Buscar pistas'}</button></form>
         ${prontas.length ? `<h3>Prontas para jogar</h3>${lista(prontas, () => '')}` : ''}
-        ${prontas.length < palavras.length ? `<h3>Descansando</h3><p class="fraco">Já saíram em uma partida e voltam sozinhas depois de uma semana.</p>${lista(palavras.filter((p) => !p.pronta), (p) => `<span>${p.volta ? daquiA(p.volta) : 'já saiu'}</span>`)}` : ''}
+        ${prontas.length < palavras.length ? `<h3>Descansando</h3><p class="fraco">Já saíram em uma partida e voltam sozinhas depois de 2 meses.</p>${lista(palavras.filter((p) => !p.pronta), (p) => `<span>${p.volta ? daquiA(p.volta) : 'já saiu'}</span>`)}` : ''}
         <button class="botao ${faltam ? 'vazado' : ''} grande" data-p="voltar">Pronto, esconder</button></div>`;
     }
   }

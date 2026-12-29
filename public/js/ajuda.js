@@ -1,7 +1,11 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
-  ['1.36.0', 'O tabuleiro do CARDOSO 9 ganhou música de fundo. No Menu dá para trocar entre Pulo do coelho, Céu azul, Vila tranquila e Tema do Amazonas, ou ficar sem música. Ela abaixa sozinha quando os bichos falam. E cada palpite virou uma cena no meio do rio: quem acerta salta da água, e quem erra leva uma onda e fica com um peixe na cabeça.'],
+  ['1.39.0', 'A narração do CARDOSO 9 ganhou mais 8 falas.'],
+  ['1.38.0', 'No CARDOSO 9, carta que já saiu agora só volta depois de 2 meses. Para recomeçar antes, há o botão Zerar o histórico de cartas, no cadastro da partida.'],
+  ['1.37.1', 'O tabuleiro do CARDOSO 9 voltou a caber na tela do celular, e a música de fundo ficou bem mais baixa.'],
+  ['1.37.0', 'O tabuleiro do CARDOSO 9 ganhou o botão de engrenagem, com as configurações: música de fundo, pistas anteriores, relógio do palpite e narração.'],
+  ['1.36.0', 'O tabuleiro do CARDOSO 9 ganhou música de fundo. Nas configurações dá para trocar entre Pulo do coelho, Céu azul, Vila tranquila e Tema do Amazonas, ou ficar sem música. Ela abaixa sozinha quando os bichos falam. E cada palpite virou uma cena no meio do rio: quem acerta salta da água, e quem erra leva uma onda e fica com um peixe na cabeça.'],
   ['1.35.0', 'Jogo novo: Leilão dos Baús. Dê o seu lance em segredo pelo celular e veja na TV se o baú tinha ouro, bomba, ímã ou um mico para pagar. Uma pessoa por rodada espia antes, e pode mentir.'],
   ['1.34.0', 'Jogo novo: Pescaria no Paraná. O rio aparece na TV, e cada pessoa pesca com o próprio celular. Quem juntar mais quilos em 2 minutos ganha, e a TV guarda o recorde do maior peixe.'],
   ['1.33.1', 'O Modo extremo do CARDOSO 9 ficou sem chuva. As nuvens, as ondas, os raios e os trovões continuam.'],
@@ -43,7 +47,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Escolha a <b>sala</b>, ou crie uma. Para o celular entrar em uma sala nova, leia o QR code ou digite o código.</li>
     <li>Cada um escolhe o seu personagem, de 2 a 10, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
     <li>Antes de começar, cada um pode cadastrar 5 <b>palavras secretas</b> no celular. O jogo busca as pistas, e a palavra só sai quando o dono dela é o leitor. Ela fica guardada para as próximas partidas.</li>
-    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas.</li>
+    <li>Carta ou palavra que saiu descansa: só volta depois de <b>2 meses</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas. Para recomeçar, toque em <b>Zerar o histórico de cartas</b>, no cadastro.</li>
     <li>Pode fechar o jogo quando quiser: a sala guarda a partida, as vitórias, as palavras e as cartas. É só escolher a mesma sala para continuar.</li>
     <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
