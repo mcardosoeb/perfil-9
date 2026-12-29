@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { criarServidor } from '../server.js';
 import { novoAcervo } from '../lib/acervo.js';
+import { abrirArmazem as abrirCartas } from '../lib/armazem.js';
 import { novaSala } from '../lib/jogo.js';
 import { novaSala as novaSalaTraco } from '../lib/traco-secreto/jogo.js';
 import { abrirArmazem as abrirTraco } from '../lib/traco-secreto/armazem.js';
@@ -78,12 +79,12 @@ test('a Casa que já existe ganha código próprio, com tudo dentro, e some para
       assert.deepEqual((await visitante(`${api}/salas`)).corpo, []);
       assert.equal((await visitante(`${api}/salas/CASA`)).status, 410);
       const sala = (await aparelho()(`${api}/salas/${codigo}`)).corpo;
-      assert.deepEqual([sala.nome, sala.descansando], ['Casa', 1]);
+      assert.deepEqual([sala.nome, sala.descansando], [api === '/api' ? 'Casa Cardoso' : 'Casa', 1]);
     }
     assert.equal((await visitante('/api/salas/ABCD')).corpo.codigo, codigo); // QR code antigo da família
     assert.deepEqual((await visitante('/api/apoio/painel')).corpo.casas, {}); // o código só sai com a senha
     // Jogar não tira a marca da Casa.
-    if (!vez) assert.equal((await aparelho()(`/api/salas/${codigo}/acao`, { tipo: 'adicionarJogador', cor: 'roxo', rev: 8 })).status, 200);
+    if (!vez) assert.equal((await aparelho()(`/api/salas/${codigo}/acao`, { tipo: 'adicionarJogador', cor: 'roxo', rev: 9 })).status, 200);
     aparelho.s.encerrar();
   }
   assert.equal(readdirSync(traco).length, 2);
@@ -104,4 +105,23 @@ test('um CASA.json antigo que sobrou não cria uma segunda Casa', () => {
   sala('WXYZ', { casa: true });
   const armazem = abrirTraco(pasta, null);
   assert.deepEqual([[...armazem.salas.keys()], armazem.casa()], [['WXYZ'], 'WXYZ']);
+});
+
+test('as cartas vistas em outras salas do dono entram na Casa, sem mexer nessas salas nem nas outras', () => {
+  const pasta = pastaNova(), arquivo = join(pasta, 'salas.json'), agora = Date.now();
+  const sala = (codigo, nome, vistas, mais) => ({ estado: { ...novaSala(codigo, nome), vitorias: { Sapo: 2 } }, acervo: { ...novoAcervo(), vistas }, em: 1, ...mais });
+  const outras = [sala('BBBB', 'Dele', { a: agora, b: 5 }), sala('CCCC', 'De outra família', { c: 7 })];
+  writeFileSync(arquivo, JSON.stringify({ antigas: [], salas: [sala('AAAA', 'Casa', { a: 1, d: 3 }, { casa: true }), ...outras] }));
+  const ler = () => JSON.parse(readFileSync(arquivo, 'utf8')).salas;
+  const antes = JSON.stringify(ler().slice(1).map((s) => s.acervo));
+  abrirCartas(pasta, [], 'BBBB, ZZZZ,AAAA');
+  let [casa, ...resto] = ler();
+  assert.deepEqual([casa.estado.codigo, casa.estado.nome, casa.estado.vitorias, casa.casa], ['AAAA', 'Casa Cardoso', { Sapo: 2 }, true]);
+  assert.deepEqual(casa.acervo, { ...novoAcervo(), vistas: { a: agora, d: 3, b: 5 }, ineditas: true });
+  assert.equal(JSON.stringify(resto.map((s) => s.acervo)), antes);
+  // Reiniciar não religa Somente inéditas de quem desligou.
+  casa.acervo.ineditas = false;
+  writeFileSync(arquivo, JSON.stringify({ antigas: [], salas: [casa, ...resto] }));
+  abrirCartas(pasta, [], 'BBBB');
+  assert.equal(ler()[0].acervo.ineditas, false);
 });

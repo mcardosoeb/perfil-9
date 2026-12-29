@@ -106,7 +106,7 @@ test('as mesas antigas viram a sala Casa, com a partida, as vitórias e o tempo 
     assert.notEqual(casa, 'CASA');
     for (const codigo of [casa, 'ABCD', 'EFGH', 'JKLM']) {
       const sala = await (await fetch(`${base}/api/salas/${codigo}`)).json();
-      assert.deepEqual([sala.codigo, sala.nome, sala.emJogo, sala.descansando], [casa, 'Casa', true, 2]);
+      assert.deepEqual([sala.codigo, sala.nome, sala.emJogo, sala.descansando], [casa, 'Casa Cardoso', true, 2]);
     }
     s.encerrar();
     const { salas } = JSON.parse(readFileSync(join(pasta, 'salas.json'), 'utf8'));
