@@ -83,7 +83,7 @@ test('cada sala guarda as suas cartas e palavras, e tudo sobrevive ao reinício'
   await agir(codigo, ['novoJogo', {}, 5]);
   const [p] = await palavras(codigo);
   assert.equal(p.resposta, 'Zabumba');
-  assert.ok(p.volta > Date.now() + 167 * 3_600_000);
+  assert.ok(p.volta > Date.now() + 59 * 24 * 3_600_000);
   s.encerrar();
 });
 

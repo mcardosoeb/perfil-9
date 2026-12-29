@@ -33,9 +33,9 @@ class ErroHttp extends Error {
   constructor(status, mensagem) { super(mensagem); this.status = status; }
 }
 
-export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false, velocidade, juntarNaCasa } = {}) {
+export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) / 2 ** 40, trocarSenha = false, velocidade, juntarNaCasa, novaCasa } = {}) {
   const cartas = carregarCartas(join(RAIZ, 'dados'));
-  const armazem = abrirArmazem(pastaDados, cartas, juntarNaCasa);
+  const armazem = abrirArmazem(pastaDados, cartas, juntarNaCasa, novaCasa);
   const { salas } = armazem;
   const traco = criarTracoSecreto({ pastaDados, pastaPalavras: join(RAIZ, 'dados', 'traco-secreto'), versao: VERSAO, casa: armazem.casa() });
   const experimentar = criarExperimentar({ velocidade });
@@ -59,7 +59,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
   }
 
   // O servidor grava o cookie porque o Safari apaga em 7 dias o que a página guarda sozinha.
-  const lembradas = (req) => req.headers.cookie?.match(/(?:^|;\s*)salas=([A-Z.]*)/)?.[1].split('.') ?? [];
+  // Código antigo da Casa leva à sala de agora.
+  const lembradas = (req) => [...new Set((req.headers.cookie?.match(/(?:^|;\s*)salas=([A-Z.]*)/)?.[1].split('.') ?? []).map((c) => armazem.buscar(c)?.estado.codigo).filter(Boolean))];
   function lembrar(req, res, codigo) {
     const lista = [...new Set([codigo, ...lembradas(req)])].filter((c) => salas.has(c)).slice(0, MAX_LEMBRADAS);
     res.setHeader('set-cookie', `salas=${lista.join('.')}; Path=/; Max-Age=34560000; HttpOnly; SameSite=Lax`);
@@ -233,7 +234,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const servidor = criarServidor({ pastaDados: process.env.DATA_DIR || join(RAIZ, 'data'), trocarSenha: process.env.TROCAR_SENHA_APOIO === '1', juntarNaCasa: process.env.JUNTAR_NA_CASA });
+  const servidor = criarServidor({ pastaDados: process.env.DATA_DIR || join(RAIZ, 'data'), trocarSenha: process.env.TROCAR_SENHA_APOIO === '1', juntarNaCasa: process.env.JUNTAR_NA_CASA, novaCasa: process.env.NOVA_CASA });
   const porta = Number(process.env.PORT) || 3000;
   servidor.listen(porta, () => console.log(`CARDOSO 9 ${VERSAO} em http://localhost:${porta}`));
   for (const sinal of ['SIGTERM', 'SIGINT']) process.on(sinal, () => { servidor.encerrar(); process.exit(0); });

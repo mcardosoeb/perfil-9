@@ -125,3 +125,20 @@ test('as cartas vistas em outras salas do dono entram na Casa, sem mexer nessas 
   abrirCartas(pasta, [], 'BBBB');
   assert.equal(ler()[0].acervo.ineditas, false);
 });
+
+test('a sala nova do dono vira a Casa, com a memória da antiga, e o código antigo leva a ela', async (t) => {
+  const pasta = pastaNova(), arquivo = join(pasta, 'salas.json');
+  const palavra = (id) => ({ id, cor: 'roxo', resposta: id, categoria: 'objeto', pistas: [] });
+  const sala = (codigo, nome, vitorias, acervo, mais) => ({ estado: { ...novaSala(codigo, nome), vitorias }, acervo: { ...novoAcervo(), ...acervo }, em: 1, ...mais });
+  writeFileSync(arquivo, JSON.stringify({ antigas: ['DDDD'], salas: [sala('AAAA', 'Casa Cardoso', { Sapo: 2 }, { vistas: { a: 5, b: 6 }, palavras: [palavra('p')] }, { casa: true }),
+    sala('BBBB', 'CARDOSO', { Sapo: 1 }, { vistas: { a: 9 } }), sala('CCCC', 'Outra família', {}, { vistas: { c: 7 } })] }));
+  for (let vez = 0; vez < 2; vez++) abrirCartas(pasta, [], '', 'BBBB'); // repetir não soma de novo
+  const { salas, antigas } = JSON.parse(readFileSync(arquivo, 'utf8'));
+  assert.deepEqual(salas.map((s) => [s.estado.codigo, s.estado.nome, !!s.casa]), [['BBBB', 'CARDOSO', true], ['CCCC', 'Outra família', false]]);
+  assert.deepEqual([salas[0].acervo.vistas, salas[0].acervo.ineditas, salas[0].acervo.palavras.length, salas[0].estado.vitorias], [{ a: 9, b: 6 }, true, 1, { Sapo: 3 }]);
+  assert.deepEqual(salas[1].acervo.vistas, { c: 7 });
+  assert.deepEqual(antigas, ['DDDD', 'AAAA']);
+  const { base } = await abrir(t, pasta);
+  const lista = async (cookie) => (await (await fetch(`${base}/api/salas`, { headers: { cookie } })).json()).map((s) => s.codigo);
+  assert.deepEqual([await lista('salas=AAAA.BBBB'), await lista('salas=AAAA'), await lista('salas=CCCC')], [['BBBB'], ['BBBB'], ['CCCC']]);
+});

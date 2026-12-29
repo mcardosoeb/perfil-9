@@ -1,5 +1,5 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
-import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias, zerarVistas } from './ui.js';
 import { animal, DE_PERFIL } from './animais.js';
 import { cenaDoPalpite, tirarCena } from './cenas.js';
 import { conectar } from './conexao.js';
@@ -286,6 +286,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       sair, menu, ajustes, iniciar: () => comecar(e, conexao), tema: trocarTema, cheia: telaCheia, painel: alternarPainel,
       som: () => { alternarSom(); pintarLigacao(); },
       pular: () => pularCarta(e, conexao),
+      zerar: () => zerarVistas(e, conexao),
       proxima: () => conexao.agir('proximaRodada'),
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();
