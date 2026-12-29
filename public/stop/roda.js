@@ -1,6 +1,6 @@
 // O tabuleiro: as peças são imagens que o dono gerou (pasta pecas); as letras, o tempo e os textos são desenhados por cima.
 // As teclas de 'tecla-azul' e 'tecla-baixa' são a mesma peça, tingida.
-import { LETRAS } from './regras.js';
+import { LETRAS_DA_RODA } from './regras.js';
 
 const C = 500, R_DISCO = 388, R_TECLA = 429, L = 119, A = 140; // raio do disco, do meio das teclas e tamanho da tecla
 const CALCOS = 5, POR_VAO = 2, FOLGA = 11.5; // o anel azul aparece entre os calços; cada vão apaga em 2 pedaços
@@ -23,13 +23,14 @@ const emCirculo = (r, n, i, mais) => { const giro = -i * 360 / n, [x, y] = ponto
 // As telas. Cada uma diz o tamanho do quadro, onde fica cada tecla e onde fica o disco com o botão ([x, y, escala]).
 // 'roda' é a do brinquedo, para o tablet no meio da mesa. 'teclado' tem teclas maiores e letras de pé, para aparelho pequeno.
 const TELAS = {
-  roda: () => ({ quadro: [1000, 1020], disco: [C, C, 1], onde: (i) => emCirculo(R_TECLA, LETRAS.length, i) }),
+  // Com 17 letras cada tecla fica maior; a partida guardada com 20 continua com as medidas antigas.
+  roda: (_, n) => ({ quadro: [1000, 1020], disco: [C, C, 1], onde: (i) => emCirculo(n > 17 ? R_TECLA : 421, n, i, n > 17 ? {} : { l: 137, a: 156 }) }),
   teclado: (deitado) => ({ quadro: deitado ? [1580, 780] : [1000, 1350], disco: deitado ? [1290, 385, 0.72] : [500, 1060, 0.72],
     onde: (i) => ({ x: 100 + (i % 5) * 200, y: 97 + Math.floor(i / 5) * 191, l: 188, a: 180 }) }),
 };
 
-export function montarRoda(caixa, tela = 'roda', deitado = false) {
-  const { quadro, disco: [dx, dy, escala], onde } = TELAS[tela](deitado), noDisco = `transform="translate(${dx} ${dy}) scale(${escala}) translate(${-C} ${-C})"`;
+export function montarRoda(caixa, tela = 'roda', deitado = false, letras = LETRAS_DA_RODA) {
+  const { quadro, disco: [dx, dy, escala], onde } = TELAS[tela](deitado, letras.length), noDisco = `transform="translate(${dx} ${dy}) scale(${escala}) translate(${-C} ${-C})"`;
   const vao = 360 / CALCOS, passo = (vao - 2 * FOLGA) / POR_VAO;
   const pedacos = Array.from({ length: PASSOS }, (_, i) => {
     const a = Math.floor(i / POR_VAO) * vao + FOLGA + (i % POR_VAO) * passo;
@@ -38,7 +39,7 @@ export function montarRoda(caixa, tela = 'roda', deitado = false) {
   caixa.innerHTML = `<svg viewBox="0 0 ${quadro.join(' ')}" class="${tela === 'roda' ? '' : 'pequena'}" role="group" aria-label="Roda de letras">
     <defs><radialGradient id="chao"><stop offset=".78" stop-color="#3a424c" stop-opacity=".38"/><stop offset="1" stop-color="#3a424c" stop-opacity="0"/></radialGradient></defs>
     <g ${noDisco}><ellipse cx="${C + 4}" cy="${C + 20}" rx="500" ry="498" fill="url(#chao)" ${tela === 'roda' ? '' : 'opacity="0"'}/>${imagem('disco', C - R_DISCO, C - R_DISCO, R_DISCO * 2, R_DISCO * 2)}<g class="anel">${pedacos}</g></g>
-    <g class="teclas">${LETRAS.map((l, i) => tecla(l, onde(i))).join('')}</g>
+    <g class="teclas">${letras.map((l, i) => tecla(l, onde(i))).join('')}</g>
     <g ${noDisco}>
     <g class="botao" role="button" tabindex="0">
       <circle cx="${C + 3}" cy="${C + 12}" r="170" fill="url(#chao)"/>

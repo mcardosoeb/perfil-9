@@ -146,18 +146,19 @@ legend { font-weight: 700; margin-bottom: 7px; padding: 0; }
 }
 /* Aparelho pequeno em pé */
 @media (max-aspect-ratio: 1/1) {
-  body[data-tela=teclado] #mesa { --reserva: 254px; --roda: min(100vw - 20px, (100dvh - var(--reserva)) * .7407); align-content: space-between; grid-template-rows: auto auto auto; }
-  body[data-tela=teclado] #mesa:has(.placar li:nth-child(5)) { --reserva: 296px; }
-  body[data-tela=teclado] #direita { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; overflow: visible; }
-  body[data-tela=teclado] #direita .placar { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  body[data-tela=teclado] #direita .placar:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  body[data-tela=teclado] .placar li { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 4px; }
-  body[data-tela=teclado] #mesa .placar b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  body[data-tela=teclado] .placar .ganhas { gap: 3px; }
-  body[data-tela=teclado] .placar .ganhas i { width: 9px; height: 13px; border-width: 1.500px; }
-  body[data-tela=teclado] #mesa .acoes { max-width: 168px; margin: 0; }
-  body[data-tela=teclado] #mesa .acoes button { font-size: 14px; padding: 5px 12px; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #mesa { --reserva: 254px; --roda: min(100vw - 20px, (100dvh - var(--reserva)) * .7407); align-content: space-between; grid-template-rows: auto auto auto; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #mesa:has(.placar li:nth-child(5)) { --reserva: 296px; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #direita { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; overflow: visible; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #direita .placar { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body:is([data-tela=teclado], [data-tela=roleta]) #direita .placar:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body:is([data-tela=teclado], [data-tela=roleta]) .placar li { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 4px; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #mesa .placar b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body:is([data-tela=teclado], [data-tela=roleta]) .placar .ganhas { gap: 3px; }
+  body:is([data-tela=teclado], [data-tela=roleta]) .placar .ganhas i { width: 9px; height: 13px; border-width: 1.500px; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #mesa .acoes { max-width: 168px; margin: 0; }
+  body:is([data-tela=teclado], [data-tela=roleta]) #mesa .acoes button { font-size: 14px; padding: 5px 12px; }
   .agora h2 small { white-space: nowrap; }
+  body[data-tela=roleta] #mesa { --roda: min(100vw - 8px, (100dvh - var(--reserva)) * .98); }
 }
 /* Aparelho pequeno deitado */
 @media (min-aspect-ratio: 1/1) {

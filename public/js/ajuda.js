@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.31.0', 'Stop: a roleta vai de A a S, sem T, U e V, com teclas maiores. No celular e no tablet menor dá para escolher entre Teclado e Roleta antes de jogar.'],
   ['1.30.0', 'Stop no celular e no tablet menor: as letras viram um teclado, em ordem, de pé e com teclas maiores, e o botão fica embaixo, perto do polegar. No iPhone, o som passa a tocar mesmo no modo silencioso.'],
   ['1.29.0', 'Cada família joga na sua sala: a lista mostra só as salas em que o aparelho já entrou, e nas outras só entra quem tem o código. A sala Casa deixou de aparecer para todos e ganhou um código próprio. No Traço Secreto, a TV cria uma sala só dela na primeira vez.'],
   ['1.28.0', 'Chegou o Modo extremo no CARDOSO 9: 150 casas no mesmo rio, com chuva, raios e trovões. Escolha no Tamanho da missão, antes de começar. As regras são as mesmas, e quem perde a vez leva um raio de susto.'],
