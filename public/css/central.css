@@ -19,8 +19,8 @@ li button, .leve { min-height: 44px; background: #e1eaec; color: #16323a; font-w
 li button.certeza { background: #b3202c; color: #fff; }
 .leve { margin-top: 24px; }
 #aviso { min-height: 1.5em; margin: 16px 0; font-weight: 600; }
-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
-nav button { background: #dbe5e8; color: #16323a; }
+nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+nav button { padding: 0 6px; background: #dbe5e8; color: #16323a; }
 nav [aria-pressed=true] { background: #16323a; color: #fff; }
 .filtros { display: flex; gap: 8px; margin-bottom: 12px; }
 select { flex: 1; min-width: 0; height: 46px; padding: 0 10px; border: 2px solid #9fb4ba; border-radius: 14px; background: #fff; color: inherit; font: inherit; }
@@ -36,3 +36,5 @@ select { flex: 1; min-width: 0; height: 46px; padding: 0 10px; border: 2px solid
 .vazio:empty { display: none; }
 a { color: #0b6478; display: inline-block; padding: 10px 0; }
 :focus-visible { outline: 3px solid #0b6478; outline-offset: 3px; }
+#casa li { flex-wrap: wrap; } #casa li a { padding: 10px 16px; border-radius: 22px; background: #e1eaec; font-weight: 600; text-decoration: none; }
+#casa p { margin-bottom: 12px; }

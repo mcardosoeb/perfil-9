@@ -18,7 +18,7 @@
     <button></button>
   </form>
   <div id="painel" hidden>
-    <nav><button data-aba="recados" aria-pressed="true">Recados</button><button data-aba="apoiadores" aria-pressed="false">Apoiadores</button></nav>
+    <nav><button data-aba="recados" aria-pressed="true">Recados</button><button data-aba="apoiadores" aria-pressed="false">Apoiadores</button><button data-aba="casa" aria-pressed="false">Sala Casa</button></nav>
     <section id="recados">
       <div class="filtros"><select id="situacao" aria-label="Situação"><option value="">Em aberto</option><option value="sim">Resolvidos</option></select>
         <select id="jogo" aria-label="Jogo"><option value="">Todos os jogos</option></select></div>
@@ -34,6 +34,10 @@
     </form>
     <h2></h2>
     <ul></ul>
+    </section>
+    <section id="casa" hidden>
+      <p>A sala da sua família. Abra uma vez em cada aparelho, ou digite o código no jogo, e ele passa a lembrar. Só passe o código para quem joga com vocês.</p>
+      <ul></ul>
     </section>
     <button id="sair" class="leve">Sair</button>
   </div>

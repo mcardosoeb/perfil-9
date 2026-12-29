@@ -1,5 +1,5 @@
 // Tela do Stop. Um aparelho só, no meio da mesa: não há sala nem envio de dados.
-import { agir, LETRAS, MAX_JOGADORES, novaPartida } from './regras.js';
+import { agir, LETRAS, LETRAS_DA_RODA, letrasDe, MAX_JOGADORES, novaPartida } from './regras.js';
 import { CARTAS } from './temas.js';
 import { montarRoda } from './roda.js';
 import { ligarSom, tocar } from './som.js';
@@ -8,11 +8,15 @@ import { abrirRecado } from '../js/recado.js';
 
 const $ = (s) => document.querySelector(s);
 const esquerda = $('#esquerda'), direita = $('#direita'), cobre = $('#cobre');
-const roda = montarRoda($('#roda'));
+const deitado = matchMedia('(min-aspect-ratio: 1/1)');
+let roda, montada = '';
+// Celular e tablet menor (até uns 8 polegadas) jogam no teclado, ou na roleta se quiserem. Vale o tamanho do aparelho, não o da janela, que muda com as barras do navegador.
+const pequeno = () => Math.min(screen.width, screen.height) < 760;
+const noTeclado = () => pequeno() && ajustes.modo !== 'roleta';
 const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch { return padrao; } };
 const gravar = (chave, valor) => { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* segue sem lembrar */ } };
 
-const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, ...ler('stop-ajustes', {}) };
+const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, modo: 'teclado', ...ler('stop-ajustes', {}) };
 let e = ler('stop-partida', null); // null: cadastro
 if (e?.fase === 'vez') e = agir(e, 'pausar'); // a página foi reaberta no meio da vez
 let fimDaVez = 0, relogio = 0, proximoTique = 0, tac = false;
@@ -84,7 +88,7 @@ function mostrarTempo(resta = fimDaVez - performance.now()) {
   roda.tempo(resta / (e.segundos * 1000));
   roda.svg.classList.toggle('acabando', resta <= 3000);
   const faltam = e.pedir - e.marcadas.length;
-  roda.escrever(String(Math.ceil(resta / 1000)), faltam ? (faltam === 1 ? 'toque na letra' : `toque em ${faltam} letras`) : 'PASSAR');
+  roda.escrever(String(Math.ceil(resta / 1000)), faltam ? (faltam === 1 ? 'toque na letra' : `toque em ${faltam} letras`) : 'PASSAR', faltam ? (faltam === 1 ? 'letra?' : `${faltam} letras`) : 'PASSAR');
 }
 
 const cartao = (tema, fechada = false) => el('div', { class: `carta${fechada ? ' fechada' : ''}` },
@@ -102,9 +106,18 @@ function trocarSom() { ajustes.som = !ajustes.som; gravar('stop-ajustes', ajuste
 let aberta = null; // janela por cima: 'sair'
 function janela(qual) { if (e?.fase === 'vez') fazer('pausar'); aberta = qual; desenhar(); }
 
+// O cadastro mostra sempre a roda do brinquedo; a partida, a tela que serve ao aparelho.
+function arrumarRoda() {
+  const tela = e && noTeclado() ? 'teclado' : 'roda', letras = e ? letrasDe(e) : LETRAS_DA_RODA, qual = `${tela} ${deitado.matches} ${letras.length}`;
+  document.body.dataset.tela = e && tela === 'roda' && pequeno() ? 'roleta' : tela; // para o CSS: roda em aparelho pequeno
+  if (qual !== montada) { roda = montarRoda($('#roda'), tela, deitado.matches, letras); montada = qual; }
+  roda.virar(ajustes.emVolta && tela === 'roda');
+}
+deitado.addEventListener('change', () => desenhar());
+
 function desenhar() {
   document.body.dataset.fase = e?.fase ?? 'cadastro';
-  roda.virar(ajustes.emVolta);
+  arrumarRoda();
   roda.svg.classList.remove('acabando');
   for (const [l, t] of roda.teclas) {
     t.classList.toggle('usada', !!e?.usadas.includes(l));
@@ -114,16 +127,18 @@ function desenhar() {
   roda.botao.classList.toggle('pronto', !!e && (e.fase === 'pronto' || (e.fase === 'vez' && e.marcadas.length === e.pedir)));
   cobre.hidden = true;
   if (!e) return cadastro();
-  if (e.fase === 'vez') mostrarTempo(); else { roda.tempo(1); roda.escrever(e.fase === 'pronto' ? 'Começar' : '', e.fase === 'pronto' ? nomeDe(e.vez).slice(0, 14) : ''); }
+  if (e.fase === 'vez') mostrarTempo(); else { roda.tempo(1); roda.escrever(e.fase === 'pronto' ? 'Começar' : '', e.fase === 'pronto' ? nomeDe(e.vez).slice(0, 14) : '', ''); }
 
   const jogando = ['pronto', 'vez'].includes(e.fase);
-  esquerda.replaceChildren(barra(), e.tema === null ? '' : cartao(e.tema),
-    e.pedir > 1 && jogando ? el('p', { class: 'desempate' }, `Desempate: ${e.pedir} respostas por vez, com letras diferentes.`) : '');
   const acoes = el('div', { class: 'acoes' },
     jogando && e.anterior && el('button', { onclick: () => fazer('naoValeu') }, `A resposta de ${nomeDe(e.anterior.quem)} não valeu`),
     e.fase === 'pronto' && e.antes && el('button', { onclick: () => fazer('voltar') }, e.aviso.motivo === 'tempo' ? `${nomeDe(e.aviso.quem)} foi a tempo` : 'Desfazer'));
   const aviso = e.aviso && `${nomeDe(e.aviso.quem)} saiu da rodada${e.aviso.motivo === 'tempo' ? ': o tempo acabou' : ''}.`;
-  direita.replaceChildren(el('div', { class: 'agora', 'aria-live': 'polite' }, aviso && jogando && el('p', {}, aviso), jogando && el('h2', {}, el('small', {}, 'Vez de'), nomeDe(e.vez))), placar(), acoes);
+  const carta = e.tema === null ? '' : cartao(e.tema);
+  const desempate = e.pedir > 1 && jogando && el('p', { class: 'desempate' }, `Desempate: ${e.pedir} respostas por vez, com letras diferentes.`);
+  const agora = el('div', { class: 'agora', 'aria-live': 'polite' }, aviso && jogando && el('p', {}, aviso), jogando && el('h2', {}, el('small', {}, 'Vez de'), nomeDe(e.vez)));
+  esquerda.replaceChildren(barra(), carta, desempate || '');
+  direita.replaceChildren(agora, placar(), acoes);
 
   if (aberta === 'sair') return cobrir(el('div', { class: 'aviso' }, el('h2', {}, 'Sair da partida?'), el('p', {}, 'O placar desta partida será apagado.'),
     el('div', { class: 'acoes' }, el('button', { class: 'cheio', onclick: () => { aberta = null; desenhar(); } }, 'Continuar jogando'), el('button', { onclick: encerrar }, 'Sair'))));
@@ -147,7 +162,7 @@ function cobrir(conteudo) { cobre.replaceChildren(conteudo); cobre.hidden = fals
 function encerrar() { aberta = null; e = null; pararTempo(); gravar('stop-partida', null); desenhar(); }
 
 function comecar(nomes) {
-  e = novaPartida({ nomes, segundos: ajustes.segundos, meta: ajustes.meta, totalCartas: CARTAS.length, vistas: ler('stop-vistas', []) });
+  e = novaPartida({ nomes, segundos: ajustes.segundos, meta: ajustes.meta, letras: noTeclado() ? LETRAS : LETRAS_DA_RODA, totalCartas: CARTAS.length, vistas: ler('stop-vistas', []) });
   lembrarCarta();
   gravar('stop-partida', e);
   marcarPartida('partida');
@@ -161,22 +176,23 @@ function cadastro() {
   roda.escrever('STOP', '');
   const salvar = () => gravar('stop-ajustes', ajustes);
   const opcoes = (titulo, chave, lista) => el('fieldset', {}, el('legend', {}, titulo), el('div', { class: 'opcoes' }, ...lista.map(([v, t]) =>
-    el('label', {}, el('input', { type: 'radio', name: chave, checked: ajustes[chave] === v, onchange: () => { ajustes[chave] = v; salvar(); roda.virar(ajustes.emVolta); } }), el('span', {}, t)))));
+    el('label', {}, el('input', { type: 'radio', name: chave, checked: ajustes[chave] === v, onchange: () => { ajustes[chave] = v; salvar(); if (chave === 'modo') { const alto = direita.scrollTop; desenhar(); direita.scrollTop = alto; } else roda.virar(ajustes.emVolta); } }), el('span', {}, t)))));
   const campos = ajustes.nomes.map((n, i) => el('div', { class: 'nome' },
     el('input', { type: 'text', value: n, maxlength: 14, placeholder: `Jogador ${i + 1}`, 'aria-label': `Nome do jogador ${i + 1}`, autocomplete: 'off', autocapitalize: 'words', oninput: (ev) => { ajustes.nomes[i] = ev.target.value; salvar(); } }),
     ajustes.nomes.length > 2 && icone('sair', `Tirar jogador ${i + 1}`, () => { ajustes.nomes.splice(i, 1); salvar(); desenhar(); })));
   esquerda.replaceChildren();
-  direita.replaceChildren(
+  direita.replaceChildren(...[
     el('div', { class: 'barra' }, icone('voltar', 'Voltar aos jogos', null, 'a', { href: '/' }), icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom)),
     el('h1', {}, 'Stop'),
     el('p', { class: 'regra' }, 'Diga uma palavra do tema, aperte a letra em que ela começa e bata no botão do meio para passar a vez.'),
     el('fieldset', {}, el('legend', {}, 'Quem joga, na ordem da mesa'), el('div', { class: 'nomes' }, ...campos,
       ajustes.nomes.length < MAX_JOGADORES && el('button', { class: 'mais', onclick: () => { ajustes.nomes.push(''); salvar(); desenhar(); direita.querySelectorAll('.nome input')[ajustes.nomes.length - 1].focus(); } }, 'Mais um'))),
+    pequeno() && opcoes('Tela', 'modo', [['teclado', 'Teclado'], ['roleta', 'Roleta']]),
     opcoes('Tempo para responder', 'segundos', [[10, '10 s'], [15, '15 s'], [20, '20 s']]),
     opcoes('Cartas para vencer', 'meta', [[3, '3'], [5, '5'], [7, '7']]),
-    opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
+    !noTeclado() && opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
     el('button', { class: 'cheio jogar', onclick: () => comecar(ajustes.nomes.map((n, i) => n.trim() || `Jogador ${i + 1}`)) }, 'Jogar'),
-    el('button', { class: 'recado', onclick: () => abrirRecado('stop') }, 'Erro ou sugestão'));
+    el('button', { class: 'recado', onclick: () => abrirRecado('stop') }, 'Erro ou sugestão')].filter(Boolean));
 }
 
 // Toque: vale no instante em que o dedo encosta.
@@ -187,12 +203,12 @@ function apertar(alvo) {
   if (!botao) return;
   if (fazer(e.fase === 'pronto' ? 'comecar' : 'passar')) { tocar('botao'); botao.classList.remove('bateu'); botao.getBBox(); botao.classList.add('bateu'); } else if (e.fase === 'vez') { botao.classList.remove('nega'); botao.getBBox(); botao.classList.add('nega'); }
 }
-roda.svg.addEventListener('pointerdown', (ev) => { ev.preventDefault(); apertar(ev.target); });
-roda.svg.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); apertar(ev.target); } });
+$('#roda').addEventListener('pointerdown', (ev) => { ev.preventDefault(); apertar(ev.target); });
+$('#roda').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); apertar(ev.target); } });
 addEventListener('keydown', (ev) => { // teclado do computador
   if (ev.target.matches('input, button, a, .tecla, .botao') || ev.ctrlKey || ev.metaKey) return;
   const l = ev.key.toUpperCase();
-  if (LETRAS.includes(l)) apertar(roda.teclas.get(l)); else if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); apertar(roda.botao); }
+  if (roda.teclas.has(l)) apertar(roda.teclas.get(l)); else if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); apertar(roda.botao); }
 });
 
 let trava = null;

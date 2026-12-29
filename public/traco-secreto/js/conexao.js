@@ -11,7 +11,7 @@ if (!aparelho) {
 
 async function pedir(rota, corpo) {
   const r = await fetch(API + rota, corpo && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
-  if (r.status === 404) return null;
+  if (r.status === 404 || r.status === 410) return null; // 410: o código CASA, aposentado
   const c = await r.json();
   if (!r.ok) throw new Error(c.erro);
   return c;
