@@ -1,0 +1,50 @@
+import { abrirJanela } from './ui.js';
+
+const NOVIDADES = [
+  ['1.27.1', 'Ao compartilhar o site ou salvar na tela inicial, aparece a imagem da Flora e da Estela.'],
+  ['1.27.0', 'Todos os jogos ganharam o botão Erro ou sugestão: escreva o que aconteceu ou a sua ideia, e o recado chega para quem cuida do site.'],
+  ['1.26.2', 'No Stop, o tic-tac ficou mais calmo e não acelera mais no fim do tempo.'],
+  ['1.26.1', 'Os nomes de quem já ajudou passam mais devagar, na mesma cor da página.'],
+  ['1.26.0', 'A página dos jogos agora se chama CRD Games e tem endereço novo: crd-games.up.railway.app. Salve o site de novo na tela inicial.'],
+  ['1.25.0', 'O aplicativo dos jogos tem ícone novo: Flora e Estela no barco. Para ver, apague o atalho antigo e salve o site de novo na tela inicial.'],
+  ['1.24.0', 'Chegou o Stop, para jogar com o tablet no meio da mesa: diga uma palavra do tema, aperte a letra e bata no botão do meio para passar a vez antes de o tempo acabar.'],
+  ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena, com 31 personagens, bichos, números, letras e Papai do Céu: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou. E a janela do Pix não abre mais sozinha.'],
+  ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
+  ['1.21.0', 'A página de escolha dos jogos ganhou um QR code do Pix para quem quiser ajudar a manter o site no ar.'],
+  ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
+  ['1.15.0', 'A página inicial agora é a escolha do jogo: deslize para o lado e toque no card. O CARDOSO 9 ficou com a sua própria página de início. As salas e os QR codes continuam os mesmos.'],
+  ['1.14.0', 'Salas guardadas: ao tocar em Tabuleiro ou Cartas, escolha a sala e continue de onde parou. Cada sala guarda a partida, as vitórias, as palavras secretas e as cartas que já saíram. A sala Casa ficou com tudo o que já existia, e uma sala nova começa do zero.'],
+  ['1.13.0', 'A categoria Coisa virou cinco: Animal, Comida e bebida, Objeto, Natureza e Festa e tradição. E chegaram 161 cartas novas: agora são 370.'],
+  ['1.12.0', 'Carta que saiu agora só volta depois de uma semana, em qualquer mesa. E a opção Somente inéditas, no cadastro, deixa sair só o que nunca apareceu. Ela vale para todas as mesas.'],
+  ['1.11.0', 'Carta que saiu só volta depois de 72 horas, mesmo fechando o jogo ou abrindo outra mesa. As palavras secretas ficam guardadas no aplicativo para as próximas partidas, com a mesma regra. E chegou o Mimi, um gato pequenininho, cinza com branco. Agora jogam até 10.'],
+  ['1.10.0', 'Palavras secretas: antes da partida, cada um cadastra 5 palavras no celular e o jogo busca as pistas na Wikipédia. A palavra só sai quando quem a cadastrou é o leitor, porque ele já sabe a resposta. E o Jacaré ganhou a voz de um jacaré de verdade.'],
+  ['1.9.0', 'Os bichos ganharam vozes gravadas de verdade e vida própria: cada um anda do seu jeito, dança quando acerta, chora quando perde a vez, dorme quando espera demais e cumprimenta quem para na mesma casa. As ordens do dia viram cena, com correnteza, redemoinho, nuvem e moeda. Toque em Itaipu, nas Cataratas, na Igrejinha e nos outros lugares para ver o que acontece. Com o relógio ligado, o coração bate nos 10 segundos finais. No fim, fogos, pódio e medalhas.'],
+  ['1.8.0', 'Os bichos têm voz: quem perde a vez, erra ou deixa o tempo acabar chora, e quem acerta ou ganha comemora, com o nome dito em voz alta. O botão de som do tabuleiro liga e desliga.'],
+  ['1.7.0', 'A pista aberta aparece também no tabuleiro, em letra grande, no lugar dos números, até o leitor marcar Acertou ou Errou.'],
+  ['1.6.0', 'A seta ao lado do tabuleiro esconde a janela lateral. O tabuleiro ocupa a tela inteira, e a vez, o relógio, os botões e os jogadores ficam na água em volta dos números. E mais 50 cartas do Brasil, do Paraná e de Santa Catarina.'],
+  ['1.5.0', 'Agora cada um escolhe o seu personagem, sem digitar nome: Arara, Luke, Lua, Flora, Bob, Billy, Estela, Sapo e Jacaré. Luke é o pitbull marrom, Lua a pitbull branca, Bob o vira-lata marrom-escuro e Billy o peludo preto e branco. Agora jogam até 9.'],
+  ['1.4.0', 'Botão Pular carta, no celular e no tabuleiro: quando a carta for difícil demais, sai outra no lugar.'],
+  ['1.3.0', 'Mais 55 cartas, com muita coisa do Brasil, do Paraná e de Santa Catarina. Agora dá para escolher o nível: fácil, médio, difícil ou misturado.'],
+  ['1.2.0', 'Tabuleiro novo: um caminho contínuo que gira no redemoinho do Rio Paraná até a base, com a categoria e os 20 números no centro. Em volta, Itaipu, Cataratas do Iguaçu, Sete Quedas, Ponte Ayrton Senna, Igrejinha de Pedra e Marco das Três Fronteiras.'],
+  ['1.1.0', 'O jogo agora se chama CARDOSO 9. Tabuleiro que desce as Sete Quedas do Rio Paraná em sete patamares, sete bichos para escolher, categorias Pessoa, Lugar, Coisa, Ano e Digital, cartas com 20 números, ordens do dia, ficha de palpite, relógio e placar de vitórias.'],
+  ['1.0.0', 'Primeira versão: tabuleiro e cartas em aparelhos diferentes, 75 cartas, faróis, casas especiais e três tamanhos de estrada.'],
+];
+export const novidades = () => abrirJanela('Novidades', `${NOVIDADES.map(([v, t]) => `<h3>Versão ${v}</h3><p>${t}</p>`).join('')}<p class="fraco">As pistas das palavras secretas vêm da Wikipédia (CC BY-SA). Os sons são gravações do Freesound. <a href="/sons/CREDITOS.txt" target="_blank">Ver os créditos</a>.</p>`);
+
+export const comoJogar = () => abrirJanela('Como jogar', `
+  <ol class="regras">
+    <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Escolha a <b>sala</b>, ou crie uma. Para o celular entrar em uma sala nova, leia o QR code ou digite o código.</li>
+    <li>Cada um escolhe o seu personagem, de 2 a 10, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
+    <li>Antes de começar, cada um pode cadastrar 5 <b>palavras secretas</b> no celular. O jogo busca as pistas, e a palavra só sai quando o dono dela é o leitor. Ela fica guardada para as próximas partidas.</li>
+    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas.</li>
+    <li>Pode fechar o jogo quando quiser: a sala guarda a partida, as vitórias, as palavras e as cartas. É só escolher a mesma sala para continuar.</li>
+    <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
+    <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
+    <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>
+    <li>Em cada carta, 4 números são <b>ordens do dia</b>: avançar, voltar, perder a vez, mexer com outro jogador ou ganhar uma ficha. Quem abre uma não dá palpite nessa vez.</li>
+    <li>A <b>ficha de palpite</b> vale fora da vez: avise o leitor e arrisque. Se errar, perde só a ficha.</li>
+    <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
+    <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
+    <li>No tablet, a <b>seta</b> ao lado do tabuleiro esconde a janela lateral e deixa o tabuleiro na tela inteira. Toque de novo para ela voltar.</li>
+    <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>
+  </ol>`);

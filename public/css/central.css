@@ -1,0 +1,38 @@
+/* Central do dono: recados dos jogos e cadastro de quem ajudou. */
+@font-face { font-family: Lexend; src: url(../fontes/lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { padding: 28px 18px 40px; background: #eef3f4; color: #16323a; font: 400 1rem/1.45 Lexend, system-ui, sans-serif; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 1.7rem; letter-spacing: -.02em; margin-bottom: 16px; }
+h2 { font-size: 1.05rem; margin: 28px 0 8px; }
+form { display: grid; gap: 16px; padding: 20px; border-radius: 22px; background: #fff; }
+label { display: grid; gap: 6px; font-weight: 600; }
+input { width: 100%; min-width: 0; height: 50px; padding: 0 14px; border: 2px solid #9fb4ba; border-radius: 14px; background: #fff; color: inherit; font: inherit; font-weight: 400; }
+button { min-height: 50px; padding: 0 20px; border: 0; border-radius: 25px; background: #0b6478; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: .5; }
+ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+li { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 16px; background: #fff; }
+li span { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+li small { display: block; font-size: .85rem; font-weight: 400; color: #48626a; }
+li button, .leve { min-height: 44px; background: #e1eaec; color: #16323a; font-weight: 600; }
+li button.certeza { background: #b3202c; color: #fff; }
+.leve { margin-top: 24px; }
+#aviso { min-height: 1.5em; margin: 16px 0; font-weight: 600; }
+nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+nav button { background: #dbe5e8; color: #16323a; }
+nav [aria-pressed=true] { background: #16323a; color: #fff; }
+.filtros { display: flex; gap: 8px; margin-bottom: 12px; }
+select { flex: 1; min-width: 0; height: 46px; padding: 0 10px; border: 2px solid #9fb4ba; border-radius: 14px; background: #fff; color: inherit; font: inherit; }
+#recados li { display: grid; gap: 10px; padding: 16px; }
+#recados header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+#recados b, #recados i { padding: 2px 10px; border-radius: 10px; font-size: .85rem; font-style: normal; font-weight: 700; }
+#recados .erro { background: #fbdcdd; color: #8f1620; }
+#recados .sugestao { background: #d9ecdc; color: #1c5a2b; }
+#recados i { background: #0b6478; color: #fff; }
+#recados time { margin-left: auto; font-size: .85rem; color: #48626a; }
+#recados li p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#recados li div { display: flex; gap: 8px; }
+.vazio:empty { display: none; }
+a { color: #0b6478; display: inline-block; padding: 10px 0; }
+:focus-visible { outline: 3px solid #0b6478; outline-offset: 3px; }

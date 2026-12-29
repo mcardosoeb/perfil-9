@@ -1,0 +1,12 @@
+Stop
+
+Sons, gravações do Freesound em domínio público (CC0), cortadas e com o volume ajustado:
+  752747  Toy Electronic Typewriter Key Press 3, de sprinkleCipher (tecla)
+  456032  Suction hood button, de TiesWijnen (botão do meio)
+  534094  clock-tick-01.flac, de pbimal (tique)
+  490326  Bell, egg timer, de knufds (tempo esgotado)
+  340578  Ratchet_Triple_Click_Fast.wav, de mickyman5000 (letras subindo)
+
+Letra: Outfit, licença SIL OFL 1.1 (fontes/LICENSE-outfit.txt).
+Disco, tecla, botão do meio e capa: imagens geradas por Cardoso para este jogo.
+Cartas e temas: feitos para este jogo.

@@ -1,0 +1,395 @@
+# ano | 1492 | médio
+Fica no século 15
+Leonardo da Vinci tinha 40 anos
+O último reino muçulmano da Espanha caiu
+Os judeus foram expulsos da Espanha
+A primeira gramática da língua espanhola foi publicada
+Um navegador saiu do porto de Palos
+A rainha Isabel de Castela apoiou uma viagem
+Três caravelas cruzaram o oceano
+Uma delas se chamava Santa Maria
+A terra foi vista em 12 de outubro
+Alguém achou que tinha chegado às Índias
+Portugal e Espanha ainda não tinham dividido o mundo em Tordesilhas
+O Brasil só apareceria no mapa oito anos depois
+Os algarismos somam 16
+Ganhou um filme com o nome "A Conquista do Paraíso"
+Colombo chegou à América
+
+# ano | 1792 | difícil
+Fica no século 18
+A França virou república
+A guilhotina foi usada pela primeira vez em uma execução
+Começaram as obras da Casa Branca
+Mozart tinha morrido no ano anterior
+O Brasil ainda era colônia
+Dona Maria I era a rainha de Portugal
+Dom João passou a governar no lugar da mãe
+Os algarismos somam 19
+É ano bissexto
+A sentença foi lida no Rio de Janeiro
+Dez condenados tiveram a pena trocada por exílio
+Uma cabeça foi exposta em Vila Rica
+Um homem pagou por todos
+A data virou feriado de 21 de abril
+Tiradentes foi enforcado
+
+# ano | 1914 | médio
+Os algarismos somam 15
+O Canal do Panamá foi aberto
+Dorival Caymmi nasceu
+O escritor Julio Cortázar nasceu
+A Seleção Brasileira jogou pela primeira vez
+Carlitos apareceu no cinema
+O Papa Pio X morreu
+O Palestra Itália, hoje Palmeiras, foi fundado
+O Ceará Sporting Club foi fundado
+Venceslau Brás virou presidente do Brasil
+Tropas do governo atacaram o Contestado
+A Alemanha invadiu a Bélgica
+Soldados cavaram trincheiras
+Houve uma trégua de Natal entre inimigos
+O arquiduque Francisco Ferdinando foi assassinado
+Começou a Primeira Guerra Mundial
+
+# ano | 1929 | difícil
+Os algarismos somam 21
+O Vaticano virou um país
+Aconteceu a primeira festa do Oscar
+Hebe Camargo nasceu
+Fernanda Montenegro nasceu
+Anne Frank nasceu
+Martin Luther King nasceu
+O marinheiro Popeye apareceu nos quadrinhos
+Tintim apareceu nos quadrinhos
+Londrina recebeu os primeiros colonizadores
+Washington Luís era o presidente do Brasil
+O preço do café despencou
+Fazendeiros brasileiros quebraram
+Muitos americanos perderam o emprego
+Houve uma quinta-feira negra em outubro
+A Bolsa de Nova York quebrou
+
+# ano | 1939 | médio
+Os algarismos somam 22
+Batman apareceu nos quadrinhos
+"O Mágico de Oz" estreou
+"E o Vento Levou" estreou
+Terminou a Guerra Civil Espanhola
+Pio XII virou Papa
+Freud morreu
+Jorge Amado tinha 27 anos
+Carmen Miranda foi para os Estados Unidos
+Ary Barroso compôs "Aquarela do Brasil"
+Getúlio Vargas era ditador
+O Parque Nacional do Iguaçu foi criado
+A União Soviética atacou a Finlândia
+Inglaterra e França declararam guerra
+Hitler invadiu a Polônia
+Começou a Segunda Guerra Mundial
+
+# ano | 1954 | difícil
+Os algarismos somam 19
+A Alemanha ganhou a Copa na Suíça
+A Hungria perdeu a final depois de um longo tempo invicta
+A Seleção estreou a camisa amarela em Copas
+O Parque Ibirapuera foi inaugurado
+São Paulo fez 400 anos
+Martha Rocha perdeu o Miss Universo
+A culpa teria sido de duas polegadas
+A Catedral da Sé foi inaugurada
+O primeiro livro de O Senhor dos Anéis saiu
+Café Filho virou presidente
+Houve um atentado na Rua Tonelero
+Carlos Lacerda levou um tiro no pé
+Os trabalhadores ganharam aumento de 100% no salário mínimo
+Um presidente saiu da vida para entrar na história
+Getúlio Vargas morreu
+
+# ano | 1961 | difícil
+Os algarismos somam 17
+Lido de cabeça para baixo, continua igual
+Barack Obama nasceu
+A princesa Diana nasceu
+John Kennedy virou presidente
+O Parque do Xingu foi criado
+Che Guevara foi condecorado em Brasília
+O muro de Berlim começou a ser erguido
+Um presidente proibiu biquíni em concurso de miss
+O símbolo dele era uma vassoura
+Ele renunciou em agosto
+Brizola fez a Campanha da Legalidade
+O Brasil virou parlamentarista
+João Goulart tomou posse
+Um russo disse que a Terra era azul
+Yuri Gagarin foi ao espaço
+
+# ano | 1962 | difícil
+Os algarismos somam 18
+Marilyn Monroe morreu
+Tom Cruise nasceu
+O Homem-Aranha apareceu nos quadrinhos
+O primeiro filme de James Bond estreou
+Os Beatles lançaram "Love Me Do"
+O Acre virou estado
+O 13º salário virou lei no Brasil
+O mundo teve medo de uma guerra atômica por causa de Cuba
+Um filme brasileiro ganhou a Palma de Ouro
+O filme premiado foi "O Pagador de Promessas"
+"Garota de Ipanema" foi cantada em público pela primeira vez
+Pelé se machucou na Copa
+Garrincha brilhou
+A Copa foi no Chile
+O Brasil foi bicampeão mundial
+
+# ano | 1986 | médio
+Os algarismos somam 24
+O ônibus espacial Challenger explodiu
+O cometa Halley passou perto da Terra
+Mike Tyson virou campeão mundial
+"Top Gun" estreou
+O Xou da Xuxa estreou
+Rafael Nadal nasceu
+A novela Roda de Fogo estreou
+Zico perdeu um pênalti
+O Brasil caiu diante da França nos pênaltis
+Donas de casa viraram fiscais do Sarney
+Faltou carne no açougue
+O cruzado virou a moeda do Brasil
+Maradona fez um gol com a mão
+A Argentina ganhou a Copa no México
+A usina de Chernobyl explodiu
+
+# ano | 1989 | médio
+Os algarismos somam 27
+Um estudante parou tanques na China
+Raul Seixas morreu
+Luiz Gonzaga morreu
+Salvador Dalí morreu
+Taylor Swift nasceu
+O Game Boy foi lançado
+Os Simpsons estrearam
+O Domingão do Faustão estreou
+O cruzado novo virou a moeda do Brasil
+"Tieta" e "Que Rei Sou Eu?" passaram na TV
+O Brasil ganhou a Copa América em casa
+Silvio Santos tentou ser candidato
+Collor venceu Lula
+Os brasileiros votaram para presidente depois de 29 anos
+O muro de Berlim caiu
+
+# ano | 1997 | difícil
+Os algarismos somam 26
+O primeiro livro de Harry Potter saiu
+"Titanic" estreou
+Hong Kong voltou para a China
+Madre Teresa de Calcutá morreu
+Paulo Freire morreu
+Betinho morreu
+O antropólogo Darcy Ribeiro morreu
+Uma sonda pousou em Marte com um jipinho
+Um computador venceu Kasparov no xadrez
+Guga ganhou Roland Garros pela primeira vez
+A Vale do Rio Doce foi privatizada
+A reeleição foi aprovada no Brasil
+O Papa João Paulo II visitou o Rio
+A ovelha Dolly foi apresentada ao mundo
+A princesa Diana morreu
+
+# ano | 1998 | médio
+Os algarismos somam 27
+O Google foi fundado
+O Viagra chegou às farmácias
+Frank Sinatra morreu
+Tim Maia morreu
+O cantor Leandro, da dupla com Leonardo, morreu
+Nelson Gonçalves morreu
+Lisboa fez uma exposição mundial
+José Saramago ganhou o Nobel
+"Central do Brasil" chegou aos cinemas
+Fernando Henrique foi reeleito
+A Holanda perdeu do Brasil nos pênaltis
+Ronaldo passou mal antes de um jogo
+Zidane fez dois gols de cabeça
+O Brasil perdeu por 3 a 0
+A França ganhou a sua primeira Copa
+
+# ano | 1999 | médio
+Os algarismos somam 28
+Macau voltou para a China
+O real se desvalorizou muito em janeiro
+O Brasil ficou sem luz em um grande apagão
+Dias Gomes morreu
+Dom Hélder Câmara morreu
+"Matrix" estreou
+Bob Esponja estreou
+"Terra Nostra" passou na TV
+O Mais Você estreou
+Fernanda Montenegro disputou o Oscar
+O Palmeiras ganhou a Libertadores
+Os remédios genéricos viraram lei no Brasil
+Muita gente dizia que o mundo ia acabar
+Havia medo do bug do milênio
+Todo mundo esperava a virada para o 2000
+
+# ano | 2000 | fácil
+É ano bissexto
+A soma dos algarismos é 2
+A Olimpíada foi em Sydney
+O Brasil voltou sem ouro
+Guga virou número um do mundo
+O Brasil festejou 500 anos
+Uma réplica de nau fez feio na festa
+O primeiro No Limite passou na TV
+"Laços de Família" passou na TV
+"O Auto da Compadecida" foi para o cinema
+Ainda se usava disquete
+O Corinthians ganhou o Mundial da Fifa
+Vladimir Putin chegou à presidência da Rússia
+O mundo não acabou, como muitos temiam
+Muita gente festejou o novo milênio um ano antes da hora
+Tem três zeros
+
+# ano | 2001 | médio
+Os algarismos somam 3
+Começou o século 21
+Cássia Eller morreu
+Jorge Amado morreu
+Mário Covas morreu
+O primeiro iPod foi lançado
+A Wikipédia nasceu
+O primeiro filme de Harry Potter estreou
+"Shrek" estreou
+A plataforma P-36 afundou
+Guga foi tricampeão em Paris
+A Casa dos Artistas estreou no SBT
+O Athletico Paranaense foi campeão brasileiro
+O Brasil teve racionamento de energia
+Os Estados Unidos invadiram o Afeganistão
+As Torres Gêmeas caíram
+
+# ano | 2006 | médio
+Os algarismos somam 8
+Plutão deixou de ser planeta
+O Twitter nasceu
+Telê Santana morreu
+O Nintendo Wii foi lançado
+Um brasileiro foi ao espaço
+O astronauta era Marcos Pontes
+A Lei Maria da Penha foi sancionada
+Saddam Hussein foi executado
+Um avião da Gol caiu em Mato Grosso
+O Internacional ganhou o Mundial de Clubes
+Lula foi reeleito
+A Copa foi na Alemanha
+Henry tirou o Brasil da Copa
+Zidane deu uma cabeçada
+A Itália foi tetracampeã
+
+# ano | 2007 | médio
+Os algarismos somam 9
+Paulo Autran morreu
+O Papa Bento XVI visitou Aparecida
+Frei Galvão virou santo
+"Tropa de Elite" estreou
+"Paraíso Tropical" passou na TV
+O último livro de Harry Potter saiu
+Kaká foi eleito o melhor do mundo
+Hamilton estreou na Fórmula 1
+O Corinthians foi rebaixado
+Um avião da TAM bateu em Congonhas
+O Rio recebeu os Jogos Pan-Americanos
+O Brasil foi escolhido para sediar a Copa
+O Cristo Redentor foi eleito uma maravilha do mundo
+A TV digital começou em São Paulo
+O primeiro iPhone foi lançado
+
+# ano | 2008 | médio
+A soma dos algarismos é 10
+Dercy Gonçalves morreu
+Dorival Caymmi morreu
+Fidel Castro deixou o poder
+A lei seca começou no trânsito
+"A Favorita" passou na TV
+"Homem de Ferro" estreou
+Felipe Massa perdeu o título na última curva
+O Fluminense perdeu a final da Libertadores
+O bitcoin foi proposto em um texto
+Uma crise começou nos bancos americanos
+Santa Catarina sofreu enchentes no Vale do Itajaí
+Barack Obama foi eleito
+Usain Bolt espantou o mundo
+César Cielo ganhou o ouro
+A Olimpíada foi em Pequim
+
+# ano | 2010 | fácil
+Os algarismos somam 3
+Um terremoto destruiu o Haiti
+Zilda Arns morreu
+José Saramago morreu
+Um vulcão da Islândia parou os aviões
+33 mineiros foram resgatados no Chile
+O Instagram nasceu
+O iPad foi lançado
+"Tropa de Elite 2" bateu recorde
+O Santos de Neymar e Ganso encantou
+Um polvo acertava os resultados
+A vuvuzela fazia barulho
+Dunga era o técnico da Seleção
+A Copa foi na África do Sul
+A Espanha foi campeã
+Dilma foi eleita a primeira mulher presidente
+
+# ano | 2018 | fácil
+Os algarismos somam 11
+Stephen Hawking morreu
+Aretha Franklin morreu
+"Pantera Negra" estreou
+"Vingadores: Guerra Infinita" estreou
+"Segundo Sol" passou na TV
+O príncipe Harry se casou
+Meninos ficaram presos em uma caverna na Tailândia
+O Museu Nacional pegou fogo
+Os caminhoneiros pararam o Brasil
+Faltou gasolina
+Marielle Franco foi morta
+Neymar virou piada por rolar no chão
+A Bélgica eliminou o Brasil
+A Copa foi na Rússia
+Bolsonaro foi eleito
+
+# ano | 2021 | fácil
+Os algarismos somam 5
+Um navio encalhou no Canal de Suez
+Paulo Gustavo morreu
+Tarcísio Meira morreu
+O príncipe Philip morreu
+O Capitólio foi invadido
+"Round 6" virou febre
+Juliette ganhou o Big Brother
+O Pix ainda era novidade
+Messi trocou o Barcelona pelo PSG
+Rayssa Leal ganhou prata aos 13 anos
+Rebeca Andrade ganhou o primeiro ouro
+A Olimpíada foi em Tóquio, com um ano de atraso
+Marília Mendonça morreu
+O Brasil teve uma CPI sobre a pandemia
+A vacina contra a covid começou no Brasil
+
+# ano | 2022 | fácil
+Os algarismos somam 6
+Tem três algarismos iguais
+Jô Soares morreu
+Gal Costa morreu
+Erasmo Carlos morreu
+Milton Gonçalves morreu
+A rainha Elizabeth II morreu
+Pelé morreu
+Will Smith deu um tapa no Oscar
+O remake de "Pantanal" passou na TV
+O Brasil festejou 200 anos de independência
+A Rússia invadiu a Ucrânia
+Lula venceu Bolsonaro
+A Croácia eliminou o Brasil
+A Copa foi em novembro e dezembro
+A Argentina foi campeã no Catar

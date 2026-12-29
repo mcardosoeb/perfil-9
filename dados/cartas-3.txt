@@ -1,0 +1,269 @@
+# ano | 1500 | fácil
+Juan de la Cosa desenhou um mapa que já mostrava as Américas
+Nasceu Carlos V, futuro imperador do Sacro Império
+Bartolomeu Dias morreu num naufrágio
+Foi o último ano do século 15
+Dom Manuel I reinava em Portugal
+O espanhol Pinzón explorou o litoral do Nordeste em janeiro
+Uma frota de 13 embarcações saiu de Lisboa em março
+Uma missa foi rezada numa praia do sul da Bahia
+Um escrivão mandou uma longa carta ao rei
+É um número redondo
+Um monte da Bahia ganhou o nome de Pascoal
+Pedro Álvares Cabral chegou ao Brasil
+O Renascimento estava em alta na Itália
+Portugal e Espanha disputavam os mares
+O tratado de Tordesilhas já existia
+Pero Vaz de Caminha estava a bordo
+
+# ano | 1808 | difícil
+Beethoven estreou sua Quinta Sinfonia
+Os Estados Unidos proibiram a entrada de novos africanos escravizados
+Madri se revoltou contra as tropas de Napoleão
+Foi fundado o Jardim Botânico do Rio
+Salvador ganhou a primeira escola de medicina do país
+Começou a funcionar a Imprensa Régia
+Saiu a Gazeta do Rio de Janeiro
+O Correio Braziliense começou a ser impresso em Londres
+Foi criado o Banco do Brasil
+Os portos brasileiros foram abertos às nações amigas
+O Rio passou a ser a sede do governo português
+A família real portuguesa desembarcou no Brasil
+Foi ano bissexto
+Dom João era príncipe regente
+A viagem começou fugindo de Napoleão
+O Rio ganhou milhares de moradores de repente
+
+# ano | 1822 | fácil
+Champollion anunciou como ler os hieróglifos
+Nasceu o cientista Louis Pasteur
+Nasceu Gregor Mendel, o monge das ervilhas
+Bolívar e San Martín se encontraram em Guayaquil
+Uma batalha no vulcão Pichincha libertou Quito
+José Bonifácio virou ministro
+Leopoldina presidiu uma reunião decisiva em setembro
+Começou com o Dia do Fico
+O Brasil ganhou a bandeira do Império
+Terminou com a coroação de um imperador
+Um riacho paulista entrou para a história
+O Brasil se tornou independente
+O Brasil deixou de obedecer a Lisboa
+Dom Pedro tinha 23 anos no grande dia
+Terminou com o Brasil sendo um império
+Uma pintura famosa retrata um momento dele, a cavalo
+
+# ano | 1888 | médio
+Nasceu o poeta Fernando Pessoa
+A primeira câmera Kodak chegou às lojas
+Foi fundada a National Geographic Society
+Dunlop patenteou um pneu com ar
+A Alemanha teve três imperadores no mesmo ano
+Van Gogh feriu a própria orelha
+Raul Pompeia publicou O Ateneu
+Um assassino misterioso apavorou Londres
+Tem três algarismos iguais
+Uma princesa assinou um documento em maio
+O Brasil foi o último país das Américas a tomar essa decisão
+Foi assinada a Lei Áurea
+Foi ano bissexto
+Machado de Assis já era famoso
+Dom Pedro II ainda reinava
+A princesa Isabel governava como regente
+
+# ano | 1889 | médio
+Nasceu Charles Chaplin
+Nasceu a poeta Cora Coralina
+Uma fábrica japonesa de baralhos, a futura Nintendo, foi fundada
+O Moulin Rouge abriu as portas
+Van Gogh pintou A Noite Estrelada
+Quatro novos estados entraram para os Estados Unidos
+A Revolução Francesa fez cem anos
+A Ilha Fiscal recebeu um baile luxuoso
+A Torre Eiffel foi inaugurada
+O Brasil ganhou a bandeira que usa até hoje
+Uma família foi mandada para o exílio na Europa
+Deodoro proclamou a República
+O café mandava na economia do Brasil
+Paris recebeu uma Exposição Universal
+O marechal da vez estava doente
+Novembro foi o mês decisivo
+
+# ano | 1912 | difícil
+Nasceu o matemático Alan Turing
+A China virou república
+Estocolmo recebeu os Jogos Olímpicos
+Scott chegou ao Polo Sul e descobriu que era o segundo
+Nasceu o escritor Jorge Amado
+Nasceu Nelson Rodrigues
+Nasceu Luiz Gonzaga, o Rei do Baião
+Começou a Guerra do Contestado
+Foi fundado o Santos Futebol Clube
+Flamengo e Fluminense jogaram o primeiro clássico
+O bondinho do Pão de Açúcar começou a funcionar
+O Titanic afundou
+Foi ano bissexto
+Um navio enorme fez sua primeira viagem
+O Brasil era presidido por Hermes da Fonseca
+Faltavam dois anos para a Primeira Guerra
+
+# ano | 1922 | difícil
+Nasceu o escritor José Saramago
+James Joyce publicou Ulisses
+Um paciente recebeu insulina pela primeira vez
+Mussolini chegou ao poder na Itália
+Foi criada a União Soviética
+Dois portugueses cruzaram o Atlântico Sul de avião
+O Partido Comunista foi fundado no Brasil
+Houve a primeira transmissão oficial de rádio no Brasil
+Tenentes se revoltaram no Forte de Copacabana
+Foi aberta a tumba de Tutancâmon
+O Brasil festejou cem anos de independência
+Artistas agitaram o Theatro Municipal de São Paulo
+Tarsila voltou da Europa e conheceu os modernistas
+O Rio recebeu uma grande exposição internacional
+Howard Carter fez a descoberta de sua vida
+Mário de Andrade foi vaiado
+
+# ano | 1945 | médio
+Nasceu Bob Marley
+Nasceu Elis Regina
+Nasceu Raul Seixas
+George Orwell publicou A Revolução dos Bichos
+Gabriela Mistral ganhou o Nobel de Literatura
+Três líderes se reuniram em Yalta
+Começou o julgamento de Nuremberg
+Getúlio Vargas foi tirado do poder
+Soldados brasileiros tomaram Monte Castello
+Foi criada a ONU
+Bombas atômicas atingiram duas cidades
+Terminou a Segunda Guerra Mundial
+Hitler morreu
+Roosevelt morreu
+Os pracinhas voltaram para casa
+Eurico Gaspar Dutra foi eleito presidente
+
+# ano | 1958 | médio
+Nasceu Madonna
+Nasceu Michael Jackson
+Nasceu Cazuza
+A pecinha da Lego foi patenteada
+Foi criada a NASA
+Jorge Amado publicou Gabriela, Cravo e Canela
+Surgiu o símbolo da paz, com três riscos num círculo
+Maria Esther Bueno venceu em duplas em Wimbledon
+João Gilberto gravou Chega de Saudade
+Juscelino estava na metade do governo
+Um garoto de 17 anos encantou a Suécia
+O Brasil ganhou sua primeira Copa
+Garrincha enlouqueceu os marcadores
+Bellini ergueu a taça com as duas mãos
+O jogo final foi em Estocolmo
+A bossa nova começava a aparecer
+
+# ano | 1960 | médio
+Nasceu Maradona
+Nasceu Ayrton Senna
+Nasceu Renato Russo
+Hitchcock lançou Psicose
+O Chile sofreu o terremoto mais forte já medido
+Um etíope venceu a maratona olímpica descalço
+Os Beatles adotaram esse nome
+Dezessete países africanos ficaram independentes
+Kennedy foi eleito presidente
+Jânio Quadros foi eleito com uma vassoura como símbolo
+O Rio deixou de ser a capital
+Brasília foi inaugurada
+Foi ano bissexto
+Roma recebeu os Jogos Olímpicos
+Candangos fizeram festa em abril
+O Rio virou estado da Guanabara
+
+# ano | 1969 | médio
+Nasceu Michael Schumacher
+O Concorde voou pela primeira vez
+Dois computadores trocaram mensagem pela ARPANET
+Foi fundada a Embraer
+Surgiu o jornal O Pasquim
+Os Beatles tocaram num telhado de Londres
+Médici assumiu a presidência
+Pelé marcou seu milésimo gol
+O Jornal Nacional foi ao ar pela primeira vez
+Woodstock reuniu uma multidão na lama
+Uma águia pousou, e ela era uma nave
+O homem pisou na Lua
+O Brasil vivia sob ditadura
+Neil Armstrong ficou famoso
+Milhões viram uma transmissão de muito longe
+Jimi Hendrix tocou num festival de fazenda
+
+# ano | 1970 | médio
+Salvador Allende foi eleito no Chile
+O Dia da Terra foi celebrado pela primeira vez
+A represa de Assuã ficou pronta, no Egito
+Uma missão espacial voltou sem pousar, depois de uma explosão
+Morreu Jimi Hendrix
+Morreu Janis Joplin
+O Black Sabbath lançou seu primeiro disco
+Começou a construção da Transamazônica
+Os Beatles anunciaram o fim
+Cartões amarelo e vermelho estrearam numa Copa
+Carlos Alberto ergueu uma taça no México
+O Brasil virou tricampeão mundial
+O Brasil venceu a Itália por 4 a 1 na final
+Jairzinho marcou em todos os jogos do torneio
+A seleção era treinada por Zagallo
+A taça Jules Rimet ficou com o Brasil de vez
+
+# ano | 1985 | difícil
+Nasceu Cristiano Ronaldo
+A Microsoft lançou o primeiro Windows
+Gorbachev assumiu o comando da União Soviética
+Um terremoto devastou a Cidade do México
+Os destroços do Titanic foram encontrados
+Artistas se uniram contra a fome no Live Aid
+Marty McFly viajou no tempo no cinema
+O vale-transporte foi criado
+Roque Santeiro parou o país na televisão
+O Rio recebeu seu primeiro grande festival de rock
+José Sarney virou presidente
+Tancredo Neves foi eleito, mas não tomou posse
+Queen cantou para uma multidão no Rio
+A ditadura militar brasileira terminou
+Freddie Mercury brilhou em Wembley
+Um DeLorean ficou famoso
+
+# ano | 1994 | fácil
+Nasceu Justin Bieber
+Uma livraria virtual chamada Amazon foi fundada
+O túnel sob o Canal da Mancha foi inaugurado
+O primeiro PlayStation saiu no Japão
+A série Friends estreou
+Morreu Tom Jobim
+Morreu Kurt Cobain
+Estreou o Castelo Rá-Tim-Bum
+Simba apareceu no cinema
+Mandela virou presidente
+Roberto Baggio chutou por cima
+O Brasil trocou de moeda e ganhou o tetra
+Romário e Bebeto fizeram dupla
+Uma curva em Ímola parou o Brasil
+Fernando Henrique foi eleito presidente
+Uma final foi decidida nos pênaltis
+
+# ano | 2002 | fácil
+O Timor-Leste se tornou independente
+Salt Lake City recebeu os Jogos de Inverno
+As notas de euro começaram a circular
+Tobey Maguire vestiu a roupa do Homem-Aranha
+Morreu Chico Xavier
+O novo Código Civil brasileiro foi sancionado
+Estreou o filme Cidade de Deus
+O Big Brother estreou no Brasil
+Lê-se igual de trás para a frente
+Lula foi eleito pela primeira vez
+Um atacante cortou o cabelo deixando só um tufo na frente
+O Brasil foi pentacampeão
+Felipão era o técnico
+Ronaldo marcou dois na final contra a Alemanha
+A Copa foi em dois países da Ásia
+Muita gente acordou de madrugada para ver futebol

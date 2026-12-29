@@ -1,0 +1,228 @@
+// Tela do tablet: a trilha, a vez de cada um e os números das pistas.
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { conectar } from './conexao.js';
+import { criarMapa } from './mapa.js';
+import { comecar } from './palavras.js';
+import { comoJogar } from './ajuda.js';
+import { abrirRecado } from './recado.js';
+import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, tocar } from './som.js';
+
+export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
+  app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
+      ${logo('pequeno')}<span class="codigo"></span><span class="ligacao"></span>
+      <button class="redondo" data-t="som" aria-label="Som"></button><button class="redondo" data-t="tema" aria-label="Dia ou noite">${ICONES.tema}</button>
+      <button class="redondo" data-t="cheia" aria-label="Tela cheia">${ICONES.cheia}</button><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
+    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><button class="puxador" data-t="painel">${ICONES.seta}</button><aside class="painel"></aside></div>`;
+  const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao'), codigo = raiz.querySelector('.codigo');
+  const puxador = raiz.querySelector('.puxador');
+  // Janela lateral escondida: o tabuleiro ocupa a tela, e a vez, os botões e os jogadores ficam na água em volta do quadro.
+  function mostrarPainel(aberto) {
+    raiz.classList.toggle('solto', !aberto);
+    puxador.setAttribute('aria-expanded', aberto);
+    puxador.setAttribute('aria-label', aberto ? 'Esconder a janela lateral' : 'Mostrar a janela lateral');
+  }
+  mostrarPainel(ler('painel') !== 'escondido');
+  function alternarPainel() {
+    const abrir = raiz.classList.contains('solto');
+    guardar('painel', abrir ? null : 'escondido');
+    document.startViewTransition ? document.startViewTransition(() => mostrarPainel(abrir)) : mostrarPainel(abrir);
+  }
+  const SOM_DO_LUGAR = { Itaipu: 'agua', 'Cataratas do Iguaçu': 'agua', 'Sete Quedas': 'agua', 'Igrejinha de Pedra': 'sino' };
+  let pararLugar = () => {};
+  const mapa = criarMapa(raiz.querySelector('.trilha'), {
+    aoTocarLugar(nome) {
+      pararLugar();
+      if (SOM_DO_LUGAR[nome]) pararLugar = gravacao(SOM_DO_LUGAR[nome], { volume: 0.55 });
+      else tocar(nome === 'Ponte Ayrton Senna' ? 'buzina' : 'clarim');
+    },
+  });
+  let e = null, anterior = null, caiu = false, andando = false, jaChorou = '';
+  raiz.addEventListener('pointerdown', destravarSom, { once: true });
+  // Quem perde a vez chora, uma vez só: se o tempo acabou e depois o leitor marcou Errou, não repete.
+  function chorarNaVez(estado, espera) {
+    const vez = [estado.rodada, estado.puladas, estado.abertas.length].join();
+    if (jaChorou === vez) return;
+    jaChorou = vez;
+    const { id, cor } = estado.jogadores[estado.vez];
+    chorar(cor, espera);
+    mapa.humor(id, 'chora', 4200);
+  }
+  // Suspense: o coração bate nos 10 segundos finais, em dobro nos 5 últimos, e o tambor rufa nos 3.
+  let pararTambor = null, batida = 0;
+  function acabarSuspense() {
+    raiz.classList.remove('suspense');
+    clearTimeout(batida);
+    pararTambor?.();
+    pararTambor = null;
+  }
+  nosSegundosFinais((falta) => {
+    if (!e?.podePalpitar) return;
+    raiz.classList.add('suspense');
+    coracao(0.35 + (10 - falta) * 0.05);
+    if (falta <= 5) batida = setTimeout(() => coracao(0.6), 500);
+    if (falta <= 3) pararTambor ??= gravacao('tambor', { volume: 0.5 });
+  });
+  quandoAcabarTempo(() => {
+    acabarSuspense();
+    tocar('tempo');
+    if (e?.podePalpitar) chorarNaVez(e, 0.65);
+  });
+
+  const conexao = conectar(mesa, 'tabuleiro', {
+    aoMudar(novo) {
+      anterior = e;
+      e = novo;
+      desenhar(codigo, nomeDaSala(e));
+      if (!e.abertas.length) jaChorou = '';
+      const acabou = e.fase === 'resultado' || e.fase === 'fim';
+      const agora = acabou && anterior && anterior.fase !== e.fase;
+      if (anterior) {
+        if (agora && e.resultado.acertou) {
+          const { cor, nome } = jogador(e, e.resultado.acertou);
+          tocar('acertou');
+          if (e.fase !== 'fim') comemorar(cor, `${nome} acertou!`);
+        } else if (e.abertas.length > anterior.abertas.length) {
+          tocar('pista');
+          const { id } = e.jogadores[e.vez], tipo = e.surpresa?.tipo;
+          if (tipo === 'perde') { chorarNaVez(e, 0.3); mapa.enfeitar(id, 'nuvem'); }
+          if (tipo === 'ficha') mapa.enfeitar(id, 'moeda');
+        } else if (anterior.podePalpitar && e.rodada === anterior.rodada && e.abertas.length === anterior.abertas.length && (agora || e.vez !== anterior.vez)) chorarNaVez(anterior);
+      }
+      // A ordem do dia vira cena: a correnteza leva para a frente e o redemoinho puxa para trás.
+      const levado = anterior && e.rodada === anterior.rodada && (e.surpresa ? e.abertas.length > anterior.abertas.length : ['manda', 'recua'].includes(anterior.surpresa?.tipo) && e.abertas.length === anterior.abertas.length)
+        ? e.jogadores.find((j) => j.pos !== jogador(anterior, j.id)?.pos && !e.resultado?.movimentos.some((m) => m.id === j.id)) : null;
+      const cena = levado && { id: levado.id, tipo: levado.pos > jogador(anterior, levado.id).pos ? 'corrente' : 'voragem' };
+      if (cena) gravacao('mergulho', { volume: 0.6 });
+      if (!e.prazo || e.prazo !== anterior?.prazo) acabarSuspense();
+      if (agora) andando = true;
+      else if (!acabou) andando = false;
+      mapa.atualizar(e, agora ? e.resultado.movimentos : null, () => {
+        if (!andando) return;
+        andando = false;
+        if (e.fase === 'fim') {
+          const { cor, nome } = jogador(e, e.vencedor);
+          tocar('fim');
+          comemorar(cor, `${nome} ganhou!`, 1);
+          gravacao('palmas', { volume: 0.5, espera: 1.6 });
+          mapa.festejar(e.vencedor, (n) => { if (n % 3 === 0 && n < 24) gravacao('fogos', { volume: 0.3 + Math.random() * 0.25, tom: 0.8 + Math.random() * 0.5 }); });
+        } else if (e.resultado.acertou) mapa.humor(e.resultado.acertou, 'danca', 4500);
+        pintar();
+      }, cena);
+      if (foiPulada(anterior, e)) avisar('Carta pulada. Escolha um número da nova.');
+      pintar();
+    },
+    aoCair(v) { if (v !== caiu) { caiu = v; pintarLigacao(); } },
+    aoPerder() { avisar('Essa sala não existe mais.'); trocarSala(); },
+  });
+
+  function pintarLigacao() {
+    const n = e?.conectados.cartas ?? 0;
+    ligacao.className = `ligacao ${caiu ? 'ruim' : n ? 'boa' : ''}`;
+    ligacao.innerHTML = `${ICONES.celular}<span>${caiu ? 'Sem internet' : n === 0 ? 'Nenhum celular' : n === 1 ? 'Celular conectado' : `${n} celulares`}</span>`;
+    const som = raiz.querySelector('[data-t="som"]');
+    som.innerHTML = ligado ? ICONES.som : ICONES.mudo;
+    som.setAttribute('aria-pressed', ligado);
+  }
+
+  function placar() {
+    return `<ul class="placar">${e.jogadores.map((j, i) => {
+      const papel = e.fase === 'fim' ? '' : i === e.leitor ? 'lê' : i === e.vez && e.fase === 'pistas' ? 'vez' : '';
+      return `<li class="${papel === 'vez' ? 'da-vez' : ''}">${miniatura(j.cor)}<b>${esc(j.nome)}</b>${papel === 'lê' ? '<i>lendo</i>' : ''}
+        ${fichas(j)}<strong>${andando ? '' : j.pos}</strong></li>`;
+    }).join('')}</ul>`;
+  }
+
+  // Fica no centro do tabuleiro: a categoria da carta e os 20 números, que dão lugar à pista enquanto se pensa no palpite.
+  function numeros() {
+    const topo = `<div class="categoria ${e.categoria}"><b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b></div>`;
+    if (e.pistaAtual) {
+      const { n, texto } = e.pistaAtual;
+      return `${topo}<div class="pista ${texto.length > 55 ? 'longa' : ''}" role="status"><b>${n}</b><p>${esc(texto)}</p></div>`;
+    }
+    const livre = e.fase === 'pistas' && !e.naVez.length;
+    return `${topo}<div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
+      const aberta = e.abertas.includes(n);
+      return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
+    }).join('')}</div>`;
+  }
+
+  // Os três primeiros no pódio, com o vencedor no alto.
+  const classificados = () => [...e.jogadores].sort((a, b) => (b.id === e.vencedor) - (a.id === e.vencedor) || b.pos - a.pos);
+  const palco = () => `<div class="palco">${classificados().slice(0, 3).map((j, i) => `<div class="degrau d${i + 1}">${miniatura(j.cor, i ? '' : 'campeao')}<b>${i + 1}º</b><span>${esc(j.nome)}</span></div>`).join('')}</div>`;
+  const medalhasDe = (j) => (e.medalhas ?? []).filter((m) => m.ids.includes(j.id)).map((m) => `<em class="medalha"><svg viewBox="0 0 20 26" aria-hidden="true"><path fill="#b8332a" d="M4 0h5l3 10H7Z"/><path fill="#3978b8" d="M16 0h-5L8 10h5Z"/><circle cx="10" cy="17" r="8" fill="#f5b81f" stroke="#a87407" stroke-width="1.500"/><path fill="#fff4c9" d="M10 11.500l1.600 3.400 3.700.5-2.700 2.500.7 3.700-3.300-1.800-3.300 1.800.7-3.700-2.700-2.500 3.700-.5Z"/></svg><span><b>${m.nome}</b> ${m.porque}</span></em>`).join('');
+
+  function rodada() {
+    const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
+    if (e.fase === 'passar') {
+      return `<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>${e.palavraDe ? 'É uma palavra cadastrada por quem lê. ' : ''}Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
+        ${e.conectados.cartas ? '' : `<div class="lembrete"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><p>Nenhum celular conectado. Leia o QR code ou abra Cartas e digite <b>${mesa}</b>.</p></div>`}`;
+    }
+    const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
+    if (e.surpresa) return surpresa(e);
+    const anteriores = e.pistasLidas.filter((p) => p.n !== e.pistaAtual?.n);
+    const lidas = anteriores.length ? `<ol class="lidas">${anteriores.reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
+    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Leia a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${botaoPular}${lidas}`;
+  }
+
+  function fimDaRodada() {
+    if (andando) return `<div class="resposta"><small>Era</small><h2>${esc(e.carta.resposta)}</h2></div>${resumo(e)}`;
+    if (e.fase === 'fim') {
+      const v = jogador(e, e.vencedor);
+      return `<div class="vitoria">${miniatura(v.cor, 'campeao')}<small>Missão cumprida</small><h2>${esc(v.nome)} venceu</h2><p>A última resposta era ${esc(e.carta.resposta)}.</p>${palco()}</div>
+        <ol class="podio">${classificados().map((j) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}<span>${casas(j.pos)}, ${j.acertos} ${j.acertos === 1 ? 'acerto' : 'acertos'}</span>${medalhasDe(j)}</li>`).join('')}</ol>
+        <button class="botao grande" data-t="novo-ja">Novo jogo</button>`;
+    }
+    return `<div class="resposta"><small>Era</small><h2>${esc(e.carta.resposta)}</h2></div>${resumo(e)}
+      <button class="botao grande" data-t="proxima">Próxima rodada</button>`;
+  }
+
+  function pintar() {
+    raiz.dataset.fase = e.fase;
+    raiz.classList.toggle('muitos', e.jogadores.length > 6);
+    pintarLigacao();
+    desenhar(quadro, e.fase === 'cadastro' ? '' : e.fase === 'fim' && !andando ? palco() : numeros());
+    raiz.classList.toggle('festejando', e.fase === 'fim' && !andando);
+    if (e.fase === 'cadastro') {
+      desenhar(painel, `<section class="parear"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><div><h2>Conecte o celular</h2>
+        <p>Aponte a câmera para o QR code, ou abra Cartas e digite:</p><b class="codigo-grande">${mesa}</b></div></section>${cadastro(e)}`);
+    } else {
+      const acabou = e.fase === 'resultado' || e.fase === 'fim', naVez = e.fase === 'pistas' && !e.surpresa;
+      desenhar(painel, `<section class="agora ${naVez ? '' : 'aviso'}">${acabou ? fimDaRodada() : rodada()}</section>${e.fase === 'fim' && !andando ? '' : placar()}`);
+    }
+  }
+
+  function menu() {
+    abrirJanela('Menu', `<div class="pilha">
+      <button class="botao vazado" data-j="pistas">${e.config.mostrarPistas ? 'Esconder' : 'Mostrar'} no tabuleiro as pistas anteriores</button>
+      ${e.podeDesfazer ? '<button class="botao vazado" data-j="desfazer">Desfazer a última jogada</button>' : ''}
+      <button class="botao vazado" data-j="regras">Como jogar</button>
+      ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
+      ${e.fase === 'cadastro' ? '' : `<button class="botao vazado" data-j="tempo">Relógio do palpite: ${e.config.tempo ? `${e.config.tempo} s` : 'desligado'}</button>`}
+      <button class="botao vazado" data-j="outra">Trocar de sala</button>
+      <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
+      pistas: () => conexao.agir('configurar', { mostrarPistas: !e.config.mostrarPistas }),
+      desfazer: () => conexao.agir('desfazer'),
+      tempo: () => conexao.agir('configurar', { tempo: { 0: 30, 30: 60, 60: 0 }[e.config.tempo] }),
+      regras: comoJogar,
+      novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
+      outra: trocarSala,
+      recado: () => abrirRecado('cardoso-9'),
+    })[j]());
+  }
+
+  raiz.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b || !e && b.dataset.t !== 'sair') return;
+    if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
+    if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
+    ({
+      sair, menu, iniciar: () => comecar(e, conexao), tema: trocarTema, painel: alternarPainel,
+      som: () => { alternarSom(); pintarLigacao(); },
+      cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
+      pular: () => pularCarta(e, conexao),
+      proxima: () => conexao.agir('proximaRodada'),
+      'novo-ja': () => conexao.agir('novoJogo'),
+    })[b.dataset.t]?.();
+  });
+  return () => { acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
+}
