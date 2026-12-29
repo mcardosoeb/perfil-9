@@ -7,9 +7,7 @@ import { join } from 'node:path';
 import { WebSocket } from 'ws';
 import { criarServidor } from '../server.js';
 import { criarSala } from '../lib/experimentar/sala.js';
-import { LISTA } from '../lib/experimentar/jogos/conquista.js';
 import { JOGOS, PREFIXO } from '../public/experimentar/js/catalogo.js';
-import { INGREDIENTES, PRATOS } from '../public/experimentar/jogos/cozinha-dados.js';
 
 const NA_TV = JOGOS.filter((j) => j.tela === 'tv'), pagina = (c) => join(import.meta.dirname, '..', 'public', 'experimentar', c);
 function sala(jogo, n) {
@@ -32,7 +30,7 @@ test('todo jogo de TV chega ao fim, com o mínimo e com o máximo de gente', () 
 });
 
 test('a TV não recebe o que é segredo', () => {
-  const proibido = { cozinha: ['maos', 'mao'], pescaria: ['peixe'], tesouro: ['tesouro', 'sabe', 'armadilhas', 'moedas', 'escolhas', 'mentiras'], conquista: ['fila'], leilao: ['baus', 'micos'], corrida: [] };
+  const proibido = { pescaria: ['peixe'], leilao: ['baus', 'micos'] };
   for (const jogo of NA_TV) {
     const s = sala(jogo, jogo.max);
     s.receber('tv', null, { tipo: 'comecar' });
@@ -41,7 +39,6 @@ test('a TV não recebe o que é segredo', () => {
       const { g } = s.visao('tv');
       if (!g) continue;
       for (const campo of proibido[jogo.id]) assert.ok(!(campo in g) && !(g.p ?? []).some((p) => campo in p), `${jogo.id}: ${campo}`);
-      if (g.passo === 'pergunta') assert.ok(g.certa === undefined && g.respostas === undefined);
       if (g.passo === 'lance') assert.ok(g.lances === undefined && g.efeito === undefined);
     }
   }
@@ -71,13 +68,6 @@ test('entrar: nome, bicho sem dono e lugar de robô', () => {
   assert.ok(!JSON.stringify(s.visao('tv')).includes('"id"')); // o código do aparelho não sai
 });
 
-test('perguntas e pratos bem formados', () => {
-  for (const { pergunta, opcoes } of LISTA) assert.ok(pergunta.endsWith('.') || pergunta.endsWith('?'), pergunta), assert.equal(new Set(opcoes).size, 4, pergunta);
-  assert.ok(LISTA.length >= 40);
-  for (const [nome, fig, itens] of PRATOS) for (const f of [fig, ...itens]) assert.ok(existsSync(pagina(`figuras/${f}.svg`)), `${nome}: ${f}`);
-  for (const [, , itens] of PRATOS) for (const i of itens) assert.ok(INGREDIENTES[i]);
-});
-
 test('páginas, avaliação e duas famílias ao mesmo tempo', async (t) => {
   const s = criarServidor({ pastaDados: mkdtempSync(join(tmpdir(), 'experimentar-')) });
   await new Promise((r) => s.listen(0, r));
@@ -89,8 +79,8 @@ test('páginas, avaliação e duas famílias ao mesmo tempo', async (t) => {
     for (const arq of [`jogos/${j.id}.js`, `jogos/${j.id}.css`, `capas/${j.id}.jpg`, `fontes/${j.letra}.woff2`]) assert.ok(existsSync(pagina(arq)), arq);
     assert.equal((await fetch(`${base}/api/apoio/recado`, { method: 'POST', headers: json, body: JSON.stringify({ jogo: PREFIXO + j.id, tipo: 'sugestao', texto: 'Avaliação: Talvez.' }) })).status < 300, true);
   }
-  assert.equal((await fetch(`${base}/experimentar/nada`)).status, 404);
-  assert.equal((await fetch(`${base}/experimentar/api/salas/nova/eco`, { method: 'POST' })).status, 404);
+  for (const id of ['nada', 'cozinha']) assert.equal((await fetch(`${base}/experimentar/${id}`)).status, 404);
+  assert.equal((await fetch(`${base}/experimentar/api/salas/nova/batata`, { method: 'POST' })).status, 404);
 
   const nova = async () => (await (await fetch(`${base}/experimentar/api/salas/nova/leilao`, { method: 'POST' })).json()).codigo;
   const ligar = (codigo, papel, aparelho = '') => { const c = new WebSocket(`${base.replace('http', 'ws')}/experimentar/api/ao-vivo?sala=${codigo}&papel=${papel}&aparelho=${aparelho}`, { origin: base }); c.recebido = []; c.on('message', (m) => c.recebido.push(JSON.parse(m))); return new Promise((r, x) => { c.on('open', () => r(c)); c.on('error', x); }); };
