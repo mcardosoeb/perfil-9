@@ -5,7 +5,7 @@ export const JOGOS = [
   { id: 'pescaria', pronto: true, nome: 'Pescaria no Paraná', tela: 'tv', min: 1, max: 8, tempo: '2 minutos', cor: '#0b5a66', tinta: '#ffffff', letra: 'shrikhand',
     frase: 'Lance a linha, espere a fisgada e puxe sem arrebentar.',
     regras: ['Segure Lançar: quanto mais tempo, mais fundo vai a linha. Os grandes ficam no fundo.', 'Quando o celular avisar, toque em Fisgar.', 'Segure para puxar e solte quando a linha ficar esticada demais.', 'Ganha quem juntar mais quilos.'] },
-  { id: 'leilao', nome: 'Leilão dos Baús', tela: 'tv', min: 2, max: 8, tempo: '6 minutos', cor: '#5b1a45', tinta: '#ffffff', letra: 'rye',
+  { id: 'leilao', pronto: true, nome: 'Leilão dos Baús', tela: 'tv', min: 2, max: 8, tempo: '6 minutos', cor: '#5b1a45', tinta: '#ffffff', letra: 'rye',
     frase: 'Lances secretos em baús fechados. Pode vir ouro ou um mico.',
     regras: ['Todos começam com 20 moedas e dão um lance secreto.', 'Uma pessoa por rodada espia o baú. Ela pode contar a verdade ou blefar.', 'O maior lance paga e abre. Pode ter ouro, bomba, ímã ou mico.', 'Depois de 8 baús, vence quem tiver mais moedas.'] },
   { id: 'infiltrado', nome: 'O Infiltrado', tela: 'um', min: 3, max: 10, tempo: '5 minutos por rodada', cor: '#2c4a5e', tinta: '#ffffff', letra: 'special-elite',

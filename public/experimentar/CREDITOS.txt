@@ -4,4 +4,5 @@ Figuras: Fluent Emoji Flat, da Microsoft (https://github.com/microsoft/fluentui-
 Letras: Google Fonts, com a licença de cada uma em /experimentar/fontes/LICENSE-NOME.txt.
 Sons: os mesmos dos outros jogos do site. Créditos em /sons/CREDITOS.txt, /stop/CREDITOS.txt e /traco-secreto/sons/CREDITOS.txt.
 Pescaria no Paraná: cenário, peixes, barcos e capa feitos para este site.
-Bichos, baú, batata e cenários: desenhos próprios.
+Leilão dos Baús: barracão, baús, peças e capa feitos para este site.
+Bichos, batata e cenários: desenhos próprios.
