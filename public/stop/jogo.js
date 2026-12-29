@@ -10,17 +10,18 @@ const $ = (s) => document.querySelector(s);
 const esquerda = $('#esquerda'), direita = $('#direita'), cobre = $('#cobre');
 const deitado = matchMedia('(min-aspect-ratio: 1/1)');
 let roda, montada = '';
+// Celular e tablet menor (até uns 8 polegadas) jogam no teclado. Vale o tamanho do aparelho, não o da janela, que muda com as barras do navegador.
+const pequeno = () => Math.min(screen.width, screen.height) < 760;
 const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch { return padrao; } };
 const gravar = (chave, valor) => { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* segue sem lembrar */ } };
 
-const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, tela: 'teclado', ...ler('stop-ajustes', {}) };
+const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, ...ler('stop-ajustes', {}) };
 let e = ler('stop-partida', null); // null: cadastro
 if (e?.fase === 'vez') e = agir(e, 'pausar'); // a página foi reaberta no meio da vez
 let fimDaVez = 0, relogio = 0, proximoTique = 0, tac = false;
 
 const ICONES = {
   voltar: '<path d="M15 4l-8 8 8 8"/>', som: '<path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7M19.500 6a8.500 8.500 0 0 1 0 12"/>', mudo: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',
-  tela: '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/>',
   sair: '<path d="M6 6l12 12M18 6L6 18"/>', mais: '<path d="M12 5v14M5 12h14"/>',
 };
 function el(tag, atributos = {}, ...filhos) {
@@ -37,7 +38,6 @@ function icone(nome, rotulo, onclick, tag = 'button', mais = {}) {
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
   return b;
 }
-const TELAS = [['teclado', 'Teclado'], ['voltas', 'Roda dupla'], ['borda', 'Em volta'], ['roda', 'Como hoje']];
 const nomeDe = (i) => e.jogadores[i].nome;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
@@ -99,16 +99,15 @@ function placar() {
 }
 const barra = () => el('div', { class: 'barra' },
   icone('sair', 'Sair da partida', () => janela('sair')),
-  icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom),
-  icone('tela', 'Trocar a tela', () => { const t = TELAS.map(([v]) => v); ajustes.tela = t[(t.indexOf(ajustes.tela) + 1) % t.length]; if (e.fase === 'vez') fazer('pausar'); gravar('stop-ajustes', ajustes); desenhar(); }));
+  icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom));
 function trocarSom() { ajustes.som = !ajustes.som; gravar('stop-ajustes', ajustes); ligarSom(ajustes.som); desenhar(); }
 
 let aberta = null; // janela por cima: 'sair'
 function janela(qual) { if (e?.fase === 'vez') fazer('pausar'); aberta = qual; desenhar(); }
 
-// O cadastro mostra sempre a roda do brinquedo; a partida usa a tela escolhida.
+// O cadastro mostra sempre a roda do brinquedo; a partida, a tela que serve ao aparelho.
 function arrumarRoda() {
-  const tela = e ? ajustes.tela : 'roda', qual = `${tela} ${deitado.matches}`;
+  const tela = e && pequeno() ? 'teclado' : 'roda', qual = `${tela} ${deitado.matches}`;
   document.body.dataset.tela = tela;
   if (qual !== montada) { roda = montarRoda($('#roda'), tela, deitado.matches); montada = qual; }
   roda.virar(ajustes.emVolta && tela === 'roda');
@@ -137,15 +136,8 @@ function desenhar() {
   const carta = e.tema === null ? '' : cartao(e.tema);
   const desempate = e.pedir > 1 && jogando && el('p', { class: 'desempate' }, `Desempate: ${e.pedir} respostas por vez, com letras diferentes.`);
   const agora = el('div', { class: 'agora', 'aria-live': 'polite' }, aviso && jogando && el('p', {}, aviso), jogando && el('h2', {}, el('small', {}, 'Vez de'), nomeDe(e.vez)));
-  $('.dentro')?.remove();
-  if (ajustes.tela === 'borda') {
-    $('#roda').append(el('div', { class: 'dentro' }, carta, agora));
-    esquerda.replaceChildren(barra(), acoes, desempate || '');
-    direita.replaceChildren(placar());
-  } else {
-    esquerda.replaceChildren(barra(), carta, desempate || '');
-    direita.replaceChildren(agora, placar(), acoes);
-  }
+  esquerda.replaceChildren(barra(), carta, desempate || '');
+  direita.replaceChildren(agora, placar(), acoes);
 
   if (aberta === 'sair') return cobrir(el('div', { class: 'aviso' }, el('h2', {}, 'Sair da partida?'), el('p', {}, 'O placar desta partida será apagado.'),
     el('div', { class: 'acoes' }, el('button', { class: 'cheio', onclick: () => { aberta = null; desenhar(); } }, 'Continuar jogando'), el('button', { onclick: encerrar }, 'Sair'))));
@@ -188,18 +180,17 @@ function cadastro() {
     el('input', { type: 'text', value: n, maxlength: 14, placeholder: `Jogador ${i + 1}`, 'aria-label': `Nome do jogador ${i + 1}`, autocomplete: 'off', autocapitalize: 'words', oninput: (ev) => { ajustes.nomes[i] = ev.target.value; salvar(); } }),
     ajustes.nomes.length > 2 && icone('sair', `Tirar jogador ${i + 1}`, () => { ajustes.nomes.splice(i, 1); salvar(); desenhar(); })));
   esquerda.replaceChildren();
-  direita.replaceChildren(
+  direita.replaceChildren(...[
     el('div', { class: 'barra' }, icone('voltar', 'Voltar aos jogos', null, 'a', { href: '/' }), icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom)),
     el('h1', {}, 'Stop'),
     el('p', { class: 'regra' }, 'Diga uma palavra do tema, aperte a letra em que ela começa e bata no botão do meio para passar a vez.'),
     el('fieldset', {}, el('legend', {}, 'Quem joga, na ordem da mesa'), el('div', { class: 'nomes' }, ...campos,
       ajustes.nomes.length < MAX_JOGADORES && el('button', { class: 'mais', onclick: () => { ajustes.nomes.push(''); salvar(); desenhar(); direita.querySelectorAll('.nome input')[ajustes.nomes.length - 1].focus(); } }, 'Mais um'))),
-    opcoes('Tela para jogar', 'tela', TELAS),
     opcoes('Tempo para responder', 'segundos', [[10, '10 s'], [15, '15 s'], [20, '20 s']]),
     opcoes('Cartas para vencer', 'meta', [[3, '3'], [5, '5'], [7, '7']]),
-    opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
+    !pequeno() && opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
     el('button', { class: 'cheio jogar', onclick: () => comecar(ajustes.nomes.map((n, i) => n.trim() || `Jogador ${i + 1}`)) }, 'Jogar'),
-    el('button', { class: 'recado', onclick: () => abrirRecado('stop') }, 'Erro ou sugestão'));
+    el('button', { class: 'recado', onclick: () => abrirRecado('stop') }, 'Erro ou sugestão')].filter(Boolean));
 }
 
 // Toque: vale no instante em que o dedo encosta.

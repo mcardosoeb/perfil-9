@@ -8,6 +8,7 @@ import { criarServidor } from '../server.js';
 import { novoAcervo } from '../lib/acervo.js';
 import { novaSala } from '../lib/jogo.js';
 import { novaSala as novaSalaTraco } from '../lib/traco-secreto/jogo.js';
+import { abrirArmazem as abrirTraco } from '../lib/traco-secreto/armazem.js';
 
 const JOGOS = { 'CARDOSO 9': ['/api', 'tabuleiro', (i) => ({ tipo: 'adicionarJogador', cor: ['roxo', 'azul'][i] })], 'Traço Secreto': ['/traco-secreto/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, time: i })] };
 const pastaNova = () => mkdtempSync(join(tmpdir(), 'familias-'));
@@ -95,4 +96,12 @@ test('quem tenta adivinhar códigos é barrado também nos que existem', async (
     for (let i = 0; i < 60; i++) assert.equal((await a(`${api}/salas/ZZ${String.fromCharCode(65 + (i / 26), 65 + (i % 26))}`)).status, 404);
     assert.equal((await a(`${api}/salas/${codigo}`)).status, 429);
   }
+});
+
+test('um CASA.json antigo que sobrou não cria uma segunda Casa', () => {
+  const pasta = pastaNova(), sala = (codigo, mais) => writeFileSync(join(pasta, `${codigo}.json`), JSON.stringify({ estado: novaSalaTraco(codigo, 'Casa'), desenhos: {}, vistas: {}, em: 1, ...mais }));
+  sala('CASA');
+  sala('WXYZ', { casa: true });
+  const armazem = abrirTraco(pasta, null);
+  assert.deepEqual([[...armazem.salas.keys()], armazem.casa()], [['WXYZ'], 'WXYZ']);
 });
