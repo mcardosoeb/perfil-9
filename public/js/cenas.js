@@ -33,3 +33,33 @@ export const balao = (x, y, texto) => {
   return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g class="balao-pula"><path d="M-5 -2L0 7 5 -2Z"/><rect x="${-w / 2}" y="-26" width="${w}" height="26" rx="13"/><text y="-8">${texto}</text></g></g>`;
 };
 export const poeira = '<circle cx="-9" cy="1" r="5"/><circle cx="8" cy="2" r="6"/><circle cx="0" cy="4" r="4"/>';
+
+// Cena grande no meio do rio, por cima do quadro, enquanto os bichos andam em volta. Só mexe transform e opacity, por causa da TV.
+// Acertou: o bicho salta da água. Errou: a onda passa por cima, e ele fica encharcado, com um peixe na cabeça.
+const gota = (x, y, dx, dy, r, espera) => `<g transform="translate(${x} ${y})"><path class="respingo" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${espera}s" d="M0 ${-r * 1.7}Q${r * 1.3} ${r * 0.2} 0 ${r}Q${-r * 1.3} ${r * 0.2} 0 ${-r * 1.7}Z"/></g>`;
+const respingos = (y, espera, n = 12) => Array.from({ length: n }, (_, i) => {
+  const lado = (i / (n - 1)) * 2 - 1;
+  return gota(200 + lado * 60, y, Math.round(lado * 130), Math.round(-150 + Math.abs(lado) * 90 - (i % 3) * 22), 7 + (i % 3) * 3, espera + (i % 4) * 0.03);
+}).join('');
+const papel = () => Array.from({ length: 18 }, (_, i) => {
+  const a = (i / 18) * 2 * Math.PI, r = 205 + (i % 3) * 26;
+  return `<g transform="translate(200 200) rotate(${(a * 180) / Math.PI})"><rect class="papel" style="--ate:${r}px;animation-delay:${0.55 + (i % 4) * 0.04}s" x="-6" y="-9" width="12" height="18" rx="3" fill="${CORES[i % CORES.length]}"/></g>`;
+}).join('');
+const SOL = Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M0 0L-34 -300H34Z"/>`).join('');
+const onda = (y, sobe) => `M-60 ${y}${`q25 ${-sobe} 50 0t50 0`.repeat(6)}V420H-60Z`;
+const PEIXE = '<g class="peixe-pula"><path d="M20 0L38 -12 34 0 38 12Z" fill="#e0692f"/><path d="M-26 0Q-8 -19 22 0 -8 19 -26 0Z" fill="#f08a3c"/><path d="M-6 -9Q4 -20 10 -7Z" fill="#e0692f"/><circle cx="-14" cy="-3" r="3.400" fill="#fff"/><circle cx="-14.500" cy="-3" r="1.700" fill="#1a1c2c"/></g>';
+let cena = null, fimDaCena = 0;
+export function tirarCena() { clearTimeout(fimDaCena); cena?.remove(); cena = null; }
+export function cenaDoPalpite(pai, { certo, bicho, titulo, texto, peixe = [2, -164] }) {
+  tirarCena();
+  cena = document.createElement('div');
+  cena.className = `cena ${certo ? 'certo' : 'errado'}`;
+  cena.setAttribute('role', 'status');
+  const noMeio = `<g transform="translate(200 ${certo ? 300 : 306})"><g class="cena-bicho ${certo ? 'danca' : 'chora'}"><g transform="scale(3.100)">${bicho}</g>${certo ? '' : `<g transform="translate(${peixe[0]} ${peixe[1]}) scale(1.300)">${PEIXE}</g>`}</g></g>`;
+  cena.innerHTML = `<div class="cena-roda"><div class="cena-disco"><svg viewBox="0 0 400 400" aria-hidden="true">${certo
+    ? `<g transform="translate(200 215)"><g class="cena-sol">${SOL}</g></g><path class="cena-fundo" d="${onda(292, 16)}"/>${noMeio}<path class="cena-agua" d="${onda(318, 18)}"/>`
+    : `<path class="cena-fundo" d="${onda(268, 16)}"/>${noMeio}<path class="cena-agua" d="${onda(318, 18)}"/><g class="onda-grande"><path class="onda-corpo" d="M-300 420Q-130 350 -40 200 40 40 190 36 290 40 292 118 262 84 214 104 168 130 190 200 230 290 480 320V420Z"/><path class="onda-crista" d="M-150 340Q-85 275 -40 200 40 40 190 36 290 40 292 118 262 84 214 104"/></g>`}</svg></div>
+    <svg class="cena-solta" viewBox="0 0 400 400" aria-hidden="true">${certo ? papel() + respingos(300, 0.12) : respingos(250, 0.75, 14)}</svg></div><p><b>${titulo}</b><span>${texto}</span></p>`;
+  pai.append(cena);
+  fimDaCena = setTimeout(tirarCena, certo ? 3000 : 2700);
+}

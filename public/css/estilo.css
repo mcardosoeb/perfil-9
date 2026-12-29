@@ -566,3 +566,53 @@ dialog::backdrop { background: #0009; }
 .pilha h3 { margin: 0; }
 .segmentos.musicas { grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
 .musicas :last-child { grid-column: 1 / -1; min-height: 46px; }
+
+/* Cena do palpite: um disco no meio do rio, com o bicho grande. Não segura o toque. */
+.cena { grid-area: 2 / 1; position: relative; z-index: 3; min-height: 0; overflow: hidden; pointer-events: none; animation: cena-some .3s ease-in 2.7s both; }
+.cena.errado { animation-delay: 2.4s; }
+@keyframes cena-some { to { opacity: 0; } }
+.cena-roda { position: absolute; left: var(--centro-x); top: var(--centro-y); width: calc(var(--centro-lado) * 1.12); aspect-ratio: 1; translate: -50% -52%; animation: cena-abre .32s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes cena-abre { from { transform: scale(.3); opacity: 0; } }
+.cena-disco { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #f7c53d; box-shadow: 0 0 0 6px #fff, 0 10px 0 6px #0004; }
+.errado .cena-disco { background: #6f93a6; }
+.cena svg { display: block; width: 100%; height: 100%; }
+.cena .cena-solta { position: absolute; inset: 0; overflow: visible; }
+.cena-sol { fill: #ffe08a; animation: girar 14s linear infinite; }
+.cena-fundo { fill: #2f94ab; }
+.cena-agua { fill: #56bccb; }
+.errado .cena-fundo { fill: #2d6880; }
+.errado .cena-agua { fill: #4189a0; }
+.certo .cena-bicho { animation: saltar .95s .08s both; }
+@keyframes saltar {
+  0% { transform: translateY(330px) scale(.9, 1.1); animation-timing-function: cubic-bezier(.15, .7, .4, 1); }
+  52% { transform: translateY(-70px) scale(.96, 1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  80% { transform: scale(1.1, .88); }
+  100% { transform: none; }
+}
+.errado .cena-bicho { animation: levar-onda 1.15s .2s both; }
+@keyframes levar-onda {
+  0%, 30% { transform: none; }
+  52% { transform: translate(38px, 26px) rotate(16deg); }
+  74% { transform: translate(-12px, 6px) rotate(-7deg); }
+  100% { transform: none; }
+}
+.onda-grande { opacity: 0; animation: passar-onda 1.4s .1s linear both; }
+@keyframes passar-onda { 0% { transform: translateX(-340px); opacity: 1; } 88% { opacity: 1; } 100% { transform: translate(730px, 60px); opacity: 0; } }
+.onda-corpo { fill: #2f94ab; }
+.onda-crista { fill: none; stroke: #eafaff; stroke-width: 16; stroke-linecap: round; }
+.respingo { fill: #9fe0ec; stroke: #fff; stroke-width: 1.5; opacity: 0; animation: respingar .8s cubic-bezier(.2, .7, .4, 1) both; }
+@keyframes respingar { 0% { transform: scale(.4); opacity: 0; } 2%, 70% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; } }
+.papel { opacity: 0; animation: jogar-papel 1.5s cubic-bezier(.1, .7, .3, 1) both; }
+@keyframes jogar-papel { 0% { transform: translateY(-60px); opacity: 0; } 2%, 65% { opacity: 1; } 100% { transform: translateY(calc(var(--ate) * -1)) rotate(200deg); opacity: 0; } }
+.peixe-pula { transform-box: fill-box; transform-origin: center; animation: peixe-chega .5s .95s ease-out both, peixe-bate .22s 1.45s ease-in-out infinite alternate; }
+@keyframes peixe-chega { from { transform: translate(130px, -170px) rotate(220deg); opacity: 0; } 30% { opacity: 1; } }
+@keyframes peixe-bate { to { transform: rotate(-16deg) translateY(-5px); } }
+.cena p { position: absolute; left: var(--centro-x); top: calc(var(--centro-y) + var(--centro-lado) * .3); translate: -50% 0; margin: 0; display: grid; justify-items: center; text-align: center; animation: cena-abre .3s .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+.errado p { animation-delay: 1s; }
+.cena b { padding: .18em .55em .06em; border-radius: 14px; background: #2c351f; color: #ffd75a; font: 400 calc(var(--centro-lado) * .165)/1.05 var(--titulo); white-space: nowrap; }
+.errado b { background: #1d3947; color: #fff; }
+.cena span { margin-top: -4px; padding: .35em .9em .2em; border-radius: 0 0 12px 12px; background: #fff; color: #1d2512; font-weight: 800; font-size: max(14px, calc(var(--centro-lado) * .058)); white-space: nowrap; }
+.leve .cena-sol, .leve .papel:nth-child(even) { animation: none; }
+.leve .cena-solta g:nth-child(even) { display: none; }
+/* Com a janela escondida, a resposta fica no mesmo lugar: aparece quando a cena acaba. */
+.solto:has(> .cena.certo) .agora.aviso { visibility: hidden; }

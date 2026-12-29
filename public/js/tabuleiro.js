@@ -1,5 +1,7 @@
 // Tela do tablet: a trilha, a vez de cada um e os números das pistas.
 import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, nosSegundosFinais, casas, CATEGORIAS, confirmar, desenhar, esc, fichas, foiPulada, guardar, ICONES, jogador, iconeCategoria, ler, logo, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, trocarTema, vitorias } from './ui.js';
+import { animal, DE_PERFIL } from './animais.js';
+import { cenaDoPalpite, tirarCena } from './cenas.js';
 import { conectar } from './conexao.js';
 import { criarMapa } from './mapa.js';
 import { comecar } from './palavras.js';
@@ -52,6 +54,16 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     chorar(cor, espera);
     mapa.humor(id, 'chora', 4200);
   }
+  // O bicho grande no meio do rio, quando o leitor marca Acertou ou Errou.
+  function mostrarAcerto({ cor, nome }) {
+    const { passos } = e.resultado.movimentos.find((m) => m.motivo === 'acertou') ?? {};
+    gravacao('mergulho', { volume: 0.5 });
+    cenaDoPalpite(raiz, { certo: true, bicho: animal(cor), titulo: 'Acertou!', texto: passos ? `${esc(nome)} avança ${casas(passos)}` : esc(nome) });
+  }
+  function mostrarErro({ cor, nome }) {
+    gravacao('mergulho', { volume: 0.6, espera: 0.35 });
+    cenaDoPalpite(raiz, { certo: false, bicho: animal(cor), titulo: 'Errou!', texto: `Não foi dessa vez, ${esc(nome)}`, peixe: DE_PERFIL.includes(cor) ? [42, -150] : undefined });
+  }
   // Suspense: o coração bate nos 10 segundos finais, em dobro nos 5 últimos, e o tambor rufa nos 3.
   let pararTambor = null, batida = 0;
   function acabarSuspense() {
@@ -81,17 +93,23 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       if (!e.abertas.length) jaChorou = '';
       const acabou = e.fase === 'resultado' || e.fase === 'fim';
       const agora = acabou && anterior && anterior.fase !== e.fase;
+      if (anterior && e.rev !== anterior.rev) tirarCena();
       if (anterior) {
         if (agora && e.resultado.acertou) {
-          const { cor, nome } = jogador(e, e.resultado.acertou);
+          const quem = jogador(e, e.resultado.acertou), { cor, nome } = quem;
           tocar('acertou');
+          mostrarAcerto(quem);
           if (e.fase !== 'fim') comemorar(cor, `${nome} acertou!`);
         } else if (e.abertas.length > anterior.abertas.length) {
           tocar('pista');
           const { id } = e.jogadores[e.vez], tipo = e.surpresa?.tipo;
           if (tipo === 'perde') { chorarNaVez(e, 0.3); mapa.enfeitar(id, 'nuvem'); mapa.raio(id); }
           if (tipo === 'ficha') mapa.enfeitar(id, 'moeda');
-        } else if (anterior.podePalpitar && e.rodada === anterior.rodada && e.abertas.length === anterior.abertas.length && (agora || e.vez !== anterior.vez)) chorarNaVez(anterior);
+        } else if (e.rodada === anterior.rodada && e.puladas === anterior.puladas && e.abertas.length === anterior.abertas.length && ['pistas', 'resultado', 'fim'].includes(e.fase)) {
+          // Com 2 pessoas a vez não muda depois do erro: o que mostra o erro é o palpite deixar de valer. Ficha gasta sem acerto também é erro.
+          const daFicha = e.jogadores.find((j) => j.fichas < (jogador(anterior, j.id)?.fichas ?? 0));
+          if (daFicha) { mostrarErro(daFicha); chorar(daFicha.cor, 0.9); } else if (anterior.podePalpitar && !e.podePalpitar) { mostrarErro(anterior.jogadores[anterior.vez]); chorarNaVez(anterior, 0.9); }
+        }
       }
       // A ordem do dia vira cena: a correnteza leva para a frente e o redemoinho puxa para trás.
       const levado = anterior && e.rodada === anterior.rodada && (e.surpresa ? e.abertas.length > anterior.abertas.length : ['manda', 'recua'].includes(anterior.surpresa?.tipo) && e.abertas.length === anterior.abertas.length)
@@ -236,5 +254,5 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();
   });
-  return () => { musicaNoTabuleiro(false); for (const toque of ['click', 'keydown']) document.removeEventListener(toque, cuidarDaMusica); acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
+  return () => { musicaNoTabuleiro(false); tirarCena(); for (const toque of ['click', 'keydown']) document.removeEventListener(toque, cuidarDaMusica); acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
 }
