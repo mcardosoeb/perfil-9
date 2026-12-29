@@ -148,7 +148,7 @@ export const MUSICAS = {
   vila: { nome: 'Vila tranquila', dura: 258.09 },
   amazonas: { nome: 'Tema do Amazonas', dura: 56.046875 },
 };
-const SOBRA = 0.25, VOLUME = 0.35, BAIXO = 0.1;
+const SOBRA = 0.25, VOLUME = 0.12, BAIXO = 0.04; // ao fundo: ele achou 0,35 alto demais
 export let musica = ler('musica') ?? 'coelho';
 if (musica !== 'nenhuma' && !MUSICAS[musica]) musica = 'coelho';
 let noTabuleiro = false, tocando = null, ganho = null, baixaAte = 0, subir = 0;

@@ -252,6 +252,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     })[j]());
   }
 
+  const telaCheia = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {}));
   // A engrenagem: cada escolha vale na hora, e a janela continua aberta.
   function ajustes() {
     const opcoes = (j, atual, lista, classe = '') => `<div class="segmentos ${classe}">${lista.map(([id, nome]) => `<button data-j="${j}" data-fica data-id="${id}" aria-pressed="${id === atual}">${nome}</button>`).join('')}</div>`;
@@ -259,8 +260,11 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       <h3>Música de fundo</h3>${opcoes('musica', ligado ? musica : 'nenhuma', [...Object.entries(MUSICAS).map(([id, m]) => [id, m.nome]), ['nenhuma', 'Sem música']], 'musicas')}
       <h3>Pistas anteriores no tabuleiro</h3>${opcoes('pistas', e.config.mostrarPistas ? 'sim' : 'nao', [['sim', 'Mostrar'], ['nao', 'Esconder']])}
       ${e.fase === 'cadastro' ? '' : `<h3>Relógio do palpite</h3>${opcoes('tempo', e.config.tempo, [[0, 'Desligado'], [30, '30 s'], [60, '60 s']])}`}
+      <h3>Tela</h3><div class="segmentos"><button data-j="tema" data-fica>Dia ou noite</button>${document.fullscreenEnabled ? '<button data-j="cheia" data-fica>Tela cheia</button>' : ''}</div>
       <h3>Narração política</h3>${opcoes('politica', ligado && politicaLigada() ? 'sim' : 'nao', [['nao', 'Desligada'], ['sim', 'Ligada']])}
       <p class="fraco">Imitação de humor, não são as vozes reais. Desliga sozinha depois de 12 horas.</p></div>`, (j, b) => {
+      if (j === 'tema') return trocarTema();
+      if (j === 'cheia') return telaCheia();
       const { id } = b.dataset;
       ({
         musica: () => escolherMusica(id),
@@ -279,9 +283,8 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
     ({
-      sair, menu, ajustes, iniciar: () => comecar(e, conexao), tema: trocarTema, painel: alternarPainel,
+      sair, menu, ajustes, iniciar: () => comecar(e, conexao), tema: trocarTema, cheia: telaCheia, painel: alternarPainel,
       som: () => { alternarSom(); pintarLigacao(); },
-      cheia: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()?.catch(() => {})),
       pular: () => pularCarta(e, conexao),
       proxima: () => conexao.agir('proximaRodada'),
       'novo-ja': () => conexao.agir('novoJogo'),

@@ -205,6 +205,14 @@ input:not([type='radio']) { min-height: 48px; min-width: 0; padding: 8px 14px 6p
   .placar { top: calc(var(--centro-y) + var(--centro-lado) * .47 + 24px); }
 }
 @media (max-width: 600px) { .tabuleiro .codigo, .tabuleiro .ligacao span { display: none; } }
+/* No celular, dia ou noite e tela cheia ficam só nas Configurações: na barra, alargavam a página. */
+.tabuleiro .barra { min-width: 0; overflow-x: clip; }
+@media (max-width: 540px) {
+  .tabuleiro .barra { gap: 2px; padding-inline: 4px; }
+  .tabuleiro .barra :is([data-t='tema'], [data-t='cheia']) { display: none; }
+  .tabuleiro .ligacao { padding-inline: 8px; }
+}
+@media (max-width: 370px) { .tabuleiro .logo.pequeno { --t: 1rem; } .tabuleiro .barra .redondo { width: 40px; } }
 
 .parear { display: flex; align-items: center; gap: 16px; background: var(--folha); border-radius: 14px; padding: 14px; }
 .parear img { width: 132px; height: 132px; border-radius: 8px; flex: none; }
