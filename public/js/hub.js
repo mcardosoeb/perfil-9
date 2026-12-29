@@ -40,7 +40,8 @@ addEventListener('keydown', (ev) => {
 acompanhar();
 
 // Apoio por Pix: só o QR code pequeno no canto (ou o link, no celular), e só para quem já jogou. A janela abre apenas quando a pessoa toca nele.
-const mostrarAjuda = () => { document.querySelector('.ajuda').hidden = !jaJogou(); };
+const PEDIR_APOIO = false; // pausado pelo dono em 2026-12-28; só ele manda voltar (true)
+const mostrarAjuda = () => { document.querySelector('.ajuda').hidden = !PEDIR_APOIO || !jaJogou(); };
 document.querySelector('.ajuda').addEventListener('click', () => janela.showModal());
 document.querySelector('.fechar').addEventListener('click', () => janela.close());
 janela.addEventListener('click', (ev) => { if (ev.target === janela) janela.close(); });
