@@ -19,8 +19,8 @@ export function abrirSalas(app, { entrar, voltar }) {
       return;
     }
     if (fechada) return;
-    tela(`<h1>Escolha a sala</h1><p>Cada sala guarda a partida, as vitórias e as cartas que já saíram.</p>
-      <ul class="salas">${salas.map(cartao).join('')}</ul>
+    tela(`<h1>Escolha a sala</h1><p>${salas.length ? 'Cada sala guarda a partida, as vitórias e as cartas que já saíram.' : 'Crie a sala da sua família em um aparelho e entre com o código no outro. Só entra quem tem o código.'}</p>
+      ${salas.length ? `<ul class="salas">${salas.map(cartao).join('')}</ul>` : ''}
       <button class="botao" data-ver="nova">Criar sala nova</button><button class="botao vazado" data-ver="codigo">Entrar com o código</button>`);
   }
   function nova() {

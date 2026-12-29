@@ -1,17 +1,26 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.38.0', 'No CARDOSO 9, carta que já saiu agora só volta depois de 2 meses. Para recomeçar antes, há o botão Zerar o histórico de cartas, no cadastro da partida.'],
+  ['1.37.1', 'O tabuleiro do CARDOSO 9 voltou a caber na tela do celular, e a música de fundo ficou bem mais baixa.'],
+  ['1.37.0', 'O tabuleiro do CARDOSO 9 ganhou o botão de engrenagem, com as configurações: música de fundo, pistas anteriores, relógio do palpite e narração.'],
+  ['1.36.0', 'O tabuleiro do CARDOSO 9 ganhou música de fundo. Nas configurações dá para trocar entre Pulo do coelho, Céu azul, Vila tranquila e Tema do Amazonas, ou ficar sem música. Ela abaixa sozinha quando os bichos falam. E cada palpite virou uma cena no meio do rio: quem acerta salta da água, e quem erra leva uma onda e fica com um peixe na cabeça.'],
+  ['1.35.0', 'Jogo novo: Leilão dos Baús. Dê o seu lance em segredo pelo celular e veja na TV se o baú tinha ouro, bomba, ímã ou um mico para pagar. Uma pessoa por rodada espia antes, e pode mentir.'],
+  ['1.34.0', 'Jogo novo: Pescaria no Paraná. O rio aparece na TV, e cada pessoa pesca com o próprio celular. Quem juntar mais quilos em 2 minutos ganha, e a TV guarda o recorde do maior peixe.'],
+  ['1.33.1', 'O Modo extremo do CARDOSO 9 ficou sem chuva. As nuvens, as ondas, os raios e os trovões continuam.'],
+  ['1.33.0', 'A página Jogos em teste ficou com os cinco escolhidos: Pescaria no Paraná, Leilão dos Baús, O Infiltrado, Batata Quente e Noite na Vila.'],
+  ['1.32.0', 'Chegou a página Jogos em teste, com jogos novos para experimentar e avaliar. O botão fica no alto da página inicial.'],
+  ['1.31.0', 'Stop: a roleta vai de A a S, sem T, U e V, com teclas maiores. No celular e no tablet menor dá para escolher entre Teclado e Roleta antes de jogar.'],
+  ['1.30.0', 'Stop no celular e no tablet menor: as letras viram um teclado, em ordem, de pé e com teclas maiores, e o botão fica embaixo, perto do polegar. No iPhone, o som passa a tocar mesmo no modo silencioso.'],
+  ['1.29.0', 'Cada família joga na sua sala: a lista mostra só as salas em que o aparelho já entrou, e nas outras só entra quem tem o código. A sala Casa deixou de aparecer para todos e ganhou um código próprio. No Traço Secreto, a TV cria uma sala só dela na primeira vez.'],
   ['1.28.0', 'Chegou o Modo extremo no CARDOSO 9: 150 casas no mesmo rio, com chuva, raios e trovões. Escolha no Tamanho da missão, antes de começar. As regras são as mesmas, e quem perde a vez leva um raio de susto.'],
   ['1.27.1', 'Ao compartilhar o site ou salvar na tela inicial, aparece a imagem da Flora e da Estela.'],
   ['1.27.0', 'Todos os jogos ganharam o botão Erro ou sugestão: escreva o que aconteceu ou a sua ideia, e o recado chega para quem cuida do site.'],
   ['1.26.2', 'No Stop, o tic-tac ficou mais calmo e não acelera mais no fim do tempo.'],
-  ['1.26.1', 'Os nomes de quem já ajudou passam mais devagar, na mesma cor da página.'],
   ['1.26.0', 'A página dos jogos agora se chama CRD Games e tem endereço novo: crd-games.up.railway.app. Salve o site de novo na tela inicial.'],
   ['1.25.0', 'O aplicativo dos jogos tem ícone novo: Flora e Estela no barco. Para ver, apague o atalho antigo e salve o site de novo na tela inicial.'],
   ['1.24.0', 'Chegou o Stop, para jogar com o tablet no meio da mesa: diga uma palavra do tema, aperte a letra e bata no botão do meio para passar a vez antes de o tempo acabar.'],
-  ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena, com 31 personagens, bichos, números, letras e Papai do Céu: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou. E a janela do Pix não abre mais sozinha.'],
-  ['1.22.0', 'A página de escolha dos jogos ganhou uma tarja com o nome de quem já ajudou a manter o site.'],
-  ['1.21.0', 'A página de escolha dos jogos ganhou um QR code do Pix para quem quiser ajudar a manter o site no ar.'],
+  ['1.23.0', 'Chegou o Quem Está Aí?, um jogo de memória para criança pequena, com 31 personagens, bichos, números, letras e Papai do Céu: ela olha a sombra e diz quem é, e o adulto toca em Acertou ou Não acertou.'],
   ['1.16.0', 'O tabuleiro ficou mais leve para o navegador da TV: responde antes aos toques do celular, e os bichos chegam à casa no tempo certo mesmo em aparelho lento.'],
   ['1.15.0', 'A página inicial agora é a escolha do jogo: deslize para o lado e toque no card. O CARDOSO 9 ficou com a sua própria página de início. As salas e os QR codes continuam os mesmos.'],
   ['1.14.0', 'Salas guardadas: ao tocar em Tabuleiro ou Cartas, escolha a sala e continue de onde parou. Cada sala guarda a partida, as vitórias, as palavras secretas e as cartas que já saíram. A sala Casa ficou com tudo o que já existia, e uma sala nova começa do zero.'],
@@ -37,7 +46,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Abra <b>Tabuleiro</b> no tablet e <b>Cartas</b> no celular. Escolha a <b>sala</b>, ou crie uma. Para o celular entrar em uma sala nova, leia o QR code ou digite o código.</li>
     <li>Cada um escolhe o seu personagem, de 2 a 10, na ordem em que estão sentados. A cada rodada, um deles é o leitor e fica com o celular, sem mostrar a ninguém.</li>
     <li>Antes de começar, cada um pode cadastrar 5 <b>palavras secretas</b> no celular. O jogo busca as pistas, e a palavra só sai quando o dono dela é o leitor. Ela fica guardada para as próximas partidas.</li>
-    <li>Carta ou palavra que saiu descansa: só volta depois de <b>uma semana</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas.</li>
+    <li>Carta ou palavra que saiu descansa: só volta depois de <b>2 meses</b>, mesmo em outra partida. Com <b>Somente inéditas</b>, não volta. Isso vale dentro de cada sala: uma sala nova começa com todas as cartas. Para recomeçar, toque em <b>Zerar o histórico de cartas</b>, no cadastro.</li>
     <li>Pode fechar o jogo quando quiser: a sala guarda a partida, as vitórias, as palavras e as cartas. É só escolher a mesma sala para continuar.</li>
     <li>O tabuleiro mostra a categoria. Quem está na vez escolhe um número de 1 a 20, o leitor lê a pista, que aparece também no tabuleiro, e o jogador pode dar um palpite.</li>
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>

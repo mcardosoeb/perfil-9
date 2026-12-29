@@ -1,6 +1,7 @@
 // Regras do Stop, sem tela: cada ação recebe o estado e devolve outro.
 // Fases: carta (escolher o tema), pronto (esperando o botão do meio), vez (tempo correndo), rodada (alguém ganhou a carta) e fim.
 export const LETRAS = [...'ABCDEFGHIJLMNOPRSTUV'];
+export const LETRAS_DA_RODA = LETRAS.slice(0, -3); // sem T, U e V, para as teclas da roda ficarem maiores
 export const MAX_JOGADORES = 8;
 
 function embaralhar(lista, sorteio) {
@@ -10,10 +11,10 @@ function embaralhar(lista, sorteio) {
 }
 
 // `vistas` são as cartas que já saíram neste aparelho: elas só voltam quando as outras acabarem.
-export function novaPartida({ nomes, segundos = 10, meta = 3, totalCartas, vistas = [], sorteio = Math.random }) {
+export function novaPartida({ nomes, segundos = 10, meta = 3, totalCartas, vistas = [], letras = LETRAS, sorteio = Math.random }) {
   const todas = Array.from({ length: totalCartas }, (_, i) => i), jaSaiu = new Set(vistas);
   const baralho = [...embaralhar(todas.filter((i) => !jaSaiu.has(i)), sorteio), ...embaralhar(todas.filter((i) => jaSaiu.has(i)), sorteio)];
-  return novaRodada({ jogadores: nomes.map((nome) => ({ nome, cartas: 0 })), segundos, meta, baralho, comeca: Math.floor(sorteio() * nomes.length) });
+  return novaRodada({ jogadores: nomes.map((nome) => ({ nome, cartas: 0 })), segundos, meta, letras, baralho, comeca: Math.floor(sorteio() * nomes.length) });
 }
 
 // A carta usada vai para o fim do baralho.
@@ -29,6 +30,7 @@ function proximo(e, dentro = e.dentro) {
   return e.vez;
 }
 
+export const letrasDe = (e) => e.letras ?? LETRAS; // partida guardada antes da 1.31 não diz
 const falta = (e) => e.pedir - e.marcadas.length;
 
 function sair(e, quem, motivo, origem = e) {
@@ -46,14 +48,14 @@ const ACOES = {
   comecar: (e) => (e.fase === 'pronto' ? { ...e, fase: 'vez', aviso: null, antes: null } : e),
   // Tocar de novo na letra marcada solta; tocar em outra troca a última.
   letra(e, l) {
-    if (e.fase !== 'vez' || !LETRAS.includes(l) || e.usadas.includes(l)) return e;
+    if (e.fase !== 'vez' || !letrasDe(e).includes(l) || e.usadas.includes(l)) return e;
     if (e.marcadas.includes(l)) return { ...e, marcadas: e.marcadas.filter((x) => x !== l) };
     return { ...e, marcadas: [...(falta(e) > 0 ? e.marcadas : e.marcadas.slice(0, -1)), l] };
   },
   passar(e) {
     if (e.fase !== 'vez' || falta(e) > 0) return e;
     const usadas = [...e.usadas, ...e.marcadas], seguinte = { ...e, usadas, marcadas: [], vez: proximo(e), anterior: { quem: e.vez, letras: e.marcadas } };
-    if (LETRAS.length - usadas.length >= e.pedir) return seguinte;
+    if (letrasDe(e).length - usadas.length >= e.pedir) return seguinte;
     // Acabaram as letras e sobrou mais de um: carta nova, todas as letras de volta e uma resposta a mais por vez.
     return virar({ ...seguinte, usadas: [], anterior: null, pedir: e.pedir + 1, premio: e.premio + 1 });
   },

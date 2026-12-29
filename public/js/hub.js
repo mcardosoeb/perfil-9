@@ -40,7 +40,8 @@ addEventListener('keydown', (ev) => {
 acompanhar();
 
 // Apoio por Pix: só o QR code pequeno no canto (ou o link, no celular), e só para quem já jogou. A janela abre apenas quando a pessoa toca nele.
-const mostrarAjuda = () => { document.querySelector('.ajuda').hidden = !jaJogou(); };
+const PEDIR_APOIO = false; // pausado pelo dono em 2026-12-28; só ele manda voltar (true)
+const mostrarAjuda = () => { document.querySelector('.ajuda').hidden = !PEDIR_APOIO || !jaJogou(); };
 document.querySelector('.ajuda').addEventListener('click', () => janela.showModal());
 document.querySelector('.fechar').addEventListener('click', () => janela.close());
 janela.addEventListener('click', (ev) => { if (ev.target === janela) janela.close(); });
@@ -58,9 +59,10 @@ pix.addEventListener('click', async () => {
 });
 
 // Tarja de quem ajudou. A lista se repete até passar da largura da tela, para a volta não deixar buraco.
+const MOSTRAR_TARJA = false; // escondida pelo dono em 2026-12-28, junto com o pedido de Pix; só ele manda voltar (true)
 const VELOCIDADE = 28; // pontos por segundo; eram 70, e ele pediu mais devagar
 function mostrarTarja(nomes) {
-  if (!nomes.length) return;
+  if (!MOSTRAR_TARJA || !nomes.length) return;
   const tarja = document.querySelector('.tarja'), fita = tarja.querySelector('.fita');
   const lista = () => nomes.map(({ nome, dia }) => {
     const item = document.createElement('span'), quem = document.createElement('em'), [, mes, d] = dia.split('-');

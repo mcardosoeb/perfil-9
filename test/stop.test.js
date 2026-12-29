@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agir, LETRAS, novaPartida } from '../public/stop/regras.js';
+import { agir, LETRAS, LETRAS_DA_RODA, novaPartida } from '../public/stop/regras.js';
 import { CARTAS } from '../public/stop/temas.js';
 
 const nova = (n = 3, mais = {}) => novaPartida({ nomes: Array.from({ length: n }, (_, i) => `J${i}`), totalCartas: CARTAS.length, sorteio: () => 0, ...mais });
@@ -65,4 +65,14 @@ test('a partida acaba na meta, e carta que já saiu fica para o fim do baralho',
   assert.equal(e.fase, 'fim');
   assert.equal(agir(e, 'proximaRodada'), e);
   assert.equal(agir(e, 'voltar').fase, 'pronto');
+});
+
+test('a roda vai de A a S: T não vale, e o desempate vem quando essas 17 acabam', () => {
+  assert.equal(LETRAS_DA_RODA.join(''), 'ABCDEFGHIJLMNOPRS');
+  let e = iniciada(2, { letras: LETRAS_DA_RODA });
+  assert.equal(agir(e, 'letra', 'T'), e);
+  for (const l of LETRAS_DA_RODA) { assert.equal(e.pedir, 1); e = jogar(e, l); }
+  assert.deepEqual([e.pedir, e.usadas, e.fase], [2, [], 'carta']);
+  const { letras: _, ...antiga } = iniciada(2); // partida guardada antes
+  assert.deepEqual(agir(antiga, 'letra', 'V').marcadas, ['V']);
 });

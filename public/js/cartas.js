@@ -1,5 +1,5 @@
 // Tela do celular: a carta secreta e os botões do leitor.
-import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar } from './ui.js';
+import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar, zerarVistas } from './ui.js';
 import { conectar } from './conexao.js';
 import { abrirPalavras, comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
@@ -98,6 +98,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
       tela.scrollTop = 0;
       return;
     }
+    if (b.dataset.t === 'zerar') return zerarVistas(e, conexao);
     if (b.dataset.t === 'pular') return pularCarta(e, conexao);
     if (b.dataset.t === 'ficha') {
       const j = jogador(e, Number(b.dataset.id));

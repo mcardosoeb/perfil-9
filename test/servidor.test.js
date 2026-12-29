@@ -66,23 +66,24 @@ test('cada sala guarda as suas cartas e palavras, e tudo sobrevive ao reinício'
   const { codigo } = await criada.json(), pistas = Array.from({ length: 16 }, (_, i) => `Pista ${i}`);
   await agir(codigo, ['adicionarJogador', { cor: 'roxo' }, 0], ['guardarPalavra', { jogador: 1, resposta: 'Zabumba', categoria: 'objeto', pistas }, 1],
     ['adicionarJogador', { cor: 'azul' }, 2], ['iniciar', {}, 3], ['abrirCarta', {}, 4]);
-  await agir('CASA', ['adicionarJogador', { cor: 'roxo' }, 1]);
-  assert.deepEqual(await palavras('CASA'), []);
+  const { codigo: outra } = await (await post('/api/salas', { nome: 'Outra família' })).json();
+  await agir(outra, ['adicionarJogador', { cor: 'roxo' }, 0]);
+  assert.deepEqual(await palavras(outra), []);
   s.encerrar();
 
   ({ s, base, post } = await abrir(pasta));
   const sala = await ver(codigo);
   assert.deepEqual([sala.nome, sala.emJogo, sala.rodada, sala.descansando], ['Praia de Itapoá', true, 1, 1]);
-  assert.equal((await ver('CASA')).descansando, 0);
-  // O aparelho que entrou na sala a encontra na lista; os outros veem só a Casa.
+  assert.equal((await ver(outra)).descansando, 0);
+  // O aparelho que entrou na sala a encontra na lista; os outros não veem nenhuma.
   const cookie = criada.headers.get('set-cookie').split(';')[0];
   const lista = async (headers) => (await (await fetch(`${base}/api/salas`, { headers })).json()).map((x) => x.codigo).sort();
-  assert.deepEqual(await lista({ cookie }), ['CASA', codigo].sort());
-  assert.deepEqual(await lista({}), ['CASA']);
+  assert.deepEqual(await lista({ cookie }), [codigo]);
+  assert.deepEqual(await lista({}), []);
   await agir(codigo, ['novoJogo', {}, 5]);
   const [p] = await palavras(codigo);
   assert.equal(p.resposta, 'Zabumba');
-  assert.ok(p.volta > Date.now() + 167 * 3_600_000);
+  assert.ok(p.volta > Date.now() + 59 * 24 * 3_600_000);
   s.encerrar();
 });
 
@@ -98,11 +99,14 @@ test('as mesas antigas viram a sala Casa, com a partida, as vitórias e o tempo 
   const mesas = [mesa('ABCD', { Sapo: 2 }, agora - 9_000), mesa('EFGH', { Sapo: 1, Luke: 1 }, agora - 1_000, 'iniciar', 'abrirCarta', 'pularCarta'), { estado: novaSala('JKLM'), em: agora }];
   writeFileSync(join(pasta, 'mesas.json'), JSON.stringify(mesas));
   writeFileSync(join(pasta, 'acervo.json'), JSON.stringify(acervo));
+  let casa;
   for (let vez = 0; vez < 2; vez++) { // na segunda, já lê salas.json
     const { s, base } = await abrir(pasta);
-    for (const codigo of ['CASA', 'ABCD', 'EFGH', 'JKLM']) {
+    casa ??= JSON.parse(readFileSync(join(pasta, 'salas.json'), 'utf8')).salas[0].estado.codigo;
+    assert.notEqual(casa, 'CASA');
+    for (const codigo of [casa, 'ABCD', 'EFGH', 'JKLM']) {
       const sala = await (await fetch(`${base}/api/salas/${codigo}`)).json();
-      assert.deepEqual([sala.codigo, sala.nome, sala.emJogo, sala.descansando], ['CASA', 'Casa', true, 2]);
+      assert.deepEqual([sala.codigo, sala.nome, sala.emJogo, sala.descansando], [casa, 'Casa Cardoso', true, 2]);
     }
     s.encerrar();
     const { salas } = JSON.parse(readFileSync(join(pasta, 'salas.json'), 'utf8'));
