@@ -1,4 +1,6 @@
 // A tela grande: sala de espera, o cenário do jogo e o resultado. É um palco de 1920 x 1080 que se ajusta à tela.
+import { marcarPartida } from '/js/jogou.js';
+import { caminho } from './catalogo.js';
 import { ligar, relogios } from './rede.js';
 import { bichoFeliz, carregar, tocar } from './som.js';
 import { avisar, bicho, esc, figura, manterAcesa, pintar, plural } from './util.js';
@@ -26,7 +28,7 @@ export async function abrir(app, jogo, modulo) {
 
   let estado = null, vista = '', cena = null;
   const rede = ligar({ sala, papel: 'tv', aoErro: avisar,
-    aoCair(acabou) { if (acabou) location.replace(`/experimentar/${jogo.id}/tv`); else avisar('Sem ligação com o jogo. Tentando de novo…'); },
+    aoCair(acabou) { if (acabou) location.replace(`${caminho(jogo)}/tv`); else avisar('Sem ligação com o jogo. Tentando de novo…'); },
     aoEvento(nome, dados) { if (estado?.fase === 'jogo' || nome === 'fim') cena?.evento?.(nome, dados, estado); },
     aoEstado(e) { const antes = estado; estado = e; desenhar(antes); },
   });
@@ -41,7 +43,7 @@ export async function abrir(app, jogo, modulo) {
 
   // Menu do canto: nunca se fica preso numa partida.
   app.querySelector('.menu').addEventListener('click', () => {
-    dialogo.innerHTML = `<button type="button" class="fecha" autofocus>Continuar</button>${estado?.fase !== 'sala' ? `<button type="button" data-a='{"tipo":"voltar"}'>Voltar à sala</button>` : ''}<button type="button" class="cheia">Tela cheia</button><button type="button" class="recado">Erro ou sugestão</button><a href="/experimentar">Sair para os jogos em teste</a>`;
+    dialogo.innerHTML = `<button type="button" class="fecha" autofocus>Continuar</button>${estado?.fase !== 'sala' ? `<button type="button" data-a='{"tipo":"voltar"}'>Voltar à sala</button>` : ''}<button type="button" class="cheia">Tela cheia</button><button type="button" class="recado">Erro ou sugestão</button><a href="${jogo.pronto ? '/' : '/experimentar'}">${jogo.pronto ? 'Sair para os outros jogos' : 'Sair para os jogos em teste'}</a>`;
     dialogo.showModal();
   });
   dialogo.addEventListener('click', (ev) => { if (ev.target.closest('.fecha, .cheia, .recado') || ev.target === dialogo) dialogo.close(); if (ev.target.closest('.cheia')) document.documentElement.requestFullscreen?.().catch(() => {}); });
@@ -52,8 +54,8 @@ export async function abrir(app, jogo, modulo) {
     if (vista !== 'sala') {
       vista = 'sala'; cena = null;
       tela.className = 'tela espera';
-      tela.innerHTML = `<div class="titulo"><h1>${jogo.nome}</h1><ol class="regras">${jogo.regras.map((r) => `<li>${esc(r)}</li>`).join('')}</ol></div>
-        <div class="entrar"><img src="/experimentar/api/salas/${sala}/qr" alt="QR code para entrar pelo celular"><p>Aponte a câmera do celular<br>ou entre em <b>${esc(location.host)}/experimentar</b><br>com o código</p><strong>${sala}</strong></div>
+      tela.innerHTML = `<div class="titulo"><h1>${jogo.nome}</h1><ol class="regras">${jogo.regras.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>${modulo.espera?.() ?? ''}</div>
+        <div class="entrar"><img src="/experimentar/api/salas/${sala}/qr" alt="QR code para entrar pelo celular"><p>Aponte a câmera do celular<br>ou entre em <b>${esc(location.host)}${jogo.pronto ? caminho(jogo) : '/experimentar'}</b><br>com o código</p><strong>${sala}</strong></div>
         <ul class="gente"></ul><div class="botoes"></div>`;
     }
     const { jogadores } = estado, robos = jogadores.some((p) => p.robo), falta = jogo.min - jogadores.length;
@@ -75,6 +77,7 @@ export async function abrir(app, jogo, modulo) {
       setTimeout(() => bichoFeliz(jogadores[fim[0].j].bicho), 900);
       carregar([`${jogadores[fim[0].j].bicho}-feliz`]);
     } else tela.innerHTML = `<h1>${esc(fim.titulo)}</h1><div class="estrelas">${[1, 2, 3].map((n) => `<span class="${n <= fim.estrelas ? '' : 'apagada'}">${figura('glowing-star')}</span>`).join('')}</div><p class="obs">${esc(fim.texto)}</p>`;
+    modulo.resultado?.(tela, estado);
     tela.insertAdjacentHTML('beforeend', `<div class="botoes"><button type="button" class="forte" data-a='{"tipo":"comecar"}'>Jogar de novo</button><button type="button" data-a='{"tipo":"voltar"}'>Voltar à sala</button></div>`);
     tela.querySelector('.forte').focus({ preventScroll: true });
     tocar('palmas');
@@ -88,6 +91,7 @@ export async function abrir(app, jogo, modulo) {
         vista = `jogo${estado.partida}`;
         tela.className = 'tela';
         tela.innerHTML = '';
+        if (jogo.pronto) marcarPartida('jogo');
         carregar(estado.jogadores.flatMap((p) => [`${p.bicho}-feliz`, `${p.bicho}-triste`]));
         cena = modulo.tv(tela, { agora: rede.agora });
       }

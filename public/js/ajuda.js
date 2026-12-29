@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.34.0', 'Jogo novo: Pescaria no Paraná. O rio aparece na TV, e cada pessoa pesca com o próprio celular. Quem juntar mais quilos em 2 minutos ganha, e a TV guarda o recorde do maior peixe.'],
   ['1.33.1', 'O Modo extremo do CARDOSO 9 ficou sem chuva. As nuvens, as ondas, os raios e os trovões continuam.'],
   ['1.33.0', 'A página Jogos em teste ficou com os cinco escolhidos: Pescaria no Paraná, Leilão dos Baús, O Infiltrado, Batata Quente e Noite na Vila.'],
   ['1.32.0', 'Chegou a página Jogos em teste, com jogos novos para experimentar e avaliar. O botão fica no alto da página inicial.'],

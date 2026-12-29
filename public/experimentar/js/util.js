@@ -1,4 +1,4 @@
-// Peças comuns das telas dos jogos em teste.
+// Peças comuns das telas dos jogos de /experimentar e dos que saíram de lá.
 import { miniatura } from '/js/animais.js';
 
 export const CHAVE = 'experimentar.';
@@ -38,4 +38,4 @@ export async function manterAcesa() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && trava === null) manterAcesa(); });
 
-export const topo = () => `<header class="topo"><a href="/experimentar" class="volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Jogos em teste</a><button type="button" class="recado">Erro ou sugestão</button></header>`;
+export const topo = (jogo) => `<header class="topo"><a href="${jogo.pronto ? '/' : '/experimentar'}" class="volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${jogo.pronto ? 'Todos os jogos' : 'Jogos em teste'}</a><button type="button" class="recado">Erro ou sugestão</button></header>`;

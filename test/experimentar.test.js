@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { WebSocket } from 'ws';
 import { criarServidor } from '../server.js';
 import { criarSala } from '../lib/experimentar/sala.js';
-import { JOGOS, PREFIXO } from '../public/experimentar/js/catalogo.js';
+import { caminho, JOGOS, naCentral } from '../public/experimentar/js/catalogo.js';
 
 const NA_TV = JOGOS.filter((j) => j.tela === 'tv'), pagina = (c) => join(import.meta.dirname, '..', 'public', 'experimentar', c);
 function sala(jogo, n) {
@@ -73,16 +73,19 @@ test('páginas, avaliação e duas famílias ao mesmo tempo', async (t) => {
   await new Promise((r) => s.listen(0, r));
   t.after(() => s.encerrar());
   const base = `http://localhost:${s.address().port}`, json = { 'content-type': 'application/json' };
-  assert.match(await (await fetch(`${base}/`)).text(), /href="\/experimentar"/);
+  const hub = await (await fetch(`${base}/`)).text();
+  assert.match(hub, /href="\/experimentar"/);
   for (const j of JOGOS) {
-    assert.equal((await fetch(`${base}/experimentar/${j.id}`)).status, 200);
-    for (const arq of [`jogos/${j.id}.js`, `jogos/${j.id}.css`, `capas/${j.id}.jpg`, `fontes/${j.letra}.woff2`]) assert.ok(existsSync(pagina(arq)), arq);
-    assert.equal((await fetch(`${base}/api/apoio/recado`, { method: 'POST', headers: json, body: JSON.stringify({ jogo: PREFIXO + j.id, tipo: 'sugestao', texto: 'Avaliação: Talvez.' }) })).status < 300, true);
+    assert.equal((await fetch(`${base}${caminho(j)}`)).status, 200);
+    if (j.pronto) { assert.ok(existsSync(join(import.meta.dirname, '..', 'public', 'jogos', `${j.id}.jpg`))); assert.match(hub, new RegExp(`href="/${j.id}"`)); for (const c of [`/${j.id}/tv`, `/${j.id}/celular`, `/experimentar/${j.id}/celular`]) assert.equal((await fetch(base + c)).status, 200); }
+    else assert.equal((await fetch(`${base}/${j.id}`)).status, 404); // só o que ele aprovou tem endereço próprio
+    for (const arq of [`jogos/${j.id}.js`, `jogos/${j.id}.css`, ...(j.pronto ? [] : [`capas/${j.id}.jpg`]), `fontes/${j.letra}.woff2`]) assert.ok(existsSync(pagina(arq)), arq);
+    assert.equal((await fetch(`${base}/api/apoio/recado`, { method: 'POST', headers: json, body: JSON.stringify({ jogo: naCentral(j), tipo: 'sugestao', texto: 'Avaliação: Talvez.' }) })).status < 300, true);
   }
   for (const id of ['nada', 'cozinha']) assert.equal((await fetch(`${base}/experimentar/${id}`)).status, 404);
   assert.equal((await fetch(`${base}/experimentar/api/salas/nova/batata`, { method: 'POST' })).status, 404);
 
-  const nova = async () => (await (await fetch(`${base}/experimentar/api/salas/nova/leilao`, { method: 'POST' })).json()).codigo;
+  const nova = async () => (await (await fetch(`${base}/experimentar/api/salas/nova/pescaria`, { method: 'POST' })).json()).codigo;
   const ligar = (codigo, papel, aparelho = '') => { const c = new WebSocket(`${base.replace('http', 'ws')}/experimentar/api/ao-vivo?sala=${codigo}&papel=${papel}&aparelho=${aparelho}`, { origin: base }); c.recebido = []; c.on('message', (m) => c.recebido.push(JSON.parse(m))); return new Promise((r, x) => { c.on('open', () => r(c)); c.on('error', x); }); };
   const ate = async (vale) => { for (let i = 0; i < 100; i++) { if (vale()) return; await new Promise((r) => setTimeout(r, 20)); } assert.fail('não chegou'); };
   const [a, b] = [await nova(), await nova()];

@@ -159,6 +159,9 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     throw new ErroHttp(404, 'Endereço não encontrado.');
   }
 
+  // Jogo que saiu dos testes: /ID, /ID/tv e /ID/celular. O endereço de quando estava em teste continua valendo.
+  const jogoPronto = (caminho) => { const [, id] = caminho.match(/^\/([a-z]+)(?:\/(?:tv|celular))?$/) ?? []; return acharTeste(id)?.pronto; };
+
   async function arquivo(req, res, url) {
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new ErroHttp(405, 'Método não permitido.');
     let caminho;
@@ -171,6 +174,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     else if (caminho === '/stop') caminho = '/stop/index.html';
     else if (caminho === TESTE) caminho = `${TESTE}/index.html`;
     else if (acharTeste(caminho.match(/^\/experimentar\/([a-z]+)(?:\/(?:tv|celular))?$/)?.[1])) caminho = `${TESTE}/jogo.html`;
+    else if (jogoPronto(caminho)) caminho = `${TESTE}/jogo.html`;
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;

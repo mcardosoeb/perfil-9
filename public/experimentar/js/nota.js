@@ -3,7 +3,7 @@ import { PREFIXO } from './catalogo.js';
 import { avisar, guardar, lembrar } from './util.js';
 
 const NOTAS = [['quero', 'Quero completo'], ['talvez', 'Talvez'], ['nao', 'Não quero']];
-export const nota = (jogo) => `<fieldset class="nota" data-nota="${jogo.id}"><legend>O que achou?</legend>${NOTAS.map(([id, texto]) => `<button type="button" data-valor="${id}" aria-pressed="${lembrar('nota.' + jogo.id) === id}">${texto}</button>`).join('')}</fieldset>`;
+export const nota = (jogo) => (jogo.pronto ? '' : `<fieldset class="nota" data-nota="${jogo.id}"><legend>O que achou?</legend>${NOTAS.map(([id, texto]) => `<button type="button" data-valor="${id}" aria-pressed="${lembrar('nota.' + jogo.id) === id}">${texto}</button>`).join('')}</fieldset>`);
 
 document.addEventListener('click', async (ev) => {
   const botao = ev.target.closest('.nota [data-valor]');

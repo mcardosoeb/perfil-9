@@ -1,48 +1,63 @@
-.tarde { position: absolute; inset: 0 0 auto; height: 400px; background: linear-gradient(#f3a24a, #f8cf83); overflow: hidden; }
-.solzinho { position: absolute; left: 1380px; top: 180px; width: 230px; height: 230px; border-radius: 50%; background: #fff0bd; }
-.margem { position: absolute; inset: auto 0 0; height: 110px; background: radial-gradient(ellipse at 120px 110px, #24523a 120px, transparent 121px) 0 0 / 420px 110px, radial-gradient(ellipse at 330px 125px, #2f6a48 110px, transparent 111px) 0 0 / 420px 110px; }
-.rio { position: absolute; inset: 400px 0 0; background: linear-gradient(#2a98a0, #0b5a66 45%, #06303c); border-top: 8px solid #bdeae6; }
-.nada { position: absolute; left: 0; animation: nadar linear infinite; opacity: .5; }
+[data-jogo=pescaria] .palco { background: url(/experimentar/pecas/pescaria/cenario.webp) center / 100% 100%; }
+[data-jogo=pescaria] .espera, [data-jogo=pescaria] .resultado { background: rgb(3 38 46 / .74); }
+.recorde { margin-top: 18px; font-size: 32px; font-weight: 700; color: #ffd98a; }
+.nada { position: absolute; left: 0; animation: nadar linear infinite; opacity: .62; }
 @keyframes nadar { from { transform: translateX(2000px); } to { transform: translateX(-400px); } }
-.peixe { display: block; width: 100%; height: auto; stroke: none; }
-.barco { position: absolute; top: 400px; width: 0; height: 0; }
-.casco { position: absolute; left: -110px; bottom: -34px; width: 220px; animation: boiar 3.4s infinite alternate ease-in-out; }
+.peixe { display: block; width: 100%; height: auto; }
+.barco { position: absolute; top: 540px; width: 0; height: 0; }
+.casco { position: absolute; left: -122px; bottom: -44px; width: 200px; animation: boiar 3.4s infinite alternate ease-in-out; }
 .barco:nth-child(2n) .casco { animation-delay: -1.7s; }
-@keyframes boiar { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(8px); } }
-.casco .miniatura { width: 120px; margin: 0 auto -26px; }
-.casco > svg:last-child { display: block; width: 220px; stroke: none; position: relative; }
-.linha { position: absolute; left: -2px; top: 10px; width: 4px; height: 560px; transform-origin: top; transition: transform .35s; }
+@keyframes boiar { from { transform: rotate(-2deg); } to { transform: rotate(2deg) translateY(6px); } }
+.casco .miniatura { width: 112px; margin: 0 0 -52px 32px; }
+.casco .bote { position: relative; display: block; width: 200px; height: auto; }
+.casco .vara { position: absolute; right: -18px; bottom: 46px; width: 118px; height: 118px; }
+.linha { position: absolute; left: 94px; top: -118px; width: 3px; height: 560px; transform-origin: top; transition: transform .35s; }
 .linha i { display: block; width: 100%; height: 100%; background: #f5fbfa; }
-.anzol { position: absolute; left: 0; top: 10px; transition: transform .35s; }
-.anzol b { position: absolute; left: 50%; top: -30px; transform: translateX(-50%); width: 84px; height: 84px; border-radius: 50%; background: #d9281c; font: 70px/84px var(--letra); text-align: center; animation: surge .2s; }
-.boia { display: block; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(#d9281c 50%, #fff 50%); }
-.sombra { display: block; width: 150px; height: 60px; border-radius: 50%; background: #03222b; animation: treme .4s infinite; }
-.quem { position: absolute; bottom: 176px; left: -120px; width: 240px; text-align: center; color: #3a1d08; line-height: 1.1; font-size: 28px; }
+.barco .boia { position: absolute; left: 80px; top: -22px; width: 31px; height: auto; opacity: 0; transition: transform .2s; }
+[data-fase=espera] .boia { opacity: 1; }
+[data-fase=fisgou] .boia { opacity: 1; transform: translateY(26px); }
+.anzol { position: absolute; left: 95px; top: -122px; transition: transform .35s; }
+.anzol img { position: absolute; left: -26px; top: 0; width: 34px; height: auto; }
+.anzol b { position: absolute; left: -42px; top: -34px; width: 84px; height: 84px; border-radius: 50%; background: #d9281c; color: #fff; font: 70px/84px var(--letra); text-align: center; animation: surge .2s; }
+.anzol .sombra { left: -14px; top: -34px; width: 150px; animation: treme .4s infinite; }
+.quem { position: absolute; bottom: 152px; left: calc(var(--vao) / -2); width: var(--vao); text-align: center; line-height: 1.1; font-size: 26px; }
+.quem div { display: inline-block; max-width: 100%; padding: 8px 16px 10px; border-radius: 18px; background: rgb(3 38 46 / .82); color: #fff; }
 .quem b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quem span { font: 40px/1.1 var(--letra); }
-.peguei { position: absolute; left: calc(var(--vao) / -2); top: 70px; width: var(--vao); z-index: 3; }
+.quem span { font: 36px/1.1 var(--letra); }
+.peguei { position: absolute; left: calc(var(--vao) / -2); top: 60px; width: var(--vao); z-index: 3; }
 .peguei > div { padding: 18px; border-radius: 26px; background: #fff; color: #17181c; text-align: center; font-size: 30px; line-height: 1.15; animation: surge .3s cubic-bezier(.3, 1.6, .6, 1); }
-.peguei .peixe { width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
-.peguei img.peixe { width: 130px; }
+.peguei .peixe { width: auto; max-width: 100%; max-height: 130px; margin: 0 auto 6px; }
 .peguei b, .peguei span { display: block; }
 .topo-rio { position: absolute; left: 40px; right: 130px; top: 20px; display: flex; gap: 40px; align-items: center; color: #3a1d08; font-weight: 700; }
 .hora { font: 80px/1 var(--letra); }
+.cesto { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; }
+.cesto .peixe { width: 62px; max-height: 44px; object-fit: contain; }
+[data-jogo=pescaria] .degrau { height: 270px; } [data-jogo=pescaria] .l2 .degrau { height: 305px; } [data-jogo=pescaria] .l1 .degrau { height: 350px; }
+[data-jogo=pescaria] .resultado { gap: 24px; }
+[data-jogo=pescaria] .resultado h1 { font-size: 104px; }
 /* celular */
+.no-celular[data-jogo=pescaria] { background: #06303c url(/experimentar/pecas/pescaria/fundo.webp) center top / cover fixed; }
+.no-celular[data-jogo=pescaria] .capa { min-height: 100vh; min-height: 100dvh; align-content: start; background: rgb(3 38 46 / .78); }
 [data-jogo=pescaria] .dentro { grid-template-rows: auto 1fr 32vh; gap: 14px; height: 100vh; height: 100dvh; user-select: none; -webkit-user-select: none; }
-.balde { display: flex; justify-content: space-between; font: 2.1rem/1.1 var(--letra); }
-.agua-celular { position: relative; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 16px 96px 16px 16px; border-radius: 26px; background: linear-gradient(#2a98a0, #06303c); min-height: 0; overflow: hidden; }
+.balde { display: flex; align-items: center; gap: 10px; padding: 4px 16px 4px 10px; border-radius: 20px; background: rgb(3 38 46 / .78); font: 2.1rem/1.1 var(--letra); }
+.balde img { width: 44px; height: auto; }
+.balde span { margin-left: auto; }
+.agua-celular { position: relative; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 16px 96px 16px 16px; min-height: 0; overflow: hidden; }
 [data-fase=espera] .agua-celular, [data-fase=fisgou] .agua-celular { padding-right: 16px; }
-.diz { font-size: 1.35rem; font-weight: 700; text-align: center; text-wrap: balance; }
-.medidor { position: absolute; right: 16px; top: 16px; bottom: 16px; width: 66px; border-radius: 18px; background: rgb(0 0 0 / .35); overflow: hidden; }
+.diz { padding: 10px 16px; border-radius: 18px; background: rgb(3 38 46 / .78); font-size: 1.35rem; font-weight: 700; text-align: center; text-wrap: balance; }
+.medidor { position: absolute; right: 8px; top: 8px; bottom: 8px; width: 70px; border-radius: 18px; background: rgb(3 38 46 / .78); overflow: hidden; }
 .medidor i { position: absolute; inset: 0; background: #ffd06a; transform: scaleY(0); transform-origin: bottom; }
 [data-fase=pronto] .medidor i { transform-origin: top; }
 .medidor.perigo i { background: #ea3a26; }
 .medidor b { position: absolute; inset: auto 0 8px; text-align: center; font-size: .8rem; line-height: 1.1; color: #fff; text-shadow: 0 0 4px #000, 0 0 4px #000; }
-.puxada { width: 100%; height: 26px; border-radius: 13px; background: rgb(0 0 0 / .35); overflow: hidden; }
+.puxada { width: 100%; height: 30px; border-radius: 15px; background: rgb(3 38 46 / .78); overflow: hidden; }
 .puxada i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
-.trofeu { width: 100%; max-width: 230px; text-align: center; font-size: 1.3rem; }
-.trofeu img.peixe { width: 110px; height: 110px; margin: 0 auto; }
+.trofeu { width: 100%; max-width: 230px; }
+.trofeu .peixe { width: auto; max-width: 100%; max-height: 130px; margin: 0 auto; }
+.agua-celular .cesto { min-height: 34px; }
+.agua-celular .cesto .peixe { width: 48px; max-height: 34px; }
+.trofeu:not(:empty) + .cesto { display: none; }
 .acao { border: 0; border-radius: 30px; background: #f3a24a; color: #2b1405; font: 3.2rem/1 var(--letra); touch-action: none; }
 .acao:active { transform: scale(.98); }
-[data-fase=espera] .acao { background: rgb(255 255 255 / .25); color: #fff; }
+[data-fase=espera] .acao { background: #1d5a66; color: #fff; }
 [data-fase=fisgou] .acao { background: #d9281c; color: #fff; animation: treme .3s infinite; }

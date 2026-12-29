@@ -1,7 +1,8 @@
 // Os jogos em teste. O servidor usa a mesma lista para aceitar os recados e as salas.
+// pronto: já saiu dos testes. Tem card no hub e endereço próprio (/ID), e não pede avaliação.
 // tela 'tv': cenário na TV e um celular por pessoa. tela 'um': um aparelho só para todos.
 export const JOGOS = [
-  { id: 'pescaria', nome: 'Pescaria no Paraná', tela: 'tv', min: 1, max: 8, tempo: '2 minutos', cor: '#0b5a66', tinta: '#ffffff', letra: 'shrikhand',
+  { id: 'pescaria', pronto: true, nome: 'Pescaria no Paraná', tela: 'tv', min: 1, max: 8, tempo: '2 minutos', cor: '#0b5a66', tinta: '#ffffff', letra: 'shrikhand',
     frase: 'Lance a linha, espere a fisgada e puxe sem arrebentar.',
     regras: ['Segure Lançar: quanto mais tempo, mais fundo vai a linha. Os grandes ficam no fundo.', 'Quando o celular avisar, toque em Fisgar.', 'Segure para puxar e solte quando a linha ficar esticada demais.', 'Ganha quem juntar mais quilos.'] },
   { id: 'leilao', nome: 'Leilão dos Baús', tela: 'tv', min: 2, max: 8, tempo: '6 minutos', cor: '#5b1a45', tinta: '#ffffff', letra: 'rye',
@@ -18,4 +19,6 @@ export const JOGOS = [
     regras: ['Cada um vê em segredo quem é: lobo, vidente, curandeira ou morador.', 'À noite todos fecham os olhos, e o narrador chama um de cada vez.', 'De dia a vila conversa e vota em um suspeito.', 'A vila vence se pegar os lobos. Os lobos vencem quando forem tantos quanto os moradores.'] },
 ];
 export const achar = (id) => JOGOS.find((j) => j.id === id);
-export const PREFIXO = 'teste-'; // como estes jogos aparecem na Central
+export const caminho = (j) => (j.pronto ? `/${j.id}` : `/experimentar/${j.id}`);
+export const PREFIXO = 'teste-'; // como as prévias aparecem na Central
+export const naCentral = (j) => (j.pronto ? j.id : PREFIXO + j.id);

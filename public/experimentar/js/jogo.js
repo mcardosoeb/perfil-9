@@ -1,12 +1,12 @@
-// Entrada de cada jogo em teste: descobre qual é, se o aparelho é a TV ou o celular, e abre a tela certa.
+// Entrada de cada jogo: descobre qual é, se o aparelho é a TV ou o celular, e abre a tela certa.
 import { abrirRecado } from '/js/recado.js';
-import { achar, PREFIXO } from './catalogo.js';
+import { achar, caminho, naCentral } from './catalogo.js';
 import { nota } from './nota.js';
 import { avisar, esc, figura, guardar, lembrar, topo } from './util.js';
 
-const [, , id, papel] = location.pathname.split('/');
+const [id, papel] = location.pathname.replace(/^\/experimentar(?=\/)/, '').slice(1).split('/');
 const jogo = achar(id), app = document.querySelector('#app');
-document.title = `${jogo.nome} (em teste)`;
+document.title = jogo.pronto ? jogo.nome : `${jogo.nome} (em teste)`;
 document.body.dataset.jogo = id;
 document.querySelector('meta[name=theme-color]').content = jogo.cor;
 const { style } = document.documentElement;
@@ -18,17 +18,17 @@ document.fonts.add(letra);
 letra.load().catch(() => { /* fica a letra comum */ });
 const estilo = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `/experimentar/jogos/${id}.css` });
 
-document.addEventListener('click', (ev) => { if (ev.target.closest('.recado')) abrirRecado(PREFIXO + id); });
+document.addEventListener('click', (ev) => { if (ev.target.closest('.recado')) abrirRecado(naCentral(jogo)); });
 
 function escolha() {
   const regras = `<ol class="regras">${jogo.regras.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>`;
   const ultima = lembrar('sala.' + id);
   app.className = 'capa';
-  app.innerHTML = `${topo()}<h1>${jogo.nome}</h1><p class="frase">${jogo.frase}</p>
+  app.innerHTML = `${topo(jogo)}${jogo.pronto ? `<img class="arte" src="/jogos/${id}.jpg" width="1100" height="825" alt="">` : ''}<h1>${jogo.nome}</h1><p class="frase">${jogo.frase}</p>
     ${jogo.tela === 'tv' ? `<div class="papeis">
-      <a class="papel" href="/experimentar/${id}/tv">${figura('television')}<b>Esta tela é a TV</b><span>TV, computador ou tablet: mostra o cenário.</span></a>
-      <form class="papel" action="/experimentar/${id}/celular">${figura('mobile-phone')}<b>Este é o meu celular</b><label>Código que aparece na TV<input name="sala" required pattern="[A-Za-z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" title="São 4 letras"></label><button>Entrar</button></form></div>
-      <p class="dica">Para testar sozinho: abra a TV no computador, entre com o celular e complete com robôs.</p>` : '<div id="mesa"></div>'}
+      <a class="papel" href="${caminho(jogo)}/tv">${figura('television')}<b>Esta tela é a TV</b><span>TV, computador ou tablet: mostra o cenário.</span></a>
+      <form class="papel" action="${caminho(jogo)}/celular">${figura('mobile-phone')}<b>Este é o meu celular</b><label>Código que aparece na TV<input name="sala" required pattern="[A-Za-z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" title="São 4 letras"></label><button>Entrar</button></form></div>
+      <p class="dica">${jogo.pronto ? 'Está sem companhia? Complete a sala com robôs.' : 'Para testar sozinho: abra a TV no computador, entre com o celular e complete com robôs.'}</p>` : '<div id="mesa"></div>'}
     <h2>Como se joga</h2>${regras}${nota(jogo)}`;
   const form = app.querySelector('form.papel');
   if (form) {

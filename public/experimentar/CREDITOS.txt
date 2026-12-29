@@ -1,6 +1,7 @@
-Jogos em teste
+Jogos em teste e jogos que saíram de lá
 
 Figuras: Fluent Emoji Flat, da Microsoft (https://github.com/microsoft/fluentui-emoji), licença MIT, Copyright (c) Microsoft Corporation. Texto da licença em /quem-esta-ai/CREDITOS.txt.
 Letras: Google Fonts, com a licença de cada uma em /experimentar/fontes/LICENSE-NOME.txt.
 Sons: os mesmos dos outros jogos do site. Créditos em /sons/CREDITOS.txt, /stop/CREDITOS.txt e /traco-secreto/sons/CREDITOS.txt.
-Bichos, peixes, baú, batata e cenários: desenhos próprios.
+Pescaria no Paraná: cenário, peixes, barcos e capa feitos para este site.
+Bichos, baú, batata e cenários: desenhos próprios.
