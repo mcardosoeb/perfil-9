@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.36.0', 'O tabuleiro do CARDOSO 9 ganhou música de fundo. No Menu dá para trocar entre Pulo do coelho, Céu azul, Vila tranquila e Tema do Amazonas, ou ficar sem música. Ela abaixa sozinha quando os bichos falam.'],
   ['1.35.0', 'Jogo novo: Leilão dos Baús. Dê o seu lance em segredo pelo celular e veja na TV se o baú tinha ouro, bomba, ímã ou um mico para pagar. Uma pessoa por rodada espia antes, e pode mentir.'],
   ['1.34.0', 'Jogo novo: Pescaria no Paraná. O rio aparece na TV, e cada pessoa pesca com o próprio celular. Quem juntar mais quilos em 2 minutos ganha, e a TV guarda o recorde do maior peixe.'],
   ['1.33.1', 'O Modo extremo do CARDOSO 9 ficou sem chuva. As nuvens, as ondas, os raios e os trovões continuam.'],

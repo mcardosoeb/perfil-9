@@ -96,7 +96,7 @@ export function abrirJanela(titulo, html, aoClicar) {
   janela.innerHTML = `<div class="janela-corpo"><header><h2>${titulo}</h2><button class="redondo" data-fechar aria-label="Fechar">${ICONES.tirar}</button></header>${html}</div>`;
   janela.onclick = (ev) => {
     const b = ev.target.closest('[data-j]');
-    if (b) { janela.close(); aoClicar?.(b.dataset.j, b); }
+    if (b) { if (!('fica' in b.dataset)) janela.close(); aoClicar?.(b.dataset.j, b); }
   };
   if (!janela.open) janela.showModal();
 }

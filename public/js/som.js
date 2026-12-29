@@ -2,7 +2,7 @@
 import { guardar, ler } from './ui.js';
 let ctx;
 export let ligado = ler('som') !== 'nao';
-export function alternarSom() { ligado = !ligado; guardar('som', ligado ? 'sim' : 'nao'); if (ligado) tocar('pista'); }
+export function alternarSom() { ligado = !ligado; guardar('som', ligado ? 'sim' : 'nao'); if (ligado) tocar('pista'); cuidarDaMusica(); }
 const NOTAS = {
   pista: [[520, 0, 0.08], [780, 0.07, 0.1]],
   acertou: [[523, 0, 0.12], [659, 0.1, 0.12], [784, 0.2, 0.24]],
@@ -43,6 +43,7 @@ export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1 } = {}) {
       fonte.playbackRate.value = tom;
       fonte.connect(g).connect(ctx.destination);
       fonte.start(Math.max(hora, ctx.currentTime));
+      if (!nome.startsWith('trovao')) abaixarMusica(som.duration, espera);
     });
   } catch { /* aparelho sem áudio */ }
   return () => { cancelada = true; try { fonte?.stop(); } catch { /* ainda não tocava */ } };
@@ -53,6 +54,7 @@ export function coracao(volume) {
   if (!podeTocar()) return;
   try {
     abrirSom();
+    abaixarMusica(1.2);
     for (const [em, forca] of [[0, 1], [0.17, 0.7]]) {
       const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + 0.02 + em;
       o.frequency.setValueAtTime(110, t);
@@ -115,8 +117,66 @@ export function comemorar(cor, frase, espera = 0.5) {
       const fala = Object.assign(new SpeechSynthesisUtterance(frase), { lang: 'pt-BR', rate: 1.05, pitch: 1.15, onend: bicho, onerror: bicho });
       if (voz) fala.voice = voz;
       speechSynthesis.cancel();
+      abaixarMusica(3);
       speechSynthesis.speak(fala);
       setTimeout(bicho, 2500); // há aparelhos que não avisam o fim da fala
     } catch { bicho(); }
   }, espera * 1000);
 }
+
+// Música de fundo, só no tabuleiro. `dura` é o tamanho exato da volta: o arquivo tem 0,25 s de sobra em cada ponta, para a emenda não falhar.
+export const MUSICAS = {
+  coelho: { nome: 'Pulo do coelho', dura: 38.4 },
+  'ceu-azul': { nome: 'Céu azul', dura: 92.16 },
+  vila: { nome: 'Vila tranquila', dura: 258.09 },
+  amazonas: { nome: 'Tema do Amazonas', dura: 56.046875 },
+};
+const SOBRA = 0.25, VOLUME = 0.35, BAIXO = 0.1;
+export let musica = ler('musica') ?? 'coelho';
+if (musica !== 'nenhuma' && !MUSICAS[musica]) musica = 'coelho';
+let noTabuleiro = false, tocando = null, ganho = null, baixaAte = 0, subir = 0;
+export function escolherMusica(qual) {
+  musica = qual;
+  guardar('musica', qual);
+  if (qual !== 'nenhuma' && !ligado) alternarSom();
+  cuidarDaMusica();
+}
+export function musicaNoTabuleiro(sim) { noTabuleiro = sim; cuidarDaMusica(); }
+// Liga, troca ou para a música, conforme a escolha, o botão de som e a tela à vista. Pode ser chamada quantas vezes for.
+export function cuidarDaMusica() {
+  const qual = noTabuleiro && ligado && !document.hidden && MUSICAS[musica] ? musica : null;
+  if (qual && !podeTocar()) return; // espera o primeiro toque
+  try {
+    if (qual) abrirSom();
+    if (tocando?.qual === qual || !tocando && !qual) return;
+    try { tocando?.fonte?.stop(); } catch { /* ainda não tocava */ }
+    tocando = null;
+    if (!qual) return;
+    const esta = tocando = { qual };
+    if (!ganho) { ganho = ctx.createGain(); ganho.gain.value = VOLUME; ganho.connect(ctx.destination); }
+    // Não fica guardada como os outros sons: aberta na memória, uma música é grande.
+    fetch(new URL(`../sons/musica/${qual}.mp3`, import.meta.url)).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.arrayBuffer();
+    }).then((b) => (tocando === esta ? ctx.decodeAudioData(b) : null)).then((som) => {
+      if (!som || tocando !== esta) return;
+      const f = esta.fonte = ctx.createBufferSource();
+      f.buffer = som;
+      f.loop = true;
+      f.loopStart = SOBRA;
+      f.loopEnd = SOBRA + MUSICAS[qual].dura;
+      f.connect(ganho);
+      f.start(0, SOBRA);
+    }).catch(() => { if (tocando === esta) tocando = null; }); // o próximo toque tenta de novo
+  } catch { /* aparelho sem áudio */ }
+}
+// A música abaixa enquanto um bicho, a voz ou o suspense aparece, e volta depois.
+function abaixarMusica(segundos, espera = 0) {
+  if (!ganho) return;
+  if (espera) { setTimeout(abaixarMusica, espera * 1000, segundos); return; }
+  baixaAte = Math.max(baixaAte, Date.now() + segundos * 1000);
+  ganho.gain.setTargetAtTime(BAIXO, ctx.currentTime, 0.08);
+  clearTimeout(subir);
+  subir = setTimeout(() => ganho.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.4), baixaAte - Date.now());
+}
+document.addEventListener('visibilitychange', cuidarDaMusica);

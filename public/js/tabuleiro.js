@@ -5,7 +5,7 @@ import { criarMapa } from './mapa.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
-import { alternarSom, chorar, comemorar, coracao, destravarSom, gravacao, ligado, preparar, tocar } from './som.js';
+import { alternarSom, chorar, comemorar, coracao, cuidarDaMusica, destravarSom, escolherMusica, gravacao, ligado, musica, musicaNoTabuleiro, MUSICAS, preparar, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -40,6 +40,9 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   });
   let e = null, anterior = null, caiu = false, andando = false, jaChorou = '';
   raiz.addEventListener('pointerdown', destravarSom, { once: true });
+  // Alguns aparelhos só liberam a música num toque ou tecla, e a calam depois de uma ligação: cada toque confere.
+  for (const toque of ['click', 'keydown']) document.addEventListener(toque, cuidarDaMusica);
+  musicaNoTabuleiro(true);
   // Quem perde a vez chora, uma vez só: se o tempo acabou e depois o leitor marcou Errou, não repete.
   function chorarNaVez(estado, espera) {
     const vez = [estado.rodada, estado.puladas, estado.abertas.length].join();
@@ -196,13 +199,19 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
 
   function menu() {
     abrirJanela('Menu', `<div class="pilha">
+      <h3>Música de fundo</h3><div class="segmentos musicas">${[...Object.entries(MUSICAS).map(([id, m]) => [id, m.nome]), ['nenhuma', 'Sem música']].map(([id, nome]) => `<button data-j="musica" data-fica data-id="${id}" aria-pressed="${id === (ligado ? musica : 'nenhuma')}">${nome}</button>`).join('')}</div>
       <button class="botao vazado" data-j="pistas">${e.config.mostrarPistas ? 'Esconder' : 'Mostrar'} no tabuleiro as pistas anteriores</button>
       ${e.podeDesfazer ? '<button class="botao vazado" data-j="desfazer">Desfazer a última jogada</button>' : ''}
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       ${e.fase === 'cadastro' ? '' : `<button class="botao vazado" data-j="tempo">Relógio do palpite: ${e.config.tempo ? `${e.config.tempo} s` : 'desligado'}</button>`}
       <button class="botao vazado" data-j="outra">Trocar de sala</button>
-      <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
+      <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j, b) => ({
+      musica() {
+        escolherMusica(b.dataset.id);
+        for (const outro of b.parentNode.children) outro.setAttribute('aria-pressed', outro === b);
+        pintarLigacao();
+      },
       pistas: () => conexao.agir('configurar', { mostrarPistas: !e.config.mostrarPistas }),
       desfazer: () => conexao.agir('desfazer'),
       tempo: () => conexao.agir('configurar', { tempo: { 0: 30, 30: 60, 60: 0 }[e.config.tempo] }),
@@ -227,5 +236,5 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       'novo-ja': () => conexao.agir('novoJogo'),
     })[b.dataset.t]?.();
   });
-  return () => { acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
+  return () => { musicaNoTabuleiro(false); for (const toque of ['click', 'keydown']) document.removeEventListener(toque, cuidarDaMusica); acabarSuspense(); pararLugar(); conexao.fechar(); mapa.fechar(); };
 }

@@ -563,3 +563,6 @@ dialog::backdrop { background: #0009; }
 .minhas span { color: var(--fraca); font-size: .9rem; }
 .palavras form + h3, .minhas + h3 { margin-top: 8px; }
 .segmentos:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
+.pilha h3 { margin: 0; }
+.segmentos.musicas { grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
+.musicas :last-child { grid-column: 1 / -1; min-height: 46px; }
