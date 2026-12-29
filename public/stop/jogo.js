@@ -8,17 +8,19 @@ import { abrirRecado } from '../js/recado.js';
 
 const $ = (s) => document.querySelector(s);
 const esquerda = $('#esquerda'), direita = $('#direita'), cobre = $('#cobre');
-const roda = montarRoda($('#roda'));
+const deitado = matchMedia('(min-aspect-ratio: 1/1)');
+let roda, montada = '';
 const ler = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch { return padrao; } };
 const gravar = (chave, valor) => { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch { /* segue sem lembrar */ } };
 
-const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, ...ler('stop-ajustes', {}) };
+const ajustes = { nomes: ['', '', ''], segundos: 10, meta: 3, emVolta: true, som: true, tela: 'teclado', ...ler('stop-ajustes', {}) };
 let e = ler('stop-partida', null); // null: cadastro
 if (e?.fase === 'vez') e = agir(e, 'pausar'); // a página foi reaberta no meio da vez
 let fimDaVez = 0, relogio = 0, proximoTique = 0, tac = false;
 
 const ICONES = {
   voltar: '<path d="M15 4l-8 8 8 8"/>', som: '<path d="M4 9v6h4l5 4V5L8 9zM17 8.500a5 5 0 0 1 0 7M19.500 6a8.500 8.500 0 0 1 0 12"/>', mudo: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5M22 9.500l-5 5"/>',
+  tela: '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 3v5h-5M20 15a8 8 0 0 1-14 3l-2-2M4 21v-5h5"/>',
   sair: '<path d="M6 6l12 12M18 6L6 18"/>', mais: '<path d="M12 5v14M5 12h14"/>',
 };
 function el(tag, atributos = {}, ...filhos) {
@@ -35,6 +37,7 @@ function icone(nome, rotulo, onclick, tag = 'button', mais = {}) {
   b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome]}</svg>`;
   return b;
 }
+const TELAS = [['teclado', 'Teclado'], ['voltas', 'Roda dupla'], ['borda', 'Em volta'], ['roda', 'Como hoje']];
 const nomeDe = (i) => e.jogadores[i].nome;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
@@ -84,7 +87,7 @@ function mostrarTempo(resta = fimDaVez - performance.now()) {
   roda.tempo(resta / (e.segundos * 1000));
   roda.svg.classList.toggle('acabando', resta <= 3000);
   const faltam = e.pedir - e.marcadas.length;
-  roda.escrever(String(Math.ceil(resta / 1000)), faltam ? (faltam === 1 ? 'toque na letra' : `toque em ${faltam} letras`) : 'PASSAR');
+  roda.escrever(String(Math.ceil(resta / 1000)), faltam ? (faltam === 1 ? 'toque na letra' : `toque em ${faltam} letras`) : 'PASSAR', faltam ? (faltam === 1 ? 'letra?' : `${faltam} letras`) : 'PASSAR');
 }
 
 const cartao = (tema, fechada = false) => el('div', { class: `carta${fechada ? ' fechada' : ''}` },
@@ -96,15 +99,25 @@ function placar() {
 }
 const barra = () => el('div', { class: 'barra' },
   icone('sair', 'Sair da partida', () => janela('sair')),
-  icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom));
+  icone(ajustes.som ? 'som' : 'mudo', ajustes.som ? 'Desligar o som' : 'Ligar o som', trocarSom),
+  icone('tela', 'Trocar a tela', () => { const t = TELAS.map(([v]) => v); ajustes.tela = t[(t.indexOf(ajustes.tela) + 1) % t.length]; if (e.fase === 'vez') fazer('pausar'); gravar('stop-ajustes', ajustes); desenhar(); }));
 function trocarSom() { ajustes.som = !ajustes.som; gravar('stop-ajustes', ajustes); ligarSom(ajustes.som); desenhar(); }
 
 let aberta = null; // janela por cima: 'sair'
 function janela(qual) { if (e?.fase === 'vez') fazer('pausar'); aberta = qual; desenhar(); }
 
+// O cadastro mostra sempre a roda do brinquedo; a partida usa a tela escolhida.
+function arrumarRoda() {
+  const tela = e ? ajustes.tela : 'roda', qual = `${tela} ${deitado.matches}`;
+  document.body.dataset.tela = tela;
+  if (qual !== montada) { roda = montarRoda($('#roda'), tela, deitado.matches); montada = qual; }
+  roda.virar(ajustes.emVolta && tela === 'roda');
+}
+deitado.addEventListener('change', () => desenhar());
+
 function desenhar() {
   document.body.dataset.fase = e?.fase ?? 'cadastro';
-  roda.virar(ajustes.emVolta);
+  arrumarRoda();
   roda.svg.classList.remove('acabando');
   for (const [l, t] of roda.teclas) {
     t.classList.toggle('usada', !!e?.usadas.includes(l));
@@ -114,16 +127,25 @@ function desenhar() {
   roda.botao.classList.toggle('pronto', !!e && (e.fase === 'pronto' || (e.fase === 'vez' && e.marcadas.length === e.pedir)));
   cobre.hidden = true;
   if (!e) return cadastro();
-  if (e.fase === 'vez') mostrarTempo(); else { roda.tempo(1); roda.escrever(e.fase === 'pronto' ? 'Começar' : '', e.fase === 'pronto' ? nomeDe(e.vez).slice(0, 14) : ''); }
+  if (e.fase === 'vez') mostrarTempo(); else { roda.tempo(1); roda.escrever(e.fase === 'pronto' ? 'Começar' : '', e.fase === 'pronto' ? nomeDe(e.vez).slice(0, 14) : '', ''); }
 
   const jogando = ['pronto', 'vez'].includes(e.fase);
-  esquerda.replaceChildren(barra(), e.tema === null ? '' : cartao(e.tema),
-    e.pedir > 1 && jogando ? el('p', { class: 'desempate' }, `Desempate: ${e.pedir} respostas por vez, com letras diferentes.`) : '');
   const acoes = el('div', { class: 'acoes' },
     jogando && e.anterior && el('button', { onclick: () => fazer('naoValeu') }, `A resposta de ${nomeDe(e.anterior.quem)} não valeu`),
     e.fase === 'pronto' && e.antes && el('button', { onclick: () => fazer('voltar') }, e.aviso.motivo === 'tempo' ? `${nomeDe(e.aviso.quem)} foi a tempo` : 'Desfazer'));
   const aviso = e.aviso && `${nomeDe(e.aviso.quem)} saiu da rodada${e.aviso.motivo === 'tempo' ? ': o tempo acabou' : ''}.`;
-  direita.replaceChildren(el('div', { class: 'agora', 'aria-live': 'polite' }, aviso && jogando && el('p', {}, aviso), jogando && el('h2', {}, el('small', {}, 'Vez de'), nomeDe(e.vez))), placar(), acoes);
+  const carta = e.tema === null ? '' : cartao(e.tema);
+  const desempate = e.pedir > 1 && jogando && el('p', { class: 'desempate' }, `Desempate: ${e.pedir} respostas por vez, com letras diferentes.`);
+  const agora = el('div', { class: 'agora', 'aria-live': 'polite' }, aviso && jogando && el('p', {}, aviso), jogando && el('h2', {}, el('small', {}, 'Vez de'), nomeDe(e.vez)));
+  $('.dentro')?.remove();
+  if (ajustes.tela === 'borda') {
+    $('#roda').append(el('div', { class: 'dentro' }, carta, agora));
+    esquerda.replaceChildren(barra(), acoes, desempate || '');
+    direita.replaceChildren(placar());
+  } else {
+    esquerda.replaceChildren(barra(), carta, desempate || '');
+    direita.replaceChildren(agora, placar(), acoes);
+  }
 
   if (aberta === 'sair') return cobrir(el('div', { class: 'aviso' }, el('h2', {}, 'Sair da partida?'), el('p', {}, 'O placar desta partida será apagado.'),
     el('div', { class: 'acoes' }, el('button', { class: 'cheio', onclick: () => { aberta = null; desenhar(); } }, 'Continuar jogando'), el('button', { onclick: encerrar }, 'Sair'))));
@@ -172,6 +194,7 @@ function cadastro() {
     el('p', { class: 'regra' }, 'Diga uma palavra do tema, aperte a letra em que ela começa e bata no botão do meio para passar a vez.'),
     el('fieldset', {}, el('legend', {}, 'Quem joga, na ordem da mesa'), el('div', { class: 'nomes' }, ...campos,
       ajustes.nomes.length < MAX_JOGADORES && el('button', { class: 'mais', onclick: () => { ajustes.nomes.push(''); salvar(); desenhar(); direita.querySelectorAll('.nome input')[ajustes.nomes.length - 1].focus(); } }, 'Mais um'))),
+    opcoes('Tela para jogar', 'tela', TELAS),
     opcoes('Tempo para responder', 'segundos', [[10, '10 s'], [15, '15 s'], [20, '20 s']]),
     opcoes('Cartas para vencer', 'meta', [[3, '3'], [5, '5'], [7, '7']]),
     opcoes('Letras', 'emVolta', [[true, 'Viradas para a mesa'], [false, 'Todas de pé']]),
@@ -187,8 +210,8 @@ function apertar(alvo) {
   if (!botao) return;
   if (fazer(e.fase === 'pronto' ? 'comecar' : 'passar')) { tocar('botao'); botao.classList.remove('bateu'); botao.getBBox(); botao.classList.add('bateu'); } else if (e.fase === 'vez') { botao.classList.remove('nega'); botao.getBBox(); botao.classList.add('nega'); }
 }
-roda.svg.addEventListener('pointerdown', (ev) => { ev.preventDefault(); apertar(ev.target); });
-roda.svg.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); apertar(ev.target); } });
+$('#roda').addEventListener('pointerdown', (ev) => { ev.preventDefault(); apertar(ev.target); });
+$('#roda').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); apertar(ev.target); } });
 addEventListener('keydown', (ev) => { // teclado do computador
   if (ev.target.matches('input, button, a, .tecla, .botao') || ev.ctrlKey || ev.metaKey) return;
   const l = ev.key.toUpperCase();

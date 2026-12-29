@@ -89,6 +89,19 @@ button.cheio { min-height: 56px; border: 0; border-radius: 14px; background: var
 .jogar { position: sticky; bottom: 6px; flex: none; z-index: 1; }
 button.cheio:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--vinho); }
 
+/* Telas para aparelho pequeno: teclado, voltas e borda */
+.pequena .botao .grande { font-size: 118px; }
+.pequena .botao .grande.palavra { font-size: 62px; }
+.pequena .botao .pequeno, .pequena .botao.pronto .pequeno { font-size: 46px; }
+#roda { position: relative; }
+.dentro { position: absolute; left: 21%; right: 21%; top: 15.500%; height: 27%; display: grid; align-content: space-evenly; gap: 4px; pointer-events: none; text-align: center; }
+.dentro .tema { min-height: 0; padding: 12px 8px; font-size: clamp(17px, 4.800vw, 34px); }
+.dentro .tema.fora { display: none; }
+.dentro .agora { min-height: 0; gap: 0; }
+.dentro .agora h2 { font-size: clamp(22px, 6vw, 44px); }
+.dentro .agora h2 small { display: inline; margin-right: 6px; }
+.dentro .agora p { font-size: 14px; line-height: 1.15; }
+
 /* Por cima da roda */
 #cobre { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; padding: 16px; overflow-y: auto; background: rgb(238 240 242 / .86); }
 .aviso { width: min(460px, 100%); display: grid; gap: 18px; text-align: center; }
@@ -116,6 +129,7 @@ legend { font-weight: 700; margin-bottom: 7px; padding: 0; }
 .nome .icone svg { width: 18px; }
 .mais { border-style: dashed; border-color: #8c96a1; background: none; }
 .opcoes { display: flex; gap: 8px; }
+.opcoes:has(label:nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; }
 .opcoes label { position: relative; flex: 1; }
 .opcoes input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .opcoes span { display: grid; place-items: center; min-height: 46px; padding: 4px 10px; border: 2px solid var(--linha); border-radius: 14px; background: #fff; font-weight: 600; text-align: center; line-height: 1.1; }
@@ -139,6 +153,52 @@ legend { font-weight: 700; margin-bottom: 7px; padding: 0; }
   #direita > .acoes { margin-top: 0; }
   [data-fase=cadastro] #mesa { --roda: min(62vw, 34dvh); grid-template-columns: minmax(0, 620px); grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
 }
+/* Aparelho pequeno em pé */
+@media (max-aspect-ratio: 1/1) {
+  body:not([data-tela=roda]) #mesa { --prop: .99; --reserva: 254px; --roda: min(100vw - 20px, (100dvh - var(--reserva)) * var(--prop)); align-content: space-between; grid-template-rows: auto auto auto; }
+  body:not([data-tela=roda]) #mesa:has(.placar li:nth-child(5)) { --reserva: 296px; }
+  body[data-tela=teclado] #mesa { --prop: .7407; }
+  body[data-tela=borda] #mesa { --prop: .709; --reserva: 160px; }
+  body[data-tela=borda] #mesa:has(.placar li:nth-child(5)) { --reserva: 218px; }
+  body:not([data-tela=roda]) #direita { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; overflow: visible; }
+  body:not([data-tela=roda]) #direita .placar { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body:not([data-tela=roda]) #direita .placar:has(li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body:not([data-tela=roda]) .placar li { flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 3px; min-height: 50px; padding: 5px 4px; }
+  body:not([data-tela=roda]) #mesa .placar b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body:not([data-tela=roda]) .placar .ganhas { gap: 3px; }
+  body:not([data-tela=roda]) .placar .ganhas i { width: 9px; height: 13px; border-width: 1.500px; }
+  body:not([data-tela=roda]) #mesa .acoes { max-width: 168px; margin: 0; }
+  body:not([data-tela=roda]) #mesa .acoes button { font-size: 14px; padding: 5px 12px; }
+  body[data-tela=borda] #esquerda { justify-content: space-between; flex-wrap: nowrap; min-height: 48px; }
+  body[data-tela=borda] #esquerda:has(.desempate) { flex-wrap: wrap; }
+  .agora h2 small { white-space: nowrap; }
+}
+/* Aparelho pequeno deitado */
+@media (min-aspect-ratio: 1/1) {
+  body[data-tela=teclado] #mesa { --roda: min(100vw - 236px, (100dvh - 24px) * 2.025); grid-template-columns: minmax(0, 1fr) var(--roda); grid-template-rows: auto minmax(0, 1fr); gap: 8px 14px; }
+  body[data-tela=teclado] #roda { grid-column: 2; grid-row: 1 / 3; }
+  body[data-tela=teclado] #direita { grid-column: 1; grid-row: 2; overflow-y: auto; }
+  body[data-tela=teclado] #direita .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-tela=teclado] .placar li { padding: 4px 9px; }
+  body[data-tela=teclado] #esquerda .carta { margin: 0; }
+  body[data-tela=teclado] #esquerda .tema.fora { display: none; }
+  body[data-tela=borda] #mesa { --roda: min(100vw - 330px, (100dvh - 24px) * 1.386); }
+  body[data-tela=borda] .barra { flex-wrap: wrap; }
+  body[data-tela=borda] .acoes { margin-top: auto; }
+  .dentro { left: 15.500%; right: 58%; top: 21%; height: 57%; }
+  .dentro .tema { font-size: clamp(16px, 2.200vw, 32px); }
+  .dentro .agora h2 { font-size: clamp(20px, 2.800vw, 42px); }
+}
+/* Cadastro no celular: a roda sai do caminho e aparece só no canto */
+@media (max-aspect-ratio: 1/1) and (max-width: 700px) {
+  [data-fase=cadastro] #mesa { --roda: 250px; grid-template-rows: minmax(0, 1fr); }
+  [data-fase=cadastro] #roda { position: absolute; top: -105px; right: -85px; }
+  [data-fase=cadastro] #direita { position: relative; gap: 14px; }
+  [data-fase=cadastro] #direita > :first-child { margin-top: 0; }
+  [data-fase=cadastro] h1 { margin-top: 22px; }
+  .regra { font-size: 17px; }
+}
+[data-fase=cadastro] .jogar { bottom: 0; box-shadow: 0 5px 0 var(--vinho), 0 0 0 10px var(--mesa); }
 /* Celular deitado */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   #esquerda .tema { min-height: 84px; padding: 10px; font-size: 18px; }
