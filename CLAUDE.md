@@ -72,6 +72,7 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 - 2026-12-29, defeito relatado pelo dono: a engrenagem alargou a barra do tabuleiro e a página saiu da tela no iPhone. Até 540 px, dia ou noite e tela cheia ficam só nas Configurações. Botão novo na barra: conferir em 320, 375 e 428 px.
 - 2026-12-29, pedido do dono: no CARDOSO 9 o descanso passou de uma semana para 2 meses (60 dias), e o cadastro ganhou Zerar o histórico de cartas (`zerarVistas`), com confirmação. O Traço Secreto continua com uma semana.
 - 2026-12-29: o dono criou outra sala e jogava nela sem a memória da Casa. `NOVA_CASA` (variável do Railway) faz dessa sala a Casa, com cartas vistas, palavras e vitórias; o código da antiga leva a ela.
+- 2026-12-29, pedido do dono: a capa do CARDOSO 9 no hub (`public/jogos/cardoso-9.jpg`) é a imagem que ele gerou, dos bichos em corrida pelo rio. Sem nome escrito nela.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, `hub.html`, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).
