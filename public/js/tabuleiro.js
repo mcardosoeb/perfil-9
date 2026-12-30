@@ -46,14 +46,16 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   // Alguns aparelhos só liberam a música num toque ou tecla, e a calam depois de uma ligação: cada toque confere.
   for (const toque of ['click', 'keydown']) document.addEventListener(toque, cuidarDaMusica);
   musicaNoTabuleiro(true);
-  // Narração política: devolve se falou. Quem fala no lugar de outro som passa em `aoFim` o que vem depois da voz.
+  // Narração política: devolve se falou. O que vem depois da voz vai em `aoFim`: nada toca por cima dela.
   const narrador = criarNarrador();
-  let pararFala = () => {};
+  let pararFala = () => {}, falando = false;
   function narrar(momento, opcoes) {
     const fala = ligado && politicaLigada() && narrador.sortear(momento, Date.now());
     if (!fala) return false;
     pararFala();
-    pararFala = gravacao(`narracao/${fala}`, { volume: 1, espera: 0.5, ...opcoes });
+    falando = true;
+    const parar = gravacao(`narracao/${fala}`, { volume: 1, espera: 0.5, ...opcoes, aoFim() { falando = false; opcoes?.aoFim?.(); } });
+    pararFala = () => { falando = false; parar(); };
     return true;
   }
   // Quem perde a vez chora, uma vez só: se o tempo acabou e depois o leitor marcou Errou, não repete.
@@ -62,7 +64,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     if (jaChorou === vez) { if (momento) narrar(momento); return; }
     jaChorou = vez;
     const { id, cor } = estado.jogadores[estado.vez];
-    if (!momento || !narrar(momento, { aoFim: () => chorar(cor) })) chorar(cor, espera);
+    if (!momento || !narrar(momento)) chorar(cor, espera);
     mapa.humor(id, 'chora', 4200);
   }
   // O bicho grande no meio do rio, quando o leitor marca Acertou ou Errou.
@@ -108,10 +110,10 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       if (anterior && e.rev !== anterior.rev) tirarCena();
       if (anterior) {
         if (agora && e.resultado.acertou) {
-          const quem = jogador(e, e.resultado.acertou), { cor, nome } = quem;
+          const quem = jogador(e, e.resultado.acertou), { cor } = quem;
           tocar('acertou');
           mostrarAcerto(quem);
-          if (e.fase !== 'fim' && !narrar(passosDoAcerto() >= 10 ? 'acertouMuito' : 'acertou', { aoFim: () => gravacao(`${cor}-feliz`) })) comemorar(cor, `${nome} acertou!`);
+          if (e.fase !== 'fim' && !narrar(passosDoAcerto() >= 10 ? 'acertouMuito' : 'acertou')) comemorar(cor, 0.5);
         } else if (e.abertas.length > anterior.abertas.length) {
           tocar('pista');
           const { id } = e.jogadores[e.vez], tipo = e.surpresa?.tipo;
@@ -122,7 +124,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         } else if (e.rodada === anterior.rodada && e.puladas === anterior.puladas && e.abertas.length === anterior.abertas.length && ['pistas', 'resultado', 'fim'].includes(e.fase)) {
           // Com 2 pessoas a vez não muda depois do erro: o que mostra o erro é o palpite deixar de valer. Ficha gasta sem acerto também é erro.
           const daFicha = e.jogadores.find((j) => j.fichas < (jogador(anterior, j.id)?.fichas ?? 0));
-          if (daFicha) { mostrarErro(daFicha); if (!narrar('errou', { aoFim: () => chorar(daFicha.cor) })) chorar(daFicha.cor, 0.9); } else if (anterior.podePalpitar && !e.podePalpitar) { mostrarErro(anterior.jogadores[anterior.vez]); chorarNaVez(anterior, 0.9, 'errou'); }
+          if (daFicha) { mostrarErro(daFicha); if (!narrar('errou')) chorar(daFicha.cor, 0.9); } else if (anterior.podePalpitar && !e.podePalpitar) { mostrarErro(anterior.jogadores[anterior.vez]); chorarNaVez(anterior, 0.9, 'errou'); }
         }
       }
       // O celular troca de mão: antes de a carta abrir e logo depois.
@@ -141,12 +143,11 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         if (!andando) return;
         andando = false;
         if (e.fase === 'fim') {
-          const { cor, nome } = jogador(e, e.vencedor);
+          const { cor } = jogador(e, e.vencedor);
           tocar('fim');
-          comemorar(cor, `${nome} ganhou!`, 1);
-          narrar('vitoria', { espera: 5 });
-          gravacao('palmas', { volume: 0.5, espera: 1.6 });
-          mapa.festejar(e.vencedor, (n) => { if (n % 3 === 0 && n < 24) gravacao('fogos', { volume: 0.3 + Math.random() * 0.25, tom: 0.8 + Math.random() * 0.5 }); });
+          const palmas = (espera) => gravacao('palmas', { volume: 0.5, espera });
+          if (!narrar('vitoria', { espera: 1.2, aoFim: () => palmas(0) })) { comemorar(cor, 1); palmas(1.6); }
+          mapa.festejar(e.vencedor, (n) => { if (n % 3 === 0 && n < 24 && !falando) gravacao('fogos', { volume: 0.3 + Math.random() * 0.25, tom: 0.8 + Math.random() * 0.5 }); });
         } else {
           if (e.resultado.acertou) mapa.humor(e.resultado.acertou, 'danca', 4500);
           narrar('vez');

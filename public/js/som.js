@@ -31,8 +31,8 @@ function carregar(nome) {
 // Toca uma gravação e devolve como parar. Se ela demorar a chegar da internet, não toca fora de hora. `aoFim` vem no fim dela, ou logo que se sabe que ela não vai tocar.
 export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, aoFim } = {}) {
   if (!podeTocar()) return () => {};
-  // Com a narração ligada, os bichos não choram nem comemoram em voz alta: ele achou poluído.
-  if (politicaLigada() && /-(triste|feliz)$/.test(nome)) { aoFim?.(); return () => {}; }
+  // Com a narração ligada, os bichos e o mergulho ficam em silêncio: ele achou poluído.
+  if (politicaLigada() && /-(triste|feliz)$|^mergulho$/.test(nome)) { aoFim?.(); return () => {}; }
   let fonte = null, cancelada = false;
   try {
     abrirSom();
@@ -74,14 +74,13 @@ export function coracao(volume) {
   } catch { /* aparelho sem áudio */ }
 }
 
-// O iPad só libera som e fala depois de um toque na tela.
+// O iPad só libera som depois de um toque na tela.
 export function destravarSom() {
   try {
     abrirSom();
     GRAVACOES.forEach(carregar);
     if (politicaLigada()) prepararNarracao();
-    speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(' '), { volume: 0 }));
-  } catch { /* aparelho sem áudio ou sem fala */ }
+  } catch { /* aparelho sem áudio */ }
 }
 
 export function tocar(nome) {
@@ -104,31 +103,7 @@ export function tocar(nome) {
 
 export const chorar = (cor, espera = 0) => gravacao(`${cor}-triste`, { espera });
 
-// Fala a frase e, no fim dela, o bicho comemora. Sem voz no aparelho, só comemora.
-let festa = 0;
-export function comemorar(cor, frase, espera = 0.5) {
-  if (!podeTocar()) return;
-  const esta = ++festa;
-  let feita = false;
-  const bicho = () => {
-    if (feita || esta !== festa) return;
-    feita = true;
-    gravacao(`${cor}-feliz`);
-  };
-  setTimeout(() => {
-    if (esta !== festa) return;
-    try {
-      const vozes = speechSynthesis.getVoices(), voz = vozes.find((v) => /^pt[-_]BR/i.test(v.lang)) ?? vozes.find((v) => /^pt/i.test(v.lang));
-      if (vozes.length && !voz) return bicho(); // só vozes de outra língua: melhor não falar
-      const fala = Object.assign(new SpeechSynthesisUtterance(frase), { lang: 'pt-BR', rate: 1.05, pitch: 1.15, onend: bicho, onerror: bicho });
-      if (voz) fala.voice = voz;
-      speechSynthesis.cancel();
-      abaixarMusica(3);
-      speechSynthesis.speak(fala);
-      setTimeout(bicho, 2500); // há aparelhos que não avisam o fim da fala
-    } catch { bicho(); }
-  }, espera * 1000);
-}
+export const comemorar = (cor, espera = 0) => gravacao(`${cor}-feliz`, { espera });
 
 // Narração política: começa desligada e se desliga sozinha depois de 12 horas, para não tocar por engano com outras visitas.
 const DURA_POLITICA = 12 * 3600_000;

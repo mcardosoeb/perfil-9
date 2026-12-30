@@ -1,6 +1,6 @@
 {
   "name": "cardoso-9",
-  "version": "1.39.1",
+  "version": "1.39.2",
   "private": true,
   "description": "Jogo de adivinhação por pistas, com tabuleiro no tablet e cartas no celular",
   "type": "module",
