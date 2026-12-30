@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.39.3', 'O CARDOSO 9 ganhou capa nova na página dos jogos, com os bichos em corrida pelo rio.'],
   ['1.39.2', 'O som do CARDOSO 9 ficou mais limpo: saiu a voz do aparelho que dizia quem acertou e quem ganhou.'],
   ['1.39.1', 'Com a narração ligada, os bichos do CARDOSO 9 ficam em silêncio, para o som não embolar.'],
   ['1.39.0', 'A narração do CARDOSO 9 ganhou mais 8 falas.'],
