@@ -1,6 +1,8 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.44.0', 'O Quem Está Aí? ganhou 42 bichos e 60 coisas novas, do tigre ao caminhão, e o tema Formas, com círculo, quadrado, triângulo e outras nove.'],
+  ['1.43.0', 'O Quem Está Aí? agora pode ser comandado pelo celular: na TV, toque em Controlar pelo celular e aponte a câmera para o código. A resposta aparece só no celular, e a TV fica com a figura inteira, sem botões.'],
   ['1.42.0', 'Na TV, a entrada do CARDOSO 9 agora cabe inteira na tela, com o botão Ver todos os jogos em cima. O mesmo botão está no Menu do tabuleiro.'],
   ['1.41.0', 'Todos os jogos agora podem ser jogados com um celular só. No CARDOSO 9, escolha Um celular só: a carta e o tabuleiro ficam no mesmo aparelho. No Traço Secreto, a folha é o próprio celular. Na Pescaria cada um pesca durante 1 minuto, e no Leilão dos Baús o pregão é aberto, com o celular no meio da mesa. Stop e Quem Está Aí? já eram assim.'],
   ['1.40.0', 'O CARDOSO 9 agora se joga a distância. Escolha A distância no cadastro, diga quem está em cada casa e convide pelo celular. Quem está na vez escreve a resposta, o jogo confere, e as respostas sobem na tela como numa conversa.'],

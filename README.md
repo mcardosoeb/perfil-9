@@ -22,7 +22,7 @@ Jogo de desenho em times, em `/traco-secreto`: a TV mostra a folha, e 1 ou 2 cel
 
 ## Com um celular só
 
-Todo jogo também se joga com um único celular, passado de mão em mão. A opção fica na entrada de cada jogo. Stop e Quem Está Aí? sempre foram assim.
+Todo jogo também se joga com um único celular, passado de mão em mão. A opção fica na entrada de cada jogo. Stop e Quem Está Aí? sempre foram assim. O Quem Está Aí? também pode ficar na TV, com o celular do adulto no comando.
 
 ## Rodar no computador
 
