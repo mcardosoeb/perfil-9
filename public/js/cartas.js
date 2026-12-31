@@ -4,6 +4,8 @@ import { conectar } from './conexao.js';
 import { abrirPalavras, comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
+import { criarCelularDistante } from './distancia.js';
+import { tocarNosLares } from './lares.js';
 
 export function abrirCartas(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="cartas"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -27,6 +29,8 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     aoCair(v) { caiu = v; pintarLigacao(); },
     aoPerder() { avisar('Essa sala não existe mais.'); trocarSala(); },
   });
+
+  const distante = criarCelularDistante({ raiz, tela, mesa, conexao });
 
   function pintarLigacao() {
     const n = e?.conectados.tabuleiro ?? 0;
@@ -61,6 +65,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
   function sairDasPalavras() { fecharPalavras?.(); fecharPalavras = donoDasPalavras = null; }
   function pintar() {
     pintarLigacao();
+    if (distante.pintar(e)) return;
     // Enquanto alguém escreve as palavras, a tela é dele; só sai se a partida começar ou ele deixar a mesa.
     if (fecharPalavras) {
       if (e.fase === 'cadastro' && jogador(e, donoDasPalavras)) return;
@@ -89,8 +94,9 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     if (!b) return;
     if (b.dataset.t === 'sair') return sair();
     if (!e) return;
-    if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
-    if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
+    if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n), ...distante.lar() });
+    if (b.dataset.a) { const [tipo, dados] = acaoDoBotao(b); return conexao.agir(tipo, { ...distante.lar(), ...dados }); }
+    if (distante.tocar(b) || tocarNosLares(b, e, conexao, mesa)) return;
     if (b.dataset.t === 'iniciar') return comecar(e, conexao);
     if (b.dataset.t === 'palavras') {
       donoDasPalavras = Number(b.dataset.id);
@@ -99,7 +105,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
       return;
     }
     if (b.dataset.t === 'zerar') return zerarVistas(e, conexao);
-    if (b.dataset.t === 'pular') return pularCarta(e, conexao);
+    if (b.dataset.t === 'pular') return pularCarta(e, conexao, distante.lar());
     if (b.dataset.t === 'ficha') {
       const j = jogador(e, Number(b.dataset.id));
       return abrirJanela(`Palpite de ${esc(j.nome)}`, '<p>Se errar, perde só a ficha e a rodada continua de onde estava.</p><div class="rodape-acoes solto"><button class="botao errou" data-j="nao">Errou</button><button class="botao acertou" data-j="sim">Acertou</button></div>',
@@ -111,11 +117,12 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     }
     if (b.dataset.t === 'menu') {
       abrirJanela('Menu', `<div class="pilha"><button class="botao vazado" data-j="regras">Como jogar</button><button class="botao vazado" data-j="maior">Aumentar a letra das pistas</button><button class="botao vazado" data-j="menor">Diminuir a letra das pistas</button><button class="botao vazado" data-j="tema">Dia ou noite</button>
-        ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}<button class="botao vazado" data-j="mesa">Trocar de sala</button><button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
+        ${distante.menu(e)}${e.fase === 'cadastro' || (e.config.distancia && !e.souPrincipal) ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}<button class="botao vazado" data-j="mesa">Trocar de sala</button><button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
         regras: comoJogar, maior: () => tamanhoLetra(0.2), menor: () => tamanhoLetra(-0.2), tema: trocarTema, mesa: trocarSala, recado: () => abrirRecado('cardoso-9'),
         novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
+        ...distante.acoesDoMenu(),
       })[j]());
     }
   });
-  return () => { sairDasPalavras(); conexao.fechar(); };
+  return () => { distante.fechar(); sairDasPalavras(); conexao.fechar(); };
 }

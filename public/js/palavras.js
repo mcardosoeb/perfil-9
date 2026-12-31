@@ -12,6 +12,7 @@ const daquiA = (quando) => {
 export const faltamPalavras = (e) => e.jogadores.filter((j) => (e.palavras?.[j.id] ?? 0) < PALAVRAS);
 // Começar sem todas as palavras é permitido, mas só depois de avisar.
 export function comecar(e, conexao) {
+  if (e.config.distancia) return conexao.agir('iniciar'); // a distância não saem palavras secretas
   const nomes = faltamPalavras(e).map((j) => esc(j.nome));
   if (!nomes.length) return conexao.agir('iniciar');
   const lista = nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : nomes[0];

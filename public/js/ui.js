@@ -1,5 +1,6 @@
 // Peças usadas por todas as telas.
 import { ANIMAIS, miniatura } from './animais.js';
+import { quadroDeLares } from './lares.js';
 export const CATEGORIAS = { pessoa: 'Pessoa', lugar: 'Lugar', animal: 'Animal', comida: 'Comida e bebida', objeto: 'Objeto', natureza: 'Natureza', tradicao: 'Festa e tradição', ano: 'Ano', digital: 'Digital' };
 const CATEGORIA_DESENHO = {
   pessoa: 'M0 -1a4.5 4.5 0 1 1 .01 0M-9 10q0-9 9-9t9 9Z',
@@ -48,10 +49,10 @@ export function textoSurpresa({ tipo, casas: n }, nome) {
   }[tipo];
 }
 // Aviso de surpresa com o botão de continuar, igual nos dois aparelhos.
-export function surpresa(e) {
+export function surpresa(e, comBotoes = true) {
   const vez = e.jogadores[e.vez], escolhe = ['manda', 'recua'].includes(e.surpresa.tipo);
   return `<div class="surpresa"><small>Número ${e.surpresa.numero}: ordem do dia</small><h2>${esc(textoSurpresa(e.surpresa, vez.nome))}</h2></div>
-    ${escolhe ? `<div class="pilha">${e.jogadores.filter((j) => j !== vez).map((j) => `<button class="botao vazado com-peao" data-a="seguir" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)}</button>`).join('')}</div>`
+    ${!comBotoes ? '' : escolhe ? `<div class="pilha">${e.jogadores.filter((j) => j !== vez).map((j) => `<button class="botao vazado com-peao" data-a="seguir" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)}</button>`).join('')}</div>`
       : '<button class="botao grande" data-a="seguir">Continuar</button>'}`;
 }
 export const fichas = (j) => (j.fichas ? `<span class="fichas" aria-label="${j.fichas} ${j.fichas === 1 ? 'ficha' : 'fichas'} de palpite">${'<u></u>'.repeat(Math.min(j.fichas, 5))}</span>` : '');
@@ -106,7 +107,7 @@ export const confirmar = (titulo, texto, botao, fazer) =>
 
 export const zerarVistas = (e, conexao) => confirmar('Zerar o histórico?', 'Todas as cartas e palavras desta sala voltam a ser inéditas, também as que saíram há pouco. As vitórias e as palavras guardadas ficam. Não dá para desfazer.', 'Zerar', () => conexao.agir('zerarVistas'));
 export const botaoPular = '<button class="botao vazado pular" data-t="pular">Pular carta</button>';
-export const pularCarta = (e, conexao) => confirmar('Pular esta carta?', `Sai outra carta, com os 20 números fechados. Ninguém anda, e a vez continua com ${esc(e.jogadores[e.vez].nome)}.`, 'Pular carta', () => conexao.agir('pularCarta'));
+export const pularCarta = (e, conexao, dados = {}) => confirmar('Pular esta carta?', `Sai outra carta, com os 20 números fechados. Ninguém anda, e a vez continua com ${esc(e.jogadores[e.vez].nome)}.`, 'Pular carta', () => conexao.agir('pularCarta', dados));
 export const foiPulada = (antes, agora) => antes?.rodada === agora.rodada && agora.puladas > (antes.puladas ?? 0);
 
 export function guardar(chave, valor) { try { valor === null ? localStorage.removeItem(chave) : localStorage.setItem(chave, valor); } catch { /* modo privado */ } }
@@ -149,8 +150,9 @@ export function desenhar(el, html) {
 const prontas = (b) => (!b ? '' : `<p class="fraco">${b.prontas === b.total ? `${b.total} cartas prontas para jogar.` : `${b.prontas} de ${b.total} cartas prontas. ${b.ineditas ? 'As outras já saíram em alguma partida desta sala.' : 'As outras saíram há menos de 2 meses.'}`}${b.prontas < 15 ? ` <b>São poucas: marque mais categorias ou o nível Misturado.${b.ineditas ? ' Quando as inéditas acabarem, voltam as que descansaram 2 meses.' : ''}</b>` : ''}</p>`);
 export function cadastro(e, noCelular = false) {
   const quantas = (j) => e.palavras?.[j.id] ?? 0;
-  return `<section class="cadastro"><h2>Quem vai jogar?</h2>
-    <p class="fraco">Toque nos personagens, na ordem em que vocês estão sentados. De 2 a 10.</p>
+  return `<section class="cadastro"><h2>Como vocês vão jogar?</h2>${segmentos('distancia', e.config.distancia, [[false, 'Todos juntos', 'na mesma casa'], [true, 'A distância', 'cada um na sua casa']])}
+    <h2>Quem vai jogar?</h2>
+    <p class="fraco">Toque nos personagens, ${e.config.distancia ? 'na ordem em que vão jogar' : 'na ordem em que vocês estão sentados'}. De 2 a 10.</p>
     <div class="bichos">${Object.entries(ANIMAIS).map(([cor, a]) => {
       const i = e.jogadores.findIndex((j) => j.cor === cor);
       return `<button data-a="${i < 0 ? `adicionarJogador" data-cor="${cor}` : `removerJogador" data-id="${e.jogadores[i].id}`}" aria-pressed="${i >= 0}">${miniatura(cor)}<b>${a.nome}</b>${i < 0 ? '' : `<i>${i + 1}</i>`}</button>`;
@@ -158,7 +160,8 @@ export function cadastro(e, noCelular = false) {
     <ol class="lista-jogadores">${e.jogadores.map((j, i) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}
       ${i ? `<button class="redondo" data-a="subirJogador" data-id="${j.id}" aria-label="Subir ${esc(j.nome)}">${ICONES.subir}</button>` : ''}
       <button class="redondo" data-a="removerJogador" data-id="${j.id}" aria-label="Tirar ${esc(j.nome)}">${ICONES.tirar}</button></li>`).join('')}</ol>
-    ${e.jogadores.length ? `<h3>Palavras secretas</h3><p class="fraco">${noCelular ? 'Cada um toca no seu personagem e cadastra 5 palavras. Elas só saem quando ele for o leitor e ficam guardadas para as próximas partidas.' : 'No celular, cada um cadastra 5 palavras, que só saem quando ele for o leitor.'}</p>
+    ${e.config.distancia ? quadroDeLares(e) : ''}
+    ${e.jogadores.length && !e.config.distancia ? `<h3>Palavras secretas</h3><p class="fraco">${noCelular ? 'Cada um toca no seu personagem e cadastra 5 palavras. Elas só saem quando ele for o leitor e ficam guardadas para as próximas partidas.' : 'No celular, cada um cadastra 5 palavras, que só saem quando ele for o leitor.'}</p>
       <ul class="secretas">${e.jogadores.map((j) => { const n = quantas(j), dentro = `${miniatura(j.cor)}<b>${esc(j.nome)}</b><span class="${n >= 5 ? 'pronto' : ''}">${n >= 5 ? 'Pronto' : `${n} de 5`}</span>`; return `<li>${noCelular ? `<button data-t="palavras" data-id="${j.id}">${dentro}${ICONES.seta}</button>` : dentro}</li>`; }).join('')}</ul>` : ''}
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <button class="extrema" data-a="configurar" data-casas="150" aria-pressed="${e.config.casas === 150}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M14 1L3 18h7l-3 13L21 12h-8Z"/></svg><b>Modo extremo</b><small>150 casas, com tempestade no rio. Partida muito longa.</small></button>
@@ -174,8 +177,8 @@ const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map
 
 // Junta os data-* de um botão numa ação do jogo.
 export function acaoDoBotao(b) {
-  const { a, id, cor, casas: c, tempo, categoria, nivel, ineditas } = b.dataset;
-  return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
+  const { a, id, cor, casas: c, tempo, categoria, nivel, ineditas, lar, distancia } = b.dataset;
+  return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(lar && { lar: Number(lar) }), ...(distancia && { distancia: distancia === 'true' }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
 }
 
 export const nomeDaSala = (e) => `Sala <b>${esc(e.nome)}</b> <span>${e.codigo}</span>`;
@@ -190,5 +193,6 @@ export function resumo(e) {
     const porque = { acertou: 'acertou', leitor: 'leu a carta', ninguem: 'leu, e ninguém acertou' }[m.motivo];
     return `<li>${miniatura(j.cor)}<span><b>${esc(j.nome)}</b> ${porque}</span><strong>+${m.passos}</strong></li>`;
   });
+  if (!linhas.length) return '<p class="fraco">Ninguém acertou desta vez. Ninguém anda.</p>';
   return `<ul class="resumo">${linhas.join('')}</ul>`;
 }

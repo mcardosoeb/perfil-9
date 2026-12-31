@@ -8,6 +8,8 @@ import { criarNarrador } from './narracao.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
+import { criarConversa } from './conversa.js';
+import { esperaNoTabuleiro, laresDoTabuleiro, lar, tocarNosLares } from './lares.js';
 import { alternarSom, chorar, comemorar, coracao, cuidarDaMusica, destravarSom, escolherMusica, escolherPolitica, gravacao, ligado, musica, musicaNoTabuleiro, MUSICAS, politicaLigada, preparar, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
@@ -15,8 +17,9 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       ${logo('pequeno')}<span class="codigo"></span><span class="ligacao"></span>
       <button class="redondo" data-t="som" aria-label="Som"></button><button class="redondo" data-t="tema" aria-label="Dia ou noite">${ICONES.tema}</button>
       <button class="redondo" data-t="cheia" aria-label="Tela cheia">${ICONES.cheia}</button><button class="redondo" data-t="ajustes" aria-label="Configurações">${ICONES.ajustes}</button><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
-    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><button class="puxador" data-t="painel">${ICONES.seta}</button><aside class="painel"></aside></div>`;
+    <div class="trilha"><section class="quadro" aria-label="Quadro da carta"></section></div><button class="puxador" data-t="painel">${ICONES.seta}</button><section class="conversa canto" aria-label="Respostas" hidden><ol></ol></section><aside class="painel"></aside></div>`;
   const raiz = app.firstChild, painel = raiz.querySelector('.painel'), quadro = raiz.querySelector('.quadro'), ligacao = raiz.querySelector('.ligacao'), codigo = raiz.querySelector('.codigo');
+  const canto = raiz.querySelector('.canto'), conversa = criarConversa(canto.firstChild);
   const puxador = raiz.querySelector('.puxador');
   // Janela lateral escondida: o tabuleiro ocupa a tela, e a vez, os botões e os jogadores ficam na água em volta do quadro.
   function mostrarPainel(aberto) {
@@ -128,7 +131,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         }
       }
       // O celular troca de mão: antes de a carta abrir e logo depois.
-      if (e.fase === 'passar' && ['cadastro', 'resultado'].includes(anterior?.fase)) narrar('leitor');
+      if (!e.config.distancia && e.fase === 'passar' && ['cadastro', 'resultado'].includes(anterior?.fase)) narrar('leitor');
       if (e.fase === 'pistas' && anterior?.fase === 'passar') narrar('abriu');
       if (anterior?.fase === 'fim' && e.fase !== 'fim') pararFala();
       // A ordem do dia vira cena: a correnteza leva para a frente e o redemoinho puxa para trás.
@@ -174,7 +177,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     return `<ul class="placar">${e.jogadores.map((j, i) => {
       const papel = e.fase === 'fim' ? '' : i === e.leitor ? 'lê' : i === e.vez && e.fase === 'pistas' ? 'vez' : '';
       return `<li class="${papel === 'vez' ? 'da-vez' : ''}">${miniatura(j.cor)}<b>${esc(j.nome)}</b>${papel === 'lê' ? '<i>lendo</i>' : ''}
-        ${fichas(j)}<strong>${andando ? '' : j.pos}</strong></li>`;
+        ${e.config.distancia ? `<i class="onde">${esc(lar(e, j.lar))}</i>` : ''}${fichas(j)}<strong>${andando ? '' : j.pos}</strong></li>`;
     }).join('')}</ul>`;
   }
 
@@ -185,7 +188,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       const { n, texto } = e.pistaAtual;
       return `${topo}<div class="pista ${texto.length > 55 ? 'longa' : ''}" role="status"><b>${n}</b><p>${esc(texto)}</p></div>`;
     }
-    const livre = e.fase === 'pistas' && !e.naVez.length;
+    const livre = e.fase === 'pistas' && !e.naVez.length && !e.config.distancia; // a distância, só o celular da vez abre
     return `${topo}<div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
       const aberta = e.abertas.includes(n);
       return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
@@ -199,15 +202,16 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
 
   function rodada() {
     const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
+    if (e.fase === 'passar' && e.config.distancia) return laresDoTabuleiro(e);
     if (e.fase === 'passar') {
       return `<div class="chamada">${miniatura(leitor.cor)}<h2>${esc(leitor.nome)} lê esta carta</h2><p>${e.palavraDe ? 'É uma palavra cadastrada por quem lê. ' : ''}Pegue o celular e toque em abrir. Não deixe ninguém ver.</p></div>
         ${e.conectados.cartas ? '' : `<div class="lembrete"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><p>Nenhum celular conectado. Leia o QR code ou abra Cartas e digite <b>${mesa}</b>.</p></div>`}`;
     }
     const vale = Math.max(1, 20 - e.abertas.length - (e.podePalpitar ? 0 : 1));
-    if (e.surpresa) return surpresa(e);
+    if (e.surpresa) return surpresa(e, !e.config.distancia);
     const anteriores = e.pistasLidas.filter((p) => p.n !== e.pistaAtual?.n);
     const lidas = anteriores.length ? `<ol class="lidas">${anteriores.reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
-    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.podePalpitar ? 'Leia a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.</p></div>${relogio(e)}${botaoPular}${lidas}`;
+    return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.config.distancia ? `${esc(lar(e, vez.lar))}, pelo celular. Vale ${casas(vale)}.` : `${e.podePalpitar ? 'Leia a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.`}</p></div>${relogio(e)}${e.config.distancia ? '' : botaoPular}${lidas}`;
   }
 
   function fimDaRodada() {
@@ -216,14 +220,17 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       const v = jogador(e, e.vencedor);
       return `<div class="vitoria">${miniatura(v.cor, 'campeao')}<small>Missão cumprida</small><h2>${esc(v.nome)} venceu</h2><p>A última resposta era ${esc(e.carta.resposta)}.</p>${palco()}</div>
         <ol class="podio">${classificados().map((j) => `<li>${miniatura(j.cor)}<b>${esc(j.nome)}</b>${vitorias(e, j)}<span>${casas(j.pos)}, ${j.acertos} ${j.acertos === 1 ? 'acerto' : 'acertos'}</span>${medalhasDe(j)}</li>`).join('')}</ol>
-        <button class="botao grande" data-t="novo-ja">Novo jogo</button>`;
+        ${esperaNoTabuleiro(e) || '<button class="botao grande" data-t="novo-ja">Novo jogo</button>'}`;
     }
     return `<div class="resposta"><small>Era</small><h2>${esc(e.carta.resposta)}</h2></div>${resumo(e)}
-      <button class="botao grande" data-t="proxima">Próxima rodada</button>`;
+      ${esperaNoTabuleiro(e) || '<button class="botao grande" data-t="proxima">Próxima rodada</button>'}`;
   }
 
   function pintar() {
     raiz.dataset.fase = e.fase;
+    raiz.classList.toggle('longe', e.config.distancia);
+    canto.hidden = !e.config.distancia || e.fase === 'cadastro' || !conversa.atualizar(e);
+    raiz.classList.toggle('conversando', !canto.hidden);
     if (raiz.classList.contains('extremo')) preparar('trovao-perto', 'trovao-longe');
     raiz.classList.toggle('muitos', e.jogadores.length > 6);
     pintarLigacao();
@@ -231,7 +238,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     raiz.classList.toggle('festejando', e.fase === 'fim' && !andando);
     if (e.fase === 'cadastro') {
       desenhar(painel, `<section class="parear"><img src="/api/salas/${mesa}/qr" alt="QR code para conectar o celular"><div><h2>Conecte o celular</h2>
-        <p>Aponte a câmera para o QR code, ou abra Cartas e digite:</p><b class="codigo-grande">${mesa}</b></div></section>${cadastro(e)}`);
+        <p>Aponte a câmera para o QR code, ou abra Cartas e digite:</p><b class="codigo-grande">${mesa}</b></div></section>${e.config.distancia && !e.souPrincipal ? laresDoTabuleiro(e) : cadastro(e)}`);
     } else {
       const acabou = e.fase === 'resultado' || e.fase === 'fim', naVez = e.fase === 'pistas' && !e.surpresa;
       desenhar(painel, `<section class="agora ${naVez ? '' : 'aviso'}">${acabou ? fimDaRodada() : rodada()}</section>${e.fase === 'fim' && !andando ? '' : placar()}`);
@@ -242,7 +249,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     abrirJanela('Menu', `<div class="pilha">
       ${e.podeDesfazer ? '<button class="botao vazado" data-j="desfazer">Desfazer a última jogada</button>' : ''}
       <button class="botao vazado" data-j="regras">Como jogar</button>
-      ${e.fase === 'cadastro' ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
+      ${e.fase === 'cadastro' || (e.config.distancia && !e.souPrincipal) ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       <button class="botao vazado" data-j="outra">Trocar de sala</button>
       <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
       desfazer: () => conexao.agir('desfazer'),
@@ -283,6 +290,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     if (!b || !e && b.dataset.t !== 'sair') return;
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n) });
     if (b.dataset.a) return conexao.agir(...acaoDoBotao(b));
+    if (tocarNosLares(b, e, conexao, mesa)) return;
     ({
       sair, menu, ajustes, iniciar: () => comecar(e, conexao), tema: trocarTema, cheia: telaCheia, painel: alternarPainel,
       som: () => { alternarSom(); pintarLigacao(); },
