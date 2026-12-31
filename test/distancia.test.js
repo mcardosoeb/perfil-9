@@ -65,7 +65,16 @@ test('ficha vale fora da vez, e o principal passa a vez de quem caiu', () => {
   assert.equal(e.vez, 2);
   assert.throws(() => fazer(e, dizer('ABC', { id: e.jogadores[1].id, lar: 2, aparelho: L })), /Agora é a vez/);
   e.jogadores[1].fichas = 1;
-  e = fazer(e, dizer('ABC', { id: e.jogadores[1].id, lar: 2, aparelho: L }));
+  const luke = { id: e.jogadores[1].id, lar: 2, aparelho: L };
+  assert.throws(() => fazer(e, { tipo: 'pedirFicha', id: luke.id }), /Casa 2/);
+  e = fazer(e, { tipo: 'pedirFicha', ...luke });
+  assert.throws(() => fazer(e, abrir(2)), /está usando a ficha/);
+  assert.throws(() => fazer(e, dizer('')), /está usando a ficha/);
+  assert.throws(() => fazer(e, { tipo: 'guardarFicha' }), /Casa 2/);
+  assert.throws(() => fazer(e, { tipo: 'fichaVenceu' }), /ainda não acabou/);
+  const venceu = aplicar(e, { tipo: 'fichaVenceu', aparelho: P }, { ...ctx, agora: e.prazo });
+  assert.deepEqual([venceu.fichaDe, venceu.jogadores[1].fichas, venceu.vez, venceu.conversa.at(-1).texto], [null, 0, 2, '']);
+  e = fazer(e, dizer('ABC', luke));
   assert.deepEqual([e.vez, e.jogadores[1].fichas, e.conversa.at(-1).ficha], [2, 0, true]);
 });
 

@@ -1,9 +1,11 @@
 // A folha de desenho, de 1000 x 1000. Só risca o que chegou de novo; não refaz o desenho a cada quadro.
-const GROSSURA = [11, 30], PRETO = '#17131a';
+const GROSSURA = [11, 30];
+// O número é o que vai no traço. Cor nova entra no fim, e o limite fica em `CORES` de lib/traco-secreto/jogo.js.
+export const CORES = { 1: ['Preto', '#17131a'], 2: ['Vermelho', '#e0162b'], 3: ['Azul', '#1748e6'], 4: ['Amarelo', '#ffc400'], 5: ['Verde', '#12963f'], 6: ['Marrom', '#8a4b1f'] };
 const SOME_DEPOIS = 3500, SOME_EM = 1500;
 
 function preparar(ctx, traco, cor) {
-  ctx.strokeStyle = ctx.fillStyle = traco.c === 1 ? PRETO : cor;
+  ctx.strokeStyle = ctx.fillStyle = CORES[traco.c]?.[1] ?? cor; // sem número conhecido, a tinta do time
   ctx.lineWidth = GROSSURA[traco.g];
   ctx.lineCap = ctx.lineJoin = 'round';
 }

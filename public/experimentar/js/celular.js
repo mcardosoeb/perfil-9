@@ -34,6 +34,18 @@ export async function abrir(app, jogo, modulo) {
     rede.mandar(JSON.parse(b.dataset.a));
   });
 
+  // No meio da partida, qualquer pessoa recomeça ou volta à sala, sempre com uma confirmação.
+  const dialogo = document.createElement('dialog');
+  dialogo.className = 'papel pergunta';
+  dialogo.setAttribute('aria-label', 'Nova partida');
+  dialogo.innerHTML = `<p>Esta partida acaba para todos.</p><button type="button" data-a='{"tipo":"recomecar"}'>Começar nova partida</button><button type="button" data-a='{"tipo":"voltar"}'>Voltar à sala</button><button type="button">Continuar jogando</button>`;
+  document.body.append(dialogo);
+  dialogo.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (b?.dataset.a) rede.mandar(JSON.parse(b.dataset.a));
+    if (b || ev.target === dialogo) dialogo.close();
+  });
+
   const donos = () => Object.fromEntries(estado.jogadores.filter((p, j) => !p.robo && j !== estado.eu).map((p) => [p.bicho, p.nome]));
   function entrada() {
     if (vista !== 'entrada') {
@@ -71,6 +83,7 @@ export async function abrir(app, jogo, modulo) {
       <div class="pilha"><button type="button" class="forte" data-a='{"tipo":"comecar"}'>Jogar de novo</button><button type="button" data-a='{"tipo":"voltar"}'>Voltar à sala</button></div>${nota(jogo)}`);
   }
   function desenhar() {
+    if (estado.fase !== 'jogo') dialogo.close();
     if (estado.eu < 0) entrada();
     else if (estado.fase === 'sala') espera();
     else if (estado.fase === 'fim') { if (vista !== 'fim') resultado(); }
@@ -80,7 +93,8 @@ export async function abrir(app, jogo, modulo) {
         app.className = 'controle';
         if (jogo.pronto) marcarPartida('jogo');
         pintar(app, '');
-        app.innerHTML = '';
+        app.innerHTML = '<div class="barra"><button type="button">Nova partida</button></div>';
+        app.querySelector('.barra button').addEventListener('click', () => dialogo.showModal());
         const dentro = document.createElement('div');
         dentro.className = 'dentro';
         app.append(dentro);

@@ -44,7 +44,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     // Longe, o trovão demora mais e chega mais baixo.
     aoTrovejar: (perto) => gravacao(perto ? 'trovao-perto' : 'trovao-longe', perto ? { volume: 0.6 } : { volume: 0.3 + Math.random() * 0.15, espera: 0.5 + Math.random() * 0.9, tom: 0.9 + Math.random() * 0.2 }),
   });
-  let e = null, anterior = null, caiu = false, andando = false, jaChorou = '';
+  let e = null, anterior = null, caiu = false, andando = false, jaChorou = '', fichaChorou = null;
   raiz.addEventListener('pointerdown', destravarSom, { once: true });
   // Alguns aparelhos só liberam a música num toque ou tecla, e a calam depois de uma ligação: cada toque confere.
   for (const toque of ['click', 'keydown']) document.addEventListener(toque, cuidarDaMusica);
@@ -90,7 +90,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     pararTambor = null;
   }
   nosSegundosFinais((falta) => {
-    if (!e?.podePalpitar) return;
+    if (!e?.prazo) return;
     raiz.classList.add('suspense');
     coracao(0.35 + (10 - falta) * 0.05);
     if (falta <= 5) batida = setTimeout(() => coracao(0.6), 500);
@@ -99,7 +99,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   quandoAcabarTempo(() => {
     acabarSuspense();
     tocar('tempo');
-    if (e?.podePalpitar) chorarNaVez(e, 0.65);
+    if (e?.fichaDe) { fichaChorou = e.prazo; chorar(jogador(e, e.fichaDe).cor, 0.65); mapa.humor(e.fichaDe, 'chora', 4200); } else if (e?.podePalpitar) chorarNaVez(e, 0.65);
   });
 
   const conexao = conectar(mesa, 'tabuleiro', {
@@ -127,7 +127,8 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         } else if (e.rodada === anterior.rodada && e.puladas === anterior.puladas && e.abertas.length === anterior.abertas.length && ['pistas', 'resultado', 'fim'].includes(e.fase)) {
           // Com 2 pessoas a vez não muda depois do erro: o que mostra o erro é o palpite deixar de valer. Ficha gasta sem acerto também é erro.
           const daFicha = e.jogadores.find((j) => j.fichas < (jogador(anterior, j.id)?.fichas ?? 0));
-          if (daFicha) { mostrarErro(daFicha); if (!narrar('errou')) chorar(daFicha.cor, 0.9); } else if (anterior.podePalpitar && !e.podePalpitar) { mostrarErro(anterior.jogadores[anterior.vez]); chorarNaVez(anterior, 0.9, 'errou'); }
+          if (e.fichaDe && !anterior.fichaDe) tocar('pista');
+          if (daFicha) { mostrarErro(daFicha); if (!narrar('errou') && (!anterior.prazo || fichaChorou !== anterior.prazo)) chorar(daFicha.cor, 0.9); } else if (anterior.podePalpitar && !e.podePalpitar) { mostrarErro(anterior.jogadores[anterior.vez]); chorarNaVez(anterior, 0.9, 'errou'); }
         }
       }
       // O celular troca de mão: antes de a carta abrir e logo depois.
@@ -188,7 +189,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       const { n, texto } = e.pistaAtual;
       return `${topo}<div class="pista ${texto.length > 55 ? 'longa' : ''}" role="status"><b>${n}</b><p>${esc(texto)}</p></div>`;
     }
-    const livre = e.fase === 'pistas' && !e.naVez.length && !e.config.distancia; // a distância, só o celular da vez abre
+    const livre = e.fase === 'pistas' && !e.naVez.length && !e.fichaDe && !e.config.distancia; // a distância, só o celular da vez abre
     return `${topo}<div class="numeros ${livre ? 'livre' : ''}">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => {
       const aberta = e.abertas.includes(n);
       return `<button data-n="${n}" class="${e.naVez.includes(n) && e.fase === 'pistas' ? 'atual' : ''}" ${aberta || !livre ? 'disabled' : ''} ${aberta ? 'data-aberta' : ''}>${n}</button>`;
@@ -211,6 +212,10 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     if (e.surpresa) return surpresa(e, !e.config.distancia);
     const anteriores = e.pistasLidas.filter((p) => p.n !== e.pistaAtual?.n);
     const lidas = anteriores.length ? `<ol class="lidas">${anteriores.reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol>` : '';
+    if (e.fichaDe) {
+      const j = jogador(e, e.fichaDe);
+      return `<div class="chamada">${miniatura(j.cor)}<h2>${esc(j.nome)} usa a ficha</h2><p>Dê o seu palpite. Acertar agora vale ${casas(Math.max(1, 20 - e.abertas.length))}.</p></div>${relogio(e)}${lidas}`;
+    }
     return `<div class="chamada">${miniatura(vez.cor)}<h2>Vez de ${esc(vez.nome)}</h2><p>${e.config.distancia ? `${esc(lar(e, vez.lar))}, pelo celular. Vale ${casas(vale)}.` : `${e.podePalpitar ? 'Leia a pista e dê seu palpite.' : 'Escolha um número.'} Acertar agora vale ${casas(vale)}.`}</p></div>${relogio(e)}${e.config.distancia ? '' : botaoPular}${lidas}`;
   }
 

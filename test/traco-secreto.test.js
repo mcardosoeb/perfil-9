@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
+import { CORES } from '../public/traco-secreto/js/folha.js';
 import { criarServidor } from '../server.js';
 import { PERSONAGENS as DO_CARDOSO_9 } from '../lib/jogo.js';
 import { aplicar, completar, DESCANSO, ErroJogo, META, novaSala, PERSONAGENS, riscar, visao } from '../lib/traco-secreto/jogo.js';
@@ -146,6 +147,8 @@ test('traço: só do desenhista, na folha certa, dentro do tempo, sem repetir po
   assert.deepEqual(riscar(e, d, A, m(), agora).p, [0, 0, 100, 100]);
   assert.deepEqual(riscar(e, d, A, m({ p: [0, 0, 100, 100, 200, 200] }), agora).p, [200, 200]);
   assert.equal(riscar(e, d, A, m(), agora), null);
+  for (const n of Object.keys(CORES).map(Number)) assert.equal(riscar(e, [], A, m({ c: n }), agora).c, n);
+  for (const ruim of [Object.keys(CORES).length + 1, -1, 1.5, 'red']) assert.equal(riscar(e, [], A, m({ c: ruim }), agora).c, 0);
   const um = { ...e, desafio: 'um-traco' };
   assert.equal(riscar(um, d, A, m({ i: 2 }), agora), null);
   assert.equal(riscar(um, d, A, { t: 'desfazer', f: e.folha, i: 1 }, agora), null);

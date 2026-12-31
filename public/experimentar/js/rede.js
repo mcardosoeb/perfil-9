@@ -31,7 +31,14 @@ export function ligar({ sala, papel, aoEstado, aoEvento, aoErro, aoCair }) {
     };
   }
   abrir();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !acabou && canal.readyState > 1) { espera = 500; } });
+  // O iPhone corta a ligação com a tela apagada e nem sempre avisa: na volta, liga de novo, para não ficar numa tela antiga.
+  let saiu = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { saiu = Date.now(); return; }
+    if (acabou) return;
+    espera = 500;
+    if (Date.now() - saiu > 3000 && canal.readyState <= 1) { const velho = canal; abrir(); velho.close(); }
+  });
   return {
     mandar(acao) { if (canal.readyState === 1) canal.send(JSON.stringify(acao)); },
     agora: () => base + (performance.now() - quando) / 1000, // relógio da partida

@@ -66,7 +66,7 @@ export const nosSegundosFinais = (f) => { aoContar = f; };
 export const quandoAcabarTempo = (f) => { aoAcabar = f; };
 export function relogio(e) {
   if (!e.prazo) return '';
-  if (relogioAtual.prazo !== e.prazo) relogioAtual = { prazo: e.prazo, fim: Date.now() + e.prazo - e.agora, total: e.config.tempo * 1000 };
+  if (relogioAtual.prazo !== e.prazo) relogioAtual = { prazo: e.prazo, fim: Date.now() + e.prazo - e.agora, total: e.segundos * 1000 };
   return `<div class="tempo" data-prazo="${e.prazo}" role="timer"><i></i><b></b></div>`;
 }
 setInterval(() => {
@@ -166,6 +166,7 @@ export function cadastro(e, noCelular = false, um = false) {
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <button class="extrema" data-a="configurar" data-casas="150" aria-pressed="${e.config.casas === 150}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M14 1L3 18h7l-3 13L21 12h-8Z"/></svg><b>Modo extremo</b><small>150 casas, com tempestade no rio. Partida muito longa.</small></button>
     <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
+    <p class="fraco">Quem usa a ficha de palpite, fora da vez, sempre tem relógio: ${e.config.tempo || 30} segundos.</p>
     <h3>Nível das cartas</h3>${segmentos('nivel', e.config.nivel, [['fácil', 'Fácil', 'bem conhecidas'], ['médio', 'Médio', 'precisa pensar'], ['difícil', 'Difícil', 'para quem sabe'], ['todos', 'Misturado', 'os três níveis']])}
     <h3>Categorias no baralho</h3><div class="filtros">${Object.entries(CATEGORIAS).map(([c, n]) => `<button class="${c}" data-a="configurar" data-categoria="${c}" aria-pressed="${e.config.categorias.includes(c)}">${iconeCategoria(c)}${n}</button>`).join('')}</div>
     <h3>Cartas que já saíram</h3>${segmentos('ineditas', e.baralho?.ineditas, [[false, 'Voltam', 'depois de 2 meses'], [true, 'Somente inéditas', 'as que nunca saíram']])}

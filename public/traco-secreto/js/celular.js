@@ -2,7 +2,7 @@
 // um: não há TV. Este celular é também a folha que todos olham, então a palavra fica escondida enquanto se desenha.
 import { abrirRecado } from '../../js/recado.js';
 import { artistas, criarRelogio, DESAFIOS, esc, juntar, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
-import { criarFolha, pintar } from './folha.js';
+import { CORES, criarFolha, pintar } from './folha.js';
 import { personagem } from './personagens.js';
 import { criarSom } from './som.js';
 
@@ -117,9 +117,9 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
     const palavra = um ? `<button class="espiar" data-t="espiar">${OLHO}<span>Segure para ver a palavra</span><h1 hidden>${esc(e.segredo.texto)}</h1></button><b class="relogio">${e.tempo}</b>` : null;
     return `<div class="segredo ${um ? 'na-mesa' : ''}">${palavra ?? `<span>${dupla ? 'Sua metade' : 'Desenhe'}</span><h1>${esc(e.segredo.texto)}</h1><b class="relogio">${e.tempo}</b>`}</div>
       ${desafio()}<div class="area"><canvas width="900" height="900" aria-label="Folha de desenho"></canvas></div>
-      <div class="ferramentas"><button data-g="0" aria-label="Traço fino"><i class="fino"></i></button><button data-g="1" aria-label="Traço grosso"><i class="grosso"></i></button>
-        <button data-c="0" aria-label="Tinta do time"><i class="cor"></i></button><button data-c="1" aria-label="Tinta preta"><i class="cor preta"></i></button>
-        ${unico ? '' : `<button data-t="apagar" aria-label="Desfazer o último traço">${ICONES.desfazer}</button>`}</div>
+      <div class="ferramentas"><div class="cores">${Object.entries(CORES).map(([n, [nome, cor]]) => `<button data-c="${n}" aria-label="${nome}"><i class="cor" style="background:${cor}"></i></button>`).join('')}</div>
+        <div class="pontas"><button data-g="0" aria-label="Traço fino"><i class="fino"></i></button><button data-g="1" aria-label="Traço grosso"><i class="grosso"></i></button>
+        ${unico ? '' : `<button data-t="apagar" aria-label="Desfazer o último traço">${ICONES.desfazer}</button>`}</div></div>
       <div class="fundo"><div class="acertou">${acertou}</div>
         <div class="fila"><button class="discreto" data-t="desistir">Encerrar</button><button class="discreto" data-t="pular">Pular palavra</button></div></div>`;
   }
@@ -176,9 +176,19 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
   // ---- o dedo na folha
   function abrirFolha() {
     const canvas = main.querySelector('canvas'), cor = TINTAS[e.vez], unico = e.desafio === 'um-traco', dupla = e.artistas.length > 1;
+    // A folha é o maior quadrado que cabe na área, e acompanha o aparelho quando ele gira.
+    const area = canvas.parentNode;
+    const medirFolha = () => {
+      const lado = Math.floor(Math.min(area.clientWidth, area.clientHeight));
+      canvas.style.width = canvas.style.height = `${lado}px`;
+      return lado;
+    };
+    canvas.width = canvas.height = Math.min(1600, Math.max(900, Math.round(medirFolha() * (window.devicePixelRatio || 1))));
+    const olho = new ResizeObserver(medirFolha);
+    olho.observe(area);
     const f = criarFolha(canvas, { cor, some: e.desafio === 'some' });
     const numero = e.folha, eu = e.eu, fila = [];
-    let proximo = 1, atual = null, ritmo = null, dedo = null, c = dupla && eu === 1 ? 1 : 0, g = 0;
+    let proximo = 1, atual = null, ritmo = null, dedo = null, c = dupla && eu === 1 ? 1 : 2 + e.vez, g = 0; // começa na cor do time
     const marcar = () => { for (const b of main.querySelectorAll('.ferramentas [data-g], .ferramentas [data-c]')) b.setAttribute('aria-pressed', b.dataset.g ? Number(b.dataset.g) === g : Number(b.dataset.c) === c); };
     marcar();
     // Sem TV, virar a folha embaixo do dedo faz o papel de ver o desenho de cabeça para baixo.
@@ -251,7 +261,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
       },
       apagar() { parar(); const ultimo = meus().pop(); if (ultimo) apagar(ultimo); },
       escolher(b) { if (b.dataset.g) g = Number(b.dataset.g); else c = Number(b.dataset.c); marcar(); },
-      fechar() { parar(); ultimo = { f: numero, tracos: f.tracos }; f.fechar(); },
+      fechar() { olho.disconnect(); parar(); ultimo = { f: numero, tracos: f.tracos }; f.fechar(); },
     };
   }
 

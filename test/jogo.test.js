@@ -239,6 +239,28 @@ test('relógio liga com a pista, desliga no palpite e volta inteiro ao desfazer'
   assert.equal(com(9000)(e, 'desfazer').prazo, 39000);
 });
 
+test('ficha tem relógio mesmo com o do palpite desligado, e a rodada espera', () => {
+  const em = (agora) => (e, tipo, mais) => aplicar(e, { tipo, ...mais }, { ...ctx, agora });
+  let e = fazer(mesa(), pista(1), 'errou', pista(2)); // vez de Lua; Luke tem a ficha
+  assert.equal(e.prazo, null);
+  assert.throws(() => fazer(e, { tipo: 'pedirFicha', id: 2 }), /não tem ficha/);
+  e.jogadores[1].fichas = e.jogadores[2].fichas = 1;
+  assert.throws(() => fazer(e, { tipo: 'pedirFicha', id: 3 }), /não precisa/);
+  const pediu = em(1000)(e, 'pedirFicha', { id: 2 }), v = visao(pediu, 'tabuleiro', cartas);
+  assert.deepEqual([pediu.prazo, v.fichaDe, v.segundos, v.podeDesfazer, v.carta], [31000, 2, 30, false, null]);
+  for (const a of ['errou', 'acertou', 'pularCarta', 'desfazer', pista(3), { tipo: 'pedirFicha', id: 3 }, { tipo: 'usarFicha', id: 3, certo: true }]) assert.throws(() => fazer(pediu, a), /Luke está usando/);
+  const desistiu = fazer(pediu, 'guardarFicha');
+  assert.deepEqual([desistiu.fichaDe, desistiu.prazo, desistiu.jogadores[1].fichas, desistiu.vez], [null, null, 1, 2]);
+  const errou = fazer(pediu, { tipo: 'usarFicha', id: 2, certo: false });
+  assert.deepEqual([errou.fichaDe, errou.prazo, errou.jogadores[1].fichas, errou.vez, errou.naVez], [null, null, 0, 2, [2]]);
+  assert.equal(em(5000)(errou, 'desfazer').prazo, 35000); // marcou errado: volta ao palpite, com o tempo inteiro
+  const certo = fazer(pediu, { tipo: 'usarFicha', id: 2, certo: true });
+  assert.deepEqual([certo.fase, certo.fichaDe, certo.resultado.acertou], ['resultado', null, 2]);
+  const com60 = em(0)(fazer(e, { tipo: 'configurar', tempo: 60 }), 'pedirFicha', { id: 2 });
+  assert.equal(com60.prazo, 60000);
+  assert.equal(em(7000)(com60, 'usarFicha', { id: 2, certo: false }).prazo, 67000); // o relógio de quem estava na vez recomeça
+});
+
 test('vitória entra no placar geral, continua no novo jogo e some se desfizer', () => {
   let e = mesa();
   e.jogadores[1].pos = 50;

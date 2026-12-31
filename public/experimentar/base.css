@@ -75,6 +75,7 @@ button:disabled { opacity: .55; cursor: default; }
 
 /* TV: palco fixo de 1920 x 1080 */
 .na-tv { overflow: hidden; font-size: 30px; }
+.moldura { position: absolute; inset: 0; overflow: hidden; }
 .palco { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; overflow: clip; }
 .tela { position: absolute; inset: 0; }
 .palco .menu { position: absolute; right: 24px; top: 24px; z-index: 6; width: 72px; height: 72px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .32); color: #fff; display: grid; place-items: center; }
@@ -122,8 +123,13 @@ button:disabled { opacity: .55; cursor: default; }
 .estrelas .apagada { opacity: .22; filter: grayscale(1); }
 
 /* Controle no celular durante a partida */
-.controle, .controle .dentro { min-height: 100vh; min-height: 100dvh; display: grid; }
-.controle .dentro { width: 100%; max-width: 620px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom)); min-width: 0; }
+.controle { --barra: calc(48px + env(safe-area-inset-top)); min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: var(--barra) 1fr; }
+.controle .dentro { min-height: calc(100vh - var(--barra)); min-height: calc(100dvh - var(--barra)); display: grid; }
+.barra { width: 100%; max-width: 620px; margin: 0 auto; padding: env(safe-area-inset-top) 14px 0; display: flex; justify-content: flex-end; align-items: end; }
+.barra button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: rgb(0 0 0 / .45); color: #fff; font: inherit; font-weight: 600; }
+.papel.pergunta { margin: auto; width: min(88vw, 360px); text-align: center; }
+.papel.pergunta:not([open]) { display: none; }
+.controle .dentro { width: 100%; max-width: 620px; margin: 0 auto; padding: 8px 14px max(18px, env(safe-area-inset-bottom)); min-width: 0; }
 [data-total] { transform-origin: left; }
 @keyframes surge { from { transform: scale(.6); opacity: 0; } }
 @keyframes treme { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }

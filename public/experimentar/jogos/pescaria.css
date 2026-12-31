@@ -38,7 +38,7 @@
 /* celular */
 .no-celular[data-jogo=pescaria] { background: #06303c url(/experimentar/pecas/pescaria/fundo.webp) center top / cover fixed; }
 .no-celular[data-jogo=pescaria] .capa { min-height: 100vh; min-height: 100dvh; align-content: start; background: rgb(3 38 46 / .78); }
-[data-jogo=pescaria] .dentro { grid-template-rows: auto 1fr 32vh; gap: 14px; height: 100vh; height: 100dvh; user-select: none; -webkit-user-select: none; }
+[data-jogo=pescaria] .dentro { grid-template-rows: auto 1fr 32vh; gap: 14px; height: calc(100vh - var(--barra)); height: calc(100dvh - var(--barra)); user-select: none; -webkit-user-select: none; }
 .balde { display: flex; align-items: center; gap: 10px; padding: 4px 16px 4px 10px; border-radius: 20px; background: rgb(3 38 46 / .78); font: 2.1rem/1.1 var(--letra); }
 .balde img { width: 44px; height: auto; }
 .balde span { margin-left: auto; }
