@@ -70,16 +70,16 @@
 .valor { display: grid; justify-items: center; gap: 6px; }
 .valor strong { font: 5.5rem/.9 var(--letra); color: #ffdc7a; }
 .valor h2 { font-size: 1.7rem; }
-.gente { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.gente button { min-height: 84px; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; column-gap: 10px; padding: 6px 12px; border: 4px solid transparent; border-radius: 20px; background: #7a3037; text-align: left; }
-.gente .miniatura { grid-row: span 2; width: 46px; }
-.gente b, .bolsas b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gente b { align-self: end; font-size: 1.15rem; } .gente span { align-self: start; }
-.gente span, .bolsas span { display: inline-flex; align-items: center; gap: 6px; font: 1.4rem/1.1 var(--letra); color: #ffdc7a; }
-.gente img, .bolsas img { width: 22px; height: auto; }
-.gente button:active { transform: scale(.97); }
-.gente .na-frente { background: #ffdc7a; color: #2b0e21; border-color: #fff; } .gente .na-frente span { color: inherit; }
-.gente:is(.n7, .n8) button { min-height: 66px; }
+.compradores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compradores button { min-height: 84px; display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; column-gap: 10px; padding: 6px 12px; border: 4px solid transparent; border-radius: 20px; background: #7a3037; text-align: left; }
+.compradores .miniatura { grid-row: span 2; width: 46px; }
+.compradores b, .bolsas b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.compradores b { align-self: end; font-size: 1.15rem; } .compradores span { align-self: start; }
+.compradores span, .bolsas span { display: inline-flex; align-items: center; gap: 6px; font: 1.4rem/1.1 var(--letra); color: #ffdc7a; }
+.compradores img, .bolsas img { width: 22px; height: auto; }
+.compradores button:active { transform: scale(.97); }
+.compradores .na-frente { background: #ffdc7a; color: #2b0e21; border-color: #fff; } .compradores .na-frente span { color: inherit; }
+.compradores:is(.n7, .n8) button { min-height: 66px; }
 .ninguem { min-height: 48px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .vitrine { position: relative; width: 231px; height: 264px; }
 .vitrine .bauzao { left: 0; top: 0; width: 461px; height: 527px; transform: scale(.5); transform-origin: 0 0; }

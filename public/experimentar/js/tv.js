@@ -10,7 +10,12 @@ export async function abrir(app, jogo, modulo) {
   app.className = 'palco';
   app.innerHTML = '<section class="tela"></section><button type="button" class="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><dialog class="menu-tv" aria-label="Menu"></dialog>';
   const tela = app.querySelector('.tela'), dialogo = app.querySelector('dialog');
-  const ajustar = () => { const e = Math.min(innerWidth / 1920, innerHeight / 1080); app.style.transform = `translate(${(innerWidth - 1920 * e) / 2}px, ${(innerHeight - 1080 * e) / 2}px) scale(${e})`; };
+  // A moldura corta o palco e dá a medida: solto na página, ele alargava a janela, innerWidth virava 1920 e a TV mostrava só um quarto do jogo.
+  const moldura = document.createElement('div');
+  moldura.className = 'moldura';
+  app.replaceWith(moldura);
+  moldura.append(app);
+  const ajustar = () => { const { clientWidth: l, clientHeight: a } = moldura, e = Math.min(l / 1920, a / 1080); app.style.transform = `translate(${(l - 1920 * e) / 2}px, ${(a - 1080 * e) / 2}px) scale(${e})`; };
   ajustar();
   addEventListener('resize', ajustar);
 

@@ -35,7 +35,7 @@ export function jogar(no, { nomes, sair, denovo }) {
     no.className = 'cena pregao-um';
     no.innerHTML = `<header><p class="qual">Baú ${g.numero} de ${g.baus.length}</p><p><b>${esc(gente[g.espia].nome)}</b> espiou. Dá para confiar?</p></header>
       <div class="caixa">${peca('bau-fechado', 'fechado')}<div class="valor" role="status"></div></div>
-      <div class="gente n${gente.length}">${gente.map((x, j) => `<button type="button" data-j="${j}">${bicho(x.bicho)}<b>${esc(x.nome)}</b><span>${peca('moeda')}${g.moedas[j]}</span></button>`).join('')}</div>
+      <div class="compradores n${gente.length}">${gente.map((x, j) => `<button type="button" data-j="${j}">${bicho(x.bicho)}<b>${esc(x.nome)}</b><span>${peca('moeda')}${g.moedas[j]}</span></button>`).join('')}</div>
       <button type="button" class="ninguem">Ninguém quer este baú</button>`;
     const valor = no.querySelector('.valor');
     const mostrar = () => {
@@ -46,7 +46,7 @@ export function jogar(no, { nomes, sair, denovo }) {
     const chamar = () => { espera = setTimeout(() => { chamado += 1; if (chamado === CHAMADOS.length) return vender(); sons('lance'); mostrar(); chamar(); }, BATIDA); };
     // Os lances vão para as regras de uma vez, e o baú abre.
     function vender() { clearTimeout(espera); gente.forEach((_, j) => p.agir(j, { tipo: 'lance', v: j === dono ? lance : 0 })); p.passar(0); abrir(); }
-    no.querySelector('.gente').addEventListener('click', (ev) => {
+    no.querySelector('.compradores').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-j]'), j = Number(b?.dataset.j);
       if (!b || j === dono || g.moedas[j] <= lance) return;
       lance += 1; dono = j; chamado = 0;
