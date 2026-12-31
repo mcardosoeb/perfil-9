@@ -15,6 +15,7 @@ import { criarApoio } from './lib/apoio.js';
 import { criarRecados } from './lib/recados.js';
 import { CAMINHO as TESTE, criarExperimentar } from './lib/experimentar/servidor.js';
 import { achar as acharTeste } from './public/experimentar/js/catalogo.js';
+import { CAMINHO as QUEM, criarQuemEstaAi } from './lib/quem-esta-ai/servidor.js';
 import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
@@ -90,6 +91,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
     res.end(JSON.stringify(corpo));
   };
+
+  const quem = criarQuemEstaAi({ json, lerCorpo, ErroHttp });
 
   async function api(req, res, url) {
     if (url.pathname === '/api/salas' && req.method === 'POST') {
@@ -168,12 +171,12 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     let caminho;
     try { caminho = decodeURIComponent(url.pathname); } catch { throw new ErroHttp(400, 'Endereço inválido.'); }
     // /v1.42.0/js/app.js é /js/app.js: o endereço muda a cada versão, porque o navegador da TV reaproveita o arquivo antigo.
-    caminho = caminho.replace(/^\/v\d+\.\d+\.\d+(?=\/(?:js|css|fontes|sons)\/)/, '');
+    caminho = caminho.replace(/^\/v\d+\.\d+\.\d+(?=\/(?:js|css|fontes|sons|quem-esta-ai)\/)/, '');
     if (caminho === '/') caminho = '/hub.html';
     else if (['/central', '/apoiadores'].includes(caminho)) caminho = '/central.html';
     else if (['/cardoso-9', '/tabuleiro', '/cartas', '/um-celular'].includes(caminho)) caminho = '/index.html';
     else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`, `${TRACO}/um-celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
-    else if (caminho === '/quem-esta-ai') caminho = '/quem-esta-ai/index.html';
+    else if ([QUEM, `${QUEM}/celular`].includes(caminho)) caminho += '/index.html';
     else if (caminho === '/stop') caminho = '/stop/index.html';
     else if (caminho === TESTE) caminho = `${TESTE}/index.html`;
     else if (acharTeste(caminho.match(/^\/experimentar\/([a-z]+)(?:\/(?:tv|celular))?$/)?.[1])) caminho = `${TESTE}/jogo.html`;
@@ -198,6 +201,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
       const url = new URL(req.url, 'http://local');
       if (url.pathname === '/saude') return json(res, 200, { ok: true, versao: VERSAO });
       if (traco.atende(url.pathname)) await traco.api(req, res, url);
+      else if (quem.atende(url.pathname)) await quem.api(req, res, url);
       else if (experimentar.atende(url.pathname)) await experimentar.api(req, res, url);
       else if (apoio.atende(url.pathname)) await apoio.api(req, res, url);
       else if (url.pathname.startsWith('/api/')) await api(req, res, url);
@@ -228,6 +232,7 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     armazem.gravarAgora();
     traco.encerrar();
     experimentar.encerrar();
+    quem.encerrar();
     for (const lista of ouvintes.values()) for (const { res } of lista) res.end();
     servidor.close();
     servidor.closeAllConnections();
