@@ -150,3 +150,17 @@ test('páginas, avaliação e duas famílias ao mesmo tempo', async (t) => {
   await assert.rejects(ligar('ZZZZ', 'tv'));
   for (const c of [tvA, tvB, celA]) c.terminate();
 });
+
+test('Nova partida no meio do jogo: só quem está na partida recomeça', () => {
+  const jogo = NA_TV.find((j) => j.id === 'leilao'), s = criarSala({ codigo: 'ABCD', jogo, sorteio: Math.random });
+  for (const [id, bicho] of [['aparelho-a', 'azul'], ['aparelho-b', 'verde'], ['aparelho-c', 'roxo']]) s.receber('celular', id, { tipo: 'entrar', nome: bicho, bicho });
+  s.receber('celular', 'aparelho-a', { tipo: 'recomecar' });
+  assert.equal(s.fase, 'sala');
+  s.receber('celular', 'aparelho-a', { tipo: 'comecar' });
+  for (let i = 0; i < 100; i++) s.passar(0.1);
+  s.receber('celular', 'aparelho-x', { tipo: 'recomecar' });
+  assert.equal(s.visao('tv').partida, 1);
+  s.receber('celular', 'aparelho-b', { tipo: 'recomecar' });
+  const v = s.visao('tv');
+  assert.deepEqual([v.fase, v.partida, v.jogadores.length, s.t], ['jogo', 2, 3, 0]);
+});
