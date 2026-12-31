@@ -251,11 +251,13 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       <button class="botao vazado" data-j="regras">Como jogar</button>
       ${e.fase === 'cadastro' || (e.config.distancia && !e.souPrincipal) ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}
       <button class="botao vazado" data-j="outra">Trocar de sala</button>
+      <button class="botao vazado" data-j="jogos">Ver todos os jogos</button>
       <button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
       desfazer: () => conexao.agir('desfazer'),
       regras: comoJogar,
       novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
       outra: trocarSala,
+      jogos: () => { location.href = '/'; },
       recado: () => abrirRecado('cardoso-9'),
     })[j]());
   }

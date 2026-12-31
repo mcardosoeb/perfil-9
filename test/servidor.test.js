@@ -118,3 +118,14 @@ test('as mesas antigas viram a sala Casa, com a partida, as vitórias e o tempo 
   }
   assert.ok(existsSync(join(pasta, 'mesas.json'))); // a cópia de segurança fica
 });
+
+test('a entrada pede os arquivos no endereço da versão, e eles abrem com o que importam', async () => {
+  const { s, base } = await abrir(mkdtempSync(join(tmpdir(), 'pista-')));
+  const pagina = await (await fetch(`${base}/cardoso-9`)).text();
+  const enderecos = [...pagina.matchAll(/(?:href|src)="(\/v[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(enderecos.some((e) => /^\/v\d+\.\d+\.\d+\/js\/app\.js$/.test(e)));
+  const prefixo = enderecos[0].match(/^\/v[^/]+/)[0];
+  for (const e of [...enderecos, `${prefixo}/js/inicio.js`, `${prefixo}/sons/CREDITOS.txt`]) assert.equal((await fetch(base + e)).status, 200, e);
+  assert.equal((await fetch(`${base}${prefixo}/server.js`)).status, 404);
+  s.closeAllConnections(); s.close();
+});

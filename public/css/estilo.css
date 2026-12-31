@@ -76,7 +76,7 @@ h3 { font-size: 1.05rem; }
 .inicio { min-height: 100%; display: grid; grid-template-rows: minmax(210px, 36vh) auto; background: var(--oliva); color: #fff; }
 .inicio > .cena { grid-area: 1 / 1; position: relative; overflow: hidden; animation: none; }
 .inicio main { grid-row: 2; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; }
-.outros { align-self: flex-start; min-height: 44px; margin: -8px 0 10px -6px; display: inline-flex; align-items: center; gap: 4px; color: #d5dcc5; font-weight: 700; text-decoration: none; }
+.outros { align-self: flex-start; min-height: 44px; margin: -8px 0 12px; padding: 4px 18px 2px 10px; border: 2px solid #8d9a70; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 700; text-decoration: none; }
 .inicio main > p { font-size: 1.12rem; margin: 14px 0 22px; max-width: 30em; color: #d5dcc5; }
 .inicio main > .andamento { margin: 16px 0 0; color: var(--sol); font-weight: 600; }
 .escolha { display: grid; gap: 12px; }
@@ -91,10 +91,25 @@ h3 { font-size: 1.05rem; }
 .inicio nav > :hover { text-decoration: underline; text-underline-offset: 4px; }
 .inicio small { font-size: .82rem; }
 @media (min-width: 900px) and (orientation: landscape) {
-  .inicio { grid-template: 100vh / minmax(430px, 44fr) 56fr; }
+  .inicio { grid-template: minmax(100vh, auto) / minmax(430px, 44fr) 56fr; }
   .inicio main { grid-area: 1 / 1; max-width: none; padding: clamp(28px, 5vw, 72px); padding-bottom: 24px; justify-content: center; }
   .inicio footer { margin-top: 30px; }
-  .inicio > .cena { grid-area: 1 / 2; }
+  .inicio > .cena { grid-area: 1 / 2; position: sticky; top: 0; height: 100vh; }
+}
+/* TV: o navegador dela mostra só uns 960 x 540, e tudo precisa caber */
+@media (min-width: 900px) and (max-height: 800px) and (orientation: landscape) {
+  .inicio main { padding: 14px 24px 8px; }
+  .inicio .outros { margin: 0 0 10px; }
+  .inicio .logo.grande { --t: 2.5rem; }
+  .inicio main > p { font-size: 1rem; margin: 8px 0 12px; }
+  .inicio .escolha { gap: 8px; }
+  .inicio .porta { padding: 9px 18px 7px; }
+  .inicio .porta b { font-size: 1.5rem; }
+  .inicio .porta span { font-size: .88rem; }
+  .inicio footer { margin-top: 0; padding-top: 8px; }
+  .inicio nav { gap: 0 14px; font-size: .86rem; }
+  .inicio nav > * { min-height: 32px; }
+  .inicio small { font-size: .74rem; }
 }
 @media (min-width: 640px) and (orientation: portrait) { .escolha { grid-template-columns: 1fr 1fr; } }
 
