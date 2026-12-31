@@ -63,13 +63,19 @@ export function abrirCartas(app, mesa, { sair, trocarSala, um = false }) {
 
   // Palpite fora da vez: um botão para cada jogador que tem ficha.
   const comFicha = (menos) => (e.abertas.length ? e.jogadores.filter((j, i) => j.fichas && i !== e.leitor && j !== menos).map((j) =>
-    `<button class="botao vazado com-peao" data-t="ficha" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)} usou a ficha de palpite</button>`).join('') : '');
+    `<button class="botao vazado com-peao" data-a="pedirFicha" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)} usa a ficha de palpite</button>`).join('') : '');
 
   function carta() {
     const leitor = e.jogadores[e.leitor], vez = e.jogadores[e.vez];
     const topo = `<div class="topo ${e.categoria}"><small>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</small><h1>${esc(e.carta.resposta)}</h1><p>${e.palavraDe ? `Palavra que você cadastrou, ${esc(leitor.nome)}` : `Só você pode ver, ${esc(leitor.nome)}`}</p></div>`;
     if (e.surpresa) return `${topo}<div class="meio">${surpresa(e)}${desfazer()}</div>`;
     const atual = e.naVez.at(-1);
+    if (e.fichaDe) {
+      const quem = jogador(e, e.fichaDe);
+      return `${topo}<div class="meio"><div class="chamada">${miniatura(quem.cor)}<h2>${esc(quem.nome)} usa a ficha</h2><p>Qual é a resposta? Se errar, perde só a ficha, e a rodada continua de onde estava.</p></div>
+        ${relogio(e)}<button class="discreto" data-a="guardarFicha">Desistir e guardar a ficha</button>${listaPistas()}</div>
+        <div class="rodape-acoes"><button class="botao errou" data-t="ficha-nao">Errou</button><button class="botao acertou" data-t="ficha-sim">Acertou</button></div>`;
+    }
     if (e.podePalpitar) {
       return `${topo}<div class="meio"><p class="instrucao">Leia em voz alta para ${esc(vez.nome)}</p>
         <blockquote><b>${atual}</b>${esc(e.carta.pistas[atual - 1])}</blockquote>${relogio(e)}
@@ -127,11 +133,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala, um = false }) {
     }
     if (b.dataset.t === 'zerar') return zerarVistas(e, conexao);
     if (b.dataset.t === 'pular') return pularCarta(e, conexao, distante.lar());
-    if (b.dataset.t === 'ficha') {
-      const j = jogador(e, Number(b.dataset.id));
-      return abrirJanela(`Palpite de ${esc(j.nome)}`, '<p>Se errar, perde só a ficha e a rodada continua de onde estava.</p><div class="rodape-acoes solto"><button class="botao errou" data-j="nao">Errou</button><button class="botao acertou" data-j="sim">Acertou</button></div>',
-        (r) => conexao.agir('usarFicha', { id: j.id, certo: r === 'sim' }));
-    }
+    if (b.dataset.t === 'ficha-sim' || b.dataset.t === 'ficha-nao') return conexao.agir('usarFicha', { id: e.fichaDe, certo: b.dataset.t === 'ficha-sim' });
     if (b.dataset.t === 'assumir') {
       const nome = esc(e.jogadores[e.leitor].nome);
       return confirmar('Mostrar a resposta aqui?', `Só confirme se este celular está com ${nome}.`, `Sou ${nome}`, () => conexao.agir('assumirCarta'));

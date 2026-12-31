@@ -6,7 +6,7 @@ import { maiusculas } from './palpite.js';
 
 export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
   const CHAVE = `lar:${mesa}`;
-  let e = null, meu = Number(ler(CHAVE)) || null, partes = null, comFicha = null, escolhendo = false;
+  let e = null, meu = Number(ler(CHAVE)) || null, partes = null, rascunho = {}, alarme = 0, vigiado = null, escolhendo = false;
 
   // A tela é dividida em partes que se redesenham separadas: a resposta que chega não apaga o que se está escrevendo.
   function montar() {
@@ -44,7 +44,7 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
     ev.preventDefault();
     const campo = partes?.fala.elements.palpite, texto = maiusculas(campo?.value ?? '').trim();
     if (!texto) return;
-    if (await conexao.agir('responder', { texto, lar: meu, ...(comFicha && { id: comFicha }) })) { comFicha = null; campo.value = ''; if (e) pintar(e); }
+    if (await conexao.agir('responder', { texto, lar: meu, ...(e.fichaDe && { id: e.fichaDe }) })) { rascunho = {}; campo.value = ''; }
   }
 
   const daqui = (j) => j.lar === meu;
@@ -60,11 +60,23 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
   // O campo de escrever aparece e some: a última resposta continua à vista.
   const olho = new ResizeObserver(() => partes?.conversa.fim());
 
+  // A distância não há leitor: acabou o tempo, a ficha se perde. Todo celular avisa, porque o de quem a usa pode ter caído.
+  // Um segundo a mais, para valer o Enviar tocado no último instante.
+  function vigiarFicha() {
+    const prazo = e.config.distancia && e.fichaDe ? e.prazo : null;
+    if (prazo === vigiado) return;
+    vigiado = prazo;
+    clearTimeout(alarme);
+    const avisar = () => { alarme = setTimeout(avisar, 3000); conexao.agir('fichaVenceu', {}, true); }; // insiste até a rodada seguir
+    if (prazo) alarme = setTimeout(avisar, Math.max(0, prazo - e.agora) + 1000);
+  }
+
   function corpo(vez) {
     if (e.surpresa) return `${surpresa(e, daqui(vez))}${daqui(vez) ? '' : `<p class="fraco">Quem continua é ${esc(vez.nome)}, em ${esc(lar(e, vez.lar))}.</p>`}`;
-    const pista = e.pistaAtual ? `<blockquote><b>${e.pistaAtual.n}</b>${esc(e.pistaAtual.texto)}</blockquote>${relogio(e)}` : '';
-    const quem = `<div class="longe-vez ${daqui(vez) ? 'minha' : ''}">${miniatura(vez.cor)}<p><b>Vez de ${esc(vez.nome)}</b><span>${daqui(vez) ? (pista ? 'Escreva o palpite aqui embaixo.' : 'Escolha um número.') : `${esc(lar(e, vez.lar))} ${pista ? 'está pensando no palpite.' : 'está escolhendo um número.'}`}</span></p></div>`;
-    const numeros = !pista && daqui(vez) ? `<div class="numeros">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => `<button data-n="${n}" ${e.abertas.includes(n) ? 'disabled data-aberta' : ''}>${n}</button>`).join('')}</div>` : '';
+    const pista = e.pistaAtual ? `<blockquote><b>${e.pistaAtual.n}</b>${esc(e.pistaAtual.texto)}</blockquote>${e.fichaDe ? '' : relogio(e)}` : '';
+    const dono = e.fichaDe && jogador(e, e.fichaDe);
+    const quem = dono ? `<div class="longe-vez ${daqui(dono) ? 'minha' : ''}">${miniatura(dono.cor)}<p><b>${esc(dono.nome)} usa a ficha</b><span>${daqui(dono) ? 'Escreva o palpite antes de o tempo acabar.' : `${esc(lar(e, dono.lar))} está pensando no palpite. A rodada espera.`}</span></p></div>${relogio(e)}` : `<div class="longe-vez ${daqui(vez) ? 'minha' : ''}">${miniatura(vez.cor)}<p><b>Vez de ${esc(vez.nome)}</b><span>${daqui(vez) ? (pista ? 'Escreva o palpite aqui embaixo.' : 'Escolha um número.') : `${esc(lar(e, vez.lar))} ${pista ? 'está pensando no palpite.' : 'está escolhendo um número.'}`}</span></p></div>`;
+    const numeros = !dono && !pista && daqui(vez) ? `<div class="numeros">${Array.from({ length: 20 }, (_, i) => i + 1).map((n) => `<button data-n="${n}" ${e.abertas.includes(n) ? 'disabled data-aberta' : ''}>${n}</button>`).join('')}</div>` : '';
     const antes = e.pistasLidas.filter((p) => p.n !== e.pistaAtual?.n);
     const lidas = antes.length ? `<details class="todas"><summary>Pistas anteriores</summary><ol class="lidas">${antes.reverse().map((p) => `<li value="${p.n}">${esc(p.texto)}</li>`).join('')}</ol></details>` : '';
     return `${quem}${pista}${numeros}${lidas}`;
@@ -72,12 +84,14 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
 
   function fala(vez) {
     if (e.fase !== 'pistas' || e.surpresa) return '';
-    const naVez = e.podePalpitar && daqui(vez), quem = comFicha ? jogador(e, comFicha) : naVez ? vez : null;
+    const comFicha = e.fichaDe && jogador(e, e.fichaDe);
+    if (comFicha && !daqui(comFicha)) return '';
+    const naVez = e.podePalpitar && daqui(vez), quem = comFicha || (naVez ? vez : null);
     const outros = e.abertas.length ? e.jogadores.filter((j) => j.fichas && daqui(j) && j !== quem && !(naVez && j === vez)) : [];
-    const fichas = comFicha ? '<button type="button" class="discreto" data-t="sem-ficha">Guardar a ficha</button>'
-      : outros.map((j) => `<button type="button" class="botao vazado com-peao" data-t="com-ficha" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)} usa a ficha</button>`).join('');
+    const fichas = comFicha ? '<button type="button" class="discreto" data-a="guardarFicha">Guardar a ficha</button>'
+      : outros.map((j) => `<button type="button" class="botao vazado com-peao" data-a="pedirFicha" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)} usa a ficha</button>`).join('');
     if (!quem) return fichas;
-    return `<label for="palpite">${esc(quem.nome)}, qual é a resposta?${comFicha ? ' Se errar, perde a ficha.' : ''}</label>
+    return `<label for="palpite">${esc(quem.nome)}, qual é a resposta?${comFicha ? ' Se errar ou o tempo acabar, perde a ficha.' : ''}</label>
       <div class="escrever"><input id="palpite" name="palpite" type="text" maxlength="40" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="ESCREVA AQUI"><button class="botao enviar" disabled>Enviar</button></div>
       <div class="longe-extras">${naVez && !comFicha ? '<button type="button" class="discreto" data-t="passar-vez">Passar a vez</button><button type="button" class="discreto" data-t="pular">Pular carta</button>' : ''}${fichas}</div>`;
   }
@@ -85,6 +99,7 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
   // Devolve se a tela é desta parte.
   function pintar(novo) {
     e = novo;
+    vigiarFicha();
     if (!e.config.distancia) { desmontar(); return false; }
     if (!e.lares.some((l) => l.id === meu)) meu = null;
     const inteira = (html) => { desmontar(); desenhar(tela, html); return true; };
@@ -101,7 +116,6 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
     const nova = !partes;
     montar();
     const vez = e.jogadores[e.vez], acabou = e.fase !== 'pistas', n = e.palavrasNaResposta;
-    if (comFicha && (acabou || e.surpresa || !jogador(e, comFicha)?.fichas)) comFicha = null;
     partes.topo.className = `longe-topo ${e.categoria}`;
     desenhar(partes.topo, `<b>${iconeCategoria(e.categoria)}${CATEGORIAS[e.categoria]}</b><span>${acabou ? `Rodada ${e.rodada}` : `<em>Resposta: </em>${n} ${n === 1 ? 'palavra' : 'palavras'}`}</span>`);
     desenhar(partes.placar, e.jogadores.map((j) => `<li class="${!acabou && j === vez ? 'da-vez' : ''} ${daqui(j) ? 'daqui' : ''}">${miniatura(j.cor)}<b>${j.pos}</b></li>`).join(''));
@@ -110,7 +124,16 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
       desenhar(partes.corpo, `<div class="resposta"><small>Era</small><h2>${esc(e.carta.resposta)}</h2></div>${fim ? `<h2>${esc(jogador(e, e.vencedor).nome)} venceu a partida</h2>` : ''}${resumo(e)}
         ${e.souPrincipal ? `<button class="botao grande" data-a="${fim ? 'novoJogo' : 'proximaRodada'}">${fim ? 'Novo jogo' : 'Próxima rodada'}</button>` : '<p class="fraco">O aparelho principal começa a próxima.</p>'}`);
     } else desenhar(partes.corpo, corpo(vez));
+    // A ficha de outro interrompe quem estava escrevendo: o texto volta com o campo.
+    const campo = () => partes.fala.elements.palpite, escritor = () => `${e.rodada} ${e.puladas} ${e.abertas.length} ${e.fichaDe ?? 'vez'}`;
+    if (campo()) rascunho = { ...rascunho, [campo().dataset.de]: campo().value };
     desenhar(partes.fala, fala(vez));
+    if (campo() && !campo().dataset.de) {
+      campo().dataset.de = escritor();
+      campo().value = rascunho[escritor()] ?? '';
+      partes.fala.querySelector('.enviar').disabled = !campo().value.trim();
+      if (e.fichaDe) campo().focus();
+    }
     tela.classList.toggle('vazia', !partes.conversa.atualizar(e, meu));
     if (nova) partes.conversa.fim();
     return true;
@@ -119,8 +142,6 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
   const TOQUES = {
     'meu-lar'(b) { meu = Number(b.dataset.lar); escolhendo = false; guardar(CHAVE, String(meu)); },
     'outro-lar'() { escolhendo = true; },
-    'com-ficha'(b) { comFicha = Number(b.dataset.id); },
-    'sem-ficha'() { comFicha = null; },
     'passar-vez'() { conexao.agir('responder', { texto: '', lar: meu }); },
   };
   return {
@@ -130,11 +151,10 @@ export function criarCelularDistante({ raiz, tela, mesa, conexao }) {
       if (!Object.hasOwn(TOQUES, b.dataset.t ?? '')) return false;
       TOQUES[b.dataset.t](b);
       pintar(e);
-      if (b.dataset.t === 'com-ficha') partes?.fala.elements.palpite?.focus();
       return true;
     },
     menu: () => (!e?.config.distancia ? '' : `<button class="botao vazado" data-j="outroLar">Estou em outra casa</button>${e.souPrincipal && e.fase === 'pistas' && !e.surpresa && !daqui(e.jogadores[e.vez]) ? `<button class="botao vazado" data-j="passarPorEle">Passar a vez de ${esc(e.jogadores[e.vez].nome)}</button>` : ''}`),
     acoesDoMenu: () => ({ outroLar() { escolhendo = true; pintar(e); }, passarPorEle: () => conexao.agir('responder', { texto: '', lar: meu }) }),
-    fechar() { olho.disconnect(); janela?.removeEventListener('resize', caber); },
+    fechar() { clearTimeout(alarme); olho.disconnect(); janela?.removeEventListener('resize', caber); },
   };
 }

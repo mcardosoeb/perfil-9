@@ -7,7 +7,7 @@ export function criarConversa(lista) {
   const fala = (e, m, meuLar) => {
     const j = e.jogadores.find((x) => x.id === m.jogador), li = document.createElement('li');
     li.className = `fala ${m.certo ? 'certa' : m.texto ? 'errada' : 'passou'} ${m.lar === meuLar ? 'minha' : ''}`;
-    li.innerHTML = `${miniatura(j.cor)}<div><small>${esc(j.nome)}, ${esc(lar(e, m.lar))}${m.ficha ? ', com a ficha' : ''}</small><b>${m.texto ? esc(m.texto) : 'Passou a vez'}</b></div>${m.texto ? `<i role="img" aria-label="${m.certo ? 'Acertou' : 'Errou'}">${m.certo ? '✓' : '✕'}</i>` : ''}`;
+    li.innerHTML = `${miniatura(j.cor)}<div><small>${esc(j.nome)}, ${esc(lar(e, m.lar))}${m.ficha ? ', com a ficha' : ''}</small><b>${m.texto ? esc(m.texto) : m.ficha ? 'O tempo acabou' : 'Passou a vez'}</b></div>${m.texto ? `<i role="img" aria-label="${m.certo ? 'Acertou' : 'Errou'}">${m.certo ? '✓' : '✕'}</i>` : ''}`;
     return li;
   };
   let rodada = null, lares = '';

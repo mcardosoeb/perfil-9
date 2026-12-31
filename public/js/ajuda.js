@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.45.0', 'No CARDOSO 9, quem usa a ficha de palpite fora da vez agora tem tempo para responder: 30 segundos, ou o tempo escolhido no relógio do palpite. O relógio aparece no tabuleiro e no celular, e a rodada espera.'],
   ['1.44.0', 'O Quem Está Aí? ganhou 42 bichos e 60 coisas novas, do tigre ao caminhão, e o tema Formas, com círculo, quadrado, triângulo e outras nove.'],
   ['1.43.0', 'O Quem Está Aí? agora pode ser comandado pelo celular: na TV, toque em Controlar pelo celular e aponte a câmera para o código. A resposta aparece só no celular, e a TV fica com a figura inteira, sem botões.'],
   ['1.42.0', 'Na TV, a entrada do CARDOSO 9 agora cabe inteira na tela, com o botão Ver todos os jogos em cima. O mesmo botão está no Menu do tabuleiro.'],
@@ -61,7 +62,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>O leitor marca <b>Acertou</b> ou <b>Errou</b>. Se errou, ou não quis arriscar, a vez passa ao próximo.</li>
     <li>Quem acerta anda uma casa para cada número que ficou fechado. O leitor anda uma casa para cada número aberto.</li>
     <li>Em cada carta, 4 números são <b>ordens do dia</b>: avançar, voltar, perder a vez, mexer com outro jogador ou ganhar uma ficha. Quem abre uma não dá palpite nessa vez.</li>
-    <li>A <b>ficha de palpite</b> vale fora da vez: avise o leitor e arrisque. Se errar, perde só a ficha.</li>
+    <li>A <b>ficha de palpite</b> vale fora da vez: avise o leitor, que toca no seu nome, e o relógio começa: são 30 segundos, ou o tempo escolhido para o palpite. A rodada espera. Se errar, perde só a ficha. A distância, quem deixa o tempo acabar também perde a ficha.</li>
     <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
     <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
     <li><b>A distância:</b> não há leitor. O aparelho principal diz quem está em cada casa antes de cada rodada, e a pista aparece para todos. Quem está na vez escreve a resposta no celular, em maiúsculas e sem acento, e só acerta se a palavra for igual. As palavras secretas não saem neste modo, e se ninguém acertar ninguém anda.</li>
