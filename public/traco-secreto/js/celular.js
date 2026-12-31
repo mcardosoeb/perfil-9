@@ -182,7 +182,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
     const marcar = () => { for (const b of main.querySelectorAll('.ferramentas [data-g], .ferramentas [data-c]')) b.setAttribute('aria-pressed', b.dataset.g ? Number(b.dataset.g) === g : Number(b.dataset.c) === c); };
     marcar();
     // Sem TV, virar a folha embaixo do dedo faz o papel de ver o desenho de cabeça para baixo.
-    canvas.classList.toggle('virada', um && e.desafio === 'cabeca-baixo');
+    const virada = um && e.desafio === 'cabeca-baixo'; // o ponto já é guardado virado: o resultado fica como todos viram
     const meus = () => f.tracos.filter((t) => t.a === eu);
     // Envia do ponto `o` em diante, em pedaços que cabem no limite do servidor.
     function mandar(t, o) {
@@ -199,7 +199,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
     }
     const ponto = (ev) => {
       const r = canvas.getBoundingClientRect(), lim = (n) => Math.min(1000, Math.max(0, Math.round(n * 1000)));
-      return [lim((ev.clientX - r.left) / r.width), lim((ev.clientY - r.top) / r.height)];
+      const p = [lim((ev.clientX - r.left) / r.width), lim((ev.clientY - r.top) / r.height)];
+      return virada ? p.map((n) => 1000 - n) : p;
     };
     function parar() {
       if (!atual) return;
