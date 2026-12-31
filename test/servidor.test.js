@@ -50,6 +50,7 @@ test('a raiz é a escolha do jogo, os links do CARDOSO 9 continuam e nada sai de
   const { s, base } = await abrir(mkdtempSync(join(tmpdir(), 'pista-')));
   const pagina = async (c) => (await fetch(base + c)).text();
   assert.match(await pagina('/'), /href="\/cardoso-9"/);
+  for (const c of ['/um-celular', '/traco-secreto/um-celular']) assert.equal((await fetch(base + c)).status, 200);
   for (const c of ['/cardoso-9', '/tabuleiro', '/cartas?mesa=CASA']) assert.match(await pagina(c), /id="app"/);
   for (const c of ['/dados/cartas-1.txt', '/..%2fserver.js', '/..%2f..%2fetc/passwd']) assert.equal((await fetch(base + c)).status, 404);
   assert.equal((await fetch(`${base}/saude`)).status, 200);

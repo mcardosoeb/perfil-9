@@ -1,4 +1,5 @@
 // Tela do celular: a carta secreta e os botões do leitor.
+// um: este é o único aparelho da mesa. O tabuleiro abre por cima da carta, no fim da rodada ou quando alguém pede.
 import { acaoDoBotao, abrirJanela, avisar, botaoPular, cadastro, miniatura, nomeDaSala, CATEGORIAS, confirmar, desenhar, esc, foiPulada, ICONES, jogador, iconeCategoria, pularCarta, quandoAcabarTempo, relogio, resumo, surpresa, tamanhoLetra, trocarTema, vibrar, zerarVistas } from './ui.js';
 import { conectar } from './conexao.js';
 import { abrirPalavras, comecar } from './palavras.js';
@@ -6,14 +7,18 @@ import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
 import { criarCelularDistante } from './distancia.js';
 import { tocarNosLares } from './lares.js';
+import { criarTabuleirinho } from './tabuleirinho.js';
+import { alternarSom, chorar, destravarSom, ligado, tocar } from './som.js';
 
-export function abrirCartas(app, mesa, { sair, trocarSala }) {
+export function abrirCartas(app, mesa, { sair, trocarSala, um = false }) {
   app.innerHTML = `<div class="cartas"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
-    <strong class="codigo"></strong><span class="ligacao"></span><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header><main></main></div>`;
+    <strong class="codigo"></strong>${um ? '<button class="ver-tabuleiro" data-t="tabuleiro" hidden>Tabuleiro</button>' : '<span class="ligacao"></span>'}<button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header><main></main></div>`;
   const raiz = app.firstChild, tela = raiz.querySelector('main'), ligacao = raiz.querySelector('.ligacao');
   let e = null, caiu = false, fecharPalavras = null, donoDasPalavras = null;
   tamanhoLetra();
-  quandoAcabarTempo(() => vibrar([200, 80, 200]));
+  quandoAcabarTempo(() => { vibrar([200, 80, 200]); if (um) tocar('tempo'); });
+  const tabuleiro = um ? criarTabuleirinho(raiz) : null;
+  if (um) raiz.addEventListener('pointerdown', destravarSom, { once: true });
 
   const conexao = conectar(mesa, 'cartas', {
     aoMudar(novo) {
@@ -21,10 +26,12 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
       if (e && novo.abertas.length > e.abertas.length) vibrar();
       else if (e && mudouFase) vibrar([30, 60, 30]);
       if (foiPulada(e, novo)) avisar('Carta pulada. Esta é a nova.');
+      const antes = e;
       e = novo;
       desenhar(raiz.querySelector('.codigo'), nomeDaSala(e));
       pintar();
       if (mudouFase) tela.scrollTop = 0;
+      if (um) mostrarTabuleiro(antes);
     },
     aoCair(v) { caiu = v; pintarLigacao(); },
     aoPerder() { avisar('Essa sala não existe mais.'); trocarSala(); },
@@ -32,7 +39,19 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
 
   const distante = criarCelularDistante({ raiz, tela, mesa, conexao });
 
+  // O fim da rodada é no tabuleiro, à vista de todos. Nas outras horas ele só abre pelo botão.
+  function mostrarTabuleiro(antes) {
+    const { fase } = e, acabou = fase === 'resultado' || fase === 'fim';
+    raiz.querySelector('.ver-tabuleiro').hidden = fase === 'cadastro' || acabou || e.config.distancia;
+    if (e.config.distancia || fase === 'cadastro') return tabuleiro.fechar();
+    if (acabou) return tabuleiro.fimDaRodada(e, Boolean(antes) && antes.fase !== fase && antes.rodada === e.rodada);
+    if (antes && antes.rev !== e.rev) tabuleiro.fechar();
+    const errou = antes?.podePalpitar && !e.podePalpitar && e.abertas.length === antes.abertas.length && e.rodada === antes.rodada && e.puladas === antes.puladas;
+    if (errou) chorar(antes.jogadores[antes.vez].cor);
+  }
+
   function pintarLigacao() {
+    if (um) return;
     const n = e?.conectados.tabuleiro ?? 0;
     ligacao.className = `ligacao ${caiu ? 'ruim' : n ? 'boa' : ''}`;
     ligacao.innerHTML = `<span>${caiu ? 'Sem internet' : n ? 'Tabuleiro conectado' : 'Sem tabuleiro'}</span>`;
@@ -57,7 +76,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
         ${comFicha(vez)}${botaoPular}${desfazer()}${listaPistas()}</div>
         <div class="rodape-acoes"><button class="botao errou" data-a="errou">Errou</button><button class="botao acertou" data-a="acertou">Acertou</button></div>`;
     }
-    return `${topo}<div class="meio"><h2>${esc(vez.nome)} escolhe um número</h2><p class="fraco">O toque pode ser no tabuleiro ou aqui.</p>
+    return `${topo}<div class="meio"><h2>${esc(vez.nome)} escolhe um número</h2><p class="fraco">${um ? 'Toque no número que a pessoa pedir.' : 'O toque pode ser no tabuleiro ou aqui.'}</p>
       <div class="numeros">${e.carta.pistas.map((_, i) => `<button data-n="${i + 1}" ${e.abertas.includes(i + 1) ? 'disabled data-aberta' : ''}>${i + 1}</button>`).join('')}</div>
       ${comFicha()}${botaoPular}${desfazer()}${listaPistas()}</div>`;
   }
@@ -73,7 +92,7 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     }
     const leitor = e.jogadores[e.leitor];
     let html;
-    if (e.fase === 'cadastro') html = `<div class="meio">${cadastro(e, true)}</div>`;
+    if (e.fase === 'cadastro') html = `<div class="meio">${cadastro(e, true, um)}</div>`;
     else if (e.fase === 'passar') {
       html = `<div class="passar">${miniatura(leitor.cor)}<p>Passe o celular para</p><h1>${esc(leitor.nome)}</h1>
         <button class="botao grande" data-a="abrirCarta">Sou ${esc(leitor.nome)}, abrir a carta</button></div>`;
@@ -97,6 +116,8 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
     if (b.dataset.n) return conexao.agir('abrirPista', { numero: Number(b.dataset.n), ...distante.lar() });
     if (b.dataset.a) { const [tipo, dados] = acaoDoBotao(b); return conexao.agir(tipo, { ...distante.lar(), ...dados }); }
     if (distante.tocar(b) || tocarNosLares(b, e, conexao, mesa)) return;
+    if (b.dataset.t === 'tabuleiro') return tabuleiro.abrir(e);
+    if (b.dataset.t === 'fechar-tabuleiro') return tabuleiro.fechar();
     if (b.dataset.t === 'iniciar') return comecar(e, conexao);
     if (b.dataset.t === 'palavras') {
       donoDasPalavras = Number(b.dataset.id);
@@ -116,13 +137,13 @@ export function abrirCartas(app, mesa, { sair, trocarSala }) {
       return confirmar('Mostrar a resposta aqui?', `Só confirme se este celular está com ${nome}.`, `Sou ${nome}`, () => conexao.agir('assumirCarta'));
     }
     if (b.dataset.t === 'menu') {
-      abrirJanela('Menu', `<div class="pilha"><button class="botao vazado" data-j="regras">Como jogar</button><button class="botao vazado" data-j="maior">Aumentar a letra das pistas</button><button class="botao vazado" data-j="menor">Diminuir a letra das pistas</button><button class="botao vazado" data-j="tema">Dia ou noite</button>
+      abrirJanela('Menu', `<div class="pilha"><button class="botao vazado" data-j="regras">Como jogar</button><button class="botao vazado" data-j="maior">Aumentar a letra das pistas</button><button class="botao vazado" data-j="menor">Diminuir a letra das pistas</button><button class="botao vazado" data-j="tema">Dia ou noite</button>${um ? `<button class="botao vazado" data-j="som">${ligado ? 'Desligar' : 'Ligar'} o som</button>` : ''}
         ${distante.menu(e)}${e.fase === 'cadastro' || (e.config.distancia && !e.souPrincipal) ? '' : '<button class="botao vazado" data-j="novo">Novo jogo</button>'}<button class="botao vazado" data-j="mesa">Trocar de sala</button><button class="botao vazado" data-j="recado">Erro ou sugestão</button></div>`, (j) => ({
-        regras: comoJogar, maior: () => tamanhoLetra(0.2), menor: () => tamanhoLetra(-0.2), tema: trocarTema, mesa: trocarSala, recado: () => abrirRecado('cardoso-9'),
+        regras: comoJogar, maior: () => tamanhoLetra(0.2), menor: () => tamanhoLetra(-0.2), tema: trocarTema, som: alternarSom, mesa: trocarSala, recado: () => abrirRecado('cardoso-9'),
         novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. Os jogadores continuam cadastrados.', 'Novo jogo', () => conexao.agir('novoJogo')),
         ...distante.acoesDoMenu(),
       })[j]());
     }
   });
-  return () => { distante.fechar(); sairDasPalavras(); conexao.fechar(); };
+  return () => { tabuleiro?.fechar(); distante.fechar(); sairDasPalavras(); conexao.fechar(); };
 }

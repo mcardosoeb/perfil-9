@@ -1,6 +1,6 @@
 // O servidor decide o peixe e a hora da fisgada. A briga com a linha roda no celular, para responder na hora.
-import { PESCA } from '../../../public/experimentar/jogos/pescaria-dados.js';
-import { ordenar } from '../sala.js';
+import { PESCA } from '../jogos/pescaria-dados.js';
+import { ordenar } from './ordenar.js';
 
 const DURACAO = 120, FISGADA = 2.4, BRIGA_MAXIMA = 25, BRIGA_MINIMA = 1.2;
 const kg = (v) => `${v.toFixed(1).replace('.', ',')} kg`;
@@ -14,9 +14,9 @@ function sortear(fundo, ctx) {
 
 export default {
   ritmo: [0.5, 1.2],
-  iniciar: (ctx) => ({ ate: DURACAO, maior: null, p: ctx.jogadores.map(() => ({ fase: 'pronto', fundo: 0, em: 0, peixe: null, puxado: 0, total: 0, balde: [], aviso: '' })) }),
+  iniciar: (ctx) => ({ ate: ctx.duracao ?? DURACAO, maior: null, p: ctx.jogadores.map(() => ({ fase: 'pronto', fundo: 0, em: 0, peixe: null, puxado: 0, total: 0, balde: [], aviso: '' })) }),
   passar(g, dt, ctx) {
-    if (ctx.t >= DURACAO) {
+    if (ctx.t >= g.ate) {
       const placar = ordenar(g.p.map((p) => p.total), kg).map((l) => ({ ...l, balde: g.p[l.j].balde.slice(-8) }));
       placar[0].maior = g.maior;
       return ctx.acabar(placar);

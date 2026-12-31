@@ -128,3 +128,14 @@ button:disabled { opacity: .55; cursor: default; }
 @keyframes surge { from { transform: scale(.6); opacity: 0; } }
 @keyframes treme { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; } }
+
+/* Jogo de TV com um celular só (js/um.js) */
+.nomes li .miniatura { width: 30px; margin: 4px 4px 4px -8px; }
+.passe { display: grid; justify-items: center; gap: 12px; }
+.passe .miniatura, .campeao { width: 130px; }
+.no-celular .cena .placar .miniatura { width: 34px; }
+.no-celular .cena .placar li { align-items: center; gap: 10px; }
+.no-celular .cena .placar b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.no-celular .cena .placar span { flex: none; font-weight: 800; }
+.chega-agora button { animation: libera .7s steps(1, end); }
+@keyframes libera { from { pointer-events: none; opacity: .5; } }

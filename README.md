@@ -20,6 +20,10 @@ Jogo de desenho em times, em `/traco-secreto`: a TV mostra a folha, e 1 ou 2 cel
 - As salas ficam em `DATA_DIR/traco-secreto`, um arquivo por sala, separadas das salas do CARDOSO 9.
 - As palavras ficam em `dados/traco-secreto/palavras.txt`: temas com `#` e uma linha por nível (`fácil`, `média` ou `difícil`). As ideias para quatro mãos ficam em `duplas.txt`: `nível: metade | metade | ideia inteira`.
 
+## Com um celular só
+
+Todo jogo também se joga com um único celular, passado de mão em mão. A opção fica na entrada de cada jogo. Stop e Quem Está Aí? sempre foram assim.
+
 ## Rodar no computador
 
 Precisa do Node 22 ou mais novo.

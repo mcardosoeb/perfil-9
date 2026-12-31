@@ -10,6 +10,7 @@ export function abrirInicio(app, { versao, mesa }) {
       <div class="escolha">
         <button class="porta tabuleiro-porta" data-ir="/tabuleiro"><b>Tabuleiro</b><span>Para o tablet, à vista de todos</span></button>
         <button class="porta cartas-porta" data-ir="/cartas"><b>Cartas</b><span>Para o celular de quem lê, em segredo</span></button>
+        <button class="porta um-porta" data-ir="/um-celular"><b>Um celular só</b><span>Cartas e tabuleiro no mesmo aparelho, de mão em mão</span></button>
       </div><p class="andamento" hidden></p>
       <footer><nav><button data-ajuda="jogar">Como jogar</button><button data-ajuda="novidades">Novidades</button>
       <button data-ajuda="recado">Erro ou sugestão</button><button data-ajuda="tema">Dia ou noite</button></nav>
@@ -26,7 +27,7 @@ export function abrirInicio(app, { versao, mesa }) {
   if (mesa) fetch(`/api/salas/${mesa}`).then((r) => (r.ok ? r.json() : null)).then((m) => {
     const aviso = app.querySelector('.andamento');
     if (!m?.emJogo || !aviso) return;
-    aviso.innerHTML = `Partida em andamento na sala <b>${esc(m.nome)}</b>, com ${esc(new Intl.ListFormat('pt-BR').format(m.jogadores.map((j) => j.nome)))}. Toque em Tabuleiro ou Cartas e escolha a sala para continuar.`;
+    aviso.innerHTML = `Partida em andamento na sala <b>${esc(m.nome)}</b>, com ${esc(new Intl.ListFormat('pt-BR').format(m.jogadores.map((j) => j.nome)))}. Escolha como vai jogar e entre na sala para continuar.`;
     aviso.hidden = false;
   }).catch(() => { /* sem rede: a tela inicial funciona igual */ });
   return () => mapa.fechar();
