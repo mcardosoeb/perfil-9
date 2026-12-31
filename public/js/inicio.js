@@ -5,7 +5,7 @@ import { comoJogar, novidades } from './ajuda.js';
 import { abrirRecado } from './recado.js';
 
 export function abrirInicio(app, { versao, mesa }) {
-  desenhar(app, `<div class="inicio"><main><a class="outros" href="/">${ICONES.voltar}Todos os jogos</a><h1>${logo('grande')}</h1>
+  desenhar(app, `<div class="inicio"><main><a class="outros" href="/">${ICONES.voltar}Ver todos os jogos</a><h1>${logo('grande')}</h1>
       <p>Um lê as pistas no celular. Os outros tentam acertar e avançam pelo Rio Paraná no tablet.</p>
       <div class="escolha">
         <button class="porta tabuleiro-porta" data-ir="/tabuleiro"><b>Tabuleiro</b><span>Para o tablet, à vista de todos</span></button>

@@ -167,6 +167,8 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     if (req.method !== 'GET' && req.method !== 'HEAD') throw new ErroHttp(405, 'Método não permitido.');
     let caminho;
     try { caminho = decodeURIComponent(url.pathname); } catch { throw new ErroHttp(400, 'Endereço inválido.'); }
+    // /v1.42.0/js/app.js é /js/app.js: o endereço muda a cada versão, porque o navegador da TV reaproveita o arquivo antigo.
+    caminho = caminho.replace(/^\/v\d+\.\d+\.\d+(?=\/(?:js|css|fontes|sons)\/)/, '');
     if (caminho === '/') caminho = '/hub.html';
     else if (['/central', '/apoiadores'].includes(caminho)) caminho = '/central.html';
     else if (['/cardoso-9', '/tabuleiro', '/cartas', '/um-celular'].includes(caminho)) caminho = '/index.html';
