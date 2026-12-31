@@ -148,9 +148,9 @@ export function desenhar(el, html) {
 // Cadastro de jogadores: igual no tabuleiro e no celular.
 // Quantas cartas do nível e das categorias escolhidas podem sair agora.
 const prontas = (b) => (!b ? '' : `<p class="fraco">${b.prontas === b.total ? `${b.total} cartas prontas para jogar.` : `${b.prontas} de ${b.total} cartas prontas. ${b.ineditas ? 'As outras já saíram em alguma partida desta sala.' : 'As outras saíram há menos de 2 meses.'}`}${b.prontas < 15 ? ` <b>São poucas: marque mais categorias ou o nível Misturado.${b.ineditas ? ' Quando as inéditas acabarem, voltam as que descansaram 2 meses.' : ''}</b>` : ''}</p>`);
-export function cadastro(e, noCelular = false) {
+export function cadastro(e, noCelular = false, um = false) {
   const quantas = (j) => e.palavras?.[j.id] ?? 0;
-  return `<section class="cadastro"><h2>Como vocês vão jogar?</h2>${segmentos('distancia', e.config.distancia, [[false, 'Todos juntos', 'na mesma casa'], [true, 'A distância', 'cada um na sua casa']])}
+  return `<section class="cadastro">${um && !e.config.distancia ? '' : `<h2>Como vocês vão jogar?</h2>${segmentos('distancia', e.config.distancia, [[false, 'Todos juntos', 'na mesma casa'], [true, 'A distância', 'cada um na sua casa']])}`}
     <h2>Quem vai jogar?</h2>
     <p class="fraco">Toque nos personagens, ${e.config.distancia ? 'na ordem em que vão jogar' : 'na ordem em que vocês estão sentados'}. De 2 a 10.</p>
     <div class="bichos">${Object.entries(ANIMAIS).map(([cor, a]) => {

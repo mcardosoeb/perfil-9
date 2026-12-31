@@ -21,13 +21,15 @@ const estilo = Object.assign(document.createElement('link'), { rel: 'stylesheet'
 document.addEventListener('click', (ev) => { if (ev.target.closest('.recado')) abrirRecado(naCentral(jogo)); });
 
 function escolha() {
-  const regras = `<ol class="regras">${jogo.regras.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>`;
+  const soUm = papel === 'um-celular', { frase, regras: lista } = soUm ? jogo.um : jogo;
+  const regras = `<ol class="regras">${lista.map((r) => `<li>${esc(r)}</li>`).join('')}</ol>`;
   const ultima = lembrar('sala.' + id);
   app.className = 'capa';
-  app.innerHTML = `${topo(jogo)}${jogo.pronto ? `<img class="arte" src="/jogos/${id}.jpg" width="1100" height="825" alt="">` : ''}<h1>${jogo.nome}</h1><p class="frase">${jogo.frase}</p>
-    ${jogo.tela === 'tv' ? `<div class="papeis">
+  app.innerHTML = `${topo(jogo)}${jogo.pronto ? `<img class="arte" src="/jogos/${id}.jpg" width="1100" height="825" alt="">` : ''}<h1>${jogo.nome}</h1><p class="frase">${frase}</p>
+    ${jogo.tela === 'tv' && !soUm ? `<div class="papeis">
       <a class="papel" href="${caminho(jogo)}/tv">${figura('television')}<b>Esta tela é a TV</b><span>TV, computador ou tablet: mostra o cenário.</span></a>
-      <form class="papel" action="${caminho(jogo)}/celular">${figura('mobile-phone')}<b>Este é o meu celular</b><label>Código que aparece na TV<input name="sala" required pattern="[A-Za-z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" title="São 4 letras"></label><button>Entrar</button></form></div>
+      <form class="papel" action="${caminho(jogo)}/celular">${figura('mobile-phone')}<b>Este é o meu celular</b><label>Código que aparece na TV<input name="sala" required pattern="[A-Za-z]{4}" maxlength="4" autocomplete="off" autocapitalize="characters" title="São 4 letras"></label><button>Entrar</button></form>
+      <a class="papel" href="${caminho(jogo)}/um-celular">${figura('mobile-phone')}<b>Só temos um celular</b><span>${jogo.um.frase}</span></a></div>
       <p class="dica">${jogo.pronto ? 'Está sem companhia? Complete a sala com robôs.' : 'Para testar sozinho: abra a TV no computador, entre com o celular e complete com robôs.'}</p>` : '<div id="mesa"></div>'}
     <h2>Como se joga</h2>${regras}${nota(jogo)}`;
   const form = app.querySelector('form.papel');
@@ -44,6 +46,11 @@ async function abrir() {
     if (jogo.tela === 'um') {
       escolha();
       const [{ mesa }, modulo] = await Promise.all([import('./mesa.js'), import(`../jogos/${id}.js`)]);
+      mesa(app, jogo, modulo, escolha);
+    } else if (papel === 'um-celular' && jogo.um) {
+      document.body.classList.add('no-celular');
+      escolha();
+      const [{ mesa }, modulo] = await Promise.all([import('./mesa.js'), import(`../jogos/${id}-um.js`)]);
       mesa(app, jogo, modulo, escolha);
     } else if (papel === 'tv' || papel === 'celular') {
       const [tela, modulo] = await Promise.all([import(`./${papel}.js`), import(`../jogos/${id}.js`)]);

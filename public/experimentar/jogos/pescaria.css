@@ -61,3 +61,15 @@
 .acao:active { transform: scale(.98); }
 [data-fase=espera] .acao { background: #1d5a66; color: #fff; }
 [data-fase=fisgou] .acao { background: #d9281c; color: #fff; animation: treme .3s infinite; }
+/* um celular só */
+.no-celular[data-jogo=pescaria] .cena:not(.pesca-um) { background: rgb(3 38 46 / .78); }
+.no-celular .cena .grande { background: #f3a24a; color: #2b1405; }
+.no-celular .cena .grande.claro { background: none; color: #fff; }
+.cena.pesca-um { padding: 0; gap: 0; height: 100vh; height: 100dvh; grid-template-rows: 42% minmax(0, 1fr); align-content: stretch; justify-items: stretch; }
+.rio { position: relative; overflow: hidden; }
+.rio .topo-rio, .rio .quem { display: none; }
+.rio .casco { scale: 1.25; transform-origin: 50% 100%; }
+.pesca-um .dentro { height: 100%; min-height: 0; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); display: grid; grid-template-rows: auto minmax(0, 1fr) 30%; gap: 10px; }
+.pesca-um .diz { font-size: 1.1rem; }
+.pesca-um .trofeu { display: none; }
+.pesca-um .trofeu:not(:empty) + .cesto { display: flex; }

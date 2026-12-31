@@ -1,8 +1,10 @@
 // Tela do celular: comanda o jogo todo. Só o celular do desenhista recebe a palavra.
+// um: não há TV. Este celular é também a folha que todos olham, então a palavra fica escondida enquanto se desenha.
 import { abrirRecado } from '../../js/recado.js';
 import { artistas, criarRelogio, DESAFIOS, esc, juntar, manterAcesa, nomesDe, pontos, TIMES, TINTAS } from './comum.js';
 import { criarFolha, pintar } from './folha.js';
 import { personagem } from './personagens.js';
+import { criarSom } from './som.js';
 
 const LOTE = 30; // ms entre envios do traço
 const PASSO = 4; // distância mínima entre pontos, em 1000
@@ -20,12 +22,24 @@ export const REGRAS = `<ol class="regras"><li>O desenhista escolhe uma palavra n
   <li>Desafios saem de surpresa, a partir da terceira rodada.</li>
   <li>Quem fizer 15 pontos vence. No fim, todos votam no desenho mais engraçado.</li></ol>`;
 
-export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
+const REGRAS_UM = `<ol class="regras"><li>Passe o celular ao desenhista. Só ele vê as palavras e escolhe uma: fácil vale 1, média vale 2 e difícil vale 3.</li>
+  <li>Decorou? Ele põe o celular na mesa, à vista de todos, e desenha por 60 segundos, sem falar, sem letras e sem números.</li>
+  <li>Esqueceu a palavra? Cubra a tela com a mão e segure o olho.</li>
+  <li>Alguém acertou? Toque no time que acertou. Se o tempo acabar, o outro time tem um palpite para roubar os pontos.</li>
+  <li>Desafios saem de surpresa, a partir da terceira rodada.</li>
+  <li>Quem fizer 15 pontos vence. No fim, todos votam no desenho mais engraçado.</li></ol>`;
+const VIRADA_UM = 'A tinta sai do lado contrário do dedo.';
+const OLHO = traco('M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12ZM12 9.500a2.500 2.500 0 1 0 .01 0');
+
+export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
   raiz.innerHTML = `<div class="celular"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar">${ICONES.voltar}</button>
-    <strong class="sala"></strong><span class="ligacao"></span><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
+    <strong class="sala"></strong>${um ? '' : '<span class="ligacao"></span>'}<button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
     <main></main><div class="janela" hidden></div><div class="aviso" role="status" aria-live="polite"></div></div>`;
   const tela = raiz.firstChild, main = tela.querySelector('main'), janela = tela.querySelector('.janela'), aviso = tela.querySelector('.aviso');
   let e = null, caiu = false, folha = null, guardado = null, quadros = null, html = '', votante = null, sumir, confirma;
+  let decorada = null, ultimo = null; // um: a palavra escolhida, antes de o tempo correr; e o desenho que acabou
+  const som = um ? criarSom() : null;
+  if (um) tela.addEventListener('pointerdown', () => som.destravar());
 
   function avisar(texto) {
     aviso.textContent = texto;
@@ -50,12 +64,13 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
     n.textContent = s;
     n.classList.toggle('pouco', s <= 10);
     if (s <= 5 && s > 0) vibrar(20);
+    if (s <= 10 && s > 0) som?.manter('relogio', 1300, 0.9);
   });
 
   // ---- pedaços de tela
   const desfazer = () => (e.podeDesfazer ? `<button class="discreto" data-a="desfazer">${ICONES.desfazer}Desfazer</button>` : '');
   const placar = () => `<p class="placar"><b class="t0">${e.pontos[0]}</b><b class="t1">${e.pontos[1]}</b></p>`;
-  const desafio = () => (e.desafio ? `<p class="regra"><b>${DESAFIOS[e.desafio].nome}.</b> ${DESAFIOS[e.desafio].regra}</p>` : '');
+  const desafio = () => (e.desafio ? `<p class="regra"><b>${DESAFIOS[e.desafio].nome}.</b> ${um && e.desafio === 'cabeca-baixo' ? VIRADA_UM : DESAFIOS[e.desafio].regra}</p>` : '');
   const grupo = (lista, humor) => `<div class="turma">${lista.map((j) => personagem(j, humor)).join('')}</div>`;
 
   function cadastro() {
@@ -65,7 +80,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
         <form class="novo" data-time="${t}"><input name="nome" maxlength="16" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Nome" aria-label="Nome de quem joga no time ${TIMES[t]}"><button aria-label="Adicionar ao time ${TIMES[t]}">${ICONES.mais}</button></form>
         <ul>${e.jogadores.filter((j) => j.time === t).map((j) => `<li><button data-t="pessoa" data-id="${j.id}">${personagem(j, 'feliz')}<b>${esc(j.nome)}</b></button></li>`).join('')}</ul></section>`).join('')}</div>
       <label class="chave"><input type="checkbox" data-c="desafios" ${e.config.desafios ? 'checked' : ''}><span><b>Desafios</b>Um traço só, folha virada e desenho que some</span></label>
-      <label class="chave"><input type="checkbox" data-c="duplas" ${e.config.duplas ? 'checked' : ''}><span><b>Quatro mãos</b>Com 2 celulares e 3 pessoas no time</span></label>
+      ${um ? '' : `<label class="chave"><input type="checkbox" data-c="duplas" ${e.config.duplas ? 'checked' : ''}><span><b>Quatro mãos</b>Com 2 celulares e 3 pessoas no time</span></label>`}
       <div class="fundo"><button class="botao" data-a="iniciar" ${falta ? 'disabled' : ''}>Começar</button>${falta ? '<p>Faltam pessoas: cada time precisa de 2.</p>' : ''}${desfazer()}</div>`;
   }
 
@@ -76,16 +91,20 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       return `<div class="meio">${grupo([quem[e.eu]], 'feliz')}<h1>Este é o celular de ${esc(quem[e.eu].nome)}</h1><p>No outro celular, ${esc(falta.nome)} toca no próprio nome.</p></div>
         <div class="fundo"><button class="botao claro" data-a="sozinho">Só temos um celular agora</button></div>`;
     }
-    return `<div class="meio">${grupo(quem, 'feliz')}<p>${dupla ? 'Quatro mãos! Um celular para cada um:' : 'Passe o celular para'}</p><h1>${esc(juntar(quem.map((j) => j.nome)))}</h1>${desafio()}</div>
+    return `<div class="meio">${um && e.rodada > 1 ? placar() : ''}${grupo(quem, 'feliz')}<p>${dupla ? 'Quatro mãos! Um celular para cada um:' : 'Passe o celular para'}</p><h1>${esc(juntar(quem.map((j) => j.nome)))}</h1>${desafio()}</div>
       <div class="fundo">${quem.map((j, i) => (e.abertos[i] ? '' : `<button class="botao" data-a="abrir" data-artista="${i}">Sou ${esc(j.nome)}</button>`)).join('')}
       ${dupla ? '<button class="discreto" data-a="sozinho">Só temos um celular agora</button>' : ''}${desfazer()}</div>`;
   }
 
   const NIVEIS = ['', 'Fácil', 'Média', 'Difícil'];
   function escolher() {
-    const dupla = e.artistas.length > 1;
+    const dupla = e.artistas.length > 1, certa = um && !dupla && e.segredo.opcoes.find((o) => o.valor === decorada);
+    if (certa) {
+      return `<div class="meio"><p>Decore, sem dizer em voz alta:</p><h1>${esc(certa.texto)}</h1>${desafio()}<p>Ao tocar no botão a palavra some, e os 60 segundos começam. Deixe o celular à vista de todos.</p></div>
+        <div class="fundo"><button class="botao" data-a="escolher" data-valor="${certa.valor}">Esconder e desenhar</button><button class="discreto" data-t="outra">Escolher outra</button></div>`;
+    }
     return `<div class="meio"><h1>${dupla ? 'Escolham o nível' : 'Escolha a palavra'}</h1>${dupla ? '<p>Depois da escolha, cada celular mostra só a sua metade.</p>' : ''}${desafio()}
-      <div class="opcoes">${e.segredo.opcoes.map((o) => `<button data-a="escolher" data-valor="${o.valor}"><i>${o.valor}</i><span>${NIVEIS[o.valor]}</span>${o.texto ? `<b>${esc(o.texto)}</b>` : ''}</button>`).join('')}</div></div>
+      <div class="opcoes">${e.segredo.opcoes.map((o) => `<button ${um && !dupla ? 'data-t="decorar"' : 'data-a="escolher"'} data-valor="${o.valor}"><i>${o.valor}</i><span>${NIVEIS[o.valor]}</span>${o.texto ? `<b>${esc(o.texto)}</b>` : ''}</button>`).join('')}</div></div>
       <div class="fundo">${dupla ? '' : '<button class="discreto" data-a="pular">Trocar as três palavras</button>'}${desfazer()}</div>`;
   }
 
@@ -95,7 +114,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       const outro = t !== e.vez, dito = dupla && e.metades[outro ? 1 : 0][e.eu];
       return `<button class="botao t${t}" data-t="acertaram" data-faz="${dupla ? 'metade' : 'julgar'}" data-quem="${outro ? 'outro' : 'vez'}" ${dito ? 'disabled' : ''}>${TIMES[t]} ${dito ? 'já tem' : 'acertou'}</button>`;
     }).join('');
-    return `<div class="segredo"><span>${dupla ? 'Sua metade' : 'Desenhe'}</span><h1>${esc(e.segredo.texto)}</h1><b class="relogio">${e.tempo}</b></div>
+    const palavra = um ? `<button class="espiar" data-t="espiar">${OLHO}<span>Segure para ver a palavra</span><h1 hidden>${esc(e.segredo.texto)}</h1></button><b class="relogio">${e.tempo}</b>` : null;
+    return `<div class="segredo ${um ? 'na-mesa' : ''}">${palavra ?? `<span>${dupla ? 'Sua metade' : 'Desenhe'}</span><h1>${esc(e.segredo.texto)}</h1><b class="relogio">${e.tempo}</b>`}</div>
       ${desafio()}<div class="area"><canvas width="900" height="900" aria-label="Folha de desenho"></canvas></div>
       <div class="ferramentas"><button data-g="0" aria-label="Traço fino"><i class="fino"></i></button><button data-g="1" aria-label="Traço grosso"><i class="grosso"></i></button>
         <button data-c="0" aria-label="Tinta do time"><i class="cor"></i></button><button data-c="1" aria-label="Tinta preta"><i class="cor preta"></i></button>
@@ -104,8 +124,22 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
         <div class="fila"><button class="discreto" data-t="desistir">Encerrar</button><button class="discreto" data-t="pular">Pular palavra</button></div></div>`;
   }
 
+  const quadroFinal = () => '<div class="quadro-final"><canvas width="600" height="600" aria-label="O desenho"></canvas></div>';
+  // Sem TV, o desenho continua à vista no palpite e no resultado.
+  async function pintarFinal() {
+    const { folha: f, vez } = e;
+    let tracos = ultimo?.f === f ? ultimo.tracos : guardado?.f === f ? guardado.tracos : null;
+    if (!tracos) try { tracos = (await conexao.galeria())?.[f]; } catch { /* fica sem o desenho */ }
+    const c = main.querySelector('.quadro-final canvas');
+    if (c && e.folha === f) pintar(c, tracos ?? [], TINTAS[vez]);
+  }
+
   function roubo() {
     const outro = 1 - e.vez;
+    if (um) {
+      return `${quadroFinal()}<div class="meio"><h1>${TIMES[outro]}, um palpite!</h1><p>Quem desenhou diz se está certo.</p></div>
+        <div class="fundo"><div class="acertou"><button class="botao t${outro}" data-a="julgar" data-quem="outro">Acertou, rouba ${e.valor}</button><button class="botao claro" data-a="julgar" data-quem="ninguem">Errou</button></div><button class="discreto" data-a="julgar" data-quem="vez">${TIMES[e.vez]} acertou antes do fim</button>${desfazer()}</div>`;
+    }
     return `<div class="meio"><p>A palavra é</p><h1>${esc(e.segredo.texto)}</h1><p>O time ${TIMES[outro]} tem um palpite. Não conte a resposta.</p></div>
       <div class="fundo"><button class="botao t${outro}" data-a="julgar" data-quem="outro">${TIMES[outro]} acertou, rouba ${e.valor}</button>
       <button class="botao claro" data-a="julgar" data-quem="ninguem">Errou</button><button class="discreto" data-a="julgar" data-quem="vez">${TIMES[e.vez]} acertou antes do fim</button>${desfazer()}</div>`;
@@ -113,7 +147,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
 
   function resultado() {
     const { quem, time, pontos: n } = e.resultado, acabou = Math.max(...e.pontos) >= e.meta;
-    return `<div class="meio">${placar()}<h1>${esc(e.palavra)}</h1><p>${quem === 'ninguem' ? 'Ninguém acertou.' : `${pontos(n)} para o time ${TIMES[time]}.`}</p></div>
+    return `${um ? quadroFinal() : ''}<div class="meio">${placar()}<h1>${esc(e.palavra)}</h1><p>${quem === 'ninguem' ? 'Ninguém acertou.' : `${pontos(n)} para o time ${TIMES[time]}.`}</p></div>
       <div class="fundo"><button class="botao" data-a="proxima">${acabou ? 'Ir para a galeria' : 'Próxima rodada'}</button><button class="discreto" data-t="corrigir">Corrigir quem acertou</button></div>`;
   }
 
@@ -147,6 +181,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
     let proximo = 1, atual = null, ritmo = null, dedo = null, c = dupla && eu === 1 ? 1 : 0, g = 0;
     const marcar = () => { for (const b of main.querySelectorAll('.ferramentas [data-g], .ferramentas [data-c]')) b.setAttribute('aria-pressed', b.dataset.g ? Number(b.dataset.g) === g : Number(b.dataset.c) === c); };
     marcar();
+    // Sem TV, virar a folha embaixo do dedo faz o papel de ver o desenho de cabeça para baixo.
+    const virada = um && e.desafio === 'cabeca-baixo'; // o ponto já é guardado virado: o resultado fica como todos viram
     const meus = () => f.tracos.filter((t) => t.a === eu);
     // Envia do ponto `o` em diante, em pedaços que cabem no limite do servidor.
     function mandar(t, o) {
@@ -163,7 +199,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
     }
     const ponto = (ev) => {
       const r = canvas.getBoundingClientRect(), lim = (n) => Math.min(1000, Math.max(0, Math.round(n * 1000)));
-      return [lim((ev.clientX - r.left) / r.width), lim((ev.clientY - r.top) / r.height)];
+      const p = [lim((ev.clientX - r.left) / r.width), lim((ev.clientY - r.top) / r.height)];
+      return virada ? p.map((n) => 1000 - n) : p;
     };
     function parar() {
       if (!atual) return;
@@ -214,7 +251,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       },
       apagar() { parar(); const ultimo = meus().pop(); if (ultimo) apagar(ultimo); },
       escolher(b) { if (b.dataset.g) g = Number(b.dataset.g); else c = Number(b.dataset.c); marcar(); },
-      fechar() { parar(); f.fechar(); },
+      fechar() { parar(); ultimo = { f: numero, tracos: f.tracos }; f.fechar(); },
     };
   }
 
@@ -229,6 +266,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   // ---- monta a tela
   function pintarTela(antes) {
     const { fase } = e;
+    if (fase !== 'escolher' || antes?.rodada !== e.rodada || antes.oferta !== oferta(e)) decorada = null;
+    e.oferta = oferta(e);
     tela.querySelector('.sala').textContent = e.nome;
     pintarLigacao();
     const semDono = ['escolher', 'desenhar', 'roubo'].includes(fase) && !e.segredo;
@@ -257,14 +296,25 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
         if (guardado?.f === e.folha) folha.receber(guardado);
       }
       if (fase === 'galeria') pegarQuadros();
+      if (um && !semDono && ['roubo', 'resultado'].includes(fase)) pintarFinal();
     }
     html = novo;
+    if (um && antes && antes.fase !== fase) sonorizar(antes.fase, fase);
     if (antes && antes.fase !== fase) { janela.hidden = true; if (e.segredo) vibrar([30, 60, 30]); }
     relogio.acertar(e);
     if (naFolha && !mesma) relogio.repetir();
   }
 
+  const oferta = (x) => x.segredo?.opcoes?.map((o) => o.texto).join() ?? '';
+  function sonorizar(de, para) {
+    if (de === 'desenhar') { som.parar('relogio'); if (para === 'roubo') som.tocar('sineta'); }
+    if (para === 'resultado') som.tocar(e.resultado.quem === 'ninguem' ? 'amassa' : 'spray');
+    if (para === 'desenhar') som.tocar('pincel');
+    if (para === 'fim') som.tocar('palmas');
+  }
+
   function pintarLigacao() {
+    if (um) { if (caiu) avisar('Sem internet. Tentando de novo.'); return; }
     const el = tela.querySelector('.ligacao'), tv = e?.conectados.tv ?? 0;
     el.className = `ligacao ${caiu ? 'ruim' : tv ? 'boa' : ''}`;
     el.textContent = caiu ? 'Sem internet' : tv ? 'TV ligada' : 'Sem TV';
@@ -293,7 +343,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   function menu() {
     abrirJanela('Menu', `<button class="botao claro" data-j="regras">Como jogar</button><button class="botao claro" data-j="salas">Salas guardadas</button><button class="botao claro" data-j="recado">Erro ou sugestão</button>
       ${e.fase === 'cadastro' ? '' : '<button class="botao claro" data-j="novo">Novo jogo</button>'}`, (j) => ({
-      regras: () => abrirJanela('Como jogar', REGRAS), salas: trocarSala, recado: () => abrirRecado('traco-secreto'),
+      regras: () => abrirJanela('Como jogar', um ? REGRAS_UM : REGRAS), salas: trocarSala, recado: () => abrirRecado('traco-secreto'),
       novo: () => confirmar('Novo jogo?', 'A partida atual acaba aqui. As pessoas continuam nos times.', 'Novo jogo', () => conexao.agir('novoJogo')),
     })[j]());
   }
@@ -325,6 +375,8 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
       pular: () => confirmar('Pular esta palavra?', 'A folha é trocada e saem outras palavras. Ninguém perde pontos.', 'Pular palavra', () => conexao.agir('pular')),
       assumir: () => confirmar('Mostrar a palavra aqui?', `Só confirme se este celular está com ${esc(artistas(e)[Number(artista)].nome)}.`, 'Mostrar', () => conexao.agir('assumir', { artista: Number(artista) })),
       corrigir: () => abrirJanela('Quem acertou?', `${[['vez', `Time ${TIMES[e.vez]}`], ['outro', `Time ${TIMES[1 - e.vez]}`], ['ninguem', 'Ninguém']].filter(([q]) => q !== e.resultado.quem).map(([q, n]) => `<button class="botao claro" data-j="${q}">${n}</button>`).join('')}`, (q) => conexao.agir('corrigir', { quem: q })),
+      decorar: () => { decorada = Number(valor); pintarTela(e); },
+      outra: () => { decorada = null; pintarTela(e); },
       votante: () => { votante = Number(id); pintarTela(e); },
       voto: () => conexao.agir('votar', { id: votante, folha: Number(b.dataset.folha) }),
       encerrar: () => confirmar('Encerrar a votação?', 'Quem não votou fica de fora.', 'Encerrar', () => conexao.agir('encerrarVotos')),
@@ -340,6 +392,12 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala }) {
   main.addEventListener('mousedown', (ev) => { if (ev.target.closest('.novo button')) ev.preventDefault(); });
   main.addEventListener('change', (ev) => { const { c } = ev.target.dataset; if (c) conexao.agir('configurar', { [c]: ev.target.checked }); });
   tela.addEventListener('pointerdown', manterAcesa);
+  // A palavra só aparece enquanto o dedo segura.
+  const espiar = (sim) => { const b = main.querySelector('.espiar'); if (b) { b.querySelector('h1').hidden = !sim; b.querySelector('span').hidden = sim; } };
+  main.addEventListener('pointerdown', (ev) => { if (ev.target.closest('.espiar')) espiar(true); });
+  main.addEventListener('contextmenu', (ev) => { if (ev.target.closest('.espiar')) ev.preventDefault(); });
+  const parouDeEspiar = () => espiar(false);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, parouDeEspiar);
 
-  return () => { folha?.fechar(); relogio.parar(); clearTimeout(sumir); conexao.fechar(); };
+  return () => { folha?.fechar(); relogio.parar(); clearTimeout(sumir); som?.fechar(); for (const t of ['pointerup', 'pointercancel']) removeEventListener(t, parouDeEspiar); conexao.fechar(); };
 }

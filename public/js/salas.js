@@ -7,7 +7,7 @@ const cartao = (s) => `<li><button data-sala="${s.codigo}"><b>${esc(s.nome)}</b>
   <span>${s.emJogo ? `Continuar na rodada ${s.rodada}` : 'Sem partida em andamento'}, ${cartas(s.descansando)}</span>
   ${s.jogadores.length ? `<i>${s.jogadores.map((j) => miniatura(j.cor)).join('')}</i>` : ''}</button></li>`;
 
-export function abrirSalas(app, { entrar, voltar }) {
+export function abrirSalas(app, { entrar, voltar, um = false }) {
   let fechada = false;
   const tela = (html) => desenhar(app, `<main class="entrada"><button class="redondo" data-voltar aria-label="Voltar">${ICONES.voltar}</button>${html}</main>`);
 
@@ -19,7 +19,7 @@ export function abrirSalas(app, { entrar, voltar }) {
       return;
     }
     if (fechada) return;
-    tela(`<h1>Escolha a sala</h1><p>${salas.length ? 'Cada sala guarda a partida, as vitórias e as cartas que já saíram.' : 'Crie a sala da sua família em um aparelho e entre com o código no outro. Só entra quem tem o código.'}</p>
+    tela(`<h1>Escolha a sala</h1><p>${salas.length ? 'Cada sala guarda a partida, as vitórias e as cartas que já saíram.' : um ? 'Crie a sala da sua família. Ela guarda a partida, as vitórias e as cartas que já saíram.' : 'Crie a sala da sua família em um aparelho e entre com o código no outro. Só entra quem tem o código.'}</p>
       ${salas.length ? `<ul class="salas">${salas.map(cartao).join('')}</ul>` : ''}
       <button class="botao" data-ver="nova">Criar sala nova</button><button class="botao vazado" data-ver="codigo">Entrar com o código</button>`);
   }

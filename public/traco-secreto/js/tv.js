@@ -12,7 +12,7 @@ export const BOLINHA = '<svg class="bolinha" viewBox="0 0 120 110" aria-hidden="
 
 const SEM_CELULAR = 25_000; // um celular que só apagou a tela volta antes disso
 
-export function abrirTv(raiz, ligar, { controlar, trocarSala, sair } = {}) {
+export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair } = {}) {
   raiz.innerHTML = `<div class="tv"><div class="palco">
     <div class="tinta-azul"><svg viewBox="0 0 90 1080" aria-hidden="true"><path d="${BORDA}"/></svg></div>
     <section class="lado lado0"></section><section class="lado lado1"></section>
@@ -49,7 +49,7 @@ export function abrirTv(raiz, ligar, { controlar, trocarSala, sair } = {}) {
     menu.innerHTML = `<div class="opcoes-tv"><h1>${parada ? 'Partida em andamento' : 'Menu'}</h1>
       <button data-m="continuar">${parada ? 'Continuar' : 'Voltar ao jogo'}</button>
       ${parada ? '<button data-m="novo">Começar outro jogo</button>' : ''}
-      <button data-m="controlar">Usar este aparelho como controle</button><button data-m="trocarSala">Trocar de sala</button><button data-m="sair">Sair para os jogos</button><p role="alert"></p></div>
+      <button data-m="controlar">Usar este aparelho como controle</button><button data-m="sozinho">Jogar só com este aparelho</button><button data-m="trocarSala">Trocar de sala</button><button data-m="sair">Sair para os jogos</button><p role="alert"></p></div>
       <div class="ligar"><img src="${esc(conexao.qr)}" alt="QR code da sala"><p>${e.conectados.celular ? 'Para ligar outro celular, aponte a câmera' : 'Nenhum celular ligado. Aponte a câmera para continuar'}</p><b>${esc(e.codigo)}</b></div>`;
     menu.hidden = false;
     menu.querySelector('button').focus();
@@ -66,7 +66,7 @@ export function abrirTv(raiz, ligar, { controlar, trocarSala, sair } = {}) {
   abreMenu.addEventListener('click', () => abrirMenu());
   menu.addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
-    if (b) ({ continuar: () => { dispensado = true; fecharMenu(); }, novo: () => novoJogo(b), controlar, trocarSala, sair })[b.dataset.m]?.();
+    if (b) ({ continuar: () => { dispensado = true; fecharMenu(); }, novo: () => novoJogo(b), controlar, sozinho, trocarSala, sair })[b.dataset.m]?.();
   });
   function teclas(ev) {
     if (!e) return;

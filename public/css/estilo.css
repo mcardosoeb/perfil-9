@@ -74,7 +74,7 @@ h3 { font-size: 1.05rem; }
 
 /* Início */
 .inicio { min-height: 100%; display: grid; grid-template-rows: minmax(210px, 36vh) auto; background: var(--oliva); color: #fff; }
-.cena { grid-row: 1; position: relative; overflow: hidden; }
+.inicio > .cena { grid-area: 1 / 1; position: relative; overflow: hidden; animation: none; }
 .inicio main { grid-row: 2; padding: 22px 20px calc(16px + env(safe-area-inset-bottom)); width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; }
 .outros { align-self: flex-start; min-height: 44px; margin: -8px 0 10px -6px; display: inline-flex; align-items: center; gap: 4px; color: #d5dcc5; font-weight: 700; text-decoration: none; }
 .inicio main > p { font-size: 1.12rem; margin: 14px 0 22px; max-width: 30em; color: #d5dcc5; }
@@ -94,7 +94,7 @@ h3 { font-size: 1.05rem; }
   .inicio { grid-template: 100vh / minmax(430px, 44fr) 56fr; }
   .inicio main { grid-area: 1 / 1; max-width: none; padding: clamp(28px, 5vw, 72px); padding-bottom: 24px; justify-content: center; }
   .inicio footer { margin-top: 30px; }
-  .cena { grid-area: 1 / 2; }
+  .inicio > .cena { grid-area: 1 / 2; }
 }
 @media (min-width: 640px) and (orientation: portrait) { .escolha { grid-template-columns: 1fr 1fr; } }
 
@@ -697,3 +697,31 @@ dialog::backdrop { background: #0009; }
 .longe-extras { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; }
 .teclando .longe-placar, .teclando .longe-vez, .teclando .longe-extras { display: none; }
 .teclando .longe .conversa { min-height: 56px; }
+
+/* Um celular só: o tabuleiro cobre a carta */
+.um-porta { background: #cfe6ea; }
+@media (max-width: 639px) {
+  .inicio { grid-template-rows: minmax(130px, 22vh) auto; }
+  .inicio main > p { margin: 10px 0 14px; font-size: 1.05rem; }
+  .escolha { gap: 10px; }
+  .porta { padding: 12px 18px 10px; }
+  .porta b { font-size: 1.75rem; }
+}
+.ver-tabuleiro { margin-left: auto; min-height: 44px; padding: 8px 16px 6px; border-radius: 12px; background: var(--sol); color: var(--tinta-escura); font-weight: 800; }
+.cartas .codigo:has(+ .ver-tabuleiro[hidden]) { margin-right: auto; }
+.cartas .codigo:has(+ .ver-tabuleiro) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bolso { grid-area: 2 / 1; z-index: 2; min-height: 0; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); background: var(--fundo);
+  .trilha, > .cena { grid-area: 1 / 1; }
+  > .cena { --centro-x: 50%; --centro-y: 50%; --centro-lado: min(62vw, 270px); }
+  .embaixo { max-height: 52vh; max-height: 52dvh; overflow-y: auto; width: 100%; max-width: 560px; margin: 0 auto; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); display: grid; gap: 10px; }
+  .placar { grid-template-columns: 1fr 1fr; margin: 0; }
+  .resposta { padding: 8px 14px 6px; }
+  .resposta h2 { font-size: 1.8rem; }
+  .discreto { justify-self: start; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .bolso { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(280px, 40%); .embaixo { max-height: 100%; align-content: start; } }
+}
+/* Com o tabuleiro aberto, a carta não pode aparecer nem pelos cantos. */
+.cartas > main { grid-area: 2 / 1; }
+.cartas:has(> .bolso) > main { visibility: hidden; }

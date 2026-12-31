@@ -2,11 +2,11 @@ import { bichoFeliz, bichoTriste, tocar } from '../js/som.js';
 import { acao, bicho, esc, guardar, lembrar, pintar, plural, vibrar } from '../js/util.js';
 
 export const SONS = ['carimbo', 'tambor', 'fogos', 'trovao', 'sino', 'tecla'];
-const DENTRO = { ouro: 'ouro', bomba: 'bomba', ima: 'ima', mico: 'mico', pagou: 'mico', fugiu: 'mico' };
-const peca = (nome, classe = '') => `<img class="${classe}" src="/experimentar/pecas/leilao/${nome}.webp" alt="" draggable="false">`;
+export const DENTRO = { ouro: 'ouro', bomba: 'bomba', ima: 'ima', mico: 'mico', pagou: 'mico', fugiu: 'mico' };
+export const peca = (nome, classe = '') => `<img class="${classe}" src="/experimentar/pecas/leilao/${nome}.webp" alt="" draggable="false">`;
 for (const nome of ['bau-aberto', 'moeda', 'ouro', 'bomba', 'ima', 'mico']) new Image().src = `/experimentar/pecas/leilao/${nome}.webp`; // para o baú abrir sem piscar
-const moedas = (n) => plural(n, 'moeda', 'moedas');
-const conta = (e, nome) => ({ ouro: `${nome} abriu e achou ${moedas(e.valor)}!`, bomba: `Bomba! ${nome} perdeu ${moedas(e.valor)}.`, ima: `Um ímã! ${nome} puxou moedas de todo mundo.`, mico: `Mico para ${nome}!`, pagou: `Pagou o mico: ganhou ${moedas(e.valor)}.`, fugiu: `Fugiu do mico: perdeu ${moedas(e.valor)}.` })[e.que];
+export const moedas = (n) => plural(n, 'moeda', 'moedas');
+export const conta = (e, nome) => ({ ouro: `${nome} abriu e achou ${moedas(e.valor)}!`, bomba: `Bomba! ${nome} perdeu ${moedas(e.valor)}.`, ima: `Um ímã! ${nome} puxou moedas de todo mundo.`, mico: `Mico para ${nome}!`, pagou: `Pagou o mico: ganhou ${moedas(e.valor)}.`, fugiu: `Fugiu do mico: perdeu ${moedas(e.valor)}.` })[e.que];
 
 const minha = (e) => conta(e, 'você').replace(/^./, (l) => l.toUpperCase());
 
@@ -19,6 +19,17 @@ export function resultado(no, { fim, jogadores }) {
   const r = { v: melhor.v, nome: jogadores[melhor.j].nome };
   guardar('recorde.leilao', r);
   no.insertAdjacentHTML('beforeend', `<p class="obs">Novo recorde desta TV: ${moedas(r.v)}, de ${esc(r.nome)}</p>`);
+}
+
+// O que o espião vê.
+export const oQueTem = ({ que, valor }) => `<div>${peca(DENTRO[que])}<b>${{ ouro: `Ouro: ${moedas(valor)}`, bomba: 'Bomba: perde metade do que tem', ima: `Ímã: puxa até ${valor} de cada um`, mico: 'Mico para pagar' }[que]}</b></div><p>Conte a verdade ou engane todo mundo.</p>`;
+export function sons(nome, cor) {
+  if (nome === 'lance') tocar('carimbo');
+  if (nome === 'ouro' || nome === 'ima') { tocar('fogos'); bichoFeliz(cor); }
+  if (nome === 'bomba') { tocar('trovao'); bichoTriste(cor); }
+  if (nome === 'mico') tocar('tambor');
+  if (nome === 'pagou') tocar('palmas');
+  if (nome === 'fugiu') tocar('sino');
 }
 
 export function tv(no) {
@@ -42,13 +53,7 @@ export function tv(no) {
       });
     },
     evento(nome, d, { jogadores }) {
-      if (nome === 'lance') tocar('carimbo');
-      const cor = jogadores[d.j]?.bicho;
-      if (nome === 'ouro' || nome === 'ima') { tocar('fogos'); bichoFeliz(cor); }
-      if (nome === 'bomba') { tocar('trovao'); bichoTriste(cor); }
-      if (nome === 'mico') tocar('tambor');
-      if (nome === 'pagou') tocar('palmas');
-      if (nome === 'fugiu') tocar('sino');
+      sons(nome, jogadores[d.j]?.bicho);
     },
   };
 }
@@ -65,7 +70,7 @@ export function celular(no, { mandar }) {
   function desenhar(e) {
     const mais = (n, t = `+${n}`) => `<button type="button" data-mais="${n}">${t}</button>`;
     pintar($('.bolsa'), `<span>${peca('saquinho')}<b>${g.moedas}</b></span>${g.passo === 'lance' ? `<b data-ate="${g.ate}"></b>` : ''}`);
-    pintar($('.espiada'), g.espia ? `<h2>Só você sabe o que tem no baú</h2><div>${peca(DENTRO[g.espia.que])}<b>${{ ouro: `Ouro: ${moedas(g.espia.valor)}`, bomba: 'Bomba: perde metade do que tem', ima: `Ímã: puxa até ${g.espia.valor} de cada um`, mico: 'Mico para pagar' }[g.espia.que]}</b></div><p>Conte a verdade ou engane todo mundo.</p>` : '');
+    pintar($('.espiada'), g.espia ? `<h2>Só você sabe o que tem no baú</h2>${oQueTem(g.espia)}` : '');
     if (g.passo === 'lance') pintar($('.lance'), g.lance === null ? `<h2>Seu lance secreto</h2><output>${v}</output><div class="teclas">${mais(-5, '−5')}${mais(-1, '−1')}${mais(1)}${mais(5)}</div><button type="button" class="dar">${v ? `Dar ${moedas(v)}` : 'Passar'}</button>` : `<h2>${g.lance ? `Lance de ${moedas(g.lance)} guardado` : 'Você passou'}</h2><p>Espere os outros.</p>`);
     else pintar($('.lance'), g.passo === 'mico' && !dono ? (g.votei === null ? `<h2>Pagou o mico?</h2><p>${esc(g.efeito.mico)}</p><div class="juiz"><button type="button" ${acao({ tipo: 'voto', sim: true })}>Pagou!</button><button type="button" ${acao({ tipo: 'voto', sim: false })}>Fugiu</button></div>` : '<h2>Voto dado</h2>') : dono ? `${peca(DENTRO[g.efeito.que], 'premio')}<h2>${esc(minha(g.efeito))}</h2>${g.efeito.mico ? `<p class="mico">${esc(g.efeito.mico)}</p>` : ''}` : '<h2>Olhe a TV!</h2>');
   }

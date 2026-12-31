@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.41.0', 'Todos os jogos agora podem ser jogados com um celular só. No CARDOSO 9, escolha Um celular só: a carta e o tabuleiro ficam no mesmo aparelho. No Traço Secreto, a folha é o próprio celular. Na Pescaria cada um pesca durante 1 minuto, e no Leilão dos Baús o pregão é aberto, com o celular no meio da mesa. Stop e Quem Está Aí? já eram assim.'],
   ['1.40.0', 'O CARDOSO 9 agora se joga a distância. Escolha A distância no cadastro, diga quem está em cada casa e convide pelo celular. Quem está na vez escreve a resposta, o jogo confere, e as respostas sobem na tela como numa conversa.'],
   ['1.39.3', 'O CARDOSO 9 ganhou capa nova na página dos jogos, com os bichos em corrida pelo rio.'],
   ['1.39.2', 'O som do CARDOSO 9 ficou mais limpo: saiu a voz do aparelho que dizia quem acertou e quem ganhou.'],
@@ -61,6 +62,7 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li>Carta difícil demais? Toque em <b>Pular carta</b>. Sai outra, ninguém anda e a vez continua com o mesmo jogador.</li>
     <li>Se os 20 números forem abertos e ninguém acertar, o leitor anda 20 casas.</li>
     <li><b>A distância:</b> não há leitor. O aparelho principal diz quem está em cada casa antes de cada rodada, e a pista aparece para todos. Quem está na vez escreve a resposta no celular, em maiúsculas e sem acento, e só acerta se a palavra for igual. As palavras secretas não saem neste modo, e se ninguém acertar ninguém anda.</li>
+    <li><b>Um celular só:</b> o aparelho fica com o leitor, que toca no número pedido e lê a pista em voz alta. No fim da rodada o tabuleiro aparece para todos. No meio dela, toque em <b>Tabuleiro</b>: a carta fica escondida.</li>
     <li>No tablet, a <b>seta</b> ao lado do tabuleiro esconde a janela lateral e deixa o tabuleiro na tela inteira. Toque de novo para ela voltar.</li>
     <li>O <b>Modo extremo</b>, no Tamanho da missão, tem 150 casas e tempestade no rio. As regras são as mesmas, mas a partida é muito longa. Dá para parar e continuar outro dia na mesma sala.</li>
     <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>

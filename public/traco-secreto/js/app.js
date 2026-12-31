@@ -20,6 +20,7 @@ async function mostrar() {
   const naTv = searchParams.get('trocar')?.toUpperCase();
   if (pathname === `${RAIZ}/tv` && /^[A-Z]{4}$/.test(naTv ?? '')) return montar(() => escolherSala(naTv, '', 'tv'));
   if (pathname === `${RAIZ}/tv`) return telaTv(/^[A-Z]{4}$/.test(pedida ?? '') ? pedida : ler('traco-sala-tv'), href);
+  if (pathname === `${RAIZ}/um-celular`) return telaUm(/^[A-Z]{4}$/.test(pedida ?? '') ? pedida : null, searchParams.get('de'), href);
   if (pathname !== `${RAIZ}/celular`) return ir(`${RAIZ}/${ehCelular ? 'celular' : 'tv'}`, true);
   if (!/^[A-Z]{4}$/.test(pedida ?? '')) return montar(() => escolherSala(searchParams.get('de')));
   const sala = await procurar(pedida, href);
@@ -27,6 +28,17 @@ async function mostrar() {
   if (!sala) return montar(() => escolherSala(null, 'Não achei essa sala. Confira o código na TV.'));
   montar(() => abrirCelular(app, (avisos) => conectar(sala.codigo, 'celular', { ...avisos, aoIr: irPara('celular'), aoPerder: () => ir(`${RAIZ}/celular`, true) }), {
     sair: () => ir(`${RAIZ}/celular`), trocarSala: () => ir(`${RAIZ}/celular?de=${sala.codigo}`),
+  }));
+}
+// Um celular só: ele é a folha e o controle, e entra direto na última sala deste aparelho.
+async function telaUm(codigo, de, endereco) {
+  if (de) return montar(() => escolherSala(null, '', 'um-celular'));
+  const sala = await procurar(codigo, endereco, async () => (codigo ? verSala(codigo) : (await listarSalas())[0] ?? criarSala('')));
+  if (sala === undefined) return;
+  if (!sala) return montar(() => escolherSala(null, 'Não achei essa sala. Confira o código.', 'um-celular'));
+  if (!codigo) return ir(`${RAIZ}/um-celular?sala=${sala.codigo}`, true);
+  montar(() => abrirCelular(app, (avisos) => conectar(codigo, 'celular', { ...avisos, aoIr: irPara('um-celular'), aoPerder: () => ir(`${RAIZ}/um-celular?de=1`, true) }), {
+    um: true, sair: () => ir(`${RAIZ}/celular`), trocarSala: () => ir(`${RAIZ}/um-celular?de=1`),
   }));
 }
 const irPara = (tela) => (codigo) => ir(`${RAIZ}/${tela}?sala=${codigo}`, true);
@@ -61,7 +73,7 @@ async function telaTv(codigo, endereco) {
   }
   guardar('traco-sala-tv', codigo);
   montar(() => abrirTv(app, (avisos) => conectar(codigo, 'tv', { ...avisos, aoIr: irPara('tv'), aoPerder: mostrar }), {
-    controlar: () => ir(`${RAIZ}/celular?sala=${codigo}`), trocarSala: () => ir(`${RAIZ}/tv?trocar=${codigo}`), sair: () => { location.href = '/'; },
+    controlar: () => ir(`${RAIZ}/celular?sala=${codigo}`), sozinho: () => ir(`${RAIZ}/um-celular?sala=${codigo}`), trocarSala: () => ir(`${RAIZ}/tv?trocar=${codigo}`), sair: () => { location.href = '/'; },
   }));
   manterAcesa();
 }
@@ -69,11 +81,12 @@ async function telaTv(codigo, endereco) {
 // Salas guardadas. `de` é a sala de onde o aparelho veio: os outros aparelhos dela vão junto.
 function escolherSala(de, recado = '', tela = 'celular') {
   app.innerHTML = `<div class="celular neutro"><header class="barra"><button class="redondo" data-t="voltar" aria-label="Voltar">${ICONES.voltar}</button><strong class="sala">Traço Secreto</strong></header>
-    <main><h1>Escolha a sala</h1><p>${de ? `${tela === 'tv' ? 'Os celulares vão' : 'A TV vai'} junto para a sala escolhida.` : tela === 'tv' ? 'Cada família joga na sua sala.' : 'Para entrar, aponte a câmera para o código na TV ou escolha abaixo.'}</p><p class="erro" role="alert">${esc(recado)}</p>
+    <main><h1>Escolha a sala</h1><p>${de ? `${tela === 'tv' ? 'Os celulares vão' : 'A TV vai'} junto para a sala escolhida.` : tela !== 'celular' ? 'Cada família joga na sua sala.' : 'Para entrar, aponte a câmera para o código na TV ou escolha abaixo.'}</p><p class="erro" role="alert">${esc(recado)}</p>
+    ${de || tela !== 'celular' ? '' : '<button class="botao so-um" data-t="um">Jogar só com este celular<small>Sem TV: a folha é aqui, e o aparelho passa de mão em mão</small></button>'}
     <ul class="salas"></ul>
     <form data-f="codigo"><label>Código da sala<input name="valor" maxlength="4" minlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"></label><button class="botao">Entrar</button></form>
     <form data-f="nova"><label>Sala nova<input name="valor" maxlength="24" required autocomplete="off" enterkeyhint="go" placeholder="Praia"></label><button class="botao claro">Criar</button></form>
-    ${de || tela === 'tv' ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}<button class="discreto" data-t="recado">Erro ou sugestão</button></main></div>`;
+    ${de || tela !== 'celular' ? '' : '<button class="discreto" data-t="tv">Usar este aparelho como TV</button>'}<button class="discreto" data-t="recado">Erro ou sugestão</button></main></div>`;
   const erro = app.querySelector('.erro'), lista = app.querySelector('.salas');
   let vivo = true;
   const falhar = (x) => { erro.textContent = x instanceof TypeError ? 'Sem internet. Tente de novo.' : x.message; };
@@ -90,7 +103,7 @@ function escolherSala(de, recado = '', tela = 'celular') {
   app.firstChild.onclick = (ev) => {
     const b = ev.target.closest('button');
     if (b?.dataset.sala) entrar(b.dataset.sala);
-    else if (b?.dataset.t === 'voltar') { if (de) ir(`${RAIZ}/${tela}?sala=${de}`); else location.href = '/'; } else if (b?.dataset.t === 'tv') ir(`${RAIZ}/tv`); else if (b?.dataset.t === 'recado') abrirRecado('traco-secreto');
+    else if (b?.dataset.t === 'voltar') { if (de) ir(`${RAIZ}/${tela}?sala=${de}`); else if (tela === 'um-celular') ir(`${RAIZ}/celular`); else location.href = '/'; } else if (b?.dataset.t === 'tv') ir(`${RAIZ}/tv`); else if (b?.dataset.t === 'um') ir(`${RAIZ}/um-celular`); else if (b?.dataset.t === 'recado') abrirRecado('traco-secreto');
   };
   for (const form of app.querySelectorAll('form')) form.onsubmit = async (ev) => {
     ev.preventDefault();

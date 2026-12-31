@@ -3,7 +3,7 @@ import { bicho, esc, guardar, lembrar, pintar, vibrar } from '../js/util.js';
 import { PESCA } from './pescaria-dados.js';
 
 export const SONS = ['mergulho', 'sineta', 'rasgo'];
-const kg = (v) => `${v.toFixed(1).replace('.', ',')} kg`;
+export const kg = (v) => `${v.toFixed(1).replace('.', ',')} kg`;
 const peca = (nome, classe = '') => `<img class="${classe}" src="/experimentar/pecas/pescaria/${nome}.webp" alt="" draggable="false">`;
 export const peixe = (id) => peca(id, 'peixe');
 for (const nome of ['sombra', 'anzol', 'boia', ...Object.keys(PESCA)]) new Image().src = `/experimentar/pecas/pescaria/${nome}.webp`; // para não piscar na primeira fisgada

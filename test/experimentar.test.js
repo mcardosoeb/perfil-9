@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { WebSocket } from 'ws';
 import { criarServidor } from '../server.js';
 import { criarSala } from '../lib/experimentar/sala.js';
+import pescaria from '../public/experimentar/regras/pescaria.js';
 import { caminho, JOGOS, naCentral } from '../public/experimentar/js/catalogo.js';
 
 const NA_TV = JOGOS.filter((j) => j.tela === 'tv'), pagina = (c) => join(import.meta.dirname, '..', 'public', 'experimentar', c);
@@ -44,6 +45,18 @@ test('a TV não recebe o que é segredo', () => {
   }
 });
 
+test('com um celular só, a pescaria dura o tempo pedido, e o jogo tem tela e regras próprias', () => {
+  let placar = null, t = 0;
+  const ctx = { n: 1, jogadores: [{}], duracao: 60, get t() { return t; }, sorteio: Math.random, entre: (a) => a, avisar() {}, avisarUm() {}, acabar(p) { placar = p; } };
+  const g = pescaria.iniciar(ctx);
+  for (; t < 59.9; t += 0.1) pescaria.passar(g, 0.1, ctx);
+  assert.equal(placar, null);
+  t = 60;
+  pescaria.passar(g, 0.1, ctx);
+  assert.equal(placar.length, 1);
+  for (const j of NA_TV) { assert.ok(j.um.frase && j.um.regras.length, j.id); assert.ok(existsSync(pagina(`jogos/${j.id}-um.js`)), j.id); }
+});
+
 test('ação sem sentido não derruba a partida', () => {
   for (const jogo of NA_TV) {
     const s = sala(jogo, 2);
@@ -77,7 +90,7 @@ test('páginas, avaliação e duas famílias ao mesmo tempo', async (t) => {
   assert.match(hub, /href="\/experimentar"/);
   for (const j of JOGOS) {
     assert.equal((await fetch(`${base}${caminho(j)}`)).status, 200);
-    if (j.pronto) { assert.ok(existsSync(join(import.meta.dirname, '..', 'public', 'jogos', `${j.id}.jpg`))); assert.match(hub, new RegExp(`href="/${j.id}"`)); for (const c of [`/${j.id}/tv`, `/${j.id}/celular`, `/experimentar/${j.id}/celular`]) assert.equal((await fetch(base + c)).status, 200); }
+    if (j.pronto) { assert.ok(existsSync(join(import.meta.dirname, '..', 'public', 'jogos', `${j.id}.jpg`))); assert.match(hub, new RegExp(`href="/${j.id}"`)); for (const c of [`/${j.id}/tv`, `/${j.id}/celular`, `/experimentar/${j.id}/celular`, `/${j.id}/um-celular`]) assert.equal((await fetch(base + c)).status, 200); }
     else assert.equal((await fetch(`${base}/${j.id}`)).status, 404); // só o que ele aprovou tem endereço próprio
     for (const arq of [`jogos/${j.id}.js`, `jogos/${j.id}.css`, ...(j.pronto ? [] : [`capas/${j.id}.jpg`]), `fontes/${j.letra}.woff2`]) assert.ok(existsSync(pagina(arq)), arq);
     assert.equal((await fetch(`${base}/api/apoio/recado`, { method: 'POST', headers: json, body: JSON.stringify({ jogo: naCentral(j), tipo: 'sugestao', texto: 'Avaliação: Talvez.' }) })).status < 300, true);

@@ -1,5 +1,5 @@
 // Lance secreto em baú fechado. Uma pessoa por rodada espia, e pode blefar.
-import { ordenar } from '../sala.js';
+import { ordenar } from './ordenar.js';
 
 const INICIO = 20, RENDA = 2, LANCE = 40, ABRE = 7, MICO = 60, PAGOU = 4, FUGIU = 6;
 const BAUS = [['ouro', 8], ['ouro', 12], ['ouro', 15], ['ouro', 20], ['mico'], ['mico'], ['bomba'], ['ima', 3]];

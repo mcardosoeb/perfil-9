@@ -6,6 +6,8 @@ import { abrirSalas } from './salas.js';
 import { abrirTabuleiro } from './tabuleiro.js';
 import { abrirCartas } from './cartas.js';
 
+const TELAS = { '/tabuleiro': abrirTabuleiro, '/cartas': abrirCartas, '/um-celular': (app, mesa, acoes) => abrirCartas(app, mesa, { ...acoes, um: true }) };
+
 const app = document.getElementById('app');
 const INICIO = '/cardoso-9'; // a raiz do site é a escolha do jogo (hub.html)
 const VERSAO = document.body.dataset.versao;
@@ -25,25 +27,25 @@ function trocarTela(fazer) {
 // A sala fica no endereço: recarregar a página volta para a mesma partida.
 function mostrar() {
   const { pathname, searchParams } = new URL(location.href);
-  if (pathname === '/tabuleiro' || pathname === '/cartas') return entrar(pathname, searchParams.get('mesa'));
+  if (Object.hasOwn(TELAS, pathname)) return entrar(pathname, searchParams.get('mesa'));
   trocarTela(() => abrirInicio(app, { versao: VERSAO, mesa: ler('mesa'), ir }));
 }
 
 async function entrar(tela, pedida) {
   const escolher = () => ir(tela);
-  if (!pedida) return trocarTela(() => abrirSalas(app, { entrar: (codigo) => ir(`${tela}?mesa=${codigo}`), voltar: () => ir(INICIO) }));
+  if (!pedida) return trocarTela(() => abrirSalas(app, { um: tela === '/um-celular', entrar: (codigo) => ir(`${tela}?mesa=${codigo}`), voltar: () => ir(INICIO) }));
   const endereco = location.href;
   try {
     const sala = /^[A-Z]{4}$/i.test(pedida) ? await verSala(pedida.toUpperCase()) : null;
     if (location.href !== endereco) return; // voltou enquanto carregava
     if (!sala) {
-      avisar('Não achei essa sala. Confira o código no tabuleiro.');
+      avisar('Não achei essa sala. Confira o código.');
       return ir(tela, true);
     }
     guardar('mesa', sala.codigo);
     if (sala.codigo !== pedida) history.replaceState(null, '', `${tela}?mesa=${sala.codigo}`);
     const acoes = { sair: () => ir(INICIO), trocarSala: escolher };
-    trocarTela(() => (tela === '/tabuleiro' ? abrirTabuleiro : abrirCartas)(app, sala.codigo, acoes));
+    trocarTela(() => TELAS[tela](app, sala.codigo, acoes));
   } catch (erro) { semRede(erro, () => entrar(tela, pedida)); }
 }
 
