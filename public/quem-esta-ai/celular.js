@@ -52,7 +52,7 @@ function desenhar(t) {
     return mostrar('inicio', el('h1', {}, 'Escolha o tema'),
       el('div', { class: 'temas' }, ...Object.entries(TEMAS).map(([c, tema]) => el('button', { class: 'tema', cor: tema.cor, onclick: agir('tema', c) }, ...miolo(c, tema))),
         el('button', { class: 'tema misturado', onclick: agir('misturado') }, el('span', {}, 'Tudo misturado')),
-        t.casa ? el('button', { class: 'tema misturado', style: 'background:#fff', onclick: agir('casa') }, el('span', {}, 'Figuras da casa')) : null));
+        t.casa ? el('button', { class: 'tema da-casa', onclick: agir('casa') }, el('span', {}, 'Figuras da casa')) : null));
   }
   if (t.tipo === 'pergunta') {
     return mostrar('pergunta', topo(t), ficha(t, el('p', {}, 'Resposta, só neste celular'), el('h1', {}, t.nome)),

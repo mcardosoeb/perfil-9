@@ -90,7 +90,7 @@ function inicio() {
     el('h1', {}, 'Quem Está Aí?'),
     el('div', { class: 'temas' }, ...Object.entries(TEMAS).map(([c, t]) => cartao(c, t)),
       el('button', { class: 'tema misturado', onclick: misturado }, el('span', {}, 'Tudo misturado')),
-      el('button', { class: 'tema misturado', style: 'background:#fff', onclick: telaCasa }, el('span', {}, 'Figuras da casa'))),
+      el('button', { class: 'tema da-casa', onclick: telaCasa }, el('span', {}, 'Figuras da casa'))),
     el('button', { class: 'recado', onclick: () => abrirRecado('quem-esta-ai') }, 'Erro ou sugestão'));
   const acoes = { misturado, tema: (chave) => { if (Object.hasOwn(TEMAS, chave)) partida(doTema(chave)); } };
   comandar('inicio', { casa: false }, acoes);
