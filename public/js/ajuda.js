@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.45.1', 'No Traço Secreto, a folha de desenho agora ocupa quase toda a altura do tablet deitado, e a tinta sai em qualquer ponto dela.'],
   ['1.45.0', 'No CARDOSO 9, quem usa a ficha de palpite fora da vez agora tem tempo para responder: 30 segundos, ou o tempo escolhido no relógio do palpite. O relógio aparece no tabuleiro e no celular, e a rodada espera.'],
   ['1.44.0', 'O Quem Está Aí? ganhou 42 bichos e 60 coisas novas, do tigre ao caminhão, e o tema Formas, com círculo, quadrado, triângulo e outras nove.'],
   ['1.43.0', 'O Quem Está Aí? agora pode ser comandado pelo celular: na TV, toque em Controlar pelo celular e aponte a câmera para o código. A resposta aparece só no celular, e a TV fica com a figura inteira, sem botões.'],

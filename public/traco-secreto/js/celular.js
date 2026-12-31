@@ -176,6 +176,16 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
   // ---- o dedo na folha
   function abrirFolha() {
     const canvas = main.querySelector('canvas'), cor = TINTAS[e.vez], unico = e.desafio === 'um-traco', dupla = e.artistas.length > 1;
+    // A folha é o maior quadrado que cabe na área, e acompanha o aparelho quando ele gira.
+    const area = canvas.parentNode;
+    const medirFolha = () => {
+      const lado = Math.floor(Math.min(area.clientWidth, area.clientHeight));
+      canvas.style.width = canvas.style.height = `${lado}px`;
+      return lado;
+    };
+    canvas.width = canvas.height = Math.min(1600, Math.max(900, Math.round(medirFolha() * (window.devicePixelRatio || 1))));
+    const olho = new ResizeObserver(medirFolha);
+    olho.observe(area);
     const f = criarFolha(canvas, { cor, some: e.desafio === 'some' });
     const numero = e.folha, eu = e.eu, fila = [];
     let proximo = 1, atual = null, ritmo = null, dedo = null, c = dupla && eu === 1 ? 1 : 0, g = 0;
@@ -251,7 +261,7 @@ export function abrirCelular(raiz, ligar, { sair, trocarSala, um = false }) {
       },
       apagar() { parar(); const ultimo = meus().pop(); if (ultimo) apagar(ultimo); },
       escolher(b) { if (b.dataset.g) g = Number(b.dataset.g); else c = Number(b.dataset.c); marcar(); },
-      fechar() { parar(); ultimo = { f: numero, tracos: f.tracos }; f.fechar(); },
+      fechar() { olho.disconnect(); parar(); ultimo = { f: numero, tracos: f.tracos }; f.fechar(); },
     };
   }
 
