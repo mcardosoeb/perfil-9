@@ -35,7 +35,7 @@ export async function abrir(app, jogo, modulo) {
   const rede = ligar({ sala, papel: 'tv', aoErro: avisar,
     aoCair(acabou) { if (acabou) location.replace(`${caminho(jogo)}/tv`); else avisar('Sem ligação com o jogo. Tentando de novo…'); },
     aoEvento(nome, dados) { if (estado?.fase === 'jogo' || nome === 'fim') cena?.evento?.(nome, dados, estado); },
-    aoEstado(e) { const antes = estado; estado = e; desenhar(antes); },
+    aoEstado(e) { const antes = estado; estado = e; if (!antes && modulo.vistos) rede.mandar({ tipo: 'vistos', lista: modulo.vistos() }); desenhar(antes); },
   });
   const passo = relogios(rede.agora);
   document.addEventListener('click', (ev) => {

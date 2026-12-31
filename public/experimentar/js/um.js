@@ -8,10 +8,10 @@ export const bichoDe = (i) => ORDEM[i % ORDEM.length];
 export const pessoas = (nomes) => nomes.map((nome, i) => ({ nome, bicho: bichoDe(i), robo: false, ligado: true }));
 
 let hora = () => 0, ligados = false;
-export function criarPartida(regras, jogadores, { duracao, aoEvento = () => {}, aoAcabar, sorteio = Math.random }) {
+export function criarPartida(regras, jogadores, { duracao, vistos = [], aoEvento = () => {}, aoAcabar, sorteio = Math.random }) {
   let t = 0;
   const ctx = {
-    n: jogadores.length, jogadores, duracao, sorteio,
+    n: jogadores.length, jogadores, duracao, sorteio, vistos,
     get t() { return t; },
     um: (l) => l[Math.floor(sorteio() * l.length)],
     entre: (a, b) => a + sorteio() * (b - a),

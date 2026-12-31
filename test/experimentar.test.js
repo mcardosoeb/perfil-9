@@ -8,6 +8,7 @@ import { WebSocket } from 'ws';
 import { criarServidor } from '../server.js';
 import { criarSala } from '../lib/experimentar/sala.js';
 import pescaria from '../public/experimentar/regras/pescaria.js';
+import leilao, { DESCANSAM, MICOS } from '../public/experimentar/regras/leilao.js';
 import { caminho, JOGOS, naCentral } from '../public/experimentar/js/catalogo.js';
 
 const NA_TV = JOGOS.filter((j) => j.tela === 'tv'), pagina = (c) => join(import.meta.dirname, '..', 'public', 'experimentar', c);
@@ -55,6 +56,40 @@ test('com um celular só, a pescaria dura o tempo pedido, e o jogo tem tela e re
   pescaria.passar(g, 0.1, ctx);
   assert.equal(placar.length, 1);
   for (const j of NA_TV) { assert.ok(j.um.frase && j.um.regras.length, j.id); assert.ok(existsSync(pagina(`jogos/${j.id}-um.js`)), j.id); }
+});
+
+function pregao(que, vistos = []) {
+  const ctx = { n: 3, jogadores: [{}, {}, {}], t: 0, vistos, sorteio: Math.random, baralhar: (l) => [...l].sort(() => Math.random() - 0.5), avisar() {}, avisarUm() {}, acabar() {} };
+  const g = leilao.iniciar(ctx);
+  g.baus[0] = [que];
+  return { g, ctx, dar: (...lances) => { lances.forEach((v, j) => leilao.agir(g, j, { tipo: 'lance', v }, ctx)); leilao.passar(g, 0, ctx); } };
+}
+test('leilão: o ímã leva tudo o que os outros apostaram', () => {
+  const a = pregao('ima');
+  a.dar(5, 9, 3);
+  assert.deepEqual([a.g.vencedor, a.g.efeito.valor, a.g.moedas], [1, 8, [15, 19, 17]]);
+  const b = pregao('ima');
+  b.dar(0, 4, 0);
+  assert.deepEqual([b.g.efeito.valor, b.g.moedas], [0, [20, 16, 20]]);
+  const c = pregao('ouro');
+  c.g.baus[0] = ['ouro', 8];
+  c.dar(5, 9, 3); // nos outros baús, só quem levou paga
+  assert.deepEqual(c.g.moedas, [20, 19, 20]);
+});
+test('leilão: os micos não se repetem de uma partida para a outra', () => {
+  assert.equal(new Set(MICOS).size, MICOS.length);
+  assert.ok(MICOS.every((m) => m.length <= 80));
+  const vistos = [], sairam = [];
+  for (let k = 0; k < 200; k++) { const p = pregao('mico', vistos); p.dar(1, 0, 0); sairam.push(p.g.efeito.mico); }
+  for (let k = DESCANSAM; k < 200; k++) assert.ok(!sairam.slice(k - DESCANSAM, k).includes(sairam[k]));
+  assert.equal(vistos.length, DESCANSAM);
+  // A TV manda o que já saiu nela; o celular não mexe nisso.
+  const s = sala(JOGOS.find((j) => j.id === 'leilao'), 2), quase = MICOS.map((_, i) => i).slice(0, -4), ultimos = new Set(MICOS.slice(-4));
+  s.receber('tv', null, { tipo: 'vistos', lista: quase });
+  s.receber('celular', 'aparelho-1', { tipo: 'vistos', lista: [] });
+  s.receber('tv', null, { tipo: 'comecar' });
+  for (let i = 0; i < 9000 && s.fase === 'jogo'; i++) { s.passar(0.1); const m = s.visao('tv').g?.efeito?.mico; if (m) assert.ok(ultimos.has(m)); }
+  assert.equal(s.fase, 'fim');
 });
 
 test('ação sem sentido não derruba a partida', () => {

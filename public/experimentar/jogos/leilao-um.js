@@ -3,7 +3,7 @@
 import regras from '../regras/leilao.js';
 import { criarPartida, fim, passePara, pessoas, vozes } from '../js/um.js';
 import { bicho, esc, guardar, lembrar, vibrar } from '../js/util.js';
-import { conta, DENTRO, moedas, oQueTem, peca, sons, SONS as DO_PREGAO } from './leilao.js';
+import { conta, DENTRO, lembrarMico, moedas, oQueTem, peca, sons, SONS as DO_PREGAO, vistos } from './leilao.js';
 
 export const SONS = [...DO_PREGAO, 'palmas'];
 const BATIDA = 2200; // ms entre um chamado do martelo e o próximo
@@ -14,6 +14,7 @@ export function jogar(no, { nomes, sair, denovo }) {
   let espera = 0, acabou = false;
   vozes(gente);
   const p = criarPartida(regras, gente, {
+    vistos: vistos(),
     aoEvento(nome, d, soMeu) { if (!soMeu && nome !== 'lance') { sons(nome, gente[d.j]?.bicho); vibrar(nome === 'bomba' ? 400 : 60); } },
     aoAcabar(placar) { acabou = true; terminar(placar); },
   });
@@ -32,6 +33,7 @@ export function jogar(no, { nomes, sair, denovo }) {
 
   function pregao() {
     let lance = 0, dono = null, chamado = 0;
+    const dados = gente.map(() => 0); // o último lance de cada um: é o que o ímã leva
     no.className = 'cena pregao-um';
     no.innerHTML = `<header><p class="qual">Baú ${g.numero} de ${g.baus.length}</p><p><b>${esc(gente[g.espia].nome)}</b> espiou. Dá para confiar?</p></header>
       <div class="caixa">${peca('bau-fechado', 'fechado')}<div class="valor" role="status"></div></div>
@@ -45,11 +47,11 @@ export function jogar(no, { nomes, sair, denovo }) {
     };
     const chamar = () => { espera = setTimeout(() => { chamado += 1; if (chamado === CHAMADOS.length) return vender(); sons('lance'); mostrar(); chamar(); }, BATIDA); };
     // Os lances vão para as regras de uma vez, e o baú abre.
-    function vender() { clearTimeout(espera); gente.forEach((_, j) => p.agir(j, { tipo: 'lance', v: j === dono ? lance : 0 })); p.passar(0); abrir(); }
+    function vender() { clearTimeout(espera); gente.forEach((_, j) => p.agir(j, { tipo: 'lance', v: dados[j] })); p.passar(0); abrir(); }
     no.querySelector('.compradores').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-j]'), j = Number(b?.dataset.j);
       if (!b || j === dono || g.moedas[j] <= lance) return;
-      lance += 1; dono = j; chamado = 0;
+      lance += 1; dono = j; dados[j] = lance; chamado = 0;
       clearTimeout(espera); vibrar(15); sons('lance'); mostrar(); chamar();
     });
     toque('.ninguem', vender);
@@ -62,6 +64,7 @@ export function jogar(no, { nomes, sair, denovo }) {
     const texto = dono ? `<p>${esc(dono.nome)} levou por ${moedas(g.lances[vencedor])}</p><h2>${esc(conta(efeito, dono.nome))}</h2>` : `<p>Ninguém deu lance</p><h2>${efeito.que === 'ouro' ? `Tinha ${moedas(efeito.valor)} aqui dentro!` : `Escaparam: era ${{ bomba: 'uma bomba', ima: 'um ímã', mico: 'um mico' }[efeito.que]}!`}</h2>`;
     no.innerHTML = `<div class="vitrine"><div class="bauzao"><div class="abertura">${peca('bau-aberto')}<div class="de-dentro">${peca(DENTRO[efeito.que])}</div>${peca('bau-aberto', 'frente')}</div></div></div>${texto}
       ${mico ? `<p class="mico">${esc(mico)}</p><p>Os outros julgam: pagou ou fugiu?</p><div class="juiz"><button type="button" data-v="1">Pagou!</button><button type="button" data-v="">Fugiu</button></div>` : `${bolsas()}${adiante()}`}`;
+    if (mico) lembrarMico(mico);
     if (!mico) return toque('.segue', seguir);
     no.querySelector('.juiz').addEventListener('click', (ev) => {
       const b = ev.target.closest('button');
