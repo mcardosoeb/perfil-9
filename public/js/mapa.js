@@ -1,6 +1,7 @@
 // O tabuleiro: o redemoinho do Rio Paraná. O caminho entra pela margem e gira até a base, numa ilha no centro.
 import { animal, CACHORROS, DE_PERFIL } from './animais.js';
 import { criarTempestade, mares, nuvens } from './tempestade.js';
+import { ALTURAS_RIO, CALCADAO, criarTiroteio, ILHA_RIO, LARGURAS_RIO, MARCOS_RIO, MATA_RIO, oiDoRio, PAREDAO_RIO, PECAS_RIO, REACOES_RIO, TROPA_RIO } from './rio.js';
 import { balao, estouro, marola, moeda, nuvem, poeira, por, voragem } from './cenas.js';
 
 const LARGURA = 1000, ALTURA_MINIMA = 560;
@@ -145,7 +146,11 @@ function queda({ x, topo, fundo }, larga, r) {
 }
 
 // O rio no meio da mata: cinco cascatas despejam no redemoinho, e em volta ficam os lugares da região.
-function cenario(L, H, via, comQuadro, extremo) {
+const DO_PARANA = { pecas: PECAS, alturas: ALTURAS, larguras: LARGURAS, mata: MATA, marcos: MARCOS, reacoes: REACOES, paredao: PAREDAO, tropa: [['mastro', 0, 0], ['torre', 1, 0], ['barraca', 0, 1], ['jipe', 1, 1], ['sacos', 1, 1], ['sacos', 0, 0]], ilha: [['mastro', -0.45, -0.05], ['torre', 0.5, 0.1], ['barraca', -0.1, 0.62], ['araucaria', 0.05, -0.12], ['sacos', 0.62, 0.68]] };
+// O que for null em PECAS_RIO (palmeira, árvore, moita) é a mesma peça dos dois cenários.
+const DO_RIO = { pecas: { ...PECAS, ...Object.fromEntries(Object.entries(PECAS_RIO).filter(([, p]) => p)) }, alturas: { ...ALTURAS, ...ALTURAS_RIO }, larguras: { ...LARGURAS, ...LARGURAS_RIO }, mata: MATA_RIO, marcos: MARCOS_RIO, reacoes: REACOES_RIO, paredao: PAREDAO_RIO, tropa: TROPA_RIO, ilha: ILHA_RIO };
+function cenario(L, H, via, comQuadro, extremo, rio) {
+  const C = rio ? DO_RIO : DO_PARANA;
   const r = sorteador(4177), { mx, my, A, B, cx, cy, meio, espiral } = via;
   let gramado = '', capim = '', giros = '';
   for (let i = 0; i < 9; i++) gramado += `<ellipse cx="${(r() * L).toFixed()}" cy="${(r() * H).toFixed()}" rx="${(130 + r() * 150).toFixed()}" ry="${(70 + r() * 80).toFixed()}" fill="url(#clareira)"/>`;
@@ -163,7 +168,7 @@ function cenario(L, H, via, comQuadro, extremo) {
   const naAgua = (x, y, folga) => Math.abs((x - mx) / (A + folga)) ** FORMA_MARGEM + Math.abs((y - my) / (B + folga)) ** FORMA_MARGEM < 1;
   // Marcos nos cantos; os dois pequenos, nas laterais. O tamanho é o maior que cabe fora da água.
   const marcos = [], postas = [];
-  for (const { nome, arte, larg, alt, canto, lado } of MARCOS) {
+  for (const { nome, arte, larg, alt, canto, lado } of C.marcos) {
     for (let esc = 1.5; esc > 0.45; esc -= 0.04) {
       const w = larg * esc, h = alt * esc, x = canto ? (canto[0] ? L - w / 2 - 8 : w / 2 + 8) : lado[0] ? L - w / 2 - 4 : w / 2 + 4;
       const base = canto ? (canto[1] ? H - 26 : h + 9) : my + B * lado[1];
@@ -175,7 +180,7 @@ function cenario(L, H, via, comQuadro, extremo) {
   }
   // Procura lugar livre na terra, perto de um canto (toques militares) ou em qualquer parte (mata).
   const tentar = (nome, vezes, esc, canto) => {
-    const alto = ALTURAS[nome] * esc, largo = (LARGURAS[nome] ?? 13) * esc;
+    const alto = C.alturas[nome] * esc, largo = (C.larguras[nome] ?? 13) * esc;
     for (let i = 0; i < vezes; i++) {
       const x = canto ? canto[0] * L + (1 - 2 * canto[0]) * r() * L * 0.45 : r() * L, y = canto ? canto[1] * H + (1 - 2 * canto[1]) * r() * H * 0.45 : r() * (H + 40);
       if (canto && (x < largo + 5 || x > L - largo - 5 || y < alto + 5 || y > H - 5)) continue; // militares sempre inteiros
@@ -188,20 +193,20 @@ function cenario(L, H, via, comQuadro, extremo) {
     }
     return false;
   };
-  for (const [nome, ...canto] of [['mastro', 0, 0], ['torre', 1, 0], ['barraca', 0, 1], ['jipe', 1, 1], ['sacos', 1, 1], ['sacos', 0, 0]]) {
+  for (const [nome, ...canto] of C.tropa) {
     [1, 0.8, 0.64, 0.5].some((esc) => tentar(nome, 160, esc, canto));
   }
-  for (let i = 0; i < 90; i++) tentar(MATA[i % MATA.length], 40, 0.55 + r() * 0.34);
-  if (!comQuadro) for (const [nome, x, y] of [['mastro', -0.45, -0.05], ['torre', 0.5, 0.1], ['barraca', -0.1, 0.62], ['araucaria', 0.05, -0.12], ['sacos', 0.62, 0.68]]) postas.push({ nome, x: cx + x * meio, y: cy + y * meio, esc: meio / 118 });
+  for (let i = 0; i < 90; i++) tentar(C.mata[i % C.mata.length], 40, 0.55 + r() * 0.34);
+  if (!comQuadro) for (const [nome, x, y] of C.ilha) postas.push({ nome, x: cx + x * meio, y: cy + y * meio, esc: meio / 118 });
   postas.sort((p, q) => p.y - q.y);
   const ilha = (dy, folga) => `x="${(cx - meio - folga).toFixed(1)}" y="${(cy - meio * 0.94 - folga + dy).toFixed(1)}" width="${((meio + folga) * 2).toFixed(1)}" height="${((meio * 0.94 + folga) * 2).toFixed(1)}" rx="${(meio * 0.3).toFixed()}"`;
-  return `${TONS}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
-    <g class="paredao">${PAREDAO.map(([f, cor]) => `<path fill="${cor}" d="${margem(via, -PAREDE * f)}"/>`).join('')}</g>
+  return `${TONS}${rio ? CALCADAO : ''}<rect class="grama" width="${L}" height="${H}"/>${gramado}<path class="capim" d="${capim}"/>
+    <g class="paredao">${C.paredao.map(([f, cor]) => `<path fill="${cor}" d="${margem(via, -PAREDE * f)}"/>`).join('')}</g>
     <path class="praia" d="${margem(via, 5)}"/><path class="agua" d="${margem(via)}"/><path class="fundo-rio" d="${margem(via)}"/><clipPath id="recorte-rio"><path d="${margem(via)}"/></clipPath><path class="giros" clip-path="url(#recorte-rio)" d="${giros}"/>${extremo ? `<path class="mares" clip-path="url(#recorte-rio)" d="${mares(via)}"/>` : ''}
-    ${quedas.map((q) => queda(q, Math.min(62, A * 0.17), r)).join('')}
+    ${quedas.map((q) => (rio ? [-20, 20].map((d) => `<g class="peca" transform="translate(${(q.x + d).toFixed(1)} ${(q.fundo - 15 - Math.abs(d + 20) * 0.08).toFixed(1)}) scale(.62)">${C.pecas.guardasol}</g>`).join('') : queda(q, Math.min(62, A * 0.17), r))).join('')}
     <rect class="ilha-pedra" ${ilha(8, 3)}/><rect class="ilha" ${ilha(0, 3)}/>
-    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})${extremo && VERGA.includes(o.nome) ? ' skewX(-11)' : ''}">${PECAS[o.nome]}</g>`).join('')}
-    ${marcos.map((m) => `<g class="lugar" data-lugar="${m.nome}" role="button" tabindex="0" aria-label="${m.nome}"><g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}<g class="reacao">${REACOES[m.nome]}</g></g>` : `${m.arte}<g class="reacao">${REACOES[m.nome]}</g>`}</g>${placa(m, L)}</g>`).join('')}${extremo ? nuvens(via) : ''}`;
+    ${postas.map((o) => `<g class="peca" transform="translate(${o.x.toFixed()} ${o.y.toFixed()}) scale(${o.esc.toFixed(2)})${extremo && !rio && VERGA.includes(o.nome) ? ' skewX(-11)' : ''}">${C.pecas[o.nome]}</g>`).join('')}
+    ${marcos.map((m) => `<g class="lugar" data-lugar="${m.nome}" role="button" tabindex="0" aria-label="${m.nome}"><g class="peca" transform="translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) scale(${m.esc.toFixed(2)})">${m.moldura ? `<rect class="cartao" x="-91" y="-109" width="182" height="112" rx="14"/><g clip-path="url(#cartao)"><rect x="-88" y="-106" width="176" height="106" fill="url(#poente)"/>${m.arte}<g class="reacao">${C.reacoes[m.nome]}</g></g>` : `${m.arte}<g class="reacao">${C.reacoes[m.nome]}</g>`}</g>${placa(m, L)}</g>`).join('')}${extremo && !rio ? nuvens(via) : ''}`;
 }
 
 // O jeito de andar de cada um. v: casas por segundo.
@@ -211,12 +216,12 @@ const SONO = 25_000; // quanto tempo sem vez até dar sono
 const { sin, abs, PI } = Math;
 
 // aoTocarLugar(nome): alguém tocou num lugar do cenário.
-// aoTrovejar(perto): caiu um raio no modo extremo.
-export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
+// aoTrovejar(perto): caiu um raio no modo extremo. aoAtirar(qual): 'longe', 'perto' ou 'helicoptero', no modo Rio de Janeiro.
+export function criarMapa(caixa, { aoTocarLugar, aoTrovejar, aoAtirar } = {}) {
   caixa.insertAdjacentHTML('afterbegin', '<svg class="mapa" role="group" aria-label="Tabuleiro"></svg><svg class="mapa vivo" aria-hidden="true"></svg>');
   // Duas camadas: o cenário, que é pesado e quase não muda, e os bichos por cima. Assim, quando um bicho
   // se mexe, o navegador não redesenha o cenário. Numa TV isso faz muita diferença.
-  const svg = caixa.firstChild, vivo = svg.nextSibling, tempestade = criarTempestade(vivo, aoTrovejar);
+  const svg = caixa.firstChild, vivo = svg.nextSibling, tempestade = criarTempestade(vivo, aoTrovejar), tiroteio = criarTiroteio(vivo, aoAtirar);
   const calmo = matchMedia('(prefers-reduced-motion: reduce)');
   const peoes = new Map(); // id -> { g, corpo, cor, p, lat, lon, esc, alvo, anda, ar, humores }
   let via, config, fila = [], quadro = 0, antes = 0, aoParar = null, festa = 0;
@@ -253,10 +258,11 @@ export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
       marcas += `<text class="${ponta ? 'ponta-texto' : 'numero'}" x="${x.toFixed(1)}" y="${(y + letra * 0.36).toFixed(1)}" font-size="${(ponta ? Math.min(17, via.passo * 0.33) : n < 100 ? letra : letra * 0.84).toFixed(1)}">${ponta ? (n ? 'Base' : 'Início') : n}</text>`;
     }
     svg.setAttribute('viewBox', `0 0 ${L} ${H}`);
-    svg.innerHTML = `${cenario(L, H, via, config.quadro, config.extremo)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}`;
+    svg.innerHTML = `${cenario(L, H, via, config.quadro, config.extremo, config.rio)}<path class="sombra-lajes" d="${sombras}"/>${lajes}${marcas}`;
     vivo.setAttribute('viewBox', `0 0 ${L} ${H}`);
     vivo.innerHTML = `<rect class="anoitece" width="${L}" height="${H}"/><g class="correntezas"></g><g class="peoes"></g><g class="festa"></g>`;
     tempestade.medir(L, H, via);
+    tiroteio.medir(L, H, via, config.extremo);
     ordenar();
     for (const c of peoes.values()) posicionar(c);
   }
@@ -321,7 +327,7 @@ export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
     animar(esq, caes ? 'cheira-direita' : 'acena-direita', 2600);
     animar(dir, caes ? 'cheira-esquerda' : 'acena-esquerda', 2600);
     const { x, y } = lugar(c.p);
-    por(vivo.querySelector('.festa'), 'balao', balao(x + (c.alvo.lon + o.alvo.lon) / 2, y - 62 * c.alvo.esc, caes ? 'snif, snif' : 'Oi!'), 2600);
+    por(vivo.querySelector('.festa'), 'balao', balao(x + (c.alvo.lon + o.alvo.lon) / 2, y - 62 * c.alvo.esc, caes ? 'snif, snif' : config.rio ? oiDoRio() : 'Oi!'), 2600);
   }
 
   // Liga uma animação do CSS por um tempo. Sem duração, ela fica até calar().
@@ -434,8 +440,15 @@ export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
     // cena: { id, tipo } de quem é levado pela correnteza ou puxado pelo redemoinho.
     atualizar(e, movimentos, pronto, cena = null) {
       const comQuadro = !!caixa.querySelector('.quadro') && e.fase !== 'cadastro';
-      if (e.config.casas !== config?.casas || comQuadro !== config.quadro) { config = { casas: e.config.casas, quadro: comQuadro, extremo: e.config.casas === EXTREMO }; caixa.parentElement.classList.toggle('extremo', config.extremo); pintar(); }
-      if (config.extremo && e.fase !== 'fim') tempestade.comecar(); else if (!config.extremo) tempestade.passar();
+      const rio = e.config.rio === true;
+      if (e.config.casas !== config?.casas || comQuadro !== config.quadro || rio !== config.rio) {
+        config = { casas: e.config.casas, quadro: comQuadro, extremo: e.config.casas === EXTREMO, rio };
+        caixa.parentElement.classList.toggle('extremo', config.extremo);
+        caixa.parentElement.classList.toggle('carioca', rio);
+        pintar();
+      }
+      if (config.extremo && !rio && e.fase !== 'fim') tempestade.comecar(); else if (!config.extremo || rio) tempestade.passar();
+      if (rio && !['cadastro', 'fim'].includes(e.fase)) tiroteio.comecar(); else tiroteio.passar();
       for (const [id, c] of peoes) if (!e.jogadores.some((j) => j.id === id)) { acordar(c); c.g.remove(); peoes.delete(id); }
       let novos = false;
       for (const j of e.jogadores) {
@@ -487,12 +500,12 @@ export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
       const c = peoes.get(id);
       if (c && !calmo.matches) por(c.g, nome, { nuvem, moeda }[nome], nome === 'nuvem' ? 4200 : 1900);
     },
-    // Raio em cima de alguém, só no modo extremo.
+    // Raio em cima de alguém, só no modo extremo. No Rio, é bala perdida.
     raio(id) {
       const c = peoes.get(id);
-      if (!c || !config?.extremo) return;
+      if (!c || !(config?.extremo || config?.rio)) return;
       const { x, y } = lugar(c.p);
-      tempestade.raio(x + c.lon, y + c.lat);
+      (config.rio ? tiroteio : tempestade).raio(x + c.lon, y + c.lat);
     },
     // Fogos sobre as cascatas, enquanto o campeão dança. aoEstourar toca o som.
     festejar(id, aoEstourar) {
@@ -511,6 +524,6 @@ export function criarMapa(caixa, { aoTocarLugar, aoTrovejar } = {}) {
         if (++n > 32) { clearInterval(festa); vivo.classList.remove('de-festa'); }
       }, 330);
     },
-    fechar() { olho.disconnect(); tempestade.passar(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },
+    fechar() { olho.disconnect(); tempestade.passar(); tiroteio.passar(); cancelAnimationFrame(quadro); clearInterval(festa); for (const c of peoes.values()) acordar(c); },
   };
 }

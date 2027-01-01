@@ -29,7 +29,7 @@ function carregar(nome) {
   return prontas.get(nome);
 }
 // Toca uma gravação e devolve como parar. Se ela demorar a chegar da internet, não toca fora de hora. `aoFim` vem no fim dela, ou logo que se sabe que ela não vai tocar.
-export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, aoFim } = {}) {
+export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, fundo = false, aoFim } = {}) {
   if (!podeTocar()) return () => {};
   // Com a narração ligada, os bichos e o mergulho ficam em silêncio: ele achou poluído.
   if (politicaLigada() && /-(triste|feliz)$|^mergulho$/.test(nome)) { aoFim?.(); return () => {}; }
@@ -48,7 +48,7 @@ export function gravacao(nome, { volume = 0.8, espera = 0, tom = 1, aoFim } = {}
       fonte.connect(g).connect(ctx.destination);
       if (aoFim) fonte.onended = () => { if (!cancelada) aoFim(); };
       fonte.start(Math.max(hora, ctx.currentTime));
-      if (!nome.startsWith('trovao')) abaixarMusica(som.duration, espera);
+      if (!fundo && !nome.startsWith('trovao')) abaixarMusica(som.duration, espera);
     });
   } catch { /* aparelho sem áudio */ }
   return () => { cancelada = true; try { fonte?.stop(); } catch { /* ainda não tocava */ } };
@@ -123,13 +123,19 @@ export const MUSICAS = {
   coelho: { nome: 'Pulo do coelho', dura: 38.4 },
   'ceu-azul': { nome: 'Céu azul', dura: 92.16 },
   vila: { nome: 'Vila tranquila', dura: 258.09 },
+  bossa: { nome: 'Bossa de praia', dura: 64 },
   amazonas: { nome: 'Tema do Amazonas', dura: 56.046875 },
 };
 const SOBRA = 0.25, VOLUME = 0.12, BAIXO = 0.04; // ao fundo: ele achou 0,35 alto demais
 export let musica = ler('musica') ?? 'coelho';
 if (musica !== 'nenhuma' && !MUSICAS[musica]) musica = 'coelho';
 let noTabuleiro = false, tocando = null, ganho = null, baixaAte = 0, subir = 0;
+// No modo Rio de Janeiro toca a bossa, até alguém escolher outra. Quem prefere sem música continua sem.
+let rio = false, escolheu = false;
+export const musicaAtual = () => (rio && !escolheu && musica !== 'nenhuma' ? 'bossa' : musica);
+export function musicaDoRio(sim) { if (sim === rio) return; rio = sim; escolheu = false; cuidarDaMusica(); }
 export function escolherMusica(qual) {
+  escolheu = true;
   musica = qual;
   guardar('musica', qual);
   if (qual !== 'nenhuma' && !ligado) alternarSom();
@@ -138,7 +144,7 @@ export function escolherMusica(qual) {
 export function musicaNoTabuleiro(sim) { noTabuleiro = sim; cuidarDaMusica(); }
 // Liga, troca ou para a música, conforme a escolha, o botão de som e a tela à vista. Pode ser chamada quantas vezes for.
 export function cuidarDaMusica() {
-  const qual = noTabuleiro && ligado && !document.hidden && MUSICAS[musica] ? musica : null;
+  const qual = noTabuleiro && ligado && !document.hidden && MUSICAS[musicaAtual()] ? musicaAtual() : null;
   if (qual && !podeTocar()) return; // espera o primeiro toque
   try {
     if (qual) abrirSom();

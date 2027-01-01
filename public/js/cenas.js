@@ -48,16 +48,19 @@ const papel = () => Array.from({ length: 18 }, (_, i) => {
 const SOL = Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30})" d="M0 0L-34 -300H34Z"/>`).join('');
 const onda = (y, sobe) => `M-60 ${y}${`q25 ${-sobe} 50 0t50 0`.repeat(6)}V420H-60Z`;
 const PEIXE = '<g class="peixe-pula"><path d="M20 0L38 -12 34 0 38 12Z" fill="#e0692f"/><path d="M-26 0Q-8 -19 22 0 -8 19 -26 0Z" fill="#f08a3c"/><path d="M-6 -9Q4 -20 10 -7Z" fill="#e0692f"/><circle cx="-14" cy="-3" r="3.400" fill="#fff"/><circle cx="-14.500" cy="-3" r="1.700" fill="#1a1c2c"/></g>';
+// No modo Rio de Janeiro, o morro aparece atrás de quem acerta, e quem erra leva um guarda-sol na cabeça em vez do peixe.
+const MORROS = '<path fill="#2f7d57" d="M-10 300Q40 190 92 190 130 190 150 290ZM250 300Q262 130 310 96 352 70 380 130 400 190 410 300Z"/>';
+const GUARDASOL = '<g class="peixe-pula"><path stroke="#f4f3ec" stroke-width="4" d="M0 8V-30"/><path fill="#e8453c" d="M-44 -18Q-38 -52 0 -54 38 -52 44 -18Z"/><path fill="#fff" d="M-22 -18Q-18 -50 0 -54 18 -50 22 -18Z"/><path fill="#f5b81f" d="M-8 -18Q-6 -48 0 -54 6 -48 8 -18Z"/></g>';
 let cena = null, fimDaCena = 0;
 export function tirarCena() { clearTimeout(fimDaCena); cena?.remove(); cena = null; }
-export function cenaDoPalpite(pai, { certo, bicho, titulo, texto, peixe = [2, -164] }) {
+export function cenaDoPalpite(pai, { certo, bicho, titulo, texto, peixe = [2, -164], rio = false }) {
   tirarCena();
   cena = document.createElement('div');
-  cena.className = `cena ${certo ? 'certo' : 'errado'}`;
+  cena.className = `cena ${certo ? 'certo' : 'errado'}${titulo.length > 12 ? ' comprido' : ''}`;
   cena.setAttribute('role', 'status');
-  const noMeio = `<g transform="translate(200 ${certo ? 300 : 306})"><g class="cena-bicho ${certo ? 'danca' : 'chora'}"><g transform="scale(3.100)">${bicho}</g>${certo ? '' : `<g transform="translate(${peixe[0]} ${peixe[1]}) scale(1.300)">${PEIXE}</g>`}</g></g>`;
+  const noMeio = `<g transform="translate(200 ${certo ? 300 : 306})"><g class="cena-bicho ${certo ? 'danca' : 'chora'}"><g transform="scale(3.100)">${bicho}</g>${certo ? '' : `<g transform="translate(${peixe[0]} ${peixe[1]}) scale(1.300)">${rio ? GUARDASOL : PEIXE}</g>`}</g></g>`;
   cena.innerHTML = `<div class="cena-roda"><div class="cena-disco"><svg viewBox="0 0 400 400" aria-hidden="true">${certo
-    ? `<g transform="translate(200 215)"><g class="cena-sol">${SOL}</g></g><path class="cena-fundo" d="${onda(292, 16)}"/>${noMeio}<path class="cena-agua" d="${onda(318, 18)}"/>`
+    ? `<g transform="translate(200 215)"><g class="cena-sol">${SOL}</g></g>${rio ? MORROS : ''}<path class="cena-fundo" d="${onda(292, 16)}"/>${noMeio}<path class="cena-agua" d="${onda(318, 18)}"/>`
     : `<path class="cena-fundo" d="${onda(268, 16)}"/>${noMeio}<path class="cena-agua" d="${onda(318, 18)}"/><g class="onda-grande"><path class="onda-corpo" d="M-300 420Q-130 350 -40 200 40 40 190 36 290 40 292 118 262 84 214 104 168 130 190 200 230 290 480 320V420Z"/><path class="onda-crista" d="M-150 340Q-85 275 -40 200 40 40 190 36 290 40 292 118 262 84 214 104"/></g>`}</svg></div>
     <svg class="cena-solta" viewBox="0 0 400 400" aria-hidden="true">${certo ? papel() + respingos(300, 0.12) : respingos(250, 0.75, 14)}</svg></div><p><b>${titulo}</b><span>${texto}</span></p>`;
   pai.append(cena);
