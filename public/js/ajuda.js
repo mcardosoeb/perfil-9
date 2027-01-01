@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.53.0', 'Imagem Cardoso ganhou a versão Quartel: barracas, jipe e pista de obstáculos no tabuleiro, e Flora, Mimi, Luke e Estela fardados. Escolha o cenário no cadastro, no celular.'],
   ['1.52.0', 'Imagem Cardoso de cara nova: o caminho agora dá a volta na praça da cidade, com coreto, igrejinha, ipês e araucárias. E mudou a regra do tempo: se ninguém acertar, uma pessoa da outra equipe representa a mesma palavra.'],
   ['1.51.0', 'Jogo novo: Imagem Cardoso, de mímica em equipes. O tabuleiro fica na TV ou no tablet, e a carta aparece só no celular de quem representa. São 120 cartas com 6 categorias, casas em que todos jogam, e a opção de desenhar no celular em vez de fazer mímica. Também dá para jogar com um celular só.'],
   ['1.50.0', 'O Sorteio entrou no clima do Ano Novo: noite na praia, balde dourado e fogos quando o nome aparece.'],

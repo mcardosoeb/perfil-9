@@ -1,7 +1,19 @@
 /* Imagem Cardoso: a praça da cidade, com o verde do gramado, o vermelho da telha e o amarelo do ipê. */
 @font-face { font-family: 'Titan One'; src: url(/imagem-cardoso/fontes/titan-one.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Lexend; src: url(/fontes/lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { color-scheme: only light; --verde: #1f6b3c; --telha: #b5442a; --alerta: #c62f1c; --tinta: #1c1418; --papel: #fff6ea; --sol: #ffc928; --listras: repeating-linear-gradient(180deg, var(--tinta) 0 50%, #fff 50% 100%); }
+:root { color-scheme: only light; --verde: #1f6b3c; --telha: #b5442a; --alerta: #c62f1c; --tinta: #1c1418; --papel: #fff6ea; --sol: #ffc928; --painel: rgb(18 58 35 / .9); --listras: repeating-linear-gradient(180deg, var(--tinta) 0 50%, #fff 50% 100%); }
+/* O quartel: verde-oliva, cáqui e madeira. */
+:root[data-tema=militar] { --verde: #4c5a28; --telha: #9c4a22; --papel: #f5eeda; --painel: rgb(44 52 25 / .92); }
+[data-tema=militar] .palco .mapa { background-image: url(militar/quartel.jpg); }
+[data-tema=militar] .placar { fill: #f7efd9; }
+[data-tema=militar] .face { fill: #fff3d0; }
+[data-tema=militar] .marcar button { background: #55662b; }
+.palco .objeto.apito { height: 58px; margin-right: 14px; vertical-align: -12px; }
+[data-tema=militar] .f-repassa .cena h2 { font-size: 48px; white-space: nowrap; }
+.celular .objeto.apito { width: 92px; }
+.campea, .representa { position: relative; }
+.objeto.medalha { position: absolute; right: 0; bottom: 4%; width: 34%; }
+.celular .objeto.medalha { right: -26px; width: 50px; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: var(--verde); color: var(--tinta); font-family: Lexend, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
 #app { position: fixed; top: 0; right: 0; bottom: 0; left: 0; }
@@ -57,7 +69,7 @@ i { font-style: normal; }
 .palco .mapa { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: url(praca.jpg) 0 0 / 1920px 1080px; }
 .lado { position: absolute; left: 1244px; right: 40px; top: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 26px; color: #fff; }
 .equipes { flex: none; list-style: none; padding: 0; margin-right: 96px; display: grid; gap: 10px; }
-.equipes li { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 24px 0 12px; border-radius: 48px; background: rgb(18 58 35 / .9); }
+.equipes li { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 24px 0 12px; border-radius: 48px; background: var(--painel); }
 .equipes li .bicho { flex: none; width: 76px; height: 100px; margin-top: -14px; }
 .equipes b { flex: none; font-weight: 700; font-size: 33px; }
 .equipes span { flex: 1; min-width: 0; text-align: right; font-size: 28px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -65,7 +77,7 @@ i { font-style: normal; }
 .n3.equipes li { height: 84px; }
 .n4.equipes li { height: 70px; }
 .n4.equipes li .bicho { width: 60px; height: 79px; margin-top: -8px; }
-.cena { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; text-align: center; padding: 20px 26px; border-radius: 40px; background: rgb(18 58 35 / .9); }
+.cena { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; text-align: center; padding: 20px 26px; border-radius: 40px; background: var(--painel); }
 .cena:empty { background: none; }
 .cena h2 { font: 400 54px/1.05 'Titan One', sans-serif; }
 .palavra { font: 400 88px/1 'Titan One', sans-serif; overflow-wrap: anywhere; }

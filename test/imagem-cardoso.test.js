@@ -92,6 +92,16 @@ test('quem acerta na segunda tentativa anda e fica com a vez; acerto em cima da 
   assert.deepEqual([andou.ordem[0], andou.equipes.find((q) => q.id === dois).casa], [dois, 1]);
 });
 
+test('no quartel só entram os bichos fardados, e a troca não repete ninguém', () => {
+  const m = mesa({}, 4), nova = m.fazer(m.e, 'novoJogo');
+  for (const [i, cor] of ['roxo', 'verde', 'amarelo', 'vermelho'].entries()) nova.equipes[i].cor = cor;
+  const e = m.fazer(nova, 'configurar', { tema: 'militar' });
+  assert.deepEqual(e.equipes.map((q) => q.cor).sort(), ['amarelo', 'azul', 'laranja', 'marinho']);
+  assert.equal(e.equipes[2].cor, 'amarelo');
+  assert.throws(() => m.fazer(e, 'trocarBicho', { equipe: 1, cor: 'roxo' }), /personagem/);
+  assert.equal(m.fazer(e, 'configurar', { tema: 'outro' }).config.tema, 'militar');
+});
+
 test('partida gravada na versão antiga continua', () => {
   const m = mesa(), { ordem, tentativa, ...antiga } = abrir(m, m.e);
   const e = atualizar({ ...antiga, outros: [], reps: ordem.map((id) => ({ equipe: id, id: 0 })) });

@@ -1,6 +1,6 @@
 // Tela da TV: o tabuleiro e o que está acontecendo. O celular comanda; o menu existe para ninguém ficar preso nela.
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, noFim, nomeEquipe, quem, SELOS } from './comum.js';
+import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
 import { criarFolha } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 
@@ -43,7 +43,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     if (v.fase === 'cadastro') return `<h1>${logo}</h1><div class="ligar"><img src="${esc(conexao.qr)}" alt="QR code da sala"><div><p>${v.conectados.celular ? 'Montem as equipes no celular. Para ligar outro, aponte a câmera' : 'Aponte a câmera do celular'}</p><b class="codigo">${esc(v.codigo)}</b><small>${esc(conexao.endereco)}</small></div></div>`;
     const artista = esc(quem(v)), dela = esc(nomeEquipe(daPessoa(v))), desenha = v.forma === 'desenho';
     if (v.fase === 'vez') return `<h2>Vez da ${dela}</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">${v.tipo === 'escolha' ? `${artista} escolhe a categoria no celular` : `${artista} joga o dado pelo celular`}</p>${noFim(v)}`;
-    if (v.fase === 'repassa') return `<h2>O tempo acabou!</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">Agora é a ${dela}, com a mesma palavra</p>${noFim(v)}`;
+    if (v.fase === 'repassa') return `<h2>${objeto('apito')}O tempo acabou!</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">Agora é a ${dela}, com a mesma palavra</p>${noFim(v)}`;
     if (v.fase === 'carta') return `${categoria(v)}${SELOS[v.tipo]}${nomes(v)}<p class="dica">Lendo a carta em segredo. ${desenha ? 'Vai ser desenho!' : 'Vai ser mímica!'}</p>`;
     if (v.fase === 'valendo') return `${desenha ? '<div class="tempo"><b></b></div>' : ''}${categoria(v)}${SELOS[v.tipo]}<h2>${artista} ${desenha ? 'desenha' : 'faz a mímica'}</h2><p class="dica">${v.tipo === 'comum' ? `Só a ${dela} dá palpites` : 'Valem os palpites de todas as equipes'}</p>${noFim(v)}`;
     const q = equipe(v, v.resultado.equipe);
@@ -51,7 +51,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
   }
   function vitoria(v) {
     const q = equipe(v, v.resultado.equipe), outras = v.equipes.filter((x) => x !== q).sort((a, b) => b.casa - a.casa);
-    return `<div class="campea">${bicho(q.cor, 'feliz danca')}</div><div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p class="gente">${esc(q.gente.map((g) => g.nome).join(', '))}</p><p class="ultima">A última palavra foi <b>${esc(v.palavra)}</b></p>
+    return `<div class="campea">${bicho(q.cor, 'feliz danca')}${objeto('medalha')}</div><div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p class="gente">${esc(q.gente.map((g) => g.nome).join(', '))}</p><p class="ultima">A última palavra foi <b>${esc(v.palavra)}</b></p>
       <ul>${outras.map((x) => `<li>${bicho(x.cor)}<span>${esc(nomeEquipe(x))}, ${x.casa === v.config.casas ? 'no Fim' : x.casa ? `casa ${x.casa}` : 'no Início'}</span></li>`).join('')}</ul></div>`;
   }
   const trocar = (el, html) => { if (el.antes !== html) { el.antes = html; el.innerHTML = html; } };
@@ -69,6 +69,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     ocupado = true;
     const v = e, antes = visto, passo = v.passo && antes && antes.fase === 'acertou' && v.passo.jogada === antes.jogada && v.fase === 'vez' ? v.passo : null;
     visto = v;
+    usarTema(v.config.tema);
     const emFolha = v.fase !== 'cadastro' && v.forma === 'desenho' && ['valendo', 'acertou', 'errou'].includes(v.fase);
     palco.className = `palco f-${v.fase}${emFolha ? ' com-folha' : ''}`;
     musicar();

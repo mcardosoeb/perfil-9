@@ -2,7 +2,7 @@
 // um: não há TV. O tabuleiro aparece aqui, e a palavra fica escondida depois que o tempo começa.
 import { abrirRecado } from '../js/recado.js';
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, noFim, nomeEquipe, PERSONAGENS, quem, SELOS } from './comum.js';
+import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, elenco, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, noFim, nomeEquipe, objeto, PERSONAGENS, quem, SELOS, usarTema } from './comum.js';
 import { criarFolha, criarLapis, ferramentas } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 import { falaDoBicho, SONS } from './tv.js';
@@ -11,6 +11,7 @@ const traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"
 export const ICONES = { voltar: traco('M15 5l-7 7 7 7'), menu: traco('M4 7h16M4 12h16M4 17h16'), x: traco('M6 6l12 12M18 6L6 18'), mais: traco('M12 5v14M5 12h14'), olho: traco('M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12ZM12 9.500a2.500 2.500 0 1 0 .01 0') };
 const vibrar = (padrao) => { try { navigator.vibrate?.(padrao); } catch { /* sem vibração */ } };
 const OPCOES = [
+  ['tema', 'Cenário', [['praca', 'Praça da cidade'], ['militar', 'Quartel']]],
   ['forma', 'Como representar', [['mimica', 'Mímica'], ['desenho', 'Desenho'], ['sorteio', 'Os dois']]],
   ['tempo', 'Tempo', [[30, '30 s'], [60, '1 min'], [90, '1 min 30'], [120, '2 min']]],
   ['casas', 'Tabuleiro', [[30, 'Curto, 30 casas'], [50, 'Completo, 50 casas']]],
@@ -59,7 +60,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
       <div class="trocas">${trocarPessoa(v)}${desfazer(v)}</div></footer>`;
   }
   // O tempo acabou sem acerto: a mesma palavra, com alguém da outra equipe.
-  const repassa = (v) => `<div class="meio"><p class="andou">O tempo acabou. Agora é a ${esc(nomeEquipe(daPessoa(v)))}, com a mesma palavra.</p>${SELOS[v.tipo]}${passe(v)}${noFim(v)}</div>
+  const repassa = (v) => `<div class="meio">${objeto('apito')}<p class="andou">O tempo acabou. Agora é a ${esc(nomeEquipe(daPessoa(v)))}, com a mesma palavra.</p>${SELOS[v.tipo]}${passe(v)}${noFim(v)}</div>
     <footer><button class="botao" data-a="ver">Sou ${esc(quem(v))}: ver a palavra</button><div class="trocas">${trocarPessoa(v)}<button class="discreto" data-t="corrigir">Alguém tinha acertado</button><button class="discreto" data-t="encerrar">Encerrar a rodada</button></div></footer>`;
   const desenha = (v) => v.forma === 'desenho';
   function lendo(v) {
@@ -90,7 +91,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   const desenhoPronto = (v) => (um && desenha(v) && ultimoDesenho?.f === v.folha ? '<canvas class="pronto" width="600" height="600" aria-label="O desenho"></canvas>' : '');
   function fim(v) {
     const q = equipe(v, v.resultado.equipe), n = v.vitorias[q.cor] ?? 0;
-    return `<div class="meio"><div class="representa">${bicho(q.cor, 'feliz danca')}</div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p>${esc(juntar(q.gente.map((g) => g.nome)))}</p><p>A última palavra foi <b>${esc(v.palavra)}</b>. ${n > 1 ? `São ${n} vitórias nesta sala.` : 'É a primeira vitória nesta sala.'}</p></div><footer><button class="botao" data-a="novoJogo">Jogar de novo</button>${corrigir}</footer>`;
+    return `<div class="meio"><div class="representa">${bicho(q.cor, 'feliz danca')}${objeto('medalha')}</div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p>${esc(juntar(q.gente.map((g) => g.nome)))}</p><p>A última palavra foi <b>${esc(v.palavra)}</b>. ${n > 1 ? `São ${n} vitórias nesta sala.` : 'É a primeira vitória nesta sala.'}</p></div><footer><button class="botao" data-a="novoJogo">Jogar de novo</button>${corrigir}</footer>`;
   }
 
   // ---- monta a tela
@@ -101,6 +102,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     ocupado = true;
     const v = e, antes = visto, mudou = !antes || antes.fase !== v.fase || antes.jogada !== v.jogada;
     visto = v;
+    usarTema(v.config.tema);
     if (mudou) { janela.hidden = true; }
     tela.className = `celular f-${v.fase}${um ? ' um' : ''}${naFolha(v) ? ' na-folha' : ''}`;
     tela.style.setProperty('--equipe', v.fase === 'cadastro' ? '#1c1418' : corDe(v.resultado ? daVez(v) : daPessoa(v)));
@@ -211,7 +213,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     encerrar: () => confirmar('Encerrar a rodada?', 'A palavra aparece para todos, ninguém anda, e a vez passa.', 'Encerrar a rodada', 'data-a="encerrar"'),
     assumir: () => confirmar('Continuar neste celular?', `A palavra vai aparecer aqui. Só ${esc(quem(e))} pode ver.`, 'Continuar aqui', 'data-a="assumir"'),
     corrigir: () => abrirJanela('Quem acertou?', `${e.podem.map((id) => { const q = equipe(e, id); return `<button class="opcao com-bicho" data-a="corrigir" data-equipe="${q.id}">${bicho(q.cor)}${esc(nomeEquipe(q))}</button>`; }).join('')}${e.fase === 'repassa' ? '' : '<button class="opcao" data-a="corrigir">Ninguém</button>'}`),
-    bicho: (b) => abrirJanela('Escolha o bicho', `<div class="bichos">${Object.entries(PERSONAGENS).map(([cor, nome]) => `<button data-a="trocarBicho" data-equipe="${b.dataset.equipe}" data-cor="${cor}" aria-pressed="${equipe(e, Number(b.dataset.equipe)).cor === cor}">${bicho(cor)}<b>${nome}</b></button>`).join('')}</div>`),
+    bicho: (b) => abrirJanela('Escolha o bicho', `<div class="bichos">${elenco().map(([cor, nome]) => `<button data-a="trocarBicho" data-equipe="${b.dataset.equipe}" data-cor="${cor}" aria-pressed="${equipe(e, Number(b.dataset.equipe)).cor === cor}">${bicho(cor)}<b>${nome}</b></button>`).join('')}</div>`),
   };
   tela.addEventListener('click', async (ev) => {
     som?.destravar();
