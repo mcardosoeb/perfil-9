@@ -12,6 +12,7 @@ import { novaSala as novaSalaTraco } from '../lib/traco-secreto/jogo.js';
 import { abrirArmazem as abrirTraco } from '../lib/traco-secreto/armazem.js';
 
 const JOGOS = { 'CARDOSO 9': ['/api', 'tabuleiro', (i) => ({ tipo: 'adicionarJogador', cor: ['roxo', 'azul'][i] })], 'Traço Secreto': ['/traco-secreto/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, time: i })],
+  'Cardoso e Ação': ['/imagem-cardoso/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, equipe: i + 1 })],
   Sorteio: ['/sorteio/api', 'tv', (i) => ({ tipo: 'adicionar', texto: `P${i}` })] };
 const pastaNova = () => mkdtempSync(join(tmpdir(), 'familias-'));
 
