@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.57.0', 'CARDOSO 9 com 100 cartas novas: agora são 470. Tem Guaíra e o oeste do Paraná, o norte e o litoral de Santa Catarina, outros lugares do Brasil, conhecimentos gerais do mundo e tecnologia.'],
   ['1.56.0', 'Cardoso e Ação: cada pessoa pode trocar a palavra no máximo 2 vezes; depois, tem que representar a que saiu. A Flora agora é caramelo e de pelo curto, como ela é.'],
   ['1.55.0', 'Cardoso e Ação: tabuleiro grande, de 80 casas e duas voltas, só no Quartel. Na casa amarela, as seis categorias aparecem também na TV, para a equipe escolher junto.'],
   ['1.54.0', 'Imagem Cardoso agora se chama Cardoso e Ação, e ficou cheio de efeitos: claquete para começar, palco ou paraquedas para quem acerta, tomates ou lama para quem erra, bichos que correm, voam e dormem, lugares do tabuleiro que reagem ao toque, suspense nos 10 segundos finais, pódio, fogos e medalhas.'],
