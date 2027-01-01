@@ -40,7 +40,7 @@ export function carta(e, palavra) {
 export const medalhas = (e) => (e.medalhas?.length ? `<ul class="medalhas">${e.medalhas.map((m) => `<li><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M8 0h9l5 18-9 4zM32 0h-9l-5 18 9 4z" fill="#b5442a"/><circle cx="20" cy="31" r="15" fill="#ffc928" stroke="#a87407" stroke-width="2.500"/><path d="M20 21l3 6.300 7 .8-5.200 4.700 1.400 6.900L20 36.300l-6.200 3.400 1.400-6.900L10 28.100l7-.8z" fill="#fff6ea"/></svg><div><b>${m.nome}: ${esc(juntar(m.quem))}</b><span>${m.porque}</span></div></li>`).join('')}</ul>` : '');
 
 const regras = (um) => `<ol class="regras"><li>Formem de 2 a 4 equipes, com 2 pessoas ou mais em cada. O bicho da equipe anda no tabuleiro, do Início ao Fim.</li>
-  <li>Quem vai representar joga o dado de letras, que diz a categoria, e lê a palavra da carta em segredo.</li>
+  <li>Quem vai representar joga o dado de letras, que diz a categoria, e lê a palavra da carta em segredo. Pode trocar a palavra até 2 vezes; depois, tem que representar a que saiu.</li>
   <li>Na mímica não vale falar, fazer som nem apontar para coisas da sala. No desenho não vale letra, número nem gesto.</li>
   <li>${um ? 'Decorou a palavra? Deixe o celular à vista e comece.' : 'O relógio corre na TV.'} A equipe fala os palpites em voz alta, à vontade.</li>
   <li>Acertou a tempo: a equipe joga o dado, anda e joga de novo, com outra pessoa.</li>

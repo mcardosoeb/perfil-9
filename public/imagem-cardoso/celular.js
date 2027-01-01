@@ -67,13 +67,13 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   function lendo(v) {
     if (!v.segredo) return deFora(v);
     return `<div class="meio">${SELOS[v.tipo]}<p>Só você pode ver:</p>${carta(v, esc(v.segredo))}<p class="manda">Agora é <b>${desenha(v) ? 'desenho' : 'mímica'}</b>.${um ? ' Decore: a palavra some quando o tempo começar.' : ''}</p></div>
-      <footer><button class="botao" data-a="valer">Começar o tempo</button><button class="discreto" data-a="pular">Trocar a palavra</button></footer>`;
+      <footer><button class="botao" data-a="valer">Começar o tempo</button>${v.restam ? `<button class="discreto" data-a="pular">Trocar a palavra (${v.restam === 1 ? 'última troca' : `${v.restam} trocas`})</button>` : '<p>Você já trocou 2 vezes. Agora é com esta palavra!</p>'}</footer>`;
   }
   const marcar = (v) => `<div class="marcar n${v.podem.length}">${v.podem.map((id) => { const q = equipe(v, id); return `<button data-a="acertar" data-equipe="${q.id}">${bicho(q.cor)}<span>${v.podem.length > 1 ? `${PERSONAGENS[q.cor]} acertou` : 'Acertou!'}</span></button>`; }).join('')}</div>`;
   const espiar = (v) => `<button class="espiar" data-t="espiar">${ICONES.olho}<span>Segure para ver a palavra</span><b hidden>${esc(v.segredo)}</b></button>`;
   function valendo(v) {
     if (!v.segredo) return deFora(v);
-    const acoes = `<div class="trocas"><button class="discreto" data-t="desistir">Ninguém acertou</button><button class="discreto" data-t="pular">Trocar a palavra</button></div>`;
+    const acoes = `<div class="trocas"><button class="discreto" data-t="desistir">Ninguém acertou</button>${v.restam ? '<button class="discreto" data-t="pular">Trocar a palavra</button>' : ''}</div>`;
     if (desenha(v)) return `<div class="topo">${um ? espiar(v) : `<h1>${esc(v.segredo)}</h1>`}<b class="relogio"></b></div><div class="area"><canvas aria-label="Folha de desenho"></canvas></div>${ferramentas}<footer>${marcar(v)}${acoes}</footer>`;
     return `<div class="meio"><b class="relogio grande"></b>${um ? espiar(v) : `<h1 class="palavra">${esc(v.segredo)}</h1>`}<p>${um ? 'Deixe o celular à vista. Sem falar e sem fazer som!' : 'Solte o celular e represente. Sem falar e sem fazer som!'}</p></div><footer><p>Quando alguém acertar, toque aqui:</p>${marcar(v)}${acoes}</footer>`;
   }
@@ -212,7 +212,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     erro: () => { janela.hidden = true; abrirRecado('imagem-cardoso'); },
     recomecar: () => confirmar('Nova partida?', 'A partida de agora acaba. As equipes continuam montadas.', 'Nova partida', 'data-a="novoJogo"'),
     zerar: () => confirmar('Zerar as palavras?', 'Todas as palavras desta sala voltam a ser inéditas, também as que saíram há pouco.', 'Zerar', 'data-a="zerarVistas"'),
-    pular: () => confirmar('Trocar a palavra?', 'Sai outra palavra da mesma categoria, e o tempo recomeça depois que você ler.', 'Trocar', 'data-a="pular"'),
+    pular: () => confirmar('Trocar a palavra?', 'Sai outra palavra da mesma categoria, e o tempo recomeça depois que você ler. Cada pessoa pode trocar no máximo 2 vezes.', 'Trocar', 'data-a="pular"'),
     desistir: () => confirmar('Ninguém acertou?', 'A mesma palavra vai para a próxima equipe. Se todas já tentaram, a rodada acaba.', 'Ninguém acertou', 'data-a="desistir"'),
     encerrar: () => confirmar('Encerrar a rodada?', 'A palavra aparece para todos, ninguém anda, e a vez passa.', 'Encerrar a rodada', 'data-a="encerrar"'),
     assumir: () => confirmar('Continuar neste celular?', `A palavra vai aparecer aqui. Só ${esc(quem(e))} pode ver.`, 'Continuar aqui', 'data-a="assumir"'),

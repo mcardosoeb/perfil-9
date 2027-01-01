@@ -155,10 +155,24 @@ test('nenhuma palavra volta enquanto houver inédita na categoria', () => {
   const m = mesa();
   let e = m.fazer({ ...m.e, tipo: 'escolha' }, 'abrir', { letra: 'L' });
   const saiu = new Set([e.carta]);
-  while (saiu.size < cartas.length) { m.ctx.agora++; e = m.fazer(e, 'pular'); assert.ok(!saiu.has(e.carta)); saiu.add(e.carta); }
+  while (saiu.size < cartas.length) { m.ctx.agora++; e = m.fazer({ ...e, trocas: 0 }, 'pular'); assert.ok(!saiu.has(e.carta)); saiu.add(e.carta); }
   const primeira = [...saiu][0];
   m.ctx.agora++;
-  assert.equal(m.fazer(e, 'pular').carta, primeira);
+  assert.equal(m.fazer({ ...e, trocas: 0 }, 'pular').carta, primeira);
+});
+
+test('cada pessoa troca a palavra só duas vezes, também com o tempo correndo', () => {
+  const m = mesa(), ver = (e) => visao(e, 'celular', e.aparelho, cartas).restam;
+  let e = m.fazer({ ...m.e, tipo: 'escolha' }, 'abrir', { letra: 'L' });
+  assert.equal(ver(e), 2);
+  e = m.fazer(e, 'pular');
+  e = m.fazer(m.fazer(e, 'valer'), 'pular');
+  assert.equal(ver(e), 0);
+  assert.throws(() => m.fazer(e, 'pular'), /2 vezes/);
+  e = m.fazer(e, 'valer');
+  assert.throws(() => m.fazer(e, 'pular'), /2 vezes/);
+  e = m.fazer(m.fazer(e, 'desistir'), 'ver');
+  assert.equal(ver(e), 2, 'a pessoa da outra equipe tem as trocas dela');
 });
 
 test('partidas inteiras acabam, e a palavra nunca vaza para a TV nem para outro celular', () => {
