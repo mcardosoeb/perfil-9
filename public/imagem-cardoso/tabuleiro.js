@@ -1,10 +1,12 @@
-// O tabuleiro: a trilha dá a volta numa luva de mímico, do Início ao Fim, e a palma mostra o dado e a ampulheta.
+// O tabuleiro: um caminho de terra dá a volta na praça da cidade, do Início ao Fim, e o coreto mostra o dado e a ampulheta.
+// O cenário é uma imagem pronta (praca.jpg): na TV ela fica atrás, no CSS, para não ser redesenhada a cada passo.
 // É um SVG só, usado na TV e no modo de um celular. Só `transform` se mexe, por causa da TV.
 import { animal } from '../js/animais.js';
 import { tipoDaCasa } from './tipos.js';
 import { calmo, CATEGORIAS, LETRAS } from './comum.js';
 
-const CAMINHO = 'M150 975C122 880 110 800 110 700V215A85 85 0 0 1 280 215V430A40 40 0 0 0 360 430V145A85 85 0 0 1 530 145V430A40 40 0 0 0 610 430V205A85 85 0 0 1 780 205V500C780 570 838 572 868 524L908 458A84 84 0 0 1 1052 546L872 812C822 884 770 920 745 975';
+// O mesmo caminho pintado na imagem.
+const CAMINHO = 'M165 955C70 830 150 720 125 600C100 470 62 395 130 280C195 172 305 205 395 155C500 92 565 92 645 150C725 208 800 98 920 104C1085 112 1172 210 1132 340C1098 450 1180 540 1158 680C1136 825 1062 800 1000 890C945 972 842 980 765 925C690 872 620 975 515 965C400 952 395 850 300 840';
 const TODOS = '<g class="sinal"><circle cx="-13" cy="-7" r="5.500"/><circle cx="13" cy="-7" r="5.500"/><circle cy="-11" r="7"/><path d="M-22 12c0 -16 18 -16 18 0zM4 12c0 -16 18 -16 18 0z"/><path d="M-12 16c0 -24 24 -24 24 0z"/></g>';
 const ESCOLHA = '<g class="sinal"><path d="M-6 18C-15 9 -19 3 -15 0 -12 -2 -9 1 -6 4V-17a4.500 4.500 0 0 1 9 0V-4C14 -5 18 -1 17 7L14 18Z"/></g>';
 const PONTOS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
@@ -15,23 +17,22 @@ const face = (f) => (typeof f === 'number'
   ? `<rect x="-105" y="-105" width="210" height="210" rx="42" fill="#fff"/>${PONTOS[f].map(([x, y]) => `<circle cx="${x * 56}" cy="${y * 56}" r="21" fill="#1c1418"/>`).join('')}`
   : `<rect x="-105" y="-105" width="210" height="210" rx="42" fill="${CATEGORIAS[f].cor}"/><text y="57" class="face">${f}</text>`);
 
-export function criarTabuleiro(caixa, { som = null } = {}) {
-  caixa.innerHTML = `<svg class="tabuleiro" viewBox="28 -12 1116 1118" role="img" aria-label="Tabuleiro"><defs><clipPath id="ampola"><path d="${VIDRO}"/></clipPath></defs><path class="luva" d="${CAMINHO}Z"/>
-    <path class="costura" d="M300 620V745M445 600V745M590 620V745"/><path class="punho" d="M122 965h650v70H122z"/><path class="listras" d="M170 965v70M232 965v70M294 965v70M356 965v70M418 965v70M480 965v70M542 965v70M604 965v70M666 965v70M728 965v70"/>
-    <path class="trilho" d="${CAMINHO}"/><g class="casas"></g><g class="palma" transform="translate(445 690)"></g><g class="pecas"></g></svg>`;
-  const svg = caixa.firstChild, trilho = svg.querySelector('.trilho'), palma = svg.querySelector('.palma'), pecas = svg.querySelector('.pecas');
+export function criarTabuleiro(caixa, { som = null, um = false } = {}) {
+  caixa.innerHTML = `<svg class="tabuleiro" viewBox="${um ? '30 20 1195 1020' : '0 0 1920 1080'}" role="img" aria-label="Tabuleiro"><defs><clipPath id="ampola"><path d="${VIDRO}"/></clipPath></defs>${um ? `<image href="${new URL('praca.jpg', import.meta.url).href}" width="1920" height="1080"/>` : ''}
+    <path class="trilho" d="${CAMINHO}"/><g class="casas"></g><g class="coreto" transform="translate(655 510)"></g><g class="pecas"></g></svg>`;
+  const svg = caixa.firstChild, trilho = svg.querySelector('.trilho'), coreto = svg.querySelector('.coreto'), pecas = svg.querySelector('.pecas');
   const inteiro = trilho.getTotalLength();
-  let pontos = [], casas = 0, naPalma = '', fechado = false, areia = null;
+  let pontos = [], casas = 0, noCoreto = '', fechado = false, areia = null;
   const onde = {}; // equipe -> casa em que o bicho está desenhado
 
   function desenharCasas(n) {
     casas = n;
     pontos = Array.from({ length: n + 1 }, (_, i) => { const p = trilho.getPointAtLength(inteiro * i / n); return [p.x, p.y]; });
-    const raio = Math.min(40, inteiro / n * 0.41);
+    const raio = Math.min(37, inteiro / n * 0.45);
     svg.querySelector('.casas').innerHTML = pontos.map(([x, y], i) => {
-      const tipo = tipoDaCasa(i, n), ponta = i === 0 || i === n, s = (ponta ? 50 : raio) / 33;
-      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><circle class="casa ${ponta ? 'ponta' : tipo}" r="33"/>${tipo === 'todos' ? TODOS : tipo === 'escolha' ? ESCOLHA : ''}</g>`;
-    }).join('') + [[0, 'Início'], [n, 'Fim']].map(([i, t]) => `<text class="placa" x="${pontos[i][0]}" y="${pontos[i][1] + 122}" text-anchor="middle">${t}</text>`).join('');
+      const tipo = tipoDaCasa(i, n), ponta = i === 0 || i === n, s = (ponta ? 46 : raio) / 33;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><circle class="casa ${ponta ? 'ponta' : tipo}" r="33"/>${ponta ? '' : tipo === 'todos' ? TODOS : tipo === 'escolha' ? ESCOLHA : ''}</g>`;
+    }).join('') + [[0, 'Início'], [n, 'Fim']].map(([i, t]) => `<text class="placa" x="${pontos[i][0]}" y="${pontos[i][1] + 10}" text-anchor="middle">${t}</text>`).join('');
   }
 
   const TAM = 1.55;
@@ -75,7 +76,7 @@ export function criarTabuleiro(caixa, { som = null } = {}) {
     g.classList.remove('pula');
   }
 
-  function por(html) { if (naPalma !== html) { naPalma = html; palma.innerHTML = html; svg.classList.toggle('ocupada', Boolean(html)); areia = null; } }
+  function por(html) { if (noCoreto !== html) { noCoreto = html; coreto.innerHTML = html; areia = null; } }
   const dado = (f, t = '') => `<g class="dado" transform="${t}"><rect x="-105" y="-93" width="210" height="210" rx="42" class="lado"/>${face(f)}<rect x="-105" y="-105" width="210" height="210" rx="42" class="borda"/></g>`;
   // O resultado já veio do servidor: o dado só rola até ele.
   async function rolar(final) {
@@ -97,10 +98,10 @@ export function criarTabuleiro(caixa, { som = null } = {}) {
     dado: (f) => por(dado(f)),
     vazio: () => por(''),
     ampulheta(s, total) {
-      por(`<g class="ampulheta" transform="translate(-130 0)"><path class="vidro" d="${VIDRO}"/>
+      por(`<rect class="placar" x="-236" y="-150" width="472" height="300" rx="44"/><g class="ampulheta" transform="translate(-130 0)"><path class="vidro" d="${VIDRO}"/>
         ${[['some', -112], ['sobe', 0]].map(([c, y]) => `<svg x="-62" y="${y}" width="124" height="112" viewBox="-62 ${y} 124 112"><g clip-path="url(#ampola)"><rect class="areia ${c}" x="-62" y="${y}" width="124" height="112"/></g></svg>`).join('')}
         <path class="contorno" d="${VIDRO}"/><path class="tampa" d="M-78 -118H78M-78 118H78"/></g><text class="segundos" x="100" y="58"></text>`);
-      areia ??= { some: palma.querySelector('.some'), sobe: palma.querySelector('.sobe'), texto: palma.querySelector('.segundos') };
+      areia ??= { some: coreto.querySelector('.some'), sobe: coreto.querySelector('.sobe'), texto: coreto.querySelector('.segundos') };
       const foi = 1 - s / total;
       areia.some.style.transform = `translateY(${112 * foi}px)`;
       areia.sobe.style.transform = `translateY(${112 * (1 - foi * 0.8)}px)`;

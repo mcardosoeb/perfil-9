@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
 import { carregarCartas, lerCartas } from '../lib/imagem-cardoso/cartas.js';
-import { aplicar, LETRAS, novaSala, PERSONAGENS, tipoDaCasa, visao } from '../lib/imagem-cardoso/regras.js';
+import { aplicar, atualizar, LETRAS, novaSala, PERSONAGENS, tipoDaCasa, visao } from '../lib/imagem-cardoso/regras.js';
 import { PERSONAGENS as DO_CARDOSO_9 } from '../lib/jogo.js';
 import { criarServidor } from '../server.js';
 
@@ -38,23 +38,64 @@ test('os personagens são os do CARDOSO 9', () => {
 test('no Início todos jogam, e quem acerta anda o número do dado e continua', () => {
   const m = mesa();
   let { e } = m;
-  assert.deepEqual([e.tipo, e.reps.length], ['todos', 2]);
-  const outra = e.reps[1].equipe;
+  assert.deepEqual([e.tipo, e.reps.length], ['todos', 1]);
+  const outra = e.ordem[1];
   e = m.fazer(abrir(m, e), 'acertar', { equipe: outra });
   assert.deepEqual([e.fase, e.resultado.equipe], ['acertou', outra]);
   m.ctx.sorteio = () => 0.4; // dado 3
   e = m.fazer(e, 'andar');
   assert.deepEqual([e.equipes[e.vez].id, e.equipes[e.vez].casa, e.passo.dado, e.tipo, e.reps.length], [outra, 3, 3, 'comum', 1]);
-  // Em casa comum só a equipe da vez pode acertar; se o tempo acaba, a vez passa.
-  const rival = e.equipes[1 - e.vez].id;
-  e = abrir(m, e);
-  assert.throws(() => m.fazer(e, 'acertar', { equipe: rival }), /só joga a equipe da vez/);
-  assert.throws(() => m.fazer(e, 'tempo'), /não acabou/);
-  m.ctx.agora += 60_000;
-  e = m.fazer(e, 'tempo');
-  assert.equal(e.fase, 'errou');
-  e = m.fazer(e, 'seguir');
-  assert.equal(e.equipes[e.vez].id, rival);
+});
+
+// Uma rodada valendo, com a equipe da vez numa casa comum (1) ou em que todos acertam (5).
+const rodada = (casa, equipes) => {
+  const m = mesa({}, equipes);
+  let e = m.fazer(abrir(m, m.e), 'acertar', { equipe: m.e.ordem[0] });
+  const q = e.equipes.find((x) => x.id === e.resultado.equipe);
+  q.casa = casa - 1;
+  m.ctx.sorteio = () => 0; // dado 1
+  e = m.fazer(e, 'andar');
+  return { m, e: abrir(m, e) };
+};
+test('acabou o tempo: a outra equipe representa a mesma palavra, e a vez só passa depois de todas', () => {
+  for (const [casa, tipo] of [[1, 'comum'], [5, 'todos']]) {
+    const { m, e: inicio } = rodada(casa, 3), { ordem, carta, folha } = inicio;
+    let e = inicio;
+    assert.equal(e.tipo, tipo);
+    assert.throws(() => m.fazer(e, 'tempo'), /não acabou/);
+    for (const i of [0, 1, 2]) {
+      assert.deepEqual([e.fase, e.carta, e.reps.length, e.reps[0].equipe], ['valendo', carta, 1, ordem[i]]);
+      if (tipo === 'comum') assert.throws(() => m.fazer(e, 'acertar', { equipe: ordem[(i + 1) % 3] }), /só vale o palpite/);
+      else assert.equal(m.fazer(e, 'acertar', { equipe: ordem[(i + 1) % 3] }).fase, 'acertou');
+      assert.equal(m.fazer(e, 'acertar', { equipe: ordem[i] }).resultado.equipe, ordem[i]);
+      m.ctx.agora += 60_000;
+      e = m.fazer(e, 'tempo');
+      if (i === 2) break;
+      assert.equal(e.fase, 'repassa');
+      assert.ok(!('palavra' in visao(e, 'tv', null, cartas)) && !visao(e, 'celular', A, cartas).segredo);
+      e = m.fazer(e, 'ver', { aparelho: B });
+      assert.ok(visao(e, 'celular', B, cartas).segredo && !visao(e, 'celular', A, cartas).segredo);
+      assert.notEqual(e.folha, folha);
+      e = m.fazer(e, 'valer', { aparelho: B });
+    }
+    assert.equal(e.fase, 'errou');
+    assert.equal(m.fazer(e, 'seguir').ordem[0], ordem[1]);
+  }
+});
+
+test('quem acerta na segunda tentativa anda e fica com a vez; acerto em cima da hora ainda vale', () => {
+  const { m, e } = rodada(1, 2), [um, dois] = e.ordem, passou = m.fazer(e, 'desistir');
+  assert.throws(() => m.fazer(passou, 'corrigir', { equipe: dois }), /só vale/);
+  assert.deepEqual(m.fazer(passou, 'corrigir', { equipe: um }).resultado, { equipe: um, ganhou: false });
+  assert.equal(m.fazer(passou, 'encerrar').fase, 'errou');
+  const andou = m.fazer(m.fazer(m.fazer(m.fazer(passou, 'ver'), 'valer'), 'acertar', { equipe: dois }), 'andar');
+  assert.deepEqual([andou.ordem[0], andou.equipes.find((q) => q.id === dois).casa], [dois, 1]);
+});
+
+test('partida gravada na versão antiga continua', () => {
+  const m = mesa(), { ordem, tentativa, ...antiga } = abrir(m, m.e);
+  const e = atualizar({ ...antiga, outros: [], reps: ordem.map((id) => ({ equipe: id, id: 0 })) });
+  assert.deepEqual([e.ordem, e.reps.length, m.fazer(e, 'desistir').reps[0].equipe], [ordem, 1, ordem[1]]);
 });
 
 test('sem a regra de continuar, a vez passa também no acerto', () => {
@@ -66,7 +107,7 @@ test('sem a regra de continuar, a vez passa também no acerto', () => {
 test('só ganha quem acerta estando no Fim, e o acerto marcado errado volta atrás', () => {
   const m = mesa({ casas: 30 });
   let { e } = m;
-  const [um, dois] = e.reps.map((r) => r.equipe), casa = (id) => e.equipes.find((q) => q.id === id).casa;
+  const [um, dois] = e.ordem, casa = (id) => e.equipes.find((q) => q.id === id).casa;
   e.equipes.find((q) => q.id === um).casa = 29;
   m.ctx.sorteio = () => 0.9; // dado 6: não precisa do número exato
   e = m.fazer(m.fazer(abrir(m, e), 'acertar', { equipe: um }), 'andar');
@@ -123,20 +164,12 @@ test('partidas inteiras acabam, e a palavra nunca vaza para a TV nem para outro 
       }
       if (e.fase === 'vez') e = m.fazer(e, 'abrir', { letra: LETRAS[i % 6] });
       else if (e.fase === 'carta') e = m.fazer(e, 'valer');
-      else if (e.fase === 'valendo') e = Math.random() < 0.6 ? m.fazer(e, 'acertar', { equipe: e.reps[Math.floor(Math.random() * e.reps.length)].equipe }) : m.fazer(e, 'desistir');
+      else if (e.fase === 'valendo') e = Math.random() < 0.6 ? m.fazer(e, 'acertar', { equipe: tv.podem[Math.floor(Math.random() * tv.podem.length)] }) : m.fazer(e, 'desistir');
+      else if (e.fase === 'repassa') { assert.ok(!('palavra' in tv) && !('segredo' in meu)); e = m.fazer(e, 'ver'); }
       else e = m.fazer(e, e.fase === 'acertou' ? 'andar' : 'seguir');
     }
     assert.equal(e.equipes.find((q) => q.id === e.resultado.equipe).casa, e.config.casas);
   }
-});
-
-test('quando todos jogam por mímica, outro representante pode ler a carta; no desenho, não', () => {
-  const m = mesa();
-  const e = m.fazer(m.fazer(m.e, 'abrir'), 'verCarta', { aparelho: B });
-  assert.ok(visao(e, 'celular', B, cartas).segredo);
-  assert.throws(() => m.fazer(e, 'verCarta', { aparelho: 'aparelho-c' }), /Todos os representantes/);
-  const d = mesa({ forma: 'desenho' });
-  assert.throws(() => d.fazer(d.fazer(d.e, 'abrir'), 'verCarta', { aparelho: B }), /só um celular/);
 });
 
 test('servidor: o desenho chega à TV, a sala sobrevive ao reinício, e as telas abrem', async (t) => {

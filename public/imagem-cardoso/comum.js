@@ -6,7 +6,7 @@ export { criarRelogio, esc, guardar, ler, manterAcesa } from '../traco-secreto/j
 export const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const CATEGORIAS = {
   P: { nome: 'Pessoa, lugar ou animal', cor: '#f07c1b' }, O: { nome: 'Objeto', cor: '#2176c7' }, A: { nome: 'Ação', cor: '#16885a' },
-  D: { nome: 'Difícil', cor: '#1c1418' }, L: { nome: 'Lazer', cor: '#7a3fc4' }, M: { nome: 'Mix', cor: '#cf2a68' },
+  D: { nome: 'Difícil', cor: '#1c1418' }, L: { nome: 'Lazer', cor: '#7a3fc4' }, M: { nome: 'Mix', cor: '#c0312b' },
 };
 export const LETRAS = Object.keys(CATEGORIAS);
 export const PERSONAGENS = Object.fromEntries(Object.entries(ANIMAIS).map(([cor, a]) => [cor, a.nome]));
@@ -16,7 +16,11 @@ export const equipe = (e, id) => e.equipes.find((q) => q.id === id);
 export const daVez = (e) => e.equipes[e.vez];
 export const pessoa = (e, r) => equipe(e, r.equipe)?.gente.find((g) => g.id === r.id)?.nome ?? '';
 export const juntar = (nomes) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}` : nomes[0] ?? '');
-export const quem = (e) => juntar(e.reps.map((r) => pessoa(e, r)));
+// Uma pessoa representa por vez; a equipe dela não é a da vez quando a palavra passou adiante.
+export const quem = (e) => pessoa(e, e.reps[0]);
+export const daPessoa = (e) => equipe(e, e.reps[0].equipe);
+export const SELOS = { comum: '', todos: '<p class="selo todos">Todos podem acertar</p>', escolha: '<p class="selo escolha">Escolha a categoria, e todos podem acertar</p>' };
+export const noFim = (e) => e.equipes.filter((q) => q.casa === e.config.casas && (e.tipo !== 'comum' || q === daPessoa(e))).map((q) => `<p class="aviso">${esc(nomeEquipe(q))} ganha se acertar agora!</p>`).join('');
 export const casas = (n) => `${n} ${n === 1 ? 'casa' : 'casas'}`;
 export const bicho = (cor, humor = '') => `<svg class="bicho ${humor}" viewBox="-30 -66 60 80" aria-hidden="true">${animal(cor)}</svg>`;
 export const letra = (l, classe = '') => `<i class="letra ${classe}" style="background:${CATEGORIAS[l].cor}">${l}</i>`;
@@ -31,8 +35,10 @@ const regras = (um) => `<ol class="regras"><li>Formem de 2 a 4 equipes, com 2 pe
   <li>Quem vai representar joga o dado de letras, que diz a categoria, e lê a palavra da carta em segredo.</li>
   <li>Na mímica não vale falar, fazer som nem apontar para coisas da sala. No desenho não vale letra, número nem gesto.</li>
   <li>${um ? 'Decorou a palavra? Deixe o celular à vista e comece.' : 'O relógio corre na TV.'} A equipe fala os palpites em voz alta, à vontade.</li>
-  <li>Acertou a tempo: a equipe joga o dado, anda e joga de novo, com outra pessoa. O tempo acabou: a vez passa.</li>
-  <li><b>Todos jogam</b> (casa preta, Início e Fim): uma pessoa de cada equipe lê a mesma palavra, e todas representam ao mesmo tempo, cada uma para a sua equipe. A primeira equipe que acertar anda e fica com a vez. No desenho, uma pessoa desenha para todas.</li>
-  <li><b>Escolha e todos jogam</b> (casa amarela): a equipe da vez escolhe a categoria, e todas jogam.</li>
+  <li>Acertou a tempo: a equipe joga o dado, anda e joga de novo, com outra pessoa.</li>
+  <li>Acabou o tempo e ninguém acertou? Uma pessoa da outra equipe representa a mesma palavra. Se todas as equipes tentarem sem acerto, ninguém anda, e a vez passa.</li>
+  <li><b>Casa comum</b>: só a equipe de quem representa dá palpites.</li>
+  <li><b>Todos podem acertar</b> (casa vermelha, Início e Fim): todas as equipes dão palpites. A primeira que acertar anda e fica com a vez.</li>
+  <li><b>Escolha</b> (casa amarela): a equipe da vez escolhe a categoria, e todas podem acertar.</li>
   <li>Para ganhar, chegue ao Fim e acerte mais uma palavra lá, antes das outras equipes. Não precisa tirar o número exato.</li></ol>`;
 export const comoJogar = (um) => `${regras(um)}<p class="fraco">${esc('A casa combina antes o quanto a resposta precisa ser exata.')}</p>`;

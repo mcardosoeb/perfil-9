@@ -1,6 +1,6 @@
 // Tela da TV: o tabuleiro e o que está acontecendo. O celular comanda; o menu existe para ninguém ficar preso nela.
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, nomeEquipe, pessoa, quem } from './comum.js';
+import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, noFim, nomeEquipe, quem, SELOS } from './comum.js';
 import { criarFolha } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 
@@ -34,22 +34,20 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
   });
 
   // ---- o lado direito
-  const lista = (v) => `<ul class="equipes n${v.equipes.length}">${v.equipes.map((q) => `<li class="${v.fase !== 'cadastro' && q === daVez(v) ? 'vez' : ''}" style="--cor:${corDe(q)}">${bicho(q.cor)}<b>${esc(nomeEquipe(q))}</b><span>${v.fase === 'cadastro' ? esc(q.gente.map((g) => g.nome).join(', ')) || 'Quem entra?' : q.casa === v.config.casas ? 'No Fim' : q.casa ? `Casa ${q.casa}` : 'No Início'}</span></li>`).join('')}</ul>`;
-  const tipoDaVez = (v) => ({ comum: '', todos: '<p class="selo todos">Todos jogam</p>', escolha: '<p class="selo escolha">Escolha a categoria e todos jogam</p>' })[v.tipo];
-  const nomes = (v) => `<div class="nomes n${v.reps.length}">${v.reps.map((r) => `<p>${bicho(equipe(v, r.equipe).cor, 'feliz')}<b>${esc(pessoa(v, r))}</b></p>`).join('')}</div>`;
-  const faz = (v, um, varios) => (v.reps.length > 1 && v.forma !== 'desenho' ? varios : um);
+  const lista = (v) => `<ul class="equipes n${v.equipes.length}">${v.equipes.map((q) => `<li class="${v.fase !== 'cadastro' && q === (v.fase === 'acertou' || v.fase === 'errou' ? daVez(v) : daPessoa(v)) ? 'vez' : ''}" style="--cor:${corDe(q)}">${bicho(q.cor)}<b>${esc(nomeEquipe(q))}</b><span>${v.fase === 'cadastro' ? esc(q.gente.map((g) => g.nome).join(', ')) || 'Quem entra?' : q.casa === v.config.casas ? 'No Fim' : q.casa ? `Casa ${q.casa}` : 'No Início'}</span></li>`).join('')}</ul>`;
+  const nomes = (v) => `<div class="nomes${noFim(v) ? ' baixo' : ''}"><p>${bicho(daPessoa(v).cor, 'feliz')}<b>${esc(quem(v))}</b></p></div>`;
   const categoria = (v) => `<p class="categoria" style="background:${CATEGORIAS[v.letra].cor}">${letra(v.letra)}<b>${CATEGORIAS[v.letra].nome}</b></p>`;
-  const noFim = (v) => (daVez(v).casa === v.config.casas ? `<p class="aviso">${esc(nomeEquipe(daVez(v)))} ganha se acertar agora!</p>` : '');
   const tamanho = (t) => (t.length > 22 ? 'p' : t.length > 12 ? 'm' : 'g');
 
   function conteudo(v) {
     if (v.fase === 'cadastro') return `<h1>${logo}</h1><div class="ligar"><img src="${esc(conexao.qr)}" alt="QR code da sala"><div><p>${v.conectados.celular ? 'Montem as equipes no celular. Para ligar outro, aponte a câmera' : 'Aponte a câmera do celular'}</p><b class="codigo">${esc(v.codigo)}</b><small>${esc(conexao.endereco)}</small></div></div>`;
-    if (v.fase === 'vez') return `<h2>Vez da ${esc(nomeEquipe(daVez(v)))}</h2>${tipoDaVez(v)}${nomes(v)}<p class="dica">${v.tipo === 'escolha' ? `${esc(pessoa(v, v.reps[0]))} escolhe a categoria no celular` : `${esc(pessoa(v, v.reps[0]))} joga o dado pelo celular`}</p>${noFim(v)}`;
-    const desenha = v.forma === 'desenho', artista = esc(desenha ? pessoa(v, v.reps[0]) : quem(v));
-    if (v.fase === 'carta') return `${categoria(v)}${tipoDaVez(v)}${desenha ? `<div class="nomes n1"><p>${bicho(daVez(v).cor, 'feliz')}<b>${artista}</b></p></div>` : nomes(v)}<p class="dica">${faz(v, 'Lendo a carta em segredo', 'Lendo a carta em segredo, todos juntos')}. ${desenha ? 'Vai ser desenho!' : 'Vai ser mímica!'}</p>`;
-    if (v.fase === 'valendo') return `${desenha ? '<div class="tempo"><b></b></div>' : ''}${categoria(v)}${tipoDaVez(v)}<h2>${desenha ? `${artista} desenha` : `${artista} ${faz(v, 'faz a mímica', 'fazem a mímica')}`}</h2><p class="dica">${v.reps.length > 1 ? 'Valem os palpites de todas as equipes' : `Só a ${esc(nomeEquipe(daVez(v)))} dá palpites`}</p>${noFim(v)}`;
+    const artista = esc(quem(v)), dela = esc(nomeEquipe(daPessoa(v))), desenha = v.forma === 'desenho';
+    if (v.fase === 'vez') return `<h2>Vez da ${dela}</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">${v.tipo === 'escolha' ? `${artista} escolhe a categoria no celular` : `${artista} joga o dado pelo celular`}</p>${noFim(v)}`;
+    if (v.fase === 'repassa') return `<h2>O tempo acabou!</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">Agora é a ${dela}, com a mesma palavra</p>${noFim(v)}`;
+    if (v.fase === 'carta') return `${categoria(v)}${SELOS[v.tipo]}${nomes(v)}<p class="dica">Lendo a carta em segredo. ${desenha ? 'Vai ser desenho!' : 'Vai ser mímica!'}</p>`;
+    if (v.fase === 'valendo') return `${desenha ? '<div class="tempo"><b></b></div>' : ''}${categoria(v)}${SELOS[v.tipo]}<h2>${artista} ${desenha ? 'desenha' : 'faz a mímica'}</h2><p class="dica">${v.tipo === 'comum' ? `Só a ${dela} dá palpites` : 'Valem os palpites de todas as equipes'}</p>${noFim(v)}`;
     const q = equipe(v, v.resultado.equipe);
-    return `<p class="era">A palavra era</p><h1 class="palavra ${tamanho(v.palavra)}">${esc(v.palavra)}</h1>${q ? `<div class="festa">${bicho(q.cor, 'feliz')}</div><h2>${esc(nomeEquipe(q))} acertou!</h2><p class="dica">Agora é jogar o dado e andar</p>` : `<div class="festa">${v.reps.map((r) => bicho(equipe(v, r.equipe).cor, 'triste')).join('')}</div><h2>Acabou o tempo</h2><p class="dica">Ninguém anda, e a vez passa</p>`}`;
+    return `<p class="era">A palavra era</p><h1 class="palavra ${tamanho(v.palavra)}">${esc(v.palavra)}</h1>${q ? `<div class="festa">${bicho(q.cor, 'feliz')}</div><h2>${esc(nomeEquipe(q))} acertou!</h2><p class="dica">Agora é jogar o dado e andar</p>` : `<div class="festa">${v.podem.map((id) => bicho(equipe(v, id).cor, 'triste')).join('')}</div><h2>Ninguém acertou</h2><p class="dica">Ninguém anda, e a vez passa</p>`}`;
   }
   function vitoria(v) {
     const q = equipe(v, v.resultado.equipe), outras = v.equipes.filter((x) => x !== q).sort((a, b) => b.casa - a.casa);
@@ -92,8 +90,8 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
       await mapa.rolar(v.letra);
     }
     if (fechada) return;
-    if (v.fase === 'vez' || v.fase === 'cadastro') mapa.vazio();
-    if (v.fase === 'carta') mapa.dado(v.letra);
+    if (!['carta', 'repassa', 'valendo'].includes(v.fase)) mapa.vazio();
+    if (v.fase === 'carta' || v.fase === 'repassa') mapa.dado(v.letra);
     if (v.fase === 'valendo') relogio.repetir();
     trocar(lado, v.fase === 'cadastro' ? `<div class="cena">${conteudo(v)}</div>${lista(v)}` : `${lista(v)}<div class="cena">${v.fase === 'fim' ? '' : conteudo(v)}</div>`);
     if (v.fase === 'valendo') relogio.repetir();
@@ -103,6 +101,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
       if (v.fase === 'acertou') { som.tocar('palmas'); falaDoBicho(som, q, true); }
       if (v.fase === 'errou') { som.tocar('sineta'); falaDoBicho(som, daVez(v), false); }
       if (v.fase === 'fim') { for (const t of [0, 0.7, 1.5]) som.tocar('../../sons/fogos', { espera: t }); som.tocar('palmas', { espera: 0.4 }); falaDoBicho(som, q, true); }
+      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); }
       if (v.fase === 'valendo') som.tocar('sineta', { volume: 0.5 });
     }
     ocupado = false;

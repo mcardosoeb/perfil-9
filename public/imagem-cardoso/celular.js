@@ -2,7 +2,7 @@
 // um: não há TV. O tabuleiro aparece aqui, e a palavra fica escondida depois que o tempo começa.
 import { abrirRecado } from '../js/recado.js';
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daVez, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, nomeEquipe, PERSONAGENS, pessoa, quem } from './comum.js';
+import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, noFim, nomeEquipe, PERSONAGENS, quem, SELOS } from './comum.js';
 import { criarFolha, criarLapis, ferramentas } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 import { falaDoBicho, SONS } from './tv.js';
@@ -21,7 +21,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   raiz.innerHTML = `<div class="celular${um ? ' um' : ''}"><header class="barra"><button class="redondo" data-t="sair" aria-label="Ver todos os jogos">${ICONES.voltar}</button><strong>${logo}</strong><span class="ligacao"></span><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
     ${um ? '<div class="mapa" hidden></div>' : ''}<main></main><div class="janela" hidden><div class="corpo" role="dialog" aria-modal="true"></div></div><p class="aviso-baixo" role="status"></p></div>`;
   const tela = raiz.firstChild, $ = (s) => tela.querySelector(s), main = $('main'), janela = $('.janela'), corpo = $('.corpo'), ligacao = $('.ligacao'), aviso = $('.aviso-baixo'), caixaMapa = $('.mapa');
-  const som = um ? criarSom(true, SONS) : null, mapa = um ? criarTabuleiro(caixaMapa, { som }) : null;
+  const som = um ? criarSom(true, SONS) : null, mapa = um ? criarTabuleiro(caixaMapa, { som, um }) : null;
   let e = null, visto = null, ocupado = false, fechada = false, caiu = false, lapis = null, espelho = null, recebido = null, ultimoDesenho = null, sumir;
 
   function avisar(texto) {
@@ -50,44 +50,43 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
       <div class="opcoes">${OPCOES.map(([chave, nome, lista]) => `<fieldset><legend>${nome}</legend>${lista.map(([valor, t]) => `<button data-opcao="${chave}" data-valor='${JSON.stringify(valor)}' aria-pressed="${v.config[chave] === valor}">${t}</button>`).join('')}</fieldset>`).join('')}</div>
       <footer><button class="botao" data-a="iniciar" ${falta ? 'disabled' : ''}>${falta ? 'Falta gente nas equipes' : 'Começar'}</button>${desfazer(v)}</footer>`;
   }
-  const selo = (v) => ({ comum: '', todos: '<p class="selo todos">Todos jogam</p>', escolha: '<p class="selo escolha">Escolha a categoria e todos jogam</p>' })[v.tipo];
-  const noFim = (v) => (daVez(v).casa === v.config.casas ? `<p class="aviso">${esc(nomeEquipe(daVez(v)))} está no Fim: se acertar agora, ganha!</p>` : '');
+  const passe = (v) => `<p>Passe o celular para</p><div class="representa">${bicho(daPessoa(v).cor, 'feliz')}<h1>${esc(quem(v))}</h1></div>`;
+  const trocarPessoa = (v) => (daPessoa(v).gente.length > 1 ? `<button class="discreto" data-a="trocarRep" data-equipe="${daPessoa(v).id}">Trocar ${esc(quem(v))}</button>` : '');
   function vez(v) {
-    const [r, ...outros] = v.reps, nome = esc(pessoa(v, r)), andou = v.passo && equipe(v, v.passo.equipe);
-    return `<div class="meio">${andou && !um ? `<p class="andou">Saiu ${v.passo.dado}: ${esc(nomeEquipe(andou))} andou ${casas(v.passo.para - v.passo.de)}</p>` : ''}${selo(v)}
-      <p>Passe o celular para</p><div class="representa">${bicho(equipe(v, r.equipe).cor, 'feliz')}<h1>${nome}</h1></div>
-      ${outros.length ? `<p>${v.config.forma === 'desenho' ? 'Uma pessoa desenha para todas as equipes.' : `Chame também ${esc(juntar(outros.map((x) => pessoa(v, x))))}. ${outros.length > 1 ? 'Vocês leem' : 'Vocês dois leem'} a mesma carta.`}</p>` : ''}${noFim(v)}</div>
+    const nome = esc(quem(v)), andou = v.passo && equipe(v, v.passo.equipe);
+    return `<div class="meio">${andou && !um ? `<p class="andou">Saiu ${v.passo.dado}: ${esc(nomeEquipe(andou))} andou ${casas(v.passo.para - v.passo.de)}</p>` : ''}${SELOS[v.tipo]}${passe(v)}${noFim(v)}</div>
       <footer>${v.tipo === 'escolha' ? `<p>${nome}, escolha a categoria:</p><div class="categorias">${LETRAS.map((l) => `<button data-a="abrir" data-letra="${l}">${letra(l)}${CATEGORIAS[l].nome}</button>`).join('')}</div>` : `<button class="botao" data-a="abrir">Sou ${nome}: jogar o dado</button>`}
-      <div class="trocas">${v.reps.map((x) => (equipe(v, x.equipe).gente.length > 1 ? `<button class="discreto" data-a="trocarRep" data-equipe="${x.equipe}">Trocar ${esc(pessoa(v, x))}</button>` : '')).join('')}${desfazer(v)}</div></footer>`;
+      <div class="trocas">${trocarPessoa(v)}${desfazer(v)}</div></footer>`;
   }
+  // O tempo acabou sem acerto: a mesma palavra, com alguém da outra equipe.
+  const repassa = (v) => `<div class="meio"><p class="andou">O tempo acabou. Agora é a ${esc(nomeEquipe(daPessoa(v)))}, com a mesma palavra.</p>${SELOS[v.tipo]}${passe(v)}${noFim(v)}</div>
+    <footer><button class="botao" data-a="ver">Sou ${esc(quem(v))}: ver a palavra</button><div class="trocas">${trocarPessoa(v)}<button class="discreto" data-t="corrigir">Alguém tinha acertado</button><button class="discreto" data-t="encerrar">Encerrar a rodada</button></div></footer>`;
   const desenha = (v) => v.forma === 'desenho';
-  const verbo = (v) => (desenha(v) ? 'desenho' : v.reps.length > 1 ? 'mímica, todos juntos' : 'mímica');
   function lendo(v) {
     if (!v.segredo) return deFora(v);
-    const todos = v.reps.length > 1 && !desenha(v);
-    return `<div class="meio">${selo(v)}<p>${todos ? `Só ${esc(quem(v))} podem ver:` : 'Só você pode ver:'}</p>${carta(v, esc(v.segredo))}<p class="manda">Agora é <b>${verbo(v)}</b>.${um ? ' Decore: a palavra some quando o tempo começar.' : ''}</p></div>
-      <footer>${v.dono ? `<button class="botao" data-a="valer">Começar o tempo</button><button class="discreto" data-a="pular">Trocar a palavra</button>` : `<p>O tempo começa no celular de ${esc(pessoa(v, v.reps[0]))}.</p>`}</footer>`;
+    return `<div class="meio">${SELOS[v.tipo]}<p>Só você pode ver:</p>${carta(v, esc(v.segredo))}<p class="manda">Agora é <b>${desenha(v) ? 'desenho' : 'mímica'}</b>.${um ? ' Decore: a palavra some quando o tempo começar.' : ''}</p></div>
+      <footer><button class="botao" data-a="valer">Começar o tempo</button><button class="discreto" data-a="pular">Trocar a palavra</button></footer>`;
   }
-  const marcar = (v) => `<div class="marcar n${v.reps.length}">${v.reps.map((r) => { const q = equipe(v, r.equipe); return `<button data-a="acertar" data-equipe="${q.id}">${bicho(q.cor)}<span>${v.reps.length > 1 ? `${PERSONAGENS[q.cor]} acertou` : 'Acertou!'}</span></button>`; }).join('')}</div>`;
+  const marcar = (v) => `<div class="marcar n${v.podem.length}">${v.podem.map((id) => { const q = equipe(v, id); return `<button data-a="acertar" data-equipe="${q.id}">${bicho(q.cor)}<span>${v.podem.length > 1 ? `${PERSONAGENS[q.cor]} acertou` : 'Acertou!'}</span></button>`; }).join('')}</div>`;
   const espiar = (v) => `<button class="espiar" data-t="espiar">${ICONES.olho}<span>Segure para ver a palavra</span><b hidden>${esc(v.segredo)}</b></button>`;
   function valendo(v) {
     if (!v.segredo) return deFora(v);
-    const acoes = v.dono ? `<div class="trocas"><button class="discreto" data-t="desistir">Ninguém acertou</button><button class="discreto" data-t="pular">Trocar a palavra</button></div>` : '';
+    const acoes = `<div class="trocas"><button class="discreto" data-t="desistir">Ninguém acertou</button><button class="discreto" data-t="pular">Trocar a palavra</button></div>`;
     if (desenha(v)) return `<div class="topo">${um ? espiar(v) : `<h1>${esc(v.segredo)}</h1>`}<b class="relogio"></b></div><div class="area"><canvas aria-label="Folha de desenho"></canvas></div>${ferramentas}<footer>${marcar(v)}${acoes}</footer>`;
     return `<div class="meio"><b class="relogio grande"></b>${um ? espiar(v) : `<h1 class="palavra">${esc(v.segredo)}</h1>`}<p>${um ? 'Deixe o celular à vista. Sem falar e sem fazer som!' : 'Solte o celular e represente. Sem falar e sem fazer som!'}</p></div><footer><p>Quando alguém acertar, toque aqui:</p>${marcar(v)}${acoes}</footer>`;
   }
   // Os outros celulares não recebem a palavra, mas podem marcar o acerto: quem faz mímica está com as mãos ocupadas.
   function deFora(v) {
-    const podeVer = v.reps.length > 1 && !desenha(v), nomes = esc(desenha(v) ? pessoa(v, v.reps[0]) : quem(v));
-    return `<div class="meio">${letra(v.letra, 'enorme')}<h1>${CATEGORIAS[v.letra].nome}</h1>${v.fase === 'valendo' ? '<b class="relogio grande"></b>' : ''}<p>${v.fase === 'valendo' ? `${nomes} ${desenha(v) ? 'desenha' : podeVer ? 'fazem a mímica' : 'faz a mímica'}. Diga o seu palpite em voz alta!` : `${nomes} ${podeVer ? 'estão lendo' : 'está lendo'} a carta em outro celular.`}</p></div>
-      <footer>${v.fase === 'valendo' ? marcar(v) : ''}<div class="trocas">${podeVer ? '<button class="discreto" data-t="verCarta">Também represento: ver a carta</button>' : ''}<button class="discreto" data-t="assumir">Continuar neste celular</button></div></footer>`;
+    const nome = esc(quem(v)), valeu = v.fase === 'valendo';
+    return `<div class="meio">${letra(v.letra, 'enorme')}<h1>${CATEGORIAS[v.letra].nome}</h1>${valeu ? '<b class="relogio grande"></b>' : ''}<p>${valeu ? `${nome} ${desenha(v) ? 'desenha' : 'faz a mímica'}. ${v.tipo === 'comum' ? `Só a ${esc(nomeEquipe(daPessoa(v)))} dá palpites.` : 'Diga o seu palpite em voz alta!'}` : `${nome} está lendo a carta em outro celular.`}</p></div>
+      <footer>${valeu ? marcar(v) : ''}<div class="trocas"><button class="discreto" data-t="assumir">Continuar neste celular</button></div></footer>`;
   }
   const corrigir = '<button class="discreto" data-t="corrigir">Corrigir quem acertou</button>';
   function acertou(v) {
     const q = equipe(v, v.resultado.equipe);
     return `<div class="meio">${desenhoPronto(v)}<p>A palavra era</p><h1 class="palavra">${esc(v.palavra)}</h1><div class="representa">${bicho(q.cor, 'feliz')}</div><p><b>${esc(nomeEquipe(q))} acertou!</b></p></div><footer><button class="botao" data-a="andar">Jogar o dado e andar</button>${corrigir}${desfazer(v)}</footer>`;
   }
-  const errou = (v) => `<div class="meio">${desenhoPronto(v)}<p>A palavra era</p><h1 class="palavra">${esc(v.palavra)}</h1><div class="representa">${bicho(daVez(v).cor, 'triste')}</div><p>Ninguém acertou, e a vez passa.</p></div><footer><button class="botao" data-a="seguir">Próxima equipe</button>${corrigir}${desfazer(v)}</footer>`;
+  const errou = (v) => `<div class="meio">${desenhoPronto(v)}<p>A palavra era</p><h1 class="palavra">${esc(v.palavra)}</h1><div class="representa">${v.podem.map((id) => bicho(equipe(v, id).cor, 'triste')).join('')}</div><p>Ninguém acertou, e a vez passa.</p></div><footer><button class="botao" data-a="seguir">Próxima equipe</button>${corrigir}${desfazer(v)}</footer>`;
   const desenhoPronto = (v) => (um && desenha(v) && ultimoDesenho?.f === v.folha ? '<canvas class="pronto" width="600" height="600" aria-label="O desenho"></canvas>' : '');
   function fim(v) {
     const q = equipe(v, v.resultado.equipe), n = v.vitorias[q.cor] ?? 0;
@@ -104,7 +103,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     visto = v;
     if (mudou) { janela.hidden = true; }
     tela.className = `celular f-${v.fase}${um ? ' um' : ''}${naFolha(v) ? ' na-folha' : ''}`;
-    tela.style.setProperty('--equipe', v.fase === 'cadastro' ? '#1c1418' : corDe(daVez(v)));
+    tela.style.setProperty('--equipe', v.fase === 'cadastro' ? '#1c1418' : corDe(v.resultado ? daVez(v) : daPessoa(v)));
     relogio.acertar(v);
     if (lapis && (!naFolha(v) || lapis.numero !== v.folha)) { ultimoDesenho = { f: lapis.numero, tracos: lapis.tracos }; lapis.fechar(); lapis = null; }
     if (v.fase !== 'valendo') { som?.parar('relogio'); som?.parar('grafite'); }
@@ -119,7 +118,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     }
     if (fechada) return;
     if (!lapis) {
-      const html = { cadastro, vez, carta: lendo, valendo, acertou, errou, fim }[v.fase](v);
+      const html = { cadastro, vez, repassa, carta: lendo, valendo, acertou, errou, fim }[v.fase](v);
       if (v.fase === 'cadastro' && antes?.fase === 'cadastro') refazerCadastro(html);
       else if (main.antes !== html || mudou) { main.innerHTML = html; if (mudou) main.scrollTop = 0; }
       main.antes = html;
@@ -138,7 +137,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   }
   // Com um celular só, o tabuleiro fica em cima e faz as cenas da TV.
   async function encenar(v, antes) {
-    const mostra = ['vez', 'acertou', 'errou', 'fim'].includes(v.fase) || (v.fase === 'carta' && antes?.fase === 'vez');
+    const mostra = ['vez', 'repassa', 'acertou', 'errou', 'fim'].includes(v.fase) || (v.fase === 'carta' && antes?.fase === 'vez');
     const passo = v.passo && antes?.fase === 'acertou' && v.passo.jogada === antes.jogada && v.fase === 'vez' ? v.passo : null;
     caixaMapa.hidden = !mostra || Boolean(v.forma === 'desenho' && v.resultado && ultimoDesenho?.f === v.folha);
     if (v.fase !== 'cadastro') mapa.mostrar(v, { menos: passo });
@@ -155,6 +154,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
       caixaMapa.hidden = true;
     } else if (antes && antes.fase !== v.fase) {
       if (v.fase === 'acertou') { som.tocar('palmas'); falaDoBicho(som, equipe(v, v.resultado.equipe), true); }
+      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); }
       if (v.fase === 'errou') { som.tocar('sineta'); falaDoBicho(som, daVez(v), false); }
       if (v.fase === 'fim') { som.tocar('../../sons/fogos'); som.tocar('palmas', { espera: 0.4 }); }
     }
@@ -207,10 +207,10 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     recomecar: () => confirmar('Nova partida?', 'A partida de agora acaba. As equipes continuam montadas.', 'Nova partida', 'data-a="novoJogo"'),
     zerar: () => confirmar('Zerar as palavras?', 'Todas as palavras desta sala voltam a ser inéditas, também as que saíram há pouco.', 'Zerar', 'data-a="zerarVistas"'),
     pular: () => confirmar('Trocar a palavra?', 'Sai outra palavra da mesma categoria, e o tempo recomeça depois que você ler.', 'Trocar', 'data-a="pular"'),
-    desistir: () => confirmar('Ninguém acertou?', 'A palavra aparece para todos, e a vez passa.', 'Encerrar a rodada', 'data-a="desistir"'),
-    verCarta: () => confirmar('Ver a carta?', `Só para quem representa nesta rodada: ${esc(quem(e))}.`, 'Ver a carta', 'data-a="verCarta"'),
-    assumir: () => confirmar('Continuar neste celular?', `A palavra vai aparecer aqui. Só ${esc(pessoa(e, e.reps[0]))} pode ver.`, 'Continuar aqui', 'data-a="assumir"'),
-    corrigir: () => abrirJanela('Quem acertou?', `${e.reps.map((r) => { const q = equipe(e, r.equipe); return `<button class="opcao com-bicho" data-a="corrigir" data-equipe="${q.id}">${bicho(q.cor)}${esc(nomeEquipe(q))}</button>`; }).join('')}<button class="opcao" data-a="corrigir">Ninguém</button>`),
+    desistir: () => confirmar('Ninguém acertou?', 'A mesma palavra vai para a próxima equipe. Se todas já tentaram, a rodada acaba.', 'Ninguém acertou', 'data-a="desistir"'),
+    encerrar: () => confirmar('Encerrar a rodada?', 'A palavra aparece para todos, ninguém anda, e a vez passa.', 'Encerrar a rodada', 'data-a="encerrar"'),
+    assumir: () => confirmar('Continuar neste celular?', `A palavra vai aparecer aqui. Só ${esc(quem(e))} pode ver.`, 'Continuar aqui', 'data-a="assumir"'),
+    corrigir: () => abrirJanela('Quem acertou?', `${e.podem.map((id) => { const q = equipe(e, id); return `<button class="opcao com-bicho" data-a="corrigir" data-equipe="${q.id}">${bicho(q.cor)}${esc(nomeEquipe(q))}</button>`; }).join('')}${e.fase === 'repassa' ? '' : '<button class="opcao" data-a="corrigir">Ninguém</button>'}`),
     bicho: (b) => abrirJanela('Escolha o bicho', `<div class="bichos">${Object.entries(PERSONAGENS).map(([cor, nome]) => `<button data-a="trocarBicho" data-equipe="${b.dataset.equipe}" data-cor="${cor}" aria-pressed="${equipe(e, Number(b.dataset.equipe)).cor === cor}">${bicho(cor)}<b>${nome}</b></button>`).join('')}</div>`),
   };
   tela.addEventListener('click', async (ev) => {
