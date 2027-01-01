@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.54.1', 'Cardoso e Ação: na casa amarela, as seis categorias aparecem também na TV, para a equipe escolher junto.'],
   ['1.54.0', 'Imagem Cardoso agora se chama Cardoso e Ação, e ficou cheio de efeitos: claquete para começar, palco ou paraquedas para quem acerta, tomates ou lama para quem erra, bichos que correm, voam e dormem, lugares do tabuleiro que reagem ao toque, suspense nos 10 segundos finais, pódio, fogos e medalhas.'],
   ['1.53.0', 'Imagem Cardoso ganhou a versão Quartel: barracas, jipe e pista de obstáculos no tabuleiro, e Flora, Mimi, Luke e Estela fardados. Escolha o cenário no cadastro, no celular.'],
   ['1.52.0', 'Imagem Cardoso de cara nova: o caminho agora dá a volta na praça da cidade, com coreto, igrejinha, ipês e araucárias. E mudou a regra do tempo: se ninguém acertar, uma pessoa da outra equipe representa a mesma palavra.'],

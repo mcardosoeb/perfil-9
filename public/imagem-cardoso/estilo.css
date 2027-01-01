@@ -235,7 +235,7 @@ i { font-style: normal; }
 .tv { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--verde); cursor: none; }
 .tv.com-mouse { cursor: default; }
 .palco { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; font-size: 40px; line-height: 1.2; }
-.mapa { display: grid; }
+.mapa { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .mapa > svg { grid-area: 1 / 1; min-height: 0; }
 .palco .mapa { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: url(praca.jpg) 0 0 / 1920px 1080px; }
 .lado { position: absolute; left: 1244px; right: 40px; top: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 26px; color: #fff; }
@@ -262,6 +262,10 @@ i { font-style: normal; }
 .aviso { padding: 12px 26px; border-radius: 20px; background: #fff; color: var(--tinta); font-weight: 700; font-size: 32px; }
 .categoria { display: flex; align-items: center; gap: 18px; padding: 10px 34px 10px 10px; border-radius: 60px; border: 5px solid #fff; color: #fff; font-size: 40px; }
 .categoria .letra { background: #fff !important; color: var(--tinta); font-size: 46px; }
+.escolhas { list-style: none; padding: 0; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.escolhas li { display: flex; align-items: center; gap: 14px; min-height: 104px; padding: 8px 14px 8px 12px; border: 5px solid #fff; border-radius: 30px; color: #fff; font-size: 31px; line-height: 1.1; text-align: left; animation: brotar-opcao .35s cubic-bezier(.3, 1.5, .5, 1) both; }
+.escolhas .letra { background: #fff !important; color: var(--tinta); font-size: 38px; }
+@keyframes brotar-opcao { from { transform: scale(.5); opacity: 0; } }
 .nomes { display: flex; justify-content: center; gap: 10px 34px; flex-wrap: wrap; }
 .nomes p { display: grid; justify-items: center; }
 .nomes .bicho { width: 150px; height: 198px; }
@@ -351,6 +355,7 @@ i { font-style: normal; }
 .um .representa .bicho { width: 84px; height: 112px; }
 .categorias { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .categorias button { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 6px 10px; border: 2px solid var(--tinta); border-radius: 16px; background: #fff; font-weight: 700; font-size: 15px; line-height: 1.15; text-align: left; }
+@media (max-height: 700px) { .f-vez .meio:has(+ footer .categorias) .representa .bicho { display: none; } }
 .enorme { font-size: 74px; }
 /* A carta: uma tira de papel com as seis linhas, e só a sorteada escrita. */
 .carta { position: relative; width: 100%; max-width: 420px; padding: 20px 18px 10px; background: #fff; border: 2px solid var(--tinta); border-radius: 8px; text-align: left; }
@@ -404,6 +409,7 @@ i { font-style: normal; }
 .um .efeitos { top: 60px; z-index: 2; }
 .um .cena-solta, .um .fogos { position: absolute; left: 0; top: 0; width: 100%; height: min(87vw, 100%); }
 .um .mapa { flex: none; height: min(46vh, 100vw); padding: 6px; background: var(--verde); }
+.um .cenario { clip-path: polygon(30px 20px, 1225px 20px, 1225px 1040px, 30px 1040px); } /* o mesmo recorte dos dois lados */
 .um main { padding-top: 12px; }
 @media (max-height: 740px) { .um .mapa { height: 36vh; } .um .representa .bicho { display: none; } .um .representa h1 { font-size: 34px; } }
 

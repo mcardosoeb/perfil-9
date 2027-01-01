@@ -1,6 +1,6 @@
 // Tela da TV: o tabuleiro e o que está acontecendo. O celular comanda; o menu existe para ninguém ficar preso nela.
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
+import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
 import { criarEfeitos } from './efeitos.js';
 import { criarFolha } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
@@ -44,7 +44,9 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
   function conteudo(v) {
     if (v.fase === 'cadastro') return `<h1>${logo}</h1><div class="ligar"><img src="${esc(conexao.qr)}" alt="QR code da sala"><div><p>${v.conectados.celular ? 'Montem as equipes no celular. Para ligar outro, aponte a câmera' : 'Aponte a câmera do celular'}</p><b class="codigo">${esc(v.codigo)}</b><small>${esc(conexao.endereco)}</small></div></div>`;
     const artista = esc(quem(v)), dela = esc(nomeEquipe(daPessoa(v))), desenha = v.forma === 'desenho';
-    if (v.fase === 'vez') return `<h2>Vez da ${dela}</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">${v.tipo === 'escolha' ? `${artista} escolhe a categoria no celular` : `${artista} joga o dado pelo celular`}</p>${noFim(v)}`;
+    // As seis categorias à vista de todos, para a equipe combinar; o toque é no celular.
+    if (v.fase === 'vez' && v.tipo === 'escolha') return `<h2>${artista}, escolha a categoria!</h2><ul class="escolhas">${LETRAS.map((l, i) => `<li style="background:${CATEGORIAS[l].cor};animation-delay:${i * 0.09}s">${letra(l)}<b>${CATEGORIAS[l].nome}</b></li>`).join('')}</ul><p class="dica">Toque nela no celular. Todos podem acertar!</p>${noFim(v)}`;
+    if (v.fase === 'vez') return `<h2>Vez da ${dela}</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">${artista} joga o dado pelo celular</p>${noFim(v)}`;
     if (v.fase === 'repassa') return `<h2>${objeto('apito')}O tempo acabou!</h2>${SELOS[v.tipo]}${nomes(v)}<p class="dica">Agora é a ${dela}, com a mesma palavra</p>${noFim(v)}`;
     if (v.fase === 'carta') return `${categoria(v)}${SELOS[v.tipo]}${nomes(v)}<p class="dica">Lendo a carta em segredo. ${desenha ? 'Vai ser desenho!' : 'Vai ser mímica!'}</p>`;
     if (v.fase === 'valendo') return `${desenha ? '<div class="tempo"><b></b></div>' : ''}${categoria(v)}${SELOS[v.tipo]}<h2>${artista} ${desenha ? 'desenha' : 'faz a mímica'}</h2><p class="dica">${v.tipo === 'comum' ? `Só a ${dela} dá palpites` : 'Valem os palpites de todas as equipes'}</p>${noFim(v)}`;
