@@ -20,6 +20,10 @@ Jogo de desenho em times, em `/traco-secreto`: a TV mostra a folha, e 1 ou 2 cel
 - As salas ficam em `DATA_DIR/traco-secreto`, um arquivo por sala, separadas das salas do CARDOSO 9.
 - As palavras ficam em `dados/traco-secreto/palavras.txt`: temas com `#` e uma linha por nível (`fácil`, `média` ou `difícil`). As ideias para quatro mãos ficam em `duplas.txt`: `nível: metade | metade | ideia inteira`.
 
+## Sorteio
+
+Sorteio de nomes, em `/sorteio`: o celular cadastra os nomes e sorteia, e na TV um papelzinho salta do balde e abre com o nome. Cada nome sai uma vez só; no fim, dá para recomeçar com os mesmos. Cabem 120 nomes por sala. As salas ficam em `DATA_DIR/sorteio.json`.
+
 ## Com um celular só
 
 Todo jogo também se joga com um único celular, passado de mão em mão. A opção fica na entrada de cada jogo. Stop e Quem Está Aí? sempre foram assim. O Quem Está Aí? também pode ficar na TV, com o celular do adulto no comando.
