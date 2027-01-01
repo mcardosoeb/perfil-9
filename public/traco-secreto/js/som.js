@@ -1,7 +1,7 @@
 // Só gravações reais (public/traco-secreto/sons, com os créditos). Nada é sintetizado.
 const NOMES = ['grafite', 'rasgo', 'spray', 'amassa', 'cesto', 'carimbo', 'sineta', 'relogio', 'palmas', 'pincel'];
 
-export function criarSom(ligado = true) {
+export function criarSom(ligado = true, nomes = NOMES) {
   const prontas = new Map(), voltas = new Map();
   let ctx = null;
   try { ctx = new AudioContext(); } catch { /* aparelho sem áudio */ }
@@ -21,11 +21,11 @@ export function criarSom(ligado = true) {
     fonte.connect(ganho).connect(ctx.destination);
     return { fonte, ganho };
   }
-  if (ctx && ligado) NOMES.forEach(carregar);
+  if (ctx && ligado) nomes.forEach(carregar);
   return {
     get mudo() { return ctx?.state !== 'running'; },
     get ligado() { return ligado; },
-    ligar(v) { ligado = v; if (v && ctx) { ctx.resume(); NOMES.forEach(carregar); } else this.pararTudo(); },
+    ligar(v) { ligado = v; if (v && ctx) { ctx.resume(); nomes.forEach(carregar); } else this.pararTudo(); },
     // O navegador só libera o som depois de um toque nesta página ou na anterior do mesmo site.
     destravar() { return ctx?.resume().catch(() => { /* a tela fechou antes */ }); },
     tocar(nome, { volume = 0.8, espera = 0 } = {}) {

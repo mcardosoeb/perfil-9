@@ -10,6 +10,8 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 
 - Traço Secreto (`/traco-secreto`), separado do CARDOSO 9: `lib/traco-secreto/` (`jogo.js` regras e `visao`, `servidor.js` rotas, SSE e WebSocket do traço, `armazem.js` salas), `dados/traco-secreto/` e `public/traco-secreto/` (`tv.js`, `celular.js`, `folha.js` o desenho, `personagens.js`, `som.js`). `server.js` só o encaixa.
 
+- Sorteio (`/sorteio`): `lib/sorteio/` (`regras.js` puro, `servidor.js` salas, SSE e gravação) e `public/sorteio/` (`balde.js` o balde e o papel que abre, usado pela TV e pelo modo de um celular; `tv.js`, `celular.js`).
+
 - Jogos em teste (`/experimentar`), prévias fora do carrossel: `public/experimentar/js/catalogo.js` é a lista (servidor e telas usam a mesma), `js/tv.js`, `js/celular.js` e `js/mesa.js` são as três telas comuns, e cada jogo tem `jogos/ID.js` e `ID.css`. Os de TV têm as regras em `public/experimentar/regras/`, e `sala.js` cuida de gente, robôs e relógio. `velocidade` em `criarServidor` acelera as partidas nos testes.
 
 ## Decisões
@@ -84,6 +86,7 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 - 2026-12-31, pedidos do dono para o Leilão dos Baús: o ímã leva tudo o que os outros apostaram (no pregão aberto, o último lance de cada um); mais micos, só mico de verdade, e sem repetir (ele via sempre o mesmo). O aparelho guarda os 45 últimos (`micos.leilao`), e a TV os manda à sala ao abrir. Escolha do Claude: 4 baús de mico em 10 (eram 2 em 8).
 - 2026-12-31, pedido do dono: botão Nova partida no celular durante o Leilão e a Pescaria (`barra` em `celular.js`, ação `recomecar`), com confirmação, para qualquer pessoa da partida. `rede.js` liga de novo quando a tela do celular volta, porque o iPhone corta a ligação sem avisar.
 - 2026-12-31, pedido do dono: seis cores no desenho do Traço Secreto, só as principais (`CORES` em `folha.js`). Escolhas do Claude: preto, vermelho, azul, amarelo, verde e marrom, começando na cor do time.
+- 2026-12-31, pedido do dono: Sorteio de nomes, comandado pelo celular, com um balde de papeizinhos se mexendo na TV. Ao sortear, um abre com o efeito do papel amassado do Traço Secreto (ao contrário), e cada nome sai uma vez só. Ele mandou publicar direto, sem prévia nem imagens: o balde é desenhado em SVG. Escolhas do Claude: o celular só mostra o nome depois que o papel abre na TV (`SUSPENSE`); nome repetido não entra; 7 segundos depois do último, a TV mostra a ordem inteira; os nomes ficam guardados na sala por 180 dias sem uso.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, `hub.html`, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

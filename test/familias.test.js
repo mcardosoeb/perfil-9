@@ -11,7 +11,8 @@ import { novaSala } from '../lib/jogo.js';
 import { novaSala as novaSalaTraco } from '../lib/traco-secreto/jogo.js';
 import { abrirArmazem as abrirTraco } from '../lib/traco-secreto/armazem.js';
 
-const JOGOS = { 'CARDOSO 9': ['/api', 'tabuleiro', (i) => ({ tipo: 'adicionarJogador', cor: ['roxo', 'azul'][i] })], 'Traço Secreto': ['/traco-secreto/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, time: i })] };
+const JOGOS = { 'CARDOSO 9': ['/api', 'tabuleiro', (i) => ({ tipo: 'adicionarJogador', cor: ['roxo', 'azul'][i] })], 'Traço Secreto': ['/traco-secreto/api', 'tv', (i) => ({ tipo: 'adicionar', nome: `P${i}`, time: i })],
+  Sorteio: ['/sorteio/api', 'tv', (i) => ({ tipo: 'adicionar', texto: `P${i}` })] };
 const pastaNova = () => mkdtempSync(join(tmpdir(), 'familias-'));
 
 async function abrir(t, pastaDados) {
@@ -43,10 +44,10 @@ for (const [jogo, [api, tela, jogador]] of Object.entries(JOGOS)) test(`${jogo}:
 
   const antes = (await b(`${api}/salas/${salaB}`)).corpo;
   for (const i of [0, 1]) assert.equal((await a(`${api}/salas/${salaA}/acao`, { aparelho: 'aparelho-a', rev: i, ...jogador(i) })).status, 200);
-  if (tela === 'tv') assert.equal((await a(`${api}/salas/${salaA}/levar`, { para: salaA })).status, 200);
+  if (jogo === 'Traço Secreto') assert.equal((await a(`${api}/salas/${salaA}/levar`, { para: salaA })).status, 200);
   assert.deepEqual((await b(`${api}/salas/${salaB}`)).corpo, antes);
-  const { jogadores } = (await a(`${api}/salas/${salaA}`)).corpo;
-  assert.equal(jogadores.length ?? jogadores, 2); // lista num jogo, contagem no outro
+  const { jogadores, nomes } = (await a(`${api}/salas/${salaA}`)).corpo;
+  assert.equal(jogadores?.length ?? jogadores ?? nomes, 2); // lista num jogo, contagem nos outros
 
   // Só a ação da própria família chega à tela dela, e nada da outra chegou antes.
   assert.equal((await b(`${api}/salas/${salaB}/acao`, { aparelho: 'aparelho-b', rev: 0, ...jogador(0) })).status, 200);
