@@ -2,7 +2,7 @@
 // um: não há TV. O tabuleiro aparece aqui, e a palavra fica escondida depois que o tempo começa.
 import { abrirRecado } from '../js/recado.js';
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, elenco, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, PERSONAGENS, quem, SELOS, usarTema } from './comum.js';
+import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, elenco, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, PERSONAGENS, quem, SELOS } from './comum.js';
 import { criarEfeitos } from './efeitos.js';
 import { criarFolha, criarLapis, ferramentas } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
@@ -12,10 +12,9 @@ const traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"
 export const ICONES = { voltar: traco('M15 5l-7 7 7 7'), menu: traco('M4 7h16M4 12h16M4 17h16'), x: traco('M6 6l12 12M18 6L6 18'), mais: traco('M12 5v14M5 12h14'), olho: traco('M2 12s4-6.500 10-6.500S22 12 22 12s-4 6.500-10 6.500S2 12 2 12ZM12 9.500a2.500 2.500 0 1 0 .01 0') };
 const vibrar = (padrao) => { try { navigator.vibrate?.(padrao); } catch { /* sem vibração */ } };
 const OPCOES = [
-  ['tema', 'Cenário', [['praca', 'Praça da cidade'], ['militar', 'Quartel']]],
   ['forma', 'Como representar', [['mimica', 'Mímica'], ['desenho', 'Desenho'], ['sorteio', 'Os dois']]],
   ['tempo', 'Tempo', [[30, '30 s'], [60, '1 min'], [90, '1 min 30'], [120, '2 min']]],
-  ['casas', 'Tabuleiro', [[30, 'Curto, 30 casas'], [50, 'Completo, 50 casas']]],
+  ['casas', 'Tabuleiro', [[30, 'Curto, 30 casas'], [50, 'Médio, 50 casas'], [80, 'Grande, 80 casas']]],
   ['continua', 'Quem acerta', [[true, 'Joga de novo'], [false, 'Passa a vez']]],
 ];
 
@@ -104,7 +103,6 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     ocupado = true;
     const v = e, antes = visto, mudou = !antes || antes.fase !== v.fase || antes.jogada !== v.jogada;
     visto = v;
-    usarTema(v.config.tema);
     if (mudou) { janela.hidden = true; }
     tela.className = `celular f-${v.fase}${um ? ' um' : ''}${naFolha(v) ? ' na-folha' : ''}`;
     tela.style.setProperty('--equipe', v.fase === 'cadastro' ? '#1c1418' : corDe(v.resultado ? daVez(v) : daPessoa(v)));

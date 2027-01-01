@@ -1,5 +1,5 @@
 // Peças usadas pela TV e pelo celular.
-import { ANIMAIS, animal } from '../js/animais.js';
+import { ANIMAIS } from '../js/animais.js';
 import { FARDADOS } from './tipos.js';
 import { esc } from '../traco-secreto/js/comum.js';
 
@@ -10,16 +10,12 @@ export const CATEGORIAS = {
   D: { nome: 'Difícil', cor: '#1c1418' }, L: { nome: 'Lazer', cor: '#7a3fc4' }, M: { nome: 'Mix', cor: '#c0312b' },
 };
 export const LETRAS = Object.keys(CATEGORIAS);
-export const PERSONAGENS = Object.fromEntries(Object.entries(ANIMAIS).map(([cor, a]) => [cor, a.nome]));
-// O cenário da partida vale para a tela inteira: cores (data-tema no CSS), bichos e objetos.
-export let tema = 'praca';
-export function usarTema(t = 'praca') { tema = t; document.documentElement.dataset.tema = t; }
+export const PERSONAGENS = Object.fromEntries(FARDADOS.map((cor) => [cor, ANIMAIS[cor].nome]));
 export const arte = (nome) => new URL(`militar/${nome}.webp`, import.meta.url).href;
-export const peca = (cor) => (tema === 'militar' && FARDADOS.includes(cor)
-  ? `<g class="corpo"><g class="jeito"><image href="${arte(cor)}" x="-30" y="-65" width="60" height="79" preserveAspectRatio="xMidYMax meet"/><g class="lagrimas"><path d="M-9 -44q-4 6 0 8q4 -2 0 -8zM9 -44q-4 6 0 8q4 -2 0 -8z"/></g></g></g>` : animal(cor));
-export const objeto = (nome) => (tema === 'militar' ? `<img class="objeto ${nome}" src="${arte(nome)}" alt="">` : '');
-export const elenco = () => Object.entries(PERSONAGENS).filter(([cor]) => tema !== 'militar' || FARDADOS.includes(cor));
-export const corDe = (q) => (tema === 'militar' && q.cor === 'marinho' ? '#6d3f9c' : ANIMAIS[q.cor].cor);
+export const peca = (cor) => `<g class="corpo"><g class="jeito"><image href="${arte(cor)}" x="-30" y="-65" width="60" height="79" preserveAspectRatio="xMidYMax meet"/><g class="lagrimas"><path d="M-9 -44q-4 6 0 8q4 -2 0 -8zM9 -44q-4 6 0 8q4 -2 0 -8z"/></g></g></g>`;
+export const objeto = (nome) => `<img class="objeto ${nome}" src="${arte(nome)}" alt="">`;
+export const elenco = () => Object.entries(PERSONAGENS);
+export const corDe = (q) => (q.cor === 'marinho' ? '#6d3f9c' : ANIMAIS[q.cor].cor);
 export const nomeEquipe = (q) => `Equipe ${PERSONAGENS[q.cor]}`;
 export const equipe = (e, id) => e.equipes.find((q) => q.id === id);
 export const daVez = (e) => e.equipes[e.vez];

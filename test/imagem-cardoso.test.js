@@ -30,9 +30,9 @@ test('o baralho tem mais de 100 cartas de 6 itens, sem repetir nada', () => {
   assert.throws(() => lerCartas('[P] x\na, b\n[O] y\na'), /categoria O/);
 });
 
-test('os personagens são os do CARDOSO 9', () => {
+test('os personagens têm o nome do CARDOSO 9', () => {
   const nomes = Array.isArray(DO_CARDOSO_9) ? Object.fromEntries(DO_CARDOSO_9.map((p) => [p.cor, p.nome])) : DO_CARDOSO_9;
-  assert.deepEqual(PERSONAGENS, nomes);
+  for (const [cor, nome] of Object.entries(PERSONAGENS)) assert.equal(nome, nomes[cor]);
 });
 
 test('no Início todos jogam, e quem acerta anda o número do dado e continua', () => {
@@ -92,14 +92,15 @@ test('quem acerta na segunda tentativa anda e fica com a vez; acerto em cima da 
   assert.deepEqual([andou.ordem[0], andou.equipes.find((q) => q.id === dois).casa], [dois, 1]);
 });
 
-test('no quartel só entram os bichos fardados, e a troca não repete ninguém', () => {
-  const m = mesa({}, 4), nova = m.fazer(m.e, 'novoJogo');
-  for (const [i, cor] of ['roxo', 'verde', 'amarelo', 'vermelho'].entries()) nova.equipes[i].cor = cor;
-  const e = m.fazer(nova, 'configurar', { tema: 'militar' });
+test('sala da praça vira quartel: todos ganham farda, sem repetir ninguém nem perder a partida', () => {
+  const m = mesa({ casas: 80 }, 4), velha = structuredClone(m.e);
+  for (const [i, cor] of ['roxo', 'verde', 'amarelo', 'vermelho'].entries()) { velha.equipes[i].cor = cor; velha.equipes[i].casa = i; }
+  velha.config.tema = 'praca';
+  const e = atualizar(velha);
   assert.deepEqual(e.equipes.map((q) => q.cor).sort(), ['amarelo', 'azul', 'laranja', 'marinho']);
-  assert.equal(e.equipes[2].cor, 'amarelo');
-  assert.throws(() => m.fazer(e, 'trocarBicho', { equipe: 1, cor: 'roxo' }), /personagem/);
-  assert.equal(m.fazer(e, 'configurar', { tema: 'outro' }).config.tema, 'militar');
+  assert.deepEqual([e.equipes[2].cor, e.config.tema, e.config.casas, e.fase, e.equipes.map((q) => q.casa).join()], ['amarelo', undefined, 80, 'vez', '0,1,2,3']);
+  assert.equal(m.fazer(e, 'abrir', { letra: 'A' }).fase, 'carta');
+  assert.throws(() => m.fazer(m.fazer(e, 'novoJogo'), 'trocarBicho', { equipe: 1, cor: 'roxo' }), /personagem/);
 });
 
 test('partida gravada na versão antiga continua', () => {
@@ -162,7 +163,7 @@ test('nenhuma palavra volta enquanto houver inédita na categoria', () => {
 
 test('partidas inteiras acabam, e a palavra nunca vaza para a TV nem para outro celular', () => {
   for (let i = 0; i < 40; i++) {
-    const m = mesa({ casas: [30, 50][i % 2], forma: ['mimica', 'desenho', 'sorteio'][i % 3], continua: i % 4 > 0 }, 2 + (i % 3));
+    const m = mesa({ casas: [30, 50, 80][i % 3], forma: ['mimica', 'desenho', 'sorteio'][i % 3], continua: i % 4 > 0 }, 2 + (i % 3));
     let { e } = m, passos = 0;
     while (e.fase !== 'fim') {
       assert.ok(++passos < 3000);
@@ -190,7 +191,7 @@ test('medalhas: quem fez acertar mais, o acerto mais rápido e a virada; corrigi
   fazer('iniciar');
   fazer('abrir'); fazer('valer'); fazer('tempo', {}, 60_000); fazer('ver'); fazer('valer', {}, 60_000);
   fazer('acertar', { equipe: 2 }, 69_000); // o tempo da 1 acabou, e a 2 acertou em 9 segundos
-  assert.deepEqual(medalhas(e).map((m) => [m.nome, m.quem]), [['Melhor artista', ['Caio']], ['Resposta relâmpago', ['Equipe Sapo']], ['Rainha da virada', ['Equipe Sapo']]]);
+  assert.deepEqual(medalhas(e).map((m) => [m.nome, m.quem]), [['Melhor artista', ['Caio']], ['Resposta relâmpago', ['Equipe Mimi']], ['Rainha da virada', ['Equipe Mimi']]]);
   assert.match(medalhas(e)[1].porque, /9 segundos/);
   assert.equal(visao(e, 'tv', null, cartas).acertos, undefined);
   fazer('corrigir');

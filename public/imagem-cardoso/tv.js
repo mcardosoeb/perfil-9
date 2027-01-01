@@ -1,6 +1,6 @@
 // Tela da TV: o tabuleiro e o que está acontecendo. O celular comanda; o menu existe para ninguém ficar preso nela.
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
+import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, quem, SELOS } from './comum.js';
 import { criarEfeitos } from './efeitos.js';
 import { criarFolha } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
@@ -77,7 +77,6 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     // A cortina fecha, a tela troca por trás dela, e ela abre: no começo da partida e na vitória.
     if (antes && ((antes.fase === 'cadastro' && v.fase === 'vez') || (antes.fase !== 'fim' && v.fase === 'fim'))) await efeitos.cortina();
     if (fechada) return;
-    usarTema(v.config.tema);
     const emFolha = v.fase !== 'cadastro' && v.forma === 'desenho' && ['valendo', 'acertou', 'errou'].includes(v.fase);
     palco.className = `palco f-${v.fase}${emFolha ? ' com-folha' : ''}`;
     musicar();

@@ -1,15 +1,10 @@
-/* Cardoso e Ação: a praça da cidade, com o verde do gramado, o vermelho da telha e o amarelo do ipê. */
+/* Cardoso e Ação: o quartel, em verde-oliva, cáqui e madeira. */
 @font-face { font-family: 'Titan One'; src: url(/imagem-cardoso/fontes/titan-one.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Lexend; src: url(/fontes/lexend.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
-:root { color-scheme: only light; --verde: #1f6b3c; --telha: #b5442a; --alerta: #c62f1c; --tinta: #1c1418; --papel: #fff6ea; --sol: #ffc928; --painel: rgb(18 58 35 / .9); --listras: repeating-linear-gradient(180deg, var(--tinta) 0 50%, #fff 50% 100%); }
-/* O quartel: verde-oliva, cáqui e madeira. */
-:root[data-tema=militar] { --verde: #4c5a28; --telha: #9c4a22; --papel: #f5eeda; --painel: rgb(44 52 25 / .92); }
-[data-tema=militar] .palco .mapa { background-image: url(militar/quartel.jpg); }
-[data-tema=militar] .placar { fill: #f7efd9; }
-[data-tema=militar] .face { fill: #fff3d0; }
-[data-tema=militar] .marcar button { background: #55662b; }
+:root { color-scheme: only light; --verde: #4c5a28; --telha: #9c4a22; --alerta: #c62f1c; --tinta: #1c1418; --papel: #f5eeda; --sol: #ffc928; --painel: rgb(44 52 25 / .92); --listras: repeating-linear-gradient(180deg, var(--tinta) 0 50%, #fff 50% 100%); }
+
 .palco .objeto.apito { height: 58px; margin-right: 14px; vertical-align: -12px; }
-[data-tema=militar] .f-repassa .cena h2 { font-size: 48px; white-space: nowrap; }
+.f-repassa .cena h2 { font-size: 48px; white-space: nowrap; }
 .celular .objeto.apito { width: 92px; }
 .representa { position: relative; }
 .objeto.medalha { position: absolute; right: 0; bottom: 4%; width: 34%; }
@@ -32,18 +27,9 @@ i { font-style: normal; }
 .triste .olhos { transform-box: fill-box; transform-origin: center; transform: scaleY(.55); }
 .triste .jeito { transform: rotate(5deg); }
 .feliz .jeito { transform: rotate(-4deg) translateY(-3px); }
-.rabo { transform-origin: 11px -7px; }
-.rabo.atras { transform-origin: -19px -17px; }
-.asa { transform-origin: -7px -29px; }
-.asa.direita { transform-origin: 7px -29px; }
 /* As animações só existem junto da classe que as mostra: escondidas, elas continuariam gastando a TV. */
 .danca .jeito { animation: danca .92s ease-in-out infinite; }
 @keyframes danca { 0%, 50%, 100% { transform: none; } 12% { transform: translateY(-11px) rotate(-13deg); } 25% { transform: rotate(-8deg) scale(1.07, .92); } 62% { transform: translateY(-11px) rotate(13deg); } 75% { transform: rotate(8deg) scale(1.07, .92); } }
-:is(.danca, .corre, .acena-e, .acena-d) .rabo { animation: abanar .28s ease-in-out infinite alternate; }
-@keyframes abanar { from { transform: rotate(-14deg); } to { transform: rotate(16deg); } }
-:is(.voa, .danca) .asa { --bate: 95deg; animation: bater .16s ease-in-out infinite alternate; }
-:is(.voa, .danca) .asa.direita { --bate: -95deg; }
-@keyframes bater { to { transform: rotate(var(--bate)); } }
 .chora .jeito { animation: solucar .5s ease-in-out infinite; }
 @keyframes solucar { 0%, 100% { transform: scale(1.03, .93); } 35% { transform: translateX(-1px) scale(1, .98); } 60% { transform: translateX(1.2px) scale(1.03, .92); } }
 .chora .lagrimas { display: block; }
@@ -70,7 +56,7 @@ i { font-style: normal; }
 .casa.todos { fill: var(--telha); }
 .casa.escolha { fill: var(--sol); }
 .casa.ponta { fill: var(--verde); stroke: #fff7e6; }
-.placar { fill: #fff; stroke: var(--tinta); stroke-width: 9; }
+.placar { fill: #f7efd9; stroke: var(--tinta); stroke-width: 9; }
 .sinal { fill: #fff; }
 .escolha + .sinal { fill: var(--tinta); }
 .placa { font: 400 26px/1 'Titan One', sans-serif; fill: #fff; }
@@ -80,12 +66,6 @@ i { font-style: normal; }
 @keyframes chama { 50% { transform: translateY(-7px); } }
 .corre .corpo { animation: correr .17s ease-in-out infinite; }
 @keyframes correr { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-11px) rotate(8deg) scale(1, 1.05); } }
-.rebola .corpo { animation: rebolar .34s ease-in-out infinite; }
-@keyframes rebolar { 0%, 100% { transform: rotate(-11deg); } 50% { transform: translateY(-4px) rotate(11deg); } }
-.pula .corpo { animation: pular .34s ease-in-out infinite; }
-@keyframes pular { 0%, 100% { transform: scale(1.14, .8); } 50% { transform: translateY(-36px) scale(.92, 1.14); } }
-.voa .corpo { animation: planar .34s ease-in-out infinite alternate; }
-@keyframes planar { from { transform: translateY(-34px) rotate(8deg); } to { transform: translateY(-42px) rotate(12deg); } }
 
 /* ---------- Lugares que reagem e surpresas das casas ---------- */
 .vivo { pointer-events: none; }
@@ -102,18 +82,6 @@ i { font-style: normal; }
 @keyframes espalhar { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
 .centelha { fill: var(--sol); stroke: #7a4b12; stroke-width: 2; opacity: 0; animation: soltar 1.2s ease-out both; }
 @keyframes soltar { 0% { transform: translateY(40px); opacity: 0; } 20%, 60% { opacity: 1; } 100% { transform: translateY(-46px); opacity: 0; } }
-.jato { fill: none; stroke: #dff6fb; stroke-width: 7; stroke-linecap: round; animation: surgir 3.2s ease both; }
-@keyframes surgir { from, to { opacity: 0; } 12%, 84% { opacity: 1; } }
-.borrifo { fill: #e9fafd; opacity: 0; animation: borrifar .9s ease-out 3; }
-@keyframes borrifar { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(calc(var(--dx) * .6), -70px); opacity: 1; } 100% { transform: translate(var(--dx), 34px); opacity: 0; } }
-.badaladas path { fill: none; stroke: #fff6ea; stroke-width: 7; stroke-linecap: round; opacity: 0; animation: surgir 1.1s ease-out 3; }
-.petala { fill: #ffd65c; stroke: #c98a12; stroke-width: 1; opacity: 0; animation: flutuar 2.2s ease-in both; }
-@keyframes flutuar { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 50% { transform: translate(var(--dx), 50px); } 100% { transform: translate(calc(var(--dx) * .4), 118px); opacity: 0; } }
-.lampadas circle { fill: #fff3b8; animation: piscar .7s steps(1, end) 5 both; }
-.lampadas .impar { animation-delay: .35s; }
-@keyframes piscar { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
-.nota { fill: #fff6ea; stroke: #1c1418; stroke-width: 2; opacity: 0; animation: cantar 2s ease-out both; }
-@keyframes cantar { 0% { opacity: 0; transform: none; } 15%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(18px, -130px) rotate(12deg); } }
 .espia { animation: espiar 3.2s ease-in-out both; }
 @keyframes espiar { 0%, 100% { transform: translateY(95px); } 16%, 36% { transform: none; } 46% { transform: rotate(-9deg); } 58% { transform: rotate(9deg); } 68%, 82% { transform: none; } }
 .nos-pneus { animation: pneus 3s ease-in-out both; }
@@ -143,25 +111,10 @@ i { font-style: normal; }
 .claquete .grande { font-size: 112px; }
 .bate { animation: bater-claquete .5s .28s cubic-bezier(.6, 0, 1, .6) both; }
 @keyframes bater-claquete { from { transform: rotate(-27deg); } 55% { transform: none; } 72% { transform: rotate(-5deg); } to { transform: none; } }
-.salta { animation: saltar .95s .3s both; }
-@keyframes saltar { 0% { transform: translateY(420px) scale(.9, 1.1); animation-timing-function: cubic-bezier(.15, .7, .4, 1); } 52% { transform: translateY(-90px) scale(.96, 1.06); animation-timing-function: cubic-bezier(.6, 0, .9, .5); } 80% { transform: scale(1.1, .88); } 100% { transform: none; } }
-.luz { opacity: .5; }
-.pano.e { --vai: -360px; }
-.pano.d { --vai: 360px; }
-.abre .pano { transform: translateX(var(--vai)); animation: abrir-pano .6s .1s ease-in-out backwards; }
-@keyframes abrir-pano { from { transform: none; } }
-.fecha .pano { animation: fechar-pano .55s 2.1s ease-in both; }
-@keyframes fechar-pano { from { transform: translateX(var(--vai)); } to { transform: none; } }
 .confete { opacity: 0; animation: jogar 1.6s cubic-bezier(.1, .7, .3, 1) both; }
 @keyframes jogar { 0% { transform: translateY(-120px); opacity: 0; } 2%, 65% { opacity: 1; } 100% { transform: translateY(calc(var(--ate) * -1)) rotate(200deg); opacity: 0; } }
 .estrela { opacity: 0; animation: pregar .45s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes pregar { from { transform: scale(0) rotate(-90deg); } to { opacity: 1; } }
-.encolhe { animation: levar 1.5s .5s both; }
-@keyframes levar { 0%, 10%, 30%, 50%, 70%, 100% { transform: none; } 18% { transform: translateX(16px) rotate(7deg); } 38% { transform: translateX(-16px) rotate(-7deg); } 58% { transform: translateX(12px) rotate(5deg); } 78% { transform: translateX(-10px) rotate(-5deg); } }
-.voa-tomate { opacity: 0; animation: atirar .38s linear both; }
-@keyframes atirar { 0% { transform: translate(var(--dx), 160px) rotate(var(--giro)); opacity: 1; } 50% { transform: translate(calc(var(--dx) * .5), -40px) rotate(calc(var(--giro) * .5)); } 96% { transform: none; opacity: 1; } 100% { opacity: 0; } }
-.mancha { opacity: 0; animation: esborrachar .16s ease-out both; }
-@keyframes esborrachar { from { transform: scale(.2); } to { transform: none; opacity: 1; } }
 .desce { animation: descer 1.5s .1s cubic-bezier(.3, .2, .5, 1) both; }
 @keyframes descer { 0% { transform: translateY(-620px) rotate(9deg); } 35% { transform: translateY(-330px) rotate(-8deg); } 70% { transform: translateY(-80px) rotate(5deg); } 100% { transform: none; } }
 .velame { animation: some .4s 2.1s ease-in both; }
@@ -186,7 +139,7 @@ i { font-style: normal; }
 .palco .suspense::before { left: 2000px; right: 2000px; top: 2000px; bottom: 2000px; box-shadow: inset 0 0 130px 46px #d3301c; }
 @keyframes pulsar { 0% { opacity: .9; } 45% { opacity: .25; } 60% { opacity: .55; } 100% { opacity: .15; } }
 /* Aparelho lento */
-.leve .confetes > :nth-child(even), .leve .fumaca:nth-child(even), .leve .petala:nth-child(even) { display: none; }
+.leve .confetes > :nth-child(even), .leve .fumaca:nth-child(even) { display: none; }
 .leve .suspense::before { animation: none; opacity: .5; }
 .leve .podio .danca .jeito { animation-iteration-count: 8; }
 
@@ -221,13 +174,7 @@ i { font-style: normal; }
 .medalhas span { font-size: .85em; }
 .celular .medalhas { width: 100%; max-width: 420px; gap: 8px; }
 .celular .medalhas li { padding: 8px 12px; border: 2px solid var(--tinta); border-radius: 14px; background: #fff; }
-.dado .lado { fill: #000; opacity: .35; }
-.dado .borda { fill: none; stroke: var(--tinta); stroke-width: 9; }
-.face { font: 400 160px/1 'Titan One', sans-serif; fill: #fff; text-anchor: middle; }
-.vidro { fill: #e9f4fa; }
-.areia { fill: var(--sol); }
-.contorno { fill: none; stroke: var(--tinta); stroke-width: 9; stroke-linejoin: round; }
-.tampa { stroke: var(--tinta); stroke-width: 20; stroke-linecap: round; }
+.face { font: 400 160px/1 'Titan One', sans-serif; fill: #fff3d0; text-anchor: middle; }
 .segundos { font: 400 170px/1 'Titan One', sans-serif; text-anchor: middle; }
 .segundos.pouco { fill: var(--alerta); }
 
@@ -237,7 +184,8 @@ i { font-style: normal; }
 .palco { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; font-size: 40px; line-height: 1.2; }
 .mapa { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .mapa > svg { grid-area: 1 / 1; min-height: 0; }
-.palco .mapa { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: url(praca.jpg) 0 0 / 1920px 1080px; }
+.palco .mapa { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: url(militar/quartel.jpg) 0 0 / 1920px 1080px; }
+.palco .mapa[data-cenario=grande] { background-image: url(militar/quartel-grande.jpg); }
 .lado { position: absolute; left: 1244px; right: 40px; top: 40px; bottom: 40px; display: flex; flex-direction: column; gap: 26px; color: #fff; }
 .equipes { flex: none; list-style: none; padding: 0; margin-right: 96px; display: grid; gap: 10px; }
 .equipes li { display: flex; align-items: center; gap: 16px; height: 96px; padding: 0 24px 0 12px; border-radius: 48px; background: var(--painel); }
@@ -376,7 +324,7 @@ i { font-style: normal; }
 .relogio.pouco { color: var(--alerta); }
 .celular .palavra { font-size: 42px; }
 .marcar { display: flex; gap: 8px; }
-.marcar button { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 68px; padding: 4px 8px; border-radius: 18px; background: #16885a; color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; }
+.marcar button { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 68px; padding: 4px 8px; border-radius: 18px; background: #55662b; color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; }
 .marcar .bicho { flex: none; width: 40px; height: 54px; }
 .marcar button:not(:only-child) { font-size: 15px; }
 .marcar.n3 button, .marcar.n4 button { flex-direction: column; gap: 2px; padding: 8px 4px; }
