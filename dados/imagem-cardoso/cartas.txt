@@ -1,0 +1,80 @@
+# A carta 1 tem o primeiro item de cada categoria, a carta 2 o segundo, e assim por diante.
+# Toda categoria precisa ter a mesma quantidade, sem repetir nada no baralho. Item novo entra no fim.
+[P] Pessoa, lugar ou animal
+carteiro, girafa, farmácia, pirata, pinguim, rodoviária, dentista, canguru, padaria, palhaço
+polvo, aeroporto, bailarina, tartaruga, biblioteca, goleiro, elefante, elevador panorâmico, garçom, pavão
+cemitério, astronauta, caranguejo, lavanderia, motorista de ônibus, macaco, hospital, sereia, galinha, açougue
+bombeiro, cobra, igreja, cabeleireiro, cavalo, zoológico, maestro, morcego, posto de gasolina, rainha
+bicho-preguiça, praia, cozinheiro, formiga, delegacia, vovó, touro, salão de festas, vampiro, camarão
+lixeiro, tamanduá, farol, noiva, leão, fazenda, fotógrafo, coruja, circo, lutador de sumô
+tubarão, pedreiro, caverna, abelha, soldado, museu, pescador, gorila, piscina pública, bruxa
+coelho, escola, mágico, aranha, feira livre, juiz de futebol, onça-pintada, ilha deserta, robô, pato
+surfista, cachoeira, minhoca, múmia, supermercado, camelo, costureira, avestruz, estádio, gêmeos
+mosquito, piloto de avião, castelo, rato, cantora de ópera, banheiro, caubói, hipopótamo, vulcão, enfermeira
+beija-flor, prisão, pintor de parede, jacaré, borracharia, anjo, lesma, guarda de trânsito, deserto, urubu
+professora, golfinho, oficina mecânica, Papai Noel, porco-espinho, montanha, garimpeiro, flamingo, cinema, zumbi
+[O] Objeto
+guarda-chuva, escova de dentes, violão, tesoura, óculos, martelo, telefone, vassoura, chave, balão
+secador de cabelo, mochila, relógio de pulso, panela de pressão, escada, bola de boliche, ventilador, garfo, lanterna, coroa
+serrote, batom, controle remoto, gangorra, pente, carrinho de mão, abridor de latas, travesseiro, binóculo, patins
+liquidificador, anel, mangueira, tambor, rede de dormir, lupa, cinto, máquina de lavar, flauta, colher
+cadeado, chapéu, bicicleta, espelho, fósforo, câmera fotográfica, furadeira, fio dental, baú, sanfona
+luva de boxe, regador, teclado, algemas, peneira, ioiô, muleta, sino, esponja, gravata
+microfone, pá, ferro de passar, dado, cortador de grama, mamadeira, arco e flecha, saca-rolhas, sabonete, paraquedas
+estilingue, caneta, torneira, máscara, balança, agulha, trompete, cofre, desentupidor, leque
+cadeira de rodas, apito, grampeador, skate, rolo de macarrão, boné, extintor, papel higiênico, pandeiro, lápis
+aspirador de pó, bengala, garrafa térmica, catapulta, capacete, tapete, perfume, pião, churrasqueira, brinco
+trena, canoa, espeto, quebra-cabeça, prancha de surfe, maçaneta, colar, barraca de camping, alicate, pipa
+alto-falante, cabide, motosserra, fantoche, chinelo, telescópio, bomba de ar, caixa de ovos, piano, âncora
+[A] Ação
+espirrar, nadar, dirigir, chorar, varrer o chão, pular corda, bocejar, fritar um ovo, escalar, aplaudir
+tropeçar, tomar banho, cochichar, pescar, trocar fralda, dar cambalhota, roncar, martelar o dedo, remar, piscar
+abraçar, engatinhar, tirar leite da vaca, pentear o cabelo, mergulhar, procurar, coçar as costas, estender roupa, atirar, rezar
+mastigar chiclete, vestir a calça, lavar a louça, escorregar, soprar velinhas, empurrar, gargarejar, sambar, cavar, pintar as unhas
+acordar atrasado, escrever, sentir frio, regar as plantas, fugir, tirar uma selfie, descascar banana, carregar peso, beijar, equilibrar
+fazer a barba, abrir uma janela, assobiar, patinar no gelo, rasgar, trocar o pneu, soluçar, dançar forró, amarrar o cadarço, ninar
+costurar, sentir medo, jogar fora, cortar cebola, bater à porta, engasgar, marchar, colher frutas, passar protetor solar, espiar
+mandar beijo, montar a cavalo, amassar pão, cair da cama, telefonar, pedir carona, lixar, chutar, comer espaguete, desmaiar
+tocar campainha, esconder, queimar a língua, contar dinheiro, digitar, subir em árvore, levar choque, pesar, rir até chorar, ajoelhar
+passar roupa, sentir cheiro ruim, girar, comemorar um gol, embrulhar presente, tirar a sobrancelha, puxar, tomar injeção, pular a janela, pagar
+pedir silêncio, tomar sopa, serrar, andar na ponta dos pés, matar uma barata, mostrar a língua, cantar no chuveiro, jogar a rede, bronzear, assar
+estacionar, tremer, acender fogueira, medir, espremer laranja, tirar o sapato, dar autógrafo, balançar, sentir calor, adormecer
+[D] Difícil
+saudade, trânsito parado, conta de luz, sonâmbulo, eco, mentira, gravidade, segunda-feira, fofoca, areia movediça
+ressaca do mar, dieta, arrependimento, buraco negro, impostos, pulga atrás da orelha, labirinto, herança, coincidência, inflação
+amor à primeira vista, senha esquecida, eclipse, preguiça de domingo, democracia, pé frio, eletricidade, aquecimento global, vergonha alheia, fila do banco
+miragem, máquina do tempo, memória, bateria fraca, promoção imperdível, plano B, ciúme, fuso horário, sorte grande, horário de verão
+alergia, economia, água na boca, invisível, pé de meia, justiça, metamorfose, ilusão de ótica, atestado médico, fim do mundo
+coragem, sexto sentido, carta anônima, liquidação, insônia, sombra, pagar o pato, esquecimento, torcicolo, sinal fechado
+reciclagem, tradição, dor de cotovelo, oxigênio, sinal de internet, adolescência, pesadelo, ponto cego, teoria, aposentadoria
+chorar sobre o leite derramado, evolução, agulha no palheiro, futuro, erro de português, greve, passado, mau humor, déjà vu, milagre
+câmera lenta, engolir sapo, orgulho, temperatura, equador, energia solar, paciência, segredo de família, falta de educação, superstição
+quebrar o gelo, alma gêmea, noite em claro, fração, vizinho barulhento, hipnose, cara de pau, independência, amnésia, infância
+chá de cadeira, clone, prazo de validade, voto secreto, boca de siri, maioria, maré baixa, nostalgia, encruzilhada, sentença
+pão-duro, orelha de abano, infinito, mudança de assunto, sétimo céu, fotossíntese, inveja, mão de vaca, digestão, destino
+[L] Lazer
+vôlei de praia, truco, montanha-russa, caraoquê, xadrez, pular carnaval, sinuca, acampamento, ginástica olímpica, churrasco com amigos
+esconde-esconde, natação, O Rei Leão, pescaria, tênis, palavras cruzadas, festa junina, capoeira, Titanic, futebol de botão
+ioga, roda-gigante, teatro de marionetes, basquete, dominó, piquenique, boliche, samba, dança das cadeiras, salto com vara
+Homem-Aranha, asa-delta, amarelinha, rapel, bingo, golfe, videogame, aula de dança, cabo de guerra, O Mágico de Oz
+handebol, trilha na mata, mímica, corrida de saco, esgrima, parque aquático, pega-pega, balé, Chapeuzinho Vermelho, maratona
+escultura de areia, batalha naval, rodeio, Branca de Neve, futebol de salão, hidroginástica, jogo da velha, tiro ao alvo, desfile de moda, queimada
+Os Três Porquinhos, mergulho com cilindro, pebolim, carrossel, stand-up paddle, musculação, trem-fantasma, show de rock, peteca, filme de terror
+banho de mangueira, pular ondas, kart, pingue-pongue, jogo da memória, arremesso de peso, Pinóquio, passeio de barco, cama elástica, tango
+festa do pijama, caça ao tesouro, nado sincronizado, King Kong, bolinha de gude, caminhada, hipismo, coral, Cinderela, bambolê
+paintball, jogo de dardos, Tarzan, cruzeiro, estátua, leitura, frevo, caiaque, tirolesa, Peter Pan
+telefone sem fio, carrinho bate-bate, Harry Potter, karatê, valsa, canastra, escotismo, João e Maria, motocross, jardinagem
+luta livre, cabra-cega, revezamento, patinação artística, jet ski, origami, aquário, Aladdin, polo aquático, balonismo
+[M] Mix
+arco-íris, pipoca, dor de barriga, sorvete, terremoto, aniversário, melancia, relâmpago, casamento, fantasma
+espinha de peixe, lua cheia, bolo de chocolate, tatuagem, Natal, furacão, café, ovo de Páscoa, engarrafamento, cachorro-quente
+neve, bexiga cheia, feijoada, estrela cadente, mudança de casa, abacaxi, bigode, primeiro beijo, teia de aranha, pizza
+piolho, chuva de granizo, formatura, coco, catapora, pegada, pamonha, curto-circuito, milho, queda de braço
+bafo, rabo de cavalo, greve de fome, churros, nó na garganta, disco voador, pimenta, unha encravada, avalanche, brigadeiro
+dia da mentira, cacto, maremoto, cabelo arrepiado, queijo derretido, réveillon, perna quebrada, girassol, cócegas, macarronada
+fogos de artifício, olho roxo, chimarrão, apagão, dente de leite, banana, buzina, goteira, chulé, uva
+enterro, algodão-doce, nevoeiro, batizado, pastel de feira, tosse, bolha de sabão, pinhão, lama, aliança
+barriga de grávida, gelo, vaga-lume, musgo, pôr do sol, ovo cozido, cabelo cacheado, mordida, coxinha, trovoada
+enchente, covinha, sanduíche, meteoro, calo no pé, lasanha, gol contra, sobremesa, incêndio, morango
+careca, redemoinho, rapadura, cabeça de alho, quentão, buquê, geada, pé de feijão, limonada, sardas
+despedida, cogumelo, tempestade no mar, pum, caldo de cana, impressão digital, tapioca, açaí, lua de mel, onda gigante

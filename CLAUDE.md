@@ -12,6 +12,8 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 
 - Sorteio (`/sorteio`): `lib/sorteio/` (`regras.js` puro, `servidor.js` salas, SSE e gravação) e `public/sorteio/` (`balde.js` o balde e o papel que abre, usado pela TV e pelo modo de um celular; `tv.js`, `celular.js`).
 
+- Imagem Cardoso (`/imagem-cardoso`): `lib/imagem-cardoso/` (`regras.js` puro, com `visao`; `cartas.js`; `servidor.js` salas, SSE, relógio e WebSocket do desenho), `dados/imagem-cardoso/cartas.txt` e `public/imagem-cardoso/` (`tabuleiro.js` a luva, `tv.js`, `celular.js`, `lapis.js` o dedo na folha, `tipos.js` os tipos de casa, que o servidor também usa). A folha e o relógio vêm do Traço Secreto.
+
 - Jogos em teste (`/experimentar`), prévias fora do carrossel: `public/experimentar/js/catalogo.js` é a lista (servidor e telas usam a mesma), `js/tv.js`, `js/celular.js` e `js/mesa.js` são as três telas comuns, e cada jogo tem `jogos/ID.js` e `ID.css`. Os de TV têm as regras em `public/experimentar/regras/`, e `sala.js` cuida de gente, robôs e relógio. `velocidade` em `criarServidor` acelera as partidas nos testes.
 
 ## Decisões
@@ -88,6 +90,8 @@ Comandos: `npm start`, `npm test`. Node 22, duas dependências (`qrcode-generato
 - 2026-12-31, pedido do dono: seis cores no desenho do Traço Secreto, só as principais (`CORES` em `folha.js`). Escolhas do Claude: preto, vermelho, azul, amarelo, verde e marrom, começando na cor do time.
 - 2026-12-31, pedido do dono: Sorteio de nomes, comandado pelo celular, com um balde de papeizinhos se mexendo na TV. Ao sortear, um abre com o efeito do papel amassado do Traço Secreto (ao contrário), e cada nome sai uma vez só. Ele mandou publicar direto, sem prévia nem imagens: o balde é desenhado em SVG. Escolhas do Claude: o celular só mostra o nome depois que o papel abre na TV (`SUSPENSE`); nome repetido não entra; 7 segundos depois do último, a TV mostra a ordem inteira; os nomes ficam guardados na sala por 180 dias sem uso.
 - 2026-12-31, pedido do dono: Sorteio com o tema Ano Novo (praia à noite, balde dourado, fogos quando o nome abre). `TEMA` em `comum.js`; com `''` volta o amarelo de sempre, e aí trocar também a capa (`public/jogos/sorteio.jpg`), a cor no `hub.html` e o `theme-color`.
+- 2026-12-31, pedido do dono: Imagem Cardoso, jogo de mímica em equipes com a mecânica do clássico de desenho que ele tem em casa (foto), e as funções já aprimoradas no CARDOSO 9. O nome é escolha dele. Do jogo comercial vêm só as regras: tabuleiro (a trilha em volta de uma luva de mímico), cartas e textos são nossos. Não usar trilha de hexágonos, fundo azul nem as palavras da foto.
+- Imagem Cardoso, escolhas do Claude: o clássico é de desenho e ele pediu mímica, então Mímica é o padrão, e Desenho e Os dois ficam no cadastro; quem acerta joga de novo (dá para desligar); só ganha quem acerta estando no Fim. A carta mostra só a linha sorteada, e as outras cinco valem outro dia: são 720 palavras, e nenhuma volta à sala antes de saírem todas da categoria. Qualquer celular marca o acerto, porque quem faz mímica está com as mãos ocupadas. O dono joga: não listar as palavras em mensagem nem na prévia.
 - `REGRAS` em `lib/jogo.js` sobe quando uma partida em andamento não puder continuar; a mesa volta ao cadastro com os personagens e as vitórias.
 - O nome aparece em `index.html`, `hub.html`, em `logo()` de `ui.js`, `server.js` e `package.json`.
 - A cada entrega, subir a versão no `package.json` e acrescentar o item em `ajuda.js` (Novidades).

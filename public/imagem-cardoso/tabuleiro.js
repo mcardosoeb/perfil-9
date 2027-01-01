@@ -1,0 +1,112 @@
+// O tabuleiro: a trilha dá a volta numa luva de mímico, do Início ao Fim, e a palma mostra o dado e a ampulheta.
+// É um SVG só, usado na TV e no modo de um celular. Só `transform` se mexe, por causa da TV.
+import { animal } from '../js/animais.js';
+import { tipoDaCasa } from './tipos.js';
+import { calmo, CATEGORIAS, LETRAS } from './comum.js';
+
+const CAMINHO = 'M150 975C122 880 110 800 110 700V215A85 85 0 0 1 280 215V430A40 40 0 0 0 360 430V145A85 85 0 0 1 530 145V430A40 40 0 0 0 610 430V205A85 85 0 0 1 780 205V500C780 570 838 572 868 524L908 458A84 84 0 0 1 1052 546L872 812C822 884 770 920 745 975';
+const TODOS = '<g class="sinal"><circle cx="-13" cy="-7" r="5.500"/><circle cx="13" cy="-7" r="5.500"/><circle cy="-11" r="7"/><path d="M-22 12c0 -16 18 -16 18 0zM4 12c0 -16 18 -16 18 0z"/><path d="M-12 16c0 -24 24 -24 24 0z"/></g>';
+const ESCOLHA = '<g class="sinal"><path d="M-6 18C-15 9 -19 3 -15 0 -12 -2 -9 1 -6 4V-17a4.500 4.500 0 0 1 9 0V-4C14 -5 18 -1 17 7L14 18Z"/></g>';
+const PONTOS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+const VIDRO = 'M-62 -112H62C62 -50 12 -26 12 0S62 50 62 112H-62C-62 50 -12 26 -12 0S-62 -50 -62 -112Z';
+const dormir = (ms) => new Promise((r) => { setTimeout(r, ms); });
+
+const face = (f) => (typeof f === 'number'
+  ? `<rect x="-105" y="-105" width="210" height="210" rx="42" fill="#fff"/>${PONTOS[f].map(([x, y]) => `<circle cx="${x * 56}" cy="${y * 56}" r="21" fill="#1c1418"/>`).join('')}`
+  : `<rect x="-105" y="-105" width="210" height="210" rx="42" fill="${CATEGORIAS[f].cor}"/><text y="57" class="face">${f}</text>`);
+
+export function criarTabuleiro(caixa, { som = null } = {}) {
+  caixa.innerHTML = `<svg class="tabuleiro" viewBox="28 -12 1116 1118" role="img" aria-label="Tabuleiro"><defs><clipPath id="ampola"><path d="${VIDRO}"/></clipPath></defs><path class="luva" d="${CAMINHO}Z"/>
+    <path class="costura" d="M300 620V745M445 600V745M590 620V745"/><path class="punho" d="M122 965h650v70H122z"/><path class="listras" d="M170 965v70M232 965v70M294 965v70M356 965v70M418 965v70M480 965v70M542 965v70M604 965v70M666 965v70M728 965v70"/>
+    <path class="trilho" d="${CAMINHO}"/><g class="casas"></g><g class="palma" transform="translate(445 690)"></g><g class="pecas"></g></svg>`;
+  const svg = caixa.firstChild, trilho = svg.querySelector('.trilho'), palma = svg.querySelector('.palma'), pecas = svg.querySelector('.pecas');
+  const inteiro = trilho.getTotalLength();
+  let pontos = [], casas = 0, naPalma = '', fechado = false, areia = null;
+  const onde = {}; // equipe -> casa em que o bicho está desenhado
+
+  function desenharCasas(n) {
+    casas = n;
+    pontos = Array.from({ length: n + 1 }, (_, i) => { const p = trilho.getPointAtLength(inteiro * i / n); return [p.x, p.y]; });
+    const raio = Math.min(40, inteiro / n * 0.41);
+    svg.querySelector('.casas').innerHTML = pontos.map(([x, y], i) => {
+      const tipo = tipoDaCasa(i, n), ponta = i === 0 || i === n, s = (ponta ? 50 : raio) / 33;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"><circle class="casa ${ponta ? 'ponta' : tipo}" r="33"/>${tipo === 'todos' ? TODOS : tipo === 'escolha' ? ESCOLHA : ''}</g>`;
+    }).join('') + [[0, 'Início'], [n, 'Fim']].map(([i, t]) => `<text class="placa" x="${pontos[i][0]}" y="${pontos[i][1] + 122}" text-anchor="middle">${t}</text>`).join('');
+  }
+
+  const TAM = 1.55;
+  // Mais de um bicho na mesma casa: eles se afastam um pouco.
+  function lugar(id, casa) {
+    const juntos = Object.keys(onde).filter((k) => onde[k] === casa), i = juntos.indexOf(String(id)), n = juntos.length;
+    const [x, y] = pontos[casa];
+    return `translate(${(x + (i - (n - 1) / 2) * 44).toFixed(1)}px, ${(y + 8 + (i % 2) * 14).toFixed(1)}px) scale(${n > 2 ? TAM * 0.86 : TAM})`;
+  }
+  const arrumar = () => { for (const g of pecas.children) g.style.transform = lugar(g.dataset.id, onde[g.dataset.id]); };
+
+  function mostrar(e, { menos = null } = {}) {
+    if (casas !== e.config.casas) desenharCasas(e.config.casas);
+    const chave = e.equipes.map((q) => q.id + q.cor).join();
+    if (pecas.dataset.chave !== chave) {
+      pecas.dataset.chave = chave;
+      for (const k of Object.keys(onde)) delete onde[k];
+      pecas.innerHTML = e.equipes.map((q) => `<g class="peca" data-id="${q.id}"><g class="pulo">${animal(q.cor)}</g></g>`).join('');
+      for (const q of e.equipes) onde[q.id] = q.casa;
+    }
+    // `menos`: o bicho que ainda vai andar, na casa de onde ele sai.
+    for (const q of e.equipes) onde[q.id] = menos && q.id === menos.equipe ? menos.de : q.casa;
+    arrumar();
+    const vez = e.fase === 'cadastro' ? null : e.equipes[e.vez]?.id;
+    for (const g of pecas.children) g.classList.toggle('vez', Number(g.dataset.id) === vez);
+  }
+
+  async function andar({ equipe, de, para }) {
+    const g = pecas.querySelector(`[data-id="${equipe}"]`);
+    if (!g) return;
+    pecas.append(g); // por cima dos outros
+    for (let c = de + 1; c <= para && !fechado; c++) {
+      onde[equipe] = c;
+      g.classList.remove('pula');
+      void g.getBoundingClientRect();
+      if (!calmo()) g.classList.add('pula');
+      arrumar();
+      som?.tocar('carimbo', { volume: 0.25 });
+      await dormir(calmo() ? 60 : 330);
+    }
+    g.classList.remove('pula');
+  }
+
+  function por(html) { if (naPalma !== html) { naPalma = html; palma.innerHTML = html; svg.classList.toggle('ocupada', Boolean(html)); areia = null; } }
+  const dado = (f, t = '') => `<g class="dado" transform="${t}"><rect x="-105" y="-93" width="210" height="210" rx="42" class="lado"/>${face(f)}<rect x="-105" y="-105" width="210" height="210" rx="42" class="borda"/></g>`;
+  // O resultado já veio do servidor: o dado só rola até ele.
+  async function rolar(final) {
+    const faces = typeof final === 'number' ? [1, 2, 3, 4, 5, 6] : LETRAS;
+    if (!calmo()) {
+      som?.tocar('../../sons/tambor', { volume: 0.5 });
+      for (let i = 0; i < 11 && !fechado; i++) {
+        por(dado(faces[(i * 5 + 1) % 6], `translate(${Math.sin(i * 1.7) * 70} ${-Math.abs(Math.sin(i * 1.1)) * 60}) rotate(${i * 67}) scale(.8)`));
+        await dormir(70 + i * 8);
+      }
+    }
+    som?.tocar('carimbo', { volume: 0.8 });
+    por(dado(final));
+    await dormir(calmo() ? 300 : 750);
+  }
+
+  return {
+    mostrar, andar, rolar,
+    dado: (f) => por(dado(f)),
+    vazio: () => por(''),
+    ampulheta(s, total) {
+      por(`<g class="ampulheta" transform="translate(-130 0)"><path class="vidro" d="${VIDRO}"/>
+        ${[['some', -112], ['sobe', 0]].map(([c, y]) => `<svg x="-62" y="${y}" width="124" height="112" viewBox="-62 ${y} 124 112"><g clip-path="url(#ampola)"><rect class="areia ${c}" x="-62" y="${y}" width="124" height="112"/></g></svg>`).join('')}
+        <path class="contorno" d="${VIDRO}"/><path class="tampa" d="M-78 -118H78M-78 118H78"/></g><text class="segundos" x="100" y="58"></text>`);
+      areia ??= { some: palma.querySelector('.some'), sobe: palma.querySelector('.sobe'), texto: palma.querySelector('.segundos') };
+      const foi = 1 - s / total;
+      areia.some.style.transform = `translateY(${112 * foi}px)`;
+      areia.sobe.style.transform = `translateY(${112 * (1 - foi * 0.8)}px)`;
+      areia.texto.textContent = s;
+      areia.texto.classList.toggle('pouco', s <= 10);
+    },
+    fechar() { fechado = true; },
+  };
+}

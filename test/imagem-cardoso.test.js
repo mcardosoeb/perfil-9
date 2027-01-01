@@ -1,0 +1,173 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import WebSocket from 'ws';
+import { carregarCartas, lerCartas } from '../lib/imagem-cardoso/cartas.js';
+import { aplicar, LETRAS, novaSala, PERSONAGENS, tipoDaCasa, visao } from '../lib/imagem-cardoso/regras.js';
+import { PERSONAGENS as DO_CARDOSO_9 } from '../lib/jogo.js';
+import { criarServidor } from '../server.js';
+
+const cartas = carregarCartas(new URL('../dados/imagem-cardoso', import.meta.url).pathname);
+const A = 'aparelho-a', B = 'aparelho-b';
+const mesa = (config = {}, equipes = 2) => {
+  const ctx = { cartas, vistas: {}, sorteio: Math.random, agora: 1000 };
+  const fazer = (e, tipo, dados = {}) => aplicar(e, { tipo, aparelho: A, ...dados }, ctx);
+  let e = fazer(novaSala('ABCD'), 'configurar', config);
+  for (let i = 2; i < equipes; i++) e = fazer(e, 'novaEquipe');
+  e.equipes.forEach((q, i) => { for (const n of ['x', 'y']) e = fazer(e, 'adicionar', { equipe: q.id, nome: n + i }); });
+  return { ctx, fazer, e: fazer(e, 'iniciar') };
+};
+// Vai até a palavra estar valendo.
+const abrir = (m, e) => m.fazer(m.fazer(e, 'abrir', { letra: 'A' }), 'valer');
+
+test('o baralho tem mais de 100 cartas de 6 itens, sem repetir nada', () => {
+  assert.ok(cartas.length >= 100);
+  const todos = cartas.flatMap((c) => LETRAS.map((l) => c[l].normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()));
+  assert.equal(new Set(todos).size, cartas.length * 6);
+  assert.ok(todos.every((t) => t && t.length <= 34));
+  assert.throws(() => lerCartas('[P] x\na, b\n[O] y\na'), /categoria O/);
+});
+
+test('os personagens são os do CARDOSO 9', () => {
+  const nomes = Array.isArray(DO_CARDOSO_9) ? Object.fromEntries(DO_CARDOSO_9.map((p) => [p.cor, p.nome])) : DO_CARDOSO_9;
+  assert.deepEqual(PERSONAGENS, nomes);
+});
+
+test('no Início todos jogam, e quem acerta anda o número do dado e continua', () => {
+  const m = mesa();
+  let { e } = m;
+  assert.deepEqual([e.tipo, e.reps.length], ['todos', 2]);
+  const outra = e.reps[1].equipe;
+  e = m.fazer(abrir(m, e), 'acertar', { equipe: outra });
+  assert.deepEqual([e.fase, e.resultado.equipe], ['acertou', outra]);
+  m.ctx.sorteio = () => 0.4; // dado 3
+  e = m.fazer(e, 'andar');
+  assert.deepEqual([e.equipes[e.vez].id, e.equipes[e.vez].casa, e.passo.dado, e.tipo, e.reps.length], [outra, 3, 3, 'comum', 1]);
+  // Em casa comum só a equipe da vez pode acertar; se o tempo acaba, a vez passa.
+  const rival = e.equipes[1 - e.vez].id;
+  e = abrir(m, e);
+  assert.throws(() => m.fazer(e, 'acertar', { equipe: rival }), /só joga a equipe da vez/);
+  assert.throws(() => m.fazer(e, 'tempo'), /não acabou/);
+  m.ctx.agora += 60_000;
+  e = m.fazer(e, 'tempo');
+  assert.equal(e.fase, 'errou');
+  e = m.fazer(e, 'seguir');
+  assert.equal(e.equipes[e.vez].id, rival);
+});
+
+test('sem a regra de continuar, a vez passa também no acerto', () => {
+  const m = mesa({ continua: false }, 3);
+  const q = m.e.equipes[m.e.vez].id, e = m.fazer(m.fazer(abrir(m, m.e), 'acertar', { equipe: q }), 'andar');
+  assert.equal(e.vez, (m.e.vez + 1) % 3);
+});
+
+test('só ganha quem acerta estando no Fim, e o acerto marcado errado volta atrás', () => {
+  const m = mesa({ casas: 30 });
+  let { e } = m;
+  const [um, dois] = e.reps.map((r) => r.equipe), casa = (id) => e.equipes.find((q) => q.id === id).casa;
+  e.equipes.find((q) => q.id === um).casa = 29;
+  m.ctx.sorteio = () => 0.9; // dado 6: não precisa do número exato
+  e = m.fazer(m.fazer(abrir(m, e), 'acertar', { equipe: um }), 'andar');
+  assert.deepEqual([casa(um), e.fase, e.tipo], [30, 'vez', 'todos']);
+  e = m.fazer(abrir(m, e), 'acertar', { equipe: um });
+  const { cor } = e.equipes.find((q) => q.id === um);
+  assert.deepEqual([e.fase, e.vitorias[cor], e.placar[um]], ['fim', 1, 2]);
+  e = m.fazer(e, 'corrigir', { equipe: dois });
+  assert.deepEqual([e.fase, e.vitorias[cor], e.placar[um], e.placar[dois]], ['acertou', 0, 1, 1]);
+  e = m.fazer(e, 'corrigir', { equipe: null });
+  assert.deepEqual([e.fase, e.placar[dois]], ['errou', 0]);
+});
+
+test('todos da equipe representam, e dá para desfazer o dado, mas não ver a carta de novo', () => {
+  const m = mesa();
+  let { e } = m;
+  const antes = e.reps[0].id, q = e.reps[0].equipe;
+  e = m.fazer(m.fazer(abrir(m, e), 'acertar', { equipe: q }), 'andar');
+  assert.notEqual(e.reps[0].id, antes);
+  const voltou = m.fazer(e, 'desfazer');
+  assert.deepEqual([voltou.fase, voltou.equipes.find((x) => x.id === q).casa], ['acertou', 0]);
+  assert.throws(() => m.fazer(voltou, 'desfazer'), /desfazer/);
+});
+
+test('o tabuleiro: Início e Fim de todos, e os três tipos de casa aparecem', () => {
+  for (const fim of [30, 50]) {
+    const tipos = Array.from({ length: fim + 1 }, (_, i) => tipoDaCasa(i, fim));
+    assert.deepEqual([tipos[0], tipos[fim]], ['todos', 'todos']);
+    assert.ok(tipos.filter((t) => t === 'escolha').length >= 3 && tipos.filter((t) => t === 'comum').length > fim / 2);
+  }
+});
+
+test('nenhuma palavra volta enquanto houver inédita na categoria', () => {
+  const m = mesa();
+  let e = m.fazer({ ...m.e, tipo: 'escolha' }, 'abrir', { letra: 'L' });
+  const saiu = new Set([e.carta]);
+  while (saiu.size < cartas.length) { m.ctx.agora++; e = m.fazer(e, 'pular'); assert.ok(!saiu.has(e.carta)); saiu.add(e.carta); }
+  const primeira = [...saiu][0];
+  m.ctx.agora++;
+  assert.equal(m.fazer(e, 'pular').carta, primeira);
+});
+
+test('partidas inteiras acabam, e a palavra nunca vaza para a TV nem para outro celular', () => {
+  for (let i = 0; i < 40; i++) {
+    const m = mesa({ casas: [30, 50][i % 2], forma: ['mimica', 'desenho', 'sorteio'][i % 3], continua: i % 4 > 0 }, 2 + (i % 3));
+    let { e } = m, passos = 0;
+    while (e.fase !== 'fim') {
+      assert.ok(++passos < 3000);
+      const tv = visao(e, 'tv', null, cartas), outro = visao(e, 'celular', B, cartas), meu = visao(e, 'celular', A, cartas);
+      if (['carta', 'valendo'].includes(e.fase)) {
+        const palavra = cartas[e.carta][e.letra];
+        assert.equal(meu.segredo, palavra);
+        for (const v of [tv, outro]) { assert.ok(!('segredo' in v) && !('palavra' in v) && !('carta' in v) && !('historico' in v)); assert.ok(!JSON.stringify(v).includes(`"${palavra}"`)); }
+      }
+      if (e.fase === 'vez') e = m.fazer(e, 'abrir', { letra: LETRAS[i % 6] });
+      else if (e.fase === 'carta') e = m.fazer(e, 'valer');
+      else if (e.fase === 'valendo') e = Math.random() < 0.6 ? m.fazer(e, 'acertar', { equipe: e.reps[Math.floor(Math.random() * e.reps.length)].equipe }) : m.fazer(e, 'desistir');
+      else e = m.fazer(e, e.fase === 'acertou' ? 'andar' : 'seguir');
+    }
+    assert.equal(e.equipes.find((q) => q.id === e.resultado.equipe).casa, e.config.casas);
+  }
+});
+
+test('quando todos jogam por mímica, outro representante pode ler a carta; no desenho, não', () => {
+  const m = mesa();
+  const e = m.fazer(m.fazer(m.e, 'abrir'), 'verCarta', { aparelho: B });
+  assert.ok(visao(e, 'celular', B, cartas).segredo);
+  assert.throws(() => m.fazer(e, 'verCarta', { aparelho: 'aparelho-c' }), /Todos os representantes/);
+  const d = mesa({ forma: 'desenho' });
+  assert.throws(() => d.fazer(d.fazer(d.e, 'abrir'), 'verCarta', { aparelho: B }), /só um celular/);
+});
+
+test('servidor: o desenho chega à TV, a sala sobrevive ao reinício, e as telas abrem', async (t) => {
+  const pastaDados = mkdtempSync(join(tmpdir(), 'imagem-'));
+  const ligar = async () => { const s = criarServidor({ pastaDados }); await new Promise((r) => s.listen(0, r)); t.after(() => s.encerrar()); return [s, `http://localhost:${s.address().port}`]; };
+  let [s, base] = await ligar();
+  const post = (rota, corpo) => fetch(`${base}/imagem-cardoso/api${rota}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
+  const { codigo } = await (await post('/salas', {})).json();
+  let rev = 0;
+  const agir = async (tipo, dados) => { const r = await post(`/salas/${codigo}/acao`, { tipo, aparelho: A, rev, ...dados }); if (r.ok) ({ rev } = await r.json()); return r.status; };
+  for (const [equipe, nome] of [[1, 'Ana'], [1, 'Bia'], [2, 'Caio'], [2, 'Davi']]) assert.equal(await agir('adicionar', { equipe, nome }), 200);
+  assert.equal(await agir('configurar', { forma: 'desenho' }), 200);
+  for (const tipo of ['iniciar', 'abrir', 'valer']) assert.equal(await agir(tipo), 200);
+  assert.equal(await agir('tempo'), 422);
+  assert.equal(await agir('acertar', { equipe: 1, rev: 1 }), 409);
+
+  const fluxo = (await fetch(`${base}/imagem-cardoso/api/salas/${codigo}/eventos?papel=tv`)).body.getReader();
+  let recebido = '';
+  const esperar = async (texto) => { while (!recebido.includes(texto)) recebido += new TextDecoder().decode((await fluxo.read()).value); };
+  await esperar('"tudo"');
+  const f = JSON.parse(recebido.match(/event: estado\ndata: (.*)/)[1]).folha;
+  const canal = (aparelho) => new Promise((certo, ruim) => { const c = new WebSocket(`${base.replace('http', 'ws')}/imagem-cardoso/api/traco?sala=${codigo}&aparelho=${aparelho}`, { origin: base }); c.on('open', () => certo(c)); c.on('error', ruim); });
+  (await canal(B)).send(JSON.stringify({ t: 'traco', f, i: 1, c: 1, g: 0, o: 0, p: [7, 7] })); // quem não desenha não risca
+  (await canal(A)).send(JSON.stringify({ t: 'traco', f, i: 1, c: 1, g: 0, o: 0, p: [10, 20, 30, 40] }));
+  await esperar('[10,20,30,40]');
+  assert.ok(!recebido.includes('[7,7]') && !recebido.includes('segredo'));
+  await fluxo.cancel();
+  assert.equal(await agir('acertar', { equipe: 1 }), 200);
+  s.encerrar();
+  [s, base] = await ligar();
+  const sala = await (await fetch(`${base}/imagem-cardoso/api/salas/${codigo}`)).json();
+  assert.deepEqual([sala.jogadores, sala.emJogo], [4, true]);
+  for (const tela of ['', '/tv', '/celular', '/um-celular']) assert.match(await (await fetch(`${base}/imagem-cardoso${tela}`)).text(), /\/v\d+\.\d+\.\d+\/imagem-cardoso\/app\.js/);
+});
