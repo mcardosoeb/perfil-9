@@ -11,8 +11,8 @@ export function por(pai, classe, html, dura, naFrente = true) {
   return g;
 }
 
-export function estouro(camada, x, y, raio) {
-  const cor = CORES[Math.floor(Math.random() * CORES.length)], outra = CORES[Math.floor(Math.random() * CORES.length)];
+export function estouro(camada, x, y, raio, cores = CORES) {
+  const cor = cores[Math.floor(Math.random() * cores.length)], outra = cores[Math.floor(Math.random() * cores.length)];
   const raios = (n, de, ate, c, l) => `<path stroke="${c}" stroke-width="${(raio * l).toFixed(1)}" d="${Array.from({ length: n }, (_, i) => {
     const a = ((i + 0.5) / n) * 2 * Math.PI, ponto = (r) => `${(Math.cos(a) * raio * r).toFixed(1)} ${(Math.sin(a) * raio * r).toFixed(1)}`;
     return `M${ponto(de)}L${ponto(ate)}M${ponto(ate + 0.13)}h.1`;

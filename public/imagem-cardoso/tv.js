@@ -1,10 +1,11 @@
 // Tela da TV: o tabuleiro e o que está acontecendo. O celular comanda; o menu existe para ninguém ficar preso nela.
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
+import { bicho, casas, CATEGORIAS, corDe, criarRelogio, daPessoa, daVez, equipe, esc, guardar, ler, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, quem, SELOS, usarTema } from './comum.js';
+import { criarEfeitos } from './efeitos.js';
 import { criarFolha } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 
-const SONS = ['carimbo', 'relogio', 'sineta', 'palmas', 'grafite', '../../sons/tambor', '../../sons/fogos'];
+const SONS = ['carimbo', 'relogio', 'sineta', 'palmas', 'grafite', '../../sons/tambor', '../../sons/fogos', '../../sons/mergulho'];
 const MUSICA = '../../sons/musica/coelho', SEM_CELULAR = 25_000; // um celular que só apagou a tela volta antes disso
 export const falaDoBicho = (som, q, feliz) => som.tocar(`../../sons/${q.cor}-${feliz ? 'feliz' : 'triste'}`, { volume: 0.7 });
 export { SONS };
@@ -16,7 +17,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     <section class="menu" role="dialog" aria-label="Menu" hidden></section></div></div>`;
   const tv = raiz.firstChild, palco = tv.firstChild, $ = (s) => palco.querySelector(s);
   const lado = $('.lado'), quadro = $('.quadro'), cheia = $('.cheia'), menu = $('.menu'), abreMenu = $('.abre-menu'), semSom = $('.sem-som');
-  const som = criarSom(true, SONS), mapa = criarTabuleiro($('.mapa'), { som });
+  const som = criarSom(true, SONS), mapa = criarTabuleiro($('.mapa'), { som }), efeitos = criarEfeitos(palco);
   let e = null, visto = null, ocupado = false, fechada = false, folha = null, recebido = null;
   let musica = ler('imagem-musica') !== 'nao', semCelular = null, dispensado = false, abriuSozinho = false, sumirMouse = null;
 
@@ -30,6 +31,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     mapa.ampulheta(s, visto.config.tempo);
     const n = lado.querySelector('.tempo b');
     if (n) { n.textContent = s; n.classList.toggle('pouco', s <= 10); }
+    efeitos.suspense(s <= 10 && s > 0);
     if (s <= 10 && s > 0) som.manter('relogio', 1300, 0.9);
   });
 
@@ -50,9 +52,10 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     return `<p class="era">A palavra era</p><h1 class="palavra ${tamanho(v.palavra)}">${esc(v.palavra)}</h1>${q ? `<div class="festa">${bicho(q.cor, 'feliz')}</div><h2>${esc(nomeEquipe(q))} acertou!</h2><p class="dica">Agora é jogar o dado e andar</p>` : `<div class="festa">${v.podem.map((id) => bicho(equipe(v, id).cor, 'triste')).join('')}</div><h2>Ninguém acertou</h2><p class="dica">Ninguém anda, e a vez passa</p>`}`;
   }
   function vitoria(v) {
-    const q = equipe(v, v.resultado.equipe), outras = v.equipes.filter((x) => x !== q).sort((a, b) => b.casa - a.casa);
-    return `<div class="campea">${bicho(q.cor, 'feliz danca')}${objeto('medalha')}</div><div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p class="gente">${esc(q.gente.map((g) => g.nome).join(', '))}</p><p class="ultima">A última palavra foi <b>${esc(v.palavra)}</b></p>
-      <ul>${outras.map((x) => `<li>${bicho(x.cor)}<span>${esc(nomeEquipe(x))}, ${x.casa === v.config.casas ? 'no Fim' : x.casa ? `casa ${x.casa}` : 'no Início'}</span></li>`).join('')}</ul></div>`;
+    const q = equipe(v, v.resultado.equipe), ordem = [q, ...v.equipes.filter((x) => x !== q).sort((a, b) => b.casa - a.casa)];
+    const lugar = (x) => (x === q ? 1 : 2 + ordem.filter((y) => y !== q && y.casa > x.casa).length);
+    return `<ol class="podio n${ordem.length}">${ordem.map((x, i) => `<li class="l${i + 1}" style="--cor:${corDe(x)}">${bicho(x.cor, x === q ? 'feliz danca' : '')}${x === q ? objeto('medalha') : ''}<div><b>${lugar(x)}º</b><span>${x === q ? 'Campeã' : x.casa === v.config.casas ? 'No Fim' : x.casa ? `Casa ${x.casa}` : 'No Início'}</span></div></li>`).join('')}</ol>
+      <div class="discurso"><h1>${esc(nomeEquipe(q))} ganhou!</h1><p class="gente">${esc(q.gente.map((g) => g.nome).join(', '))}</p><p class="ultima">A última palavra foi <b>${esc(v.palavra)}</b></p>${medalhas(v)}</div>`;
   }
   const trocar = (el, html) => { if (el.antes !== html) { el.antes = html; el.innerHTML = html; } };
 
@@ -69,12 +72,15 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     ocupado = true;
     const v = e, antes = visto, passo = v.passo && antes && antes.fase === 'acertou' && v.passo.jogada === antes.jogada && v.fase === 'vez' ? v.passo : null;
     visto = v;
+    // A cortina fecha, a tela troca por trás dela, e ela abre: no começo da partida e na vitória.
+    if (antes && ((antes.fase === 'cadastro' && v.fase === 'vez') || (antes.fase !== 'fim' && v.fase === 'fim'))) await efeitos.cortina();
+    if (fechada) return;
     usarTema(v.config.tema);
     const emFolha = v.fase !== 'cadastro' && v.forma === 'desenho' && ['valendo', 'acertou', 'errou'].includes(v.fase);
     palco.className = `palco f-${v.fase}${emFolha ? ' com-folha' : ''}`;
     musicar();
     relogio.acertar(v);
-    if (v.fase !== 'valendo') { som.parar('relogio'); som.parar('grafite'); }
+    if (v.fase !== 'valendo') { efeitos.suspense(false); som.parar('relogio'); som.parar('grafite'); }
     cheia.hidden = v.fase !== 'fim';
     quadro.hidden = !emFolha;
     if (emFolha) abrirFolha(v);
@@ -96,14 +102,15 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     if (v.fase === 'valendo') relogio.repetir();
     trocar(lado, v.fase === 'cadastro' ? `<div class="cena">${conteudo(v)}</div>${lista(v)}` : `${lista(v)}<div class="cena">${v.fase === 'fim' ? '' : conteudo(v)}</div>`);
     if (v.fase === 'valendo') relogio.repetir();
-    if (v.fase === 'fim') trocar(cheia, vitoria(v));
+    if (v.fase === 'fim') trocar(cheia, vitoria(v)); else { cheia.antes = null; cheia.textContent = ''; efeitos.pararFogos(); }
     if (antes && antes.fase !== v.fase) {
+      efeitos.tirar();
       const q = v.resultado?.equipe ? equipe(v, v.resultado.equipe) : null;
-      if (v.fase === 'acertou') { som.tocar('palmas'); falaDoBicho(som, q, true); }
-      if (v.fase === 'errou') { som.tocar('sineta'); falaDoBicho(som, daVez(v), false); }
-      if (v.fase === 'fim') { for (const t of [0, 0.7, 1.5]) som.tocar('../../sons/fogos', { espera: t }); som.tocar('palmas', { espera: 0.4 }); falaDoBicho(som, q, true); }
-      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); }
-      if (v.fase === 'valendo') som.tocar('sineta', { volume: 0.5 });
+      if (v.fase === 'acertou') { som.tocar('palmas'); falaDoBicho(som, q, true); efeitos.acerto(q.cor, 'Acertou!', nomeEquipe(q)); mapa.humor(q.id, 'danca', 3600); }
+      if (v.fase === 'errou') { som.tocar('sineta'); som.tocar('../../sons/mergulho', { volume: 0.5, espera: 0.7 }); falaDoBicho(som, daPessoa(v), false); efeitos.erro(daPessoa(v).cor, 'Ninguém acertou!', 'Ninguém anda, e a vez passa'); for (const id of v.podem) mapa.humor(id, 'chora', 3600); }
+      if (v.fase === 'fim') { efeitos.fogos(cheia, 1920, 1080, (n) => { if (n % 3 === 0) som.tocar('../../sons/fogos', { volume: 0.6 }); }); som.tocar('palmas', { espera: 0.4 }); falaDoBicho(som, q, true); }
+      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); mapa.humor(v.ordem[v.tentativa - 1], 'chora', 3000); efeitos.claquete(`Tomada ${v.tentativa + 1}`, nomeEquipe(daPessoa(v))); }
+      if (v.fase === 'valendo') { som.tocar('carimbo'); som.tocar('sineta', { volume: 0.5, espera: 0.25 }); efeitos.claquete('Ação!', quem(v)); }
     }
     ocupado = false;
     conferirCelular(antes);
@@ -190,6 +197,7 @@ export function abrirTv(raiz, ligar, { controlar, sozinho, trocarSala, sair }) {
     medidor.disconnect();
     relogio.parar();
     mapa.fechar();
+    efeitos.fechar();
     folha?.fechar();
     som.fechar();
     removeEventListener('keydown', teclas);

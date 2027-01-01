@@ -2,7 +2,8 @@
 // um: não há TV. O tabuleiro aparece aqui, e a palavra fica escondida depois que o tempo começa.
 import { abrirRecado } from '../js/recado.js';
 import { criarSom } from '../traco-secreto/js/som.js';
-import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, elenco, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, noFim, nomeEquipe, objeto, PERSONAGENS, quem, SELOS, usarTema } from './comum.js';
+import { bicho, carta, casas, CATEGORIAS, comoJogar, corDe, criarRelogio, daPessoa, daVez, elenco, equipe, esc, juntar, LETRAS, letra, logo, manterAcesa, medalhas, noFim, nomeEquipe, objeto, PERSONAGENS, quem, SELOS, usarTema } from './comum.js';
+import { criarEfeitos } from './efeitos.js';
 import { criarFolha, criarLapis, ferramentas } from './lapis.js';
 import { criarTabuleiro } from './tabuleiro.js';
 import { falaDoBicho, SONS } from './tv.js';
@@ -22,7 +23,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   raiz.innerHTML = `<div class="celular${um ? ' um' : ''}"><header class="barra"><button class="redondo" data-t="sair" aria-label="Ver todos os jogos">${ICONES.voltar}</button><strong>${logo}</strong><span class="ligacao"></span><button class="redondo" data-t="menu" aria-label="Menu">${ICONES.menu}</button></header>
     ${um ? '<div class="mapa" hidden></div>' : ''}<main></main><div class="janela" hidden><div class="corpo" role="dialog" aria-modal="true"></div></div><p class="aviso-baixo" role="status"></p></div>`;
   const tela = raiz.firstChild, $ = (s) => tela.querySelector(s), main = $('main'), janela = $('.janela'), corpo = $('.corpo'), ligacao = $('.ligacao'), aviso = $('.aviso-baixo'), caixaMapa = $('.mapa');
-  const som = um ? criarSom(true, SONS) : null, mapa = um ? criarTabuleiro(caixaMapa, { som, um }) : null;
+  const som = um ? criarSom(true, SONS) : null, mapa = um ? criarTabuleiro(caixaMapa, { som, um }) : null, efeitos = um ? criarEfeitos(tela) : null;
   let e = null, visto = null, ocupado = false, fechada = false, caiu = false, lapis = null, espelho = null, recebido = null, ultimoDesenho = null, sumir;
 
   function avisar(texto) {
@@ -35,6 +36,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     for (const n of tela.querySelectorAll('.relogio')) { n.textContent = s; n.classList.toggle('pouco', s <= 10); }
     if (visto?.fase !== 'valendo') return;
     if (s <= 5 && s > 0 && visto.dono) vibrar(20);
+    efeitos?.suspense(s <= 10 && s > 0);
     if (s <= 10 && s > 0) som?.manter('relogio', 1300, 0.9);
   });
 
@@ -91,7 +93,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   const desenhoPronto = (v) => (um && desenha(v) && ultimoDesenho?.f === v.folha ? '<canvas class="pronto" width="600" height="600" aria-label="O desenho"></canvas>' : '');
   function fim(v) {
     const q = equipe(v, v.resultado.equipe), n = v.vitorias[q.cor] ?? 0;
-    return `<div class="meio"><div class="representa">${bicho(q.cor, 'feliz danca')}${objeto('medalha')}</div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p>${esc(juntar(q.gente.map((g) => g.nome)))}</p><p>A última palavra foi <b>${esc(v.palavra)}</b>. ${n > 1 ? `São ${n} vitórias nesta sala.` : 'É a primeira vitória nesta sala.'}</p></div><footer><button class="botao" data-a="novoJogo">Jogar de novo</button>${corrigir}</footer>`;
+    return `<div class="meio"><div class="representa">${bicho(q.cor, 'feliz danca')}${objeto('medalha')}</div><h1>${esc(nomeEquipe(q))} ganhou!</h1><p>${esc(juntar(q.gente.map((g) => g.nome)))}</p><p>A última palavra foi <b>${esc(v.palavra)}</b>. ${n > 1 ? `São ${n} vitórias nesta sala.` : 'É a primeira vitória nesta sala.'}</p>${medalhas(v)}</div><footer><button class="botao" data-a="novoJogo">Jogar de novo</button>${corrigir}</footer>`;
   }
 
   // ---- monta a tela
@@ -108,7 +110,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     tela.style.setProperty('--equipe', v.fase === 'cadastro' ? '#1c1418' : corDe(v.resultado ? daVez(v) : daPessoa(v)));
     relogio.acertar(v);
     if (lapis && (!naFolha(v) || lapis.numero !== v.folha)) { ultimoDesenho = { f: lapis.numero, tracos: lapis.tracos }; lapis.fechar(); lapis = null; }
-    if (v.fase !== 'valendo') { som?.parar('relogio'); som?.parar('grafite'); }
+    if (v.fase !== 'valendo') { efeitos?.suspense(false); som?.parar('relogio'); som?.parar('grafite'); }
     if (um) await encenar(v, antes);
     else if (v.fase === 'carta' && v.dono && antes?.fase === 'vez' && v.tipo !== 'escolha') {
       // O mesmo tempo do dado que rola na TV.
@@ -141,6 +143,9 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
   async function encenar(v, antes) {
     const mostra = ['vez', 'repassa', 'acertou', 'errou', 'fim'].includes(v.fase) || (v.fase === 'carta' && antes?.fase === 'vez');
     const passo = v.passo && antes?.fase === 'acertou' && v.passo.jogada === antes.jogada && v.fase === 'vez' ? v.passo : null;
+    if ((antes?.fase === 'cadastro' && v.fase === 'vez') || (antes && antes.fase !== 'fim' && v.fase === 'fim')) await efeitos.cortina();
+    if (fechada) return;
+    if (antes && antes.fase !== v.fase) { efeitos.tirar(); efeitos.pararFogos(); }
     caixaMapa.hidden = !mostra || Boolean(v.forma === 'desenho' && v.resultado && ultimoDesenho?.f === v.folha);
     if (v.fase !== 'cadastro') mapa.mostrar(v, { menos: passo });
     if (v.fase !== 'carta') mapa.vazio();
@@ -155,10 +160,11 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
       await mapa.rolar(v.letra);
       caixaMapa.hidden = true;
     } else if (antes && antes.fase !== v.fase) {
-      if (v.fase === 'acertou') { som.tocar('palmas'); falaDoBicho(som, equipe(v, v.resultado.equipe), true); }
-      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); }
-      if (v.fase === 'errou') { som.tocar('sineta'); falaDoBicho(som, daVez(v), false); }
-      if (v.fase === 'fim') { som.tocar('../../sons/fogos'); som.tocar('palmas', { espera: 0.4 }); }
+      if (v.fase === 'acertou') { const q = equipe(v, v.resultado.equipe); som.tocar('palmas'); falaDoBicho(som, q, true); efeitos.acerto(q.cor, 'Acertou!', nomeEquipe(q)); mapa.humor(q.id, 'danca', 3600); }
+      if (v.fase === 'repassa') { som.tocar('sineta'); falaDoBicho(som, equipe(v, v.ordem[v.tentativa - 1]), false); efeitos.claquete(`Tomada ${v.tentativa + 1}`, nomeEquipe(daPessoa(v))); mapa.humor(v.ordem[v.tentativa - 1], 'chora', 3000); }
+      if (v.fase === 'valendo') { som.tocar('carimbo'); som.tocar('sineta', { volume: 0.5, espera: 0.25 }); efeitos.claquete('Ação!', quem(v)); }
+      if (v.fase === 'errou') { som.tocar('sineta'); som.tocar('../../sons/mergulho', { volume: 0.5, espera: 0.7 }); falaDoBicho(som, daPessoa(v), false); efeitos.erro(daPessoa(v).cor, 'Ninguém acertou!', 'A vez passa'); for (const id of v.podem) mapa.humor(id, 'chora', 3600); }
+      if (v.fase === 'fim') { efeitos.fogos(null, 620, 540, (n) => { if (n % 3 === 0) som.tocar('../../sons/fogos', { volume: 0.6 }); }); som.tocar('palmas', { espera: 0.4 }); mapa.humor(v.resultado.equipe, 'danca', 9000); }
     }
   }
   // Os campos ficam: refazer a tela inteira fecharia o teclado e apagaria o nome pela metade.
@@ -260,6 +266,7 @@ export function abrirCelular(raiz, ligar, { um = false, trocarSala, sair }) {
     lapis?.fechar();
     espelho?.fechar();
     mapa?.fechar();
+    efeitos?.fechar();
     som?.fechar();
     conexao.fechar();
   };

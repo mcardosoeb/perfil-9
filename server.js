@@ -16,7 +16,7 @@ import { criarRecados } from './lib/recados.js';
 import { CAMINHO as TESTE, criarExperimentar } from './lib/experimentar/servidor.js';
 import { achar as acharTeste } from './public/experimentar/js/catalogo.js';
 import { CAMINHO as QUEM, criarQuemEstaAi } from './lib/quem-esta-ai/servidor.js';
-import { CAMINHO as IMAGEM, criarImagemCardoso } from './lib/imagem-cardoso/servidor.js';
+import { CAMINHO as IMAGEM, criarImagemCardoso, PAGINA as ACAO } from './lib/imagem-cardoso/servidor.js';
 import { CAMINHO as SORTEIO, criarSorteio } from './lib/sorteio/servidor.js';
 import { CAMINHO as TRACO, criarTracoSecreto } from './lib/traco-secreto/servidor.js';
 
@@ -182,11 +182,16 @@ export function criarServidor({ pastaDados, sorteio = () => randomInt(2 ** 40) /
     else if ([TRACO, `${TRACO}/tv`, `${TRACO}/celular`, `${TRACO}/um-celular`].includes(caminho)) caminho = `${TRACO}/index.html`;
     else if ([QUEM, `${QUEM}/celular`].includes(caminho)) caminho += '/index.html';
     else if ([SORTEIO, `${SORTEIO}/tv`, `${SORTEIO}/celular`, `${SORTEIO}/um-celular`].includes(caminho)) caminho = `${SORTEIO}/index.html`;
-    else if ([IMAGEM, `${IMAGEM}/tv`, `${IMAGEM}/celular`, `${IMAGEM}/um-celular`].includes(caminho)) caminho = `${IMAGEM}/index.html`;
+    else if ([ACAO, `${ACAO}/tv`, `${ACAO}/celular`, `${ACAO}/um-celular`].includes(caminho)) caminho = `${IMAGEM}/index.html`;
     else if (caminho === '/stop') caminho = '/stop/index.html';
     else if (caminho === TESTE) caminho = `${TESTE}/index.html`;
     else if (acharTeste(caminho.match(/^\/experimentar\/([a-z]+)(?:\/(?:tv|celular))?$/)?.[1])) caminho = `${TESTE}/jogo.html`;
     else if (jogoPronto(caminho)) caminho = `${TESTE}/jogo.html`;
+    // O nome antigo do Cardoso e Ação: QR codes e favoritos continuam abrindo.
+    else if ([IMAGEM, `${IMAGEM}/`, `${IMAGEM}/tv`, `${IMAGEM}/celular`, `${IMAGEM}/um-celular`].includes(caminho)) {
+      res.writeHead(302, { location: caminho.replace(IMAGEM, ACAO).replace(/\/$/, '') + url.search, 'cache-control': 'no-cache' });
+      return res.end();
+    }
     const destino = normalize(join(PUBLICO, caminho));
     if (!destino.startsWith(PUBLICO + sep)) throw new ErroHttp(404, 'Página não encontrada.');
     let conteudo;

@@ -51,7 +51,7 @@ export function conectar(codigo, papel, { aoMudar, aoTraco, aoCair, aoPerder, ao
   addEventListener('online', tudo);
   tudo();
   return {
-    codigo, endereco: `${location.host}/imagem-cardoso`, qr: `${API}/salas/${codigo}/qr`,
+    codigo, endereco: `${location.host}/cardoso-e-acao`, qr: `${API}/salas/${codigo}/qr`,
     // Devolve false se o canal caiu: quem chama reenvia em aoAbrirTraco.
     traco(m) {
       if (canal?.readyState !== WebSocket.OPEN) return false;

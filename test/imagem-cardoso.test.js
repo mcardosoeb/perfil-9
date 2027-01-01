@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import WebSocket from 'ws';
 import { carregarCartas, lerCartas } from '../lib/imagem-cardoso/cartas.js';
-import { aplicar, atualizar, LETRAS, novaSala, PERSONAGENS, tipoDaCasa, visao } from '../lib/imagem-cardoso/regras.js';
+import { aplicar, atualizar, LETRAS, medalhas, novaSala, PERSONAGENS, tipoDaCasa, visao } from '../lib/imagem-cardoso/regras.js';
 import { PERSONAGENS as DO_CARDOSO_9 } from '../lib/jogo.js';
 import { criarServidor } from '../server.js';
 
@@ -182,6 +182,27 @@ test('partidas inteiras acabam, e a palavra nunca vaza para a TV nem para outro 
   }
 });
 
+test('medalhas: quem fez acertar mais, o acerto mais rápido e a virada; corrigir desfaz', () => {
+  let e = novaSala('ABCD');
+  const ctx = { cartas, vistas: {}, sorteio: () => 0, agora: 0 }, fazer = (tipo, dados = {}, agora = 0) => { e = aplicar(e, { tipo, aparelho: A, ...dados }, { ...ctx, agora }); };
+  for (const [equipe, nome] of [[1, 'Ana'], [1, 'Bia'], [2, 'Caio'], [2, 'Davi']]) fazer('adicionar', { equipe, nome });
+  fazer('configurar', { continua: false, casas: 30 });
+  fazer('iniciar');
+  fazer('abrir'); fazer('valer'); fazer('tempo', {}, 60_000); fazer('ver'); fazer('valer', {}, 60_000);
+  fazer('acertar', { equipe: 2 }, 69_000); // o tempo da 1 acabou, e a 2 acertou em 9 segundos
+  assert.deepEqual(medalhas(e).map((m) => [m.nome, m.quem]), [['Melhor artista', ['Caio']], ['Resposta relâmpago', ['Equipe Sapo']], ['Rainha da virada', ['Equipe Sapo']]]);
+  assert.match(medalhas(e)[1].porque, /9 segundos/);
+  assert.equal(visao(e, 'tv', null, cartas).acertos, undefined);
+  fazer('corrigir');
+  assert.deepEqual(medalhas(e), []);
+  e.equipes[0].casa = 30;
+  fazer('corrigir', { equipe: 1 });
+  assert.equal(e.fase, 'fim');
+  assert.deepEqual(visao(e, 'tv', null, cartas).medalhas.map((m) => m.nome), ['Melhor artista']);
+  delete e.acertos; // partida começada antes da 1.54.0
+  assert.deepEqual(visao(e, 'tv', null, cartas).medalhas, []);
+});
+
 test('servidor: o desenho chega à TV, a sala sobrevive ao reinício, e as telas abrem', async (t) => {
   const pastaDados = mkdtempSync(join(tmpdir(), 'imagem-'));
   const ligar = async () => { const s = criarServidor({ pastaDados }); await new Promise((r) => s.listen(0, r)); t.after(() => s.encerrar()); return [s, `http://localhost:${s.address().port}`]; };
@@ -212,5 +233,10 @@ test('servidor: o desenho chega à TV, a sala sobrevive ao reinício, e as telas
   [s, base] = await ligar();
   const sala = await (await fetch(`${base}/imagem-cardoso/api/salas/${codigo}`)).json();
   assert.deepEqual([sala.jogadores, sala.emJogo], [4, true]);
-  for (const tela of ['', '/tv', '/celular', '/um-celular']) assert.match(await (await fetch(`${base}/imagem-cardoso${tela}`)).text(), /\/v\d+\.\d+\.\d+\/imagem-cardoso\/app\.js/);
+  for (const tela of ['', '/tv', '/celular', '/um-celular']) {
+    assert.match(await (await fetch(`${base}/cardoso-e-acao${tela}`)).text(), /\/v\d+\.\d+\.\d+\/imagem-cardoso\/app\.js/);
+    // O endereço do nome antigo leva ao novo, na mesma sala.
+    const antigo = await fetch(`${base}/imagem-cardoso${tela}?sala=${codigo}`, { redirect: 'manual' });
+    assert.deepEqual([antigo.status, antigo.headers.get('location')], [302, `/cardoso-e-acao${tela}?sala=${codigo}`]);
+  }
 });

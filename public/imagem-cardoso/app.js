@@ -5,7 +5,7 @@ import { esc, guardar, ler, logo, manterAcesa } from './comum.js';
 import { conectar, criarSala, listarSalas, recadoDe, verSala } from './conexao.js';
 import { abrirTv } from './tv.js';
 
-const app = document.getElementById('app'), RAIZ = '/imagem-cardoso', CODIGO = /^[A-Z]{4}$/;
+const app = document.getElementById('app'), RAIZ = '/cardoso-e-acao', CODIGO = /^[A-Z]{4}$/;
 const ehCelular = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 600;
 const TELAS = ['tv', 'celular', 'um-celular'];
 let fechar = null, vez = 0;
@@ -55,7 +55,7 @@ async function mostrar() {
 function escolherSala(tela, recado = '') {
   const celular = tela === 'celular';
   app.innerHTML = `<div class="celular"><header class="barra"><button class="redondo" data-t="voltar" aria-label="Voltar">${ICONES.voltar}</button><strong>${logo}</strong></header>
-    <main class="entrada"><h1>${celular ? 'Ligue este celular à TV' : 'Escolha a sala'}</h1><p>${celular ? 'Abra o Imagem Cardoso na TV ou no tablet e aponte a câmera para o código que aparece nela. Ou digite as 4 letras:' : 'Digite o código, continue em uma sala deste aparelho ou crie outra.'}</p>
+    <main class="entrada"><h1>${celular ? 'Ligue este celular à TV' : 'Escolha a sala'}</h1><p>${celular ? 'Abra o Cardoso e Ação na TV ou no tablet e aponte a câmera para o código que aparece nela. Ou digite as 4 letras:' : 'Digite o código, continue em uma sala deste aparelho ou crie outra.'}</p>
     <form><label for="codigo">Código da sala</label><div><input id="codigo" maxlength="4" pattern="[A-Za-z]{4}" required autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button>Entrar</button></div><p class="recado ruim" role="alert">${esc(recado)}</p></form>
     <section class="salas" hidden><h2>Salas deste aparelho</h2><ul></ul></section>
     ${celular ? '<button class="opcao" data-t="um">Jogar só com este celular, sem TV</button><button class="opcao" data-t="tv">Usar este aparelho como TV</button>' : '<button class="opcao" data-t="nova">Criar sala nova</button>'}
