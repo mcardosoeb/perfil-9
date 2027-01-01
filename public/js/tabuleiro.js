@@ -8,10 +8,10 @@ import { criarNarrador } from './narracao.js';
 import { comecar } from './palavras.js';
 import { comoJogar } from './ajuda.js';
 import { abrirRecado } from './recado.js';
-import { gritoCerto, gritoErrado, SOM_RIO } from './rio.js';
+import { MODOS } from './modos.js';
 import { criarConversa } from './conversa.js';
 import { esperaNoTabuleiro, laresDoTabuleiro, lar, tocarNosLares } from './lares.js';
-import { alternarSom, chorar, comemorar, coracao, cuidarDaMusica, destravarSom, escolherMusica, escolherPolitica, gravacao, ligado, musicaAtual, musicaDoRio, musicaNoTabuleiro, MUSICAS, politicaLigada, preparar, tocar } from './som.js';
+import { alternarSom, chorar, comemorar, coracao, cuidarDaMusica, destravarSom, escolherMusica, escolherPolitica, gravacao, ligado, musicaAtual, musicaDoModo, musicaNoTabuleiro, MUSICAS, politicaLigada, preparar, tocar } from './som.js';
 
 export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   app.innerHTML = `<div class="tabuleiro"><header class="barra"><button class="redondo" data-t="sair" aria-label="Voltar ao início">${ICONES.voltar}</button>
@@ -39,13 +39,12 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   const mapa = criarMapa(raiz.querySelector('.trilha'), {
     aoTocarLugar(nome) {
       pararLugar();
-      if (e?.config.rio) { const [som, volume] = SOM_RIO[nome]; pararLugar = gravacao(som, { volume }); } else if (SOM_DO_LUGAR[nome]) pararLugar = gravacao(SOM_DO_LUGAR[nome], { volume: 0.55 });
+      const modo = MODOS[e?.config.modo];
+      if (modo) { const [som, volume] = modo.sons[nome]; pararLugar = gravacao(som, { volume }); } else if (SOM_DO_LUGAR[nome]) pararLugar = gravacao(SOM_DO_LUGAR[nome], { volume: 0.55 });
       else tocar(nome === 'Ponte Ayrton Senna' ? 'buzina' : 'clarim');
     },
-    aoAtirar(qual) {
-      if (falando) return; // nada toca por cima da voz
-      if (qual === 'perto') { gravacao('tiros-perto', { volume: 0.4 }); gravacao('ricochete', { volume: 0.5, espera: 0.55 }); }
-      else gravacao(qual === 'longe' ? 'tiros-longe' : 'helicoptero', { volume: qual === 'longe' ? 0.22 : 0.3, fundo: true });
+    aoPassar(barulho) {
+      if (!falando) for (const [som, como] of MODOS[e.config.modo]?.barulhos[barulho] ?? []) gravacao(som, como); // nada toca por cima da voz
     },
     // Longe, o trovão demora mais e chega mais baixo.
     aoTrovejar: (perto) => gravacao(perto ? 'trovao-perto' : 'trovao-longe', perto ? { volume: 0.6 } : { volume: 0.3 + Math.random() * 0.15, espera: 0.5 + Math.random() * 0.9, tom: 0.9 + Math.random() * 0.2 }),
@@ -81,11 +80,11 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
   function mostrarAcerto({ cor, nome }) {
     const passos = passosDoAcerto();
     gravacao('mergulho', { volume: 0.5 });
-    cenaDoPalpite(raiz, { certo: true, bicho: animal(cor), rio: e.config.rio, titulo: e.config.rio ? gritoCerto() : 'Acertou!', texto: passos ? `${esc(nome)} avança ${casas(passos)}` : esc(nome) });
+    cenaDoPalpite(raiz, { certo: true, bicho: animal(cor), modo: MODOS[e.config.modo], titulo: MODOS[e.config.modo]?.certo() ?? 'Acertou!', texto: passos ? `${esc(nome)} avança ${casas(passos)}` : esc(nome) });
   }
   function mostrarErro({ cor, nome }) {
     gravacao('mergulho', { volume: 0.6, espera: 0.35 });
-    cenaDoPalpite(raiz, { certo: false, bicho: animal(cor), rio: e.config.rio, titulo: e.config.rio ? gritoErrado() : 'Errou!', texto: `Não foi dessa vez, ${esc(nome)}`, peixe: DE_PERFIL.includes(cor) ? [42, -150] : undefined });
+    cenaDoPalpite(raiz, { certo: false, bicho: animal(cor), modo: MODOS[e.config.modo], titulo: MODOS[e.config.modo]?.errado() ?? 'Errou!', texto: `Não foi dessa vez, ${esc(nome)}`, peixe: DE_PERFIL.includes(cor) ? [42, -150] : undefined });
   }
   // Suspense: o coração bate nos 10 segundos finais, em dobro nos 5 últimos, e o tambor rufa nos 3.
   let pararTambor = null, batida = 0;
@@ -250,9 +249,10 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
     raiz.classList.toggle('longe', e.config.distancia);
     canto.hidden = !e.config.distancia || e.fase === 'cadastro' || !conversa.atualizar(e);
     raiz.classList.toggle('conversando', !canto.hidden);
-    if (e.config.rio) preparar('tiros-perto', 'tiros-longe', 'ricochete', 'helicoptero', 'pandeiro');
+    const modo = MODOS[e.config.modo];
+    if (modo) preparar(...new Set([...Object.values(modo.barulhos).flat(), ...Object.values(modo.sons)].map(([som]) => som)));
     else if (raiz.classList.contains('extremo')) preparar('trovao-perto', 'trovao-longe');
-    musicaDoRio(e.config.rio);
+    musicaDoModo(modo?.musica);
     raiz.classList.toggle('muitos', e.jogadores.length > 6);
     pintarLigacao();
     desenhar(quadro, e.fase === 'cadastro' ? '' : e.fase === 'fim' && !andando ? palco() : numeros());
@@ -292,8 +292,8 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
       <h3>Pistas anteriores no tabuleiro</h3>${opcoes('pistas', e.config.mostrarPistas ? 'sim' : 'nao', [['sim', 'Mostrar'], ['nao', 'Esconder']])}
       ${e.fase === 'cadastro' ? '' : `<h3>Relógio do palpite</h3>${opcoes('tempo', e.config.tempo, [[0, 'Desligado'], [30, '30 s'], [60, '60 s']])}`}
       <h3>Tela</h3><div class="segmentos"><button data-j="tema" data-fica>Dia ou noite</button>${document.fullscreenEnabled ? '<button data-j="cheia" data-fica>Tela cheia</button>' : ''}</div>
-      <h3>Modo Rio de Janeiro</h3>${opcoes('rio', e.config.rio ? 'sim' : 'nao', [['nao', 'Desligado'], ['sim', 'Ligado']])}
-      <p class="fraco">Cenário, cartas e perguntas do Rio, com praia, calor e tiroteio. Humor para adultos. ${e.fase === 'cadastro' ? '' : 'As cartas mudam na próxima rodada.'}</p>
+      <h3>Cenário e cartas</h3>${opcoes('modo', e.config.modo, [['', 'Rio Paraná'], ...Object.entries(MODOS).map(([id, m]) => [id, m.curto])])}
+      <p class="fraco">Rio de Janeiro e Exército trocam também os sons e têm perguntas que valem casas. O do Rio é humor para adultos. ${e.fase === 'cadastro' ? '' : 'As cartas mudam na próxima rodada.'}</p>
       <h3>Narração política</h3>${opcoes('politica', ligado && politicaLigada() ? 'sim' : 'nao', [['nao', 'Desligada'], ['sim', 'Ligada']])}
       <p class="fraco">Imitação de humor, não são as vozes reais. Desliga sozinha depois de 12 horas.</p></div>`, (j, b) => {
       if (j === 'tema') return trocarTema();
@@ -303,7 +303,7 @@ export function abrirTabuleiro(app, mesa, { sair, trocarSala }) {
         musica: () => escolherMusica(id),
         pistas: () => conexao.agir('configurar', { mostrarPistas: id === 'sim' }),
         tempo: () => conexao.agir('configurar', { tempo: Number(id) }),
-        rio: () => conexao.agir('configurar', { rio: id === 'sim' }),
+        modo: () => conexao.agir('configurar', { modo: id }),
         politica() { escolherPolitica(id === 'sim'); if (id === 'nao') pararFala(); },
       })[j]();
       for (const outro of b.parentNode.children) outro.setAttribute('aria-pressed', outro === b);

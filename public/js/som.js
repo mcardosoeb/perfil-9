@@ -124,16 +124,17 @@ export const MUSICAS = {
   'ceu-azul': { nome: 'Céu azul', dura: 92.16 },
   vila: { nome: 'Vila tranquila', dura: 258.09 },
   bossa: { nome: 'Bossa de praia', dura: 64 },
+  marcha: { nome: 'Marcha do quartel', dura: 133 },
   amazonas: { nome: 'Tema do Amazonas', dura: 56.046875 },
 };
 const SOBRA = 0.25, VOLUME = 0.12, BAIXO = 0.04; // ao fundo: ele achou 0,35 alto demais
 export let musica = ler('musica') ?? 'coelho';
 if (musica !== 'nenhuma' && !MUSICAS[musica]) musica = 'coelho';
 let noTabuleiro = false, tocando = null, ganho = null, baixaAte = 0, subir = 0;
-// No modo Rio de Janeiro toca a bossa, até alguém escolher outra. Quem prefere sem música continua sem.
-let rio = false, escolheu = false;
-export const musicaAtual = () => (rio && !escolheu && musica !== 'nenhuma' ? 'bossa' : musica);
-export function musicaDoRio(sim) { if (sim === rio) return; rio = sim; escolheu = false; cuidarDaMusica(); }
+// Cada modo temático tem a sua música, até alguém escolher outra. Quem prefere sem música continua sem.
+let doModo = null, escolheu = false;
+export const musicaAtual = () => (doModo && !escolheu && musica !== 'nenhuma' ? doModo : musica);
+export function musicaDoModo(qual = null) { if (qual === doModo) return; doModo = qual; escolheu = false; cuidarDaMusica(); }
 export function escolherMusica(qual) {
   escolheu = true;
   musica = qual;

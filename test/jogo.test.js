@@ -108,10 +108,10 @@ test('desfazer volta o palpite e as casas', () => {
 });
 
 test('o tabuleiro nunca recebe a resposta antes da hora', () => {
-  let e = mesa();
+  let e = mesa(['vermelho', 'azul', 'cinza']); // sem a Lua, que também é carta; e Sal está dentro de Sala: por isso as aspas
   const resposta = e.carta.split(':')[1];
   assert.equal(visao(e, 'cartas', cartas).carta.resposta, resposta);
-  assert.ok(!JSON.stringify(visao(e, 'tabuleiro', cartas)).includes(resposta));
+  for (const c of cartas) assert.ok(!JSON.stringify(visao({ ...e, carta: c.id }, 'tabuleiro', cartas)).includes(`"${c.resposta}"`), c.id);
   e = fazer(e, pista(1), 'acertou');
   assert.ok(!JSON.stringify(visao(fazer(mesa(), pista(1)), 'tabuleiro', cartas)).includes('"pistas":'));
   assert.equal(visao(e, 'tabuleiro', cartas).carta.resposta, resposta);

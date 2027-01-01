@@ -1,7 +1,7 @@
 // Peças usadas por todas as telas.
 import { ANIMAIS, miniatura } from './animais.js';
 import { quadroDeLares } from './lares.js';
-import { ordemDoRio } from './rio.js';
+import { MODOS } from './modos.js';
 export const CATEGORIAS = { pessoa: 'Pessoa', lugar: 'Lugar', animal: 'Animal', comida: 'Comida e bebida', objeto: 'Objeto', natureza: 'Natureza', tradicao: 'Festa e tradição', ano: 'Ano', digital: 'Digital' };
 const CATEGORIA_DESENHO = {
   pessoa: 'M0 -1a4.5 4.5 0 1 1 .01 0M-9 10q0-9 9-9t9 9Z',
@@ -54,14 +54,14 @@ export function surpresa(e, comBotoes = true) {
   const vez = e.jogadores[e.vez], escolhe = ['manda', 'recua'].includes(e.surpresa.tipo);
   if (e.surpresa.tipo === 'pergunta') return pergunta(e, comBotoes);
   const efeito = esc(textoSurpresa(e.surpresa, vez.nome));
-  return `<div class="surpresa"><small>Número ${e.surpresa.numero}: ordem do dia</small>${e.config.rio ? `<h2>${ordemDoRio(e.surpresa, e.rodada)}</h2><p>${efeito}</p>` : `<h2>${efeito}</h2>`}</div>
+  return `<div class="surpresa"><small>Número ${e.surpresa.numero}: ordem do dia</small>${MODOS[e.config.modo] ? `<h2>${MODOS[e.config.modo].ordem(e.surpresa, e.rodada)}</h2><p>${efeito}</p>` : `<h2>${efeito}</h2>`}</div>
     ${!comBotoes ? '' : escolhe ? `<div class="pilha">${e.jogadores.filter((j) => j !== vez).map((j) => `<button class="botao vazado com-peao" data-a="seguir" data-id="${j.id}">${miniatura(j.cor)}${esc(j.nome)}</button>`).join('')}</div>`
       : '<button class="botao grande" data-a="seguir">Continuar</button>'}`;
 }
-// Pergunta do modo Rio de Janeiro: quem está na vez diz a resposta em voz alta, e alguém toca nela em qualquer aparelho.
-function pergunta({ surpresa: s, jogadores, vez }, comBotoes) {
+// Pergunta dos modos temáticos: quem está na vez diz a resposta em voz alta, e alguém toca nela em qualquer aparelho.
+function pergunta({ surpresa: s, jogadores, vez, config }, comBotoes) {
   const { nome } = jogadores[vez], pronta = s.marcada !== undefined;
-  return `<div class="surpresa"><small>Número ${s.numero}: pergunta carioca para ${esc(nome)}</small><h2>${esc(s.texto)}</h2>${pronta ? '' : '<p>Acertou, avança 2 casas. Errou, volta 1.</p>'}</div>
+  return `<div class="surpresa"><small>Número ${s.numero}: ${MODOS[config.modo]?.pergunta ?? 'pergunta'} para ${esc(nome)}</small><h2>${esc(s.texto)}</h2>${pronta ? '' : '<p>Acertou, avança 2 casas. Errou, volta 1.</p>'}</div>
     <div class="pilha opcoes">${s.opcoes.map((o, i) => `<button class="botao vazado ${pronta ? (i === s.certa ? 'certa' : i === s.marcada ? 'errada' : 'apagada') : ''}" ${pronta || !comBotoes ? 'disabled' : `data-a="responderPergunta" data-opcao="${i}"`}><i>${'ABC'[i]}</i>${esc(o)}</button>`).join('')}</div>
     ${pronta ? `<div class="veredito" role="status"><b>${s.certo ? 'Certo!' : 'Errado!'} ${esc(nome)} ${s.certo ? 'avança' : 'volta'} ${casas(s.casas)}.</b><p>${esc(s.depois)}</p></div>${comBotoes ? '<button class="botao grande" data-a="seguir">Continuar</button>' : ''}` : ''}`;
 }
@@ -175,10 +175,10 @@ export function cadastro(e, noCelular = false, um = false) {
       <ul class="secretas">${e.jogadores.map((j) => { const n = quantas(j), dentro = `${miniatura(j.cor)}<b>${esc(j.nome)}</b><span class="${n >= 5 ? 'pronto' : ''}">${n >= 5 ? 'Pronto' : `${n} de 5`}</span>`; return `<li>${noCelular ? `<button data-t="palavras" data-id="${j.id}">${dentro}${ICONES.seta}</button>` : dentro}</li>`; }).join('')}</ul>` : ''}
     <h3>Tamanho da missão</h3>${segmentos('casas', e.config.casas, [[40, 'Curta', '40 casas'], [60, 'Média', '60 casas'], [80, 'Longa', '80 casas']])}
     <button class="extrema" data-a="configurar" data-casas="150" aria-pressed="${e.config.casas === 150}"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M14 1L3 18h7l-3 13L21 12h-8Z"/></svg><b>Modo extremo</b><small>150 casas, com tempestade no rio. Partida muito longa.</small></button>
-    <button class="extrema rio" data-a="configurar" data-rio="${!e.config.rio}" aria-pressed="${e.config.rio}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 31V14L1 12.500V9L13 7.500A3.800 3.800 0 1 1 19 7.500L31 9v3.500L18 14v17Z"/></svg><b>Modo Rio de Janeiro</b><small>${e.config.rio ? 'Ligado. Toque para voltar ao Rio Paraná.' : 'Cenário, cartas e perguntas do Rio, com praia, calor e tiroteio. Humor para adultos.'}</small></button>
+    ${Object.entries(MODOS).map(([id, m]) => { const sim = e.config.modo === id; return `<button class="extrema ${id}" data-a="configurar" data-modo="${sim ? '' : id}" aria-pressed="${sim}"><svg viewBox="0 0 32 32" aria-hidden="true">${m.icone}</svg><b>${m.nome}</b><small>${sim ? 'Ligado. Toque para voltar ao Rio Paraná.' : m.resumo}</small></button>`; }).join('')}
     <h3>Tempo para o palpite</h3>${segmentos('tempo', e.config.tempo, [[0, 'Livre', 'sem relógio'], [30, '30', 'segundos'], [60, '60', 'segundos']])}
     <p class="fraco">Quem usa a ficha de palpite, fora da vez, sempre tem relógio: ${e.config.tempo || 30} segundos.</p>
-    ${e.config.rio ? '<p class="fraco">No modo Rio de Janeiro, o nível e as categorias só valem quando as cartas cariocas acabarem.</p>' : ''}
+    ${MODOS[e.config.modo] ? `<p class="fraco">No ${MODOS[e.config.modo].nome}, o nível e as categorias só valem quando as cartas ${MODOS[e.config.modo].daqui} acabarem.</p>` : ''}
     <h3>Nível das cartas</h3>${segmentos('nivel', e.config.nivel, [['fácil', 'Fácil', 'bem conhecidas'], ['médio', 'Médio', 'precisa pensar'], ['difícil', 'Difícil', 'para quem sabe'], ['todos', 'Misturado', 'os três níveis']])}
     <h3>Categorias no baralho</h3><div class="filtros">${Object.entries(CATEGORIAS).map(([c, n]) => `<button class="${c}" data-a="configurar" data-categoria="${c}" aria-pressed="${e.config.categorias.includes(c)}">${iconeCategoria(c)}${n}</button>`).join('')}</div>
     <h3>Cartas que já saíram</h3>${segmentos('ineditas', e.baralho?.ineditas, [[false, 'Voltam', 'depois de 2 meses'], [true, 'Somente inéditas', 'as que nunca saíram']])}
@@ -190,8 +190,8 @@ const segmentos = (campo, atual, opcoes) => `<div class="segmentos">${opcoes.map
 
 // Junta os data-* de um botão numa ação do jogo.
 export function acaoDoBotao(b) {
-  const { a, id, cor, casas: c, tempo, categoria, nivel, ineditas, lar, distancia, rio, opcao } = b.dataset;
-  return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(lar && { lar: Number(lar) }), ...(distancia && { distancia: distancia === 'true' }), ...(rio && { rio: rio === 'true' }), ...(opcao && { opcao: Number(opcao) }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
+  const { a, id, cor, casas: c, tempo, categoria, nivel, ineditas, lar, distancia, modo, opcao } = b.dataset;
+  return [a, { ...(id && { id: Number(id) }), ...(cor && { cor }), ...(c && { casas: Number(c) }), ...(tempo && { tempo: Number(tempo) }), ...(categoria && { categoria }), ...(nivel && { nivel }), ...(lar && { lar: Number(lar) }), ...(distancia && { distancia: distancia === 'true' }), ...(modo !== undefined && { modo }), ...(opcao && { opcao: Number(opcao) }), ...(ineditas && { ineditas: ineditas === 'true' }) }];
 }
 
 export const nomeDaSala = (e) => `Sala <b>${esc(e.nome)}</b> <span>${e.codigo}</span>`;

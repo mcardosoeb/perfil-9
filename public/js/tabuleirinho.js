@@ -4,7 +4,7 @@ import { animal } from './animais.js';
 import { cenaDoPalpite, tirarCena } from './cenas.js';
 import { criarMapa } from './mapa.js';
 import { casas, esc, fichas, jogador, miniatura, resumo, vitorias } from './ui.js';
-import { gritoCerto } from './rio.js';
+import { MODOS } from './modos.js';
 import { comemorar, gravacao, tocar } from './som.js';
 
 export function criarTabuleirinho(raiz) {
@@ -67,7 +67,7 @@ export function criarTabuleirinho(raiz) {
       tocar('acertou');
       gravacao('mergulho', { volume: 0.5 });
       if (e.fase !== 'fim') comemorar(certo.cor, 0.5);
-      cenaDoPalpite(caixa, { certo: true, bicho: animal(certo.cor), rio: e.config.rio, titulo: e.config.rio ? gritoCerto() : 'Acertou!', texto: passos ? `${esc(certo.nome)} avança ${casas(passos)}` : esc(certo.nome) });
+      cenaDoPalpite(caixa, { certo: true, bicho: animal(certo.cor), modo: MODOS[e.config.modo], titulo: MODOS[e.config.modo]?.certo() ?? 'Acertou!', texto: passos ? `${esc(certo.nome)} avança ${casas(passos)}` : esc(certo.nome) });
     },
   };
 }

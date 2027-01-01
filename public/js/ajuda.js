@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.59.0', 'Modo Exército no CARDOSO 9: quartel, selva com onça, Monte Castelo, pista de obstáculos, blindados e paraquedistas no tabuleiro. Tem 68 cartas e 69 perguntas do Exército Brasileiro, com gírias da caserna, toque de corneta e marcha. Ligue no cadastro ou na engrenagem do tabuleiro, em Cenário e cartas.'],
   ['1.58.0', 'Modo Rio de Janeiro no CARDOSO 9: o tabuleiro vai para a praia, com Cristo Redentor, Pão de Açúcar, morro, Caveirão, tiroteio e bala perdida. Tem 42 cartas cariocas e 55 perguntas sobre o Rio, que valem casas. Ligue na engrenagem do tabuleiro ou no cadastro. É humor para adultos, e vem desligado.'],
   ['1.57.0', 'CARDOSO 9 com 100 cartas novas: agora são 470. Tem Guaíra e o oeste do Paraná, o norte e o litoral de Santa Catarina, outros lugares do Brasil, conhecimentos gerais do mundo e tecnologia.'],
   ['1.56.0', 'Cardoso e Ação: cada pessoa pode trocar a palavra no máximo 2 vezes; depois, tem que representar a que saiu. A Flora agora é caramelo e de pelo curto, como ela é.'],
@@ -84,6 +85,6 @@ export const comoJogar = () => abrirJanela('Como jogar', `
     <li><b>Um celular só:</b> o aparelho fica com o leitor, que toca no número pedido e lê a pista em voz alta. No fim da rodada o tabuleiro aparece para todos. No meio dela, toque em <b>Tabuleiro</b>: a carta fica escondida.</li>
     <li>No tablet, a <b>seta</b> ao lado do tabuleiro esconde a janela lateral e deixa o tabuleiro na tela inteira. Toque de novo para ela voltar.</li>
     <li>O <b>Modo extremo</b>, no Tamanho da missão, tem 150 casas e tempestade no rio. As regras são as mesmas, mas a partida é muito longa. Dá para parar e continuar outro dia na mesma sala.</li>
-    <li>O <b>Modo Rio de Janeiro</b>, no cadastro ou na engrenagem do tabuleiro, troca o cenário e usa as cartas cariocas. Alguns números viram perguntas sobre o Rio, com três opções: quem acerta avança 2 casas, e quem erra volta 1.</li>
+    <li>O <b>Modo Rio de Janeiro</b> e o <b>Modo Exército</b>, no cadastro ou na engrenagem do tabuleiro, trocam o cenário e usam as suas próprias cartas. Alguns números viram perguntas, com três opções: quem acerta avança 2 casas, e quem erra volta 1.</li>
     <li>Ganha quem completar a missão primeiro. Com o relógio ligado, ele avisa quando o tempo do palpite acaba.</li>
   </ol>`);
