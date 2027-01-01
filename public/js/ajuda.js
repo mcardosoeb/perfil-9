@@ -1,6 +1,7 @@
 import { abrirJanela } from './ui.js';
 
 const NOVIDADES = [
+  ['1.50.0', 'O Sorteio entrou no clima do Ano Novo: noite na praia, balde dourado e fogos quando o nome aparece.'],
   ['1.49.0', 'Chegou o Sorteio. Cadastre os nomes pelo celular, toque em Sortear e veja o papelzinho sair do balde e abrir na TV. Cada nome sai uma vez só, e no fim dá para recomeçar com os mesmos nomes.'],
   ['1.48.0', 'No Traço Secreto, quem desenha agora troca de cor quando quiser: preto, vermelho, azul, amarelo, verde e marrom.'],
   ['1.47.0', 'No Leilão dos Baús e na Pescaria no Paraná, o celular agora tem o botão Nova partida durante o jogo, para recomeçar ou voltar à sala. Ele também se atualiza sozinho quando a tela apaga e acende de novo.'],

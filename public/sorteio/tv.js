@@ -3,7 +3,7 @@ import { criarSom } from '../traco-secreto/js/som.js';
 import { criarBalde } from './balde.js';
 import { acabou, esc, manterAcesa, noBalde, nomeDe } from './comum.js';
 
-export const SONS = ['amassa', 'sineta', 'palmas'];
+export const SONS = ['amassa', 'sineta', 'palmas', '../../sons/fogos'];
 const VER_O_ULTIMO = 7000; // o último nome fica na tela antes da lista inteira
 const CABEM = 9; // linhas da lista ao lado
 

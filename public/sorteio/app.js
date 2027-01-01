@@ -1,7 +1,7 @@
 // Entrada: a tela grande vira a TV sozinha, e o celular vira o controle.
 import { abrirRecado } from '../js/recado.js';
 import { abrirCelular, ICONES } from './celular.js';
-import { esc, guardar, ler, manterAcesa } from './comum.js';
+import { esc, guardar, ler, manterAcesa, TEMA } from './comum.js';
 import { conectar, criarSala, listarSalas, recadoDe, verSala } from './conexao.js';
 import { abrirTv } from './tv.js';
 
@@ -9,6 +9,7 @@ const app = document.getElementById('app'), RAIZ = '/sorteio', CODIGO = /^[A-Z]{
 const ehCelular = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) <= 600;
 const TELAS = ['tv', 'celular', 'um-celular'];
 let fechar = null, vez = 0;
+if (TEMA) document.body.classList.add(TEMA);
 
 function ir(caminho, trocar = false) {
   history[trocar ? 'replaceState' : 'pushState'](null, '', RAIZ + caminho);

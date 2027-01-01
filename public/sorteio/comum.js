@@ -5,6 +5,9 @@ export const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 // Do toque em Sortear até o nome aparecer na TV. O celular espera o mesmo tempo, para não contar antes.
 export const SUSPENSE = 3700;
 
+// Cenário da época: 'ano-novo' ou '' (o amarelo de sempre). As cores ficam no fim de estilo.css.
+export const TEMA = 'ano-novo';
+
 export const nomeDe = (e, id) => e.nomes.find((n) => n.id === id)?.nome ?? '';
 export const noBalde = (e) => e.nomes.filter((n) => !e.saiu.includes(n.id));
 export const acabou = (e) => e.nomes.length > 0 && e.saiu.length === e.nomes.length;

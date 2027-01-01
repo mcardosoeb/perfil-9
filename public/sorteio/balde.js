@@ -1,8 +1,8 @@
 // O balde com os papeizinhos e o papel que abre. É o mesmo na TV e no modo de um celular só.
-import { acabou, calmo, esc, noBalde, nomeDe, saiuAgora, SUSPENSE } from './comum.js';
+import { acabou, calmo, esc, noBalde, nomeDe, saiuAgora, SUSPENSE, TEMA } from './comum.js';
 
 // Papel, sombra média e sombra forte de cada cor.
-const CORES = [['#ffffff', '#e6e3dc', '#c9c4b9'], ['#ffd3df', '#f6b3c5', '#dd8fa5'], ['#cfeaff', '#a9d3f0', '#7fb2d6'], ['#d9f5cf', '#b5e2a6', '#8cc47b'], ['#ffe3bd', '#f8c88e', '#dfa665']];
+const CORES = TEMA === 'ano-novo' ? [['#ffffff', '#e6e6ee', '#bfc3d6'], ['#ffe9a8', '#f7cf62', '#d9a32c'], ['#e3ecff', '#b9ccf5', '#8aa3dd'], ['#fff6dc', '#f3dfae', '#d1b574'], ['#ffd9e2', '#f5b0c1', '#d9849a']] : [['#ffffff', '#e6e3dc', '#c9c4b9'], ['#ffd3df', '#f6b3c5', '#dd8fa5'], ['#cfeaff', '#a9d3f0', '#7fb2d6'], ['#d9f5cf', '#b5e2a6', '#8cc47b'], ['#ffe3bd', '#f8c88e', '#dfa665']];
 const corDe = (n) => CORES[n % CORES.length];
 // Bolinhas de papel amassado: contorno e faces [pontos, tom].
 const FORMAS = [
@@ -22,15 +22,21 @@ const FRENTE = `<svg class="frente" viewBox="0 0 700 560" aria-hidden="true"><de
   <path d="M40 100C44 128 180 148 350 148S656 128 660 100L566 508C560 536 466 552 350 552S140 536 134 508Z" fill="url(#lata)" stroke="#2b2118" stroke-width="6" stroke-linejoin="round"/>
   <path d="M34 90C34 120 176 146 350 146S666 120 666 90L662 112C650 142 520 164 350 164S50 142 38 112Z" fill="#dfeaef" stroke="#2b2118" stroke-width="5" stroke-linejoin="round"/>
   <g fill="none"><path d="M66 212C130 246 240 258 350 258S570 246 634 212M118 440C180 470 262 480 350 480S520 470 582 440" stroke="#5c7783" stroke-width="7"/><path d="M69 222C132 256 242 268 350 268S568 256 631 222M121 450C182 480 264 490 350 490S518 480 579 450" stroke="#f4fafc" stroke-width="5" opacity=".75"/></g>
-  <text x="350" y="400" text-anchor="middle" font-family="Caveat Brush" font-size="150" fill="#b3261e">Sorteio</text>
+  <text x="350" y="400" text-anchor="middle" font-family="Caveat Brush" font-size="${TEMA ? 128 : 150}" fill="#b3261e">${TEMA ? 'Feliz 2027' : 'Sorteio'}</text>
   <g stroke="#2b2118"><path d="M62 150C70 330 180 318 350 318" fill="none" stroke="none"/><circle cx="74" cy="176" r="17" fill="#dfeaef" stroke-width="5"/><circle cx="626" cy="176" r="17" fill="#dfeaef" stroke-width="5"/></g></svg>`;
 
 // Lugares no monte, [x, y] a partir do meio da boca do balde. Enche de baixo para cima: com poucos nomes, sobram só os do fundo.
 const LUGARES = [[0, 30], [-112, 24], [114, 26], [-208, 8], [210, 10], [-56, -30], [60, -28], [-160, -36], [164, -38], [-4, -62], [-108, -84], [106, -86], [-232, -30], [234, -30], [-52, -124], [54, -122], [0, -160]];
 
+// Fogos do réveillon: [x, y, tamanho, cor, atraso em segundos].
+const CEU = [[600, 300, 240, '#ffd35c', 0], [760, 130, 230, '#ff7d9c', 1.6], [1000, 120, 220, '#8fd0ff', 3.4], [1200, 150, 240, '#ffd35c', 4.6], [1350, 320, 230, '#b6f09a', 2.5]]; // só no meio, longe dos textos
+const FESTA = [[470, 130, 420, '#ffd35c', 0], [1450, 150, 440, '#ff7d9c', .25], [430, 620, 360, '#8fd0ff', .5], [1480, 640, 380, '#ffffff', .7]];
+const RAIOS = Array.from({ length: 16 }, (_, i) => { const a = (i * Math.PI) / 8, p = (r) => `${(50 + r * Math.cos(a)).toFixed(1)} ${(50 + r * Math.sin(a)).toFixed(1)}`; return i % 2 ? `M${p(16)}L${p(33)}M${p(39)}L${p(40)}` : `M${p(20)}L${p(42)}M${p(47)}L${p(48)}`; }).join('');
+const fogo = ([x, y, t, cor, atraso]) => `<svg class="fogo" viewBox="0 0 100 100" aria-hidden="true" style="left:${x - t / 2}px;top:${y - t / 2}px;width:${t}px;animation-delay:${atraso}s"><path d="${RAIOS}" fill="none" stroke="${cor}" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
 export function criarBalde(raiz, { largura = 1920, aoAbrir = () => {}, som } = {}) {
-  raiz.innerHTML = `<div class="palco"><div class="mesa"></div><div class="sombra"></div><div class="balde"><div class="lata">${TRAS}<div class="monte"></div>${FRENTE}</div></div><div class="papel-aberto" aria-live="polite"></div></div>`;
-  const palco = raiz.firstChild, balde = palco.querySelector('.balde'), monte = palco.querySelector('.monte'), aberto = palco.querySelector('.papel-aberto');
+  raiz.innerHTML = `<div class="palco">${TEMA ? `<div class="mar"></div><div class="ceu">${CEU.map(fogo).join('')}</div>` : ''}<div class="mesa"></div><div class="sombra"></div><div class="balde"><div class="lata">${TRAS}<div class="monte"></div>${FRENTE}</div></div><div class="festa"></div><div class="papel-aberto" aria-live="polite"></div></div>`;
+  const palco = raiz.firstChild, balde = palco.querySelector('.balde'), monte = palco.querySelector('.monte'), aberto = palco.querySelector('.papel-aberto'), festa = palco.querySelector('.festa');
   let e = null, abrindo = null, tempos = [], ajuste = 0;
 
   const medidor = new ResizeObserver(() => {
@@ -64,6 +70,11 @@ export function criarBalde(raiz, { largura = 1920, aoAbrir = () => {}, som } = {
   const parar = () => { tempos.forEach(clearTimeout); tempos = []; abrindo = null; balde.classList.remove('sacode'); };
   const depois = (ms, fazer) => tempos.push(setTimeout(fazer, ms));
 
+  function soltarFogos() {
+    if (!TEMA) return;
+    festa.innerHTML = FESTA.map(fogo).join('');
+    som?.tocar('../../sons/fogos', { volume: 0.7 });
+  }
   function parado() {
     parar();
     encher(noBalde(e).length);
@@ -73,6 +84,7 @@ export function criarBalde(raiz, { largura = 1920, aoAbrir = () => {}, som } = {
   }
   function sortear() {
     parar();
+    festa.innerHTML = '';
     const id = e.saiu[e.saiu.length - 1], ordem = e.saiu.length, este = {};
     abrindo = este;
     encher(noBalde(e).length + 1);
@@ -83,7 +95,7 @@ export function criarBalde(raiz, { largura = 1920, aoAbrir = () => {}, som } = {
     som?.manter('amassa', 1500, 0.55);
     depois(1700, () => { balde.classList.remove('sacode'); encher(noBalde(e).length); palco.classList.add('com-papel'); papel(id, ordem, true); });
     depois(2450, () => som?.tocar('amassa', { volume: 1 }));
-    depois(SUSPENSE, () => { abrindo = null; som?.tocar(acabou(e) ? 'palmas' : 'sineta', { volume: 0.7 }); aoAbrir(e, true); });
+    depois(SUSPENSE, () => { abrindo = null; soltarFogos(); if (!TEMA || acabou(e)) som?.tocar(acabou(e) ? 'palmas' : 'sineta', { volume: 0.7 }); aoAbrir(e, true); });
   }
   return {
     get abrindo() { return Boolean(abrindo); },

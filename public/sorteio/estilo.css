@@ -159,3 +159,32 @@ svg { display: block; }
 .um main { padding-top: 12px; }
 @media (orientation: landscape) and (max-height: 520px) { .sortear { min-height: 52px; } .ultimo { margin-bottom: 4px; } .um .balde-aqui { height: 38vh; } }
 @media (prefers-reduced-motion: reduce) { .palco *, .balde { animation: none !important; transition: none !important; } }
+
+/* ---------- Tema Ano Novo (TEMA em comum.js): noite na praia, balde dourado e fogos ---------- */
+.ano-novo { --parede: #0d1640; --mesa: #c79a58; --vermelho: #96590a; }
+.ano-novo .palco, .ano-novo .barra, .ano-novo footer { color: #fff; }
+.mar { position: absolute; left: -2000px; right: -2000px; top: 690px; height: 160px; background: #1d4a7c; border-top: 5px solid #6fa3d6; }
+.ano-novo .ligar img { border-color: #ffd35c; }
+.ano-novo .faltam b, .ano-novo .direita li i, .ano-novo .final h1, .ano-novo .final li i, .ano-novo .opcoes-tv h1 { color: #ffd35c; }
+.ano-novo .direita li { border-color: rgb(255 255 255 / .35); }
+.ano-novo .opcoes-tv button { color: var(--tinta); }
+.ano-novo .menu { background: rgb(6 10 32 / .97); }
+.ano-novo #lata stop { stop-color: #b57a16; }
+.ano-novo #lata stop:nth-child(2) { stop-color: #f0c04a; }
+.ano-novo #lata stop:nth-child(3) { stop-color: #fff3c4; }
+.ano-novo #lata stop:nth-child(4) { stop-color: #efbd45; }
+.ano-novo #lata stop:nth-child(5) { stop-color: #cf9527; }
+.ano-novo #lata stop:nth-child(6) { stop-color: #9a6410; }
+.ano-novo #dentro stop { stop-color: #5b3a08; }
+.ano-novo .tras > ellipse:first-of-type, .ano-novo .frente > path:nth-of-type(2), .ano-novo .frente circle { fill: #ffe08a; }
+.ano-novo .frente > g:first-of-type path { stroke: #9a6410; }
+.ano-novo .frente > g:first-of-type path + path { stroke: #fff3c4; }
+.ano-novo .ligacao { color: var(--tinta); }
+.ano-novo .ligacao.ruim { background: #fff; color: #a3141f; }
+.ano-novo .sortear { background: #ffcf4d; color: var(--tinta); }
+.ano-novo .sortear:disabled { background: #56608c; color: #fff; }
+.fogo { position: absolute; opacity: 0; animation: estoura 6s ease-out infinite; }
+.festa .fogo { animation: estoura2 1.5s ease-out both; }
+.sacode ~ .festa .fogo { animation: none; }
+@keyframes estoura { 0% { transform: scale(.05); opacity: 0; } 3% { opacity: 1; } 16% { transform: scale(1); opacity: .9; } 26%, 100% { transform: scale(1.08) translateY(4%); opacity: 0; } }
+@keyframes estoura2 { 0% { transform: scale(.05); opacity: 0; } 8% { opacity: 1; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.1) translateY(5%); opacity: 0; } }
